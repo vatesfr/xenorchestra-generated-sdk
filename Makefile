@@ -1,6 +1,6 @@
 GO ?= go
 
-# SDK_TARGETS selects generated SDKs to lint and test, e.g. SDK_TARGETS=rust,java.
+# SDK_TARGETS selects generated SDKs to generate, lint and test, e.g. SDK_TARGETS=rust,java.
 comma := ,
 EXAMPLE_TARGETS := $(if $(strip $(SDK_TARGETS)),$(subst $(comma), ,$(SDK_TARGETS)),rust python dart-dio java)
 
@@ -18,7 +18,7 @@ help:
 	@echo "  make test-generated-sdks  Test generated SDKs against the simulator"
 	@echo "  make test-examples  Compile the real Xen Orchestra usage examples"
 	@echo "  make test      Run both test targets"
-	@echo "Set SDK_TARGETS=rust,python,dart-dio,java to restrict generated SDK lint and tests"
+	@echo "Set SDK_TARGETS=rust,python,dart-dio,java to restrict generation, lint and tests"
 
 generate:
 	@$(GO) run ./cmd/sdk generate

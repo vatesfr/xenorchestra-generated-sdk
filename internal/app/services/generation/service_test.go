@@ -36,11 +36,36 @@ func TestGenerateOwnsGenerationWorkflow(t *testing.T) {
 		generator.EXPECT().Generate(ctx, build, common.Java).Return(nil),
 		generator.EXPECT().Patch(ctx, build, common.Java).Return(nil),
 		generator.EXPECT().Normalize(ctx, build, common.Java).Return(nil),
-		publisher.EXPECT().Publish(ctx, build).Return(nil),
+		publisher.EXPECT().Publish(ctx, build, common.GeneratedSDKTargets).Return(nil),
 		workspace.EXPECT().Discard(build).Return(nil),
 	)
 
-	if err := New(workspace, preparer, generator, publisher).Generate(ctx); err != nil {
+	if err := New(workspace, preparer, generator, publisher, common.GeneratedSDKTargets).Generate(ctx); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestGenerateOnlyBuildsAndPublishesSelectedTargets(t *testing.T) {
+	ctrl := gomock.NewController(t)
+	workspace := mocks.NewMockBuildWorkspace(ctrl)
+	preparer := mocks.NewMockSpecificationPreparer(ctrl)
+	generator := mocks.NewMockSDKGenerator(ctrl)
+	publisher := mocks.NewMockBuildPublication(ctrl)
+	ctx := context.Background()
+	build := common.Build{ID: "build"}
+	targets := []common.SDKTarget{common.Python}
+
+	gomock.InOrder(
+		workspace.EXPECT().Begin(ctx).Return(build, nil),
+		preparer.EXPECT().PrepareSpecification(ctx, build, common.Python).Return(nil),
+		generator.EXPECT().Generate(ctx, build, common.Python).Return(nil),
+		generator.EXPECT().Patch(ctx, build, common.Python).Return(nil),
+		generator.EXPECT().Normalize(ctx, build, common.Python).Return(nil),
+		publisher.EXPECT().Publish(ctx, build, targets).Return(nil),
+		workspace.EXPECT().Discard(build).Return(nil),
+	)
+
+	if err := New(workspace, preparer, generator, publisher, targets).Generate(ctx); err != nil {
 		t.Fatal(err)
 	}
 }

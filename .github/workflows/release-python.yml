@@ -11,6 +11,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Generate, check and test only the released SDK.
+      SDK_TARGETS: python
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -37,8 +40,6 @@ jobs:
         run: python -c 'import tomllib, os; assert tomllib.load(open("pyproject.toml", "rb"))["project"]["version"] == os.environ["PYTHON_SDK_VERSION"]'
       - name: Test generated SDK
         run: make lint-generated-sdks test-generated-sdks test-examples
-        env:
-          SDK_TARGETS: python
       - name: Build Python distributions
         working-directory: sdk/python
         run: |

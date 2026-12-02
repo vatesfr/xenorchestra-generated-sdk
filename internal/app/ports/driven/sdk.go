@@ -24,7 +24,8 @@ type SDKGenerator interface {
 }
 
 type BuildPublication interface {
-	Publish(context.Context, common.Build) error
+	// Publish replaces only the given targets' SDKs in the project.
+	Publish(context.Context, common.Build, []common.SDKTarget) error
 	Equal(common.Build, common.Build) (bool, error)
 }
 

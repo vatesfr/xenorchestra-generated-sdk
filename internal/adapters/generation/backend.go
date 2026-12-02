@@ -145,8 +145,16 @@ func (a *Adapter) Normalize(ctx context.Context, build common.Build, target comm
 	}
 }
 
-func (a *Adapter) Publish(_ context.Context, build common.Build) error {
-	return a.workspace.ReplaceDirectory(a.workspace.Join(build.ID, "sdk"), a.workspace.Join(a.root, "sdk"))
+func (a *Adapter) Publish(_ context.Context, build common.Build, targets []common.SDKTarget) error {
+	if err := a.workspace.MkdirAll(a.workspace.Join(a.root, "sdk"), 0o755); err != nil {
+		return err
+	}
+	for _, target := range targets {
+		if err := a.workspace.ReplaceDirectory(a.workspace.Join(build.ID, "sdk", string(target)), a.workspace.Join(a.root, "sdk", string(target))); err != nil {
+			return fmt.Errorf("publish %s SDK: %w", target, err)
+		}
+	}
+	return nil
 }
 
 func (a *Adapter) Equal(first, second common.Build) (bool, error) {

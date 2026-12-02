@@ -38,9 +38,9 @@ same repository and OpenAPI document:
 - pushing `dart-v0.3.0` builds and publishes version `0.3.0` to pub.dev;
 - pushing `java-v0.2.0` builds and publishes version `0.2.0` to Maven Central.
 
-The release workflows regenerate all clients, lint and test only the SDK
-selected by the tag, verify that the generated package version exactly matches
-the tag, and publish that SDK.
+The release workflows regenerate, lint and test only the SDK selected by the
+tag, verify that the generated package version exactly matches the tag, and
+publish that SDK. The CI on `main` still generates and tests all four.
 
 Publishing runs from the `pypi`, `crates-io`, `pub-dev` and `maven-central`
 GitHub environments. Create these environments before the first release tag,
@@ -238,10 +238,12 @@ make lint
   Dart/Dio and Java SDKs. It fails with an instruction to run `make generate`
   when a selected generated SDK is absent.
 
-`SDK_TARGETS` restricts `make lint-generated-sdks`, `make test-generated-sdks`
-and `make test-examples` to a comma-separated list of `rust`, `python`,
-`dart-dio` and `java`; it selects every SDK when unset. Release workflows set it
-to the SDK they publish, so they only need that SDK's toolchain.
+`SDK_TARGETS` restricts `make generate`, `make check-idempotence`,
+`make lint-generated-sdks`, `make test-generated-sdks` and `make test-examples`
+to a comma-separated list of `rust`, `python`, `dart-dio` and `java`; it selects
+every SDK when unset. `make generate` then replaces only the selected SDKs under
+`sdk/`. Release workflows set it to the SDK they publish, so they only need that
+SDK's toolchain.
 
 Tests are not linted or executed by these targets. Current Swagger patch
 functions rewrite invalid backup-job settings, normalize authentication

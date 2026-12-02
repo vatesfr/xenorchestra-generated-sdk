@@ -11,6 +11,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Generate, check and test only the released SDK.
+      SDK_TARGETS: java
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -37,8 +40,6 @@ jobs:
         run: test "$(mvn --batch-mode --quiet --file sdk/java/pom.xml help:evaluate -Dexpression=project.version -DforceStdout)" = "$JAVA_SDK_VERSION"
       - name: Test generated SDK
         run: make lint-generated-sdks test-generated-sdks test-examples
-        env:
-          SDK_TARGETS: java
       # Lay out the artifacts as a Maven repository; signing happens in the
       # publish job so that no build step can read the signing key.
       - name: Stage Maven Central bundle

@@ -11,6 +11,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Generate, check and test only the released SDK.
+      SDK_TARGETS: rust
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -36,8 +39,6 @@ jobs:
           test "$actual" = "$RUST_SDK_VERSION"
       - name: Test generated SDK
         run: make lint-generated-sdks test-generated-sdks test-examples
-        env:
-          SDK_TARGETS: rust
       - name: Verify crate package
         run: cargo package --manifest-path sdk/rust/Cargo.toml
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

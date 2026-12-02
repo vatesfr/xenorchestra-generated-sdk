@@ -214,17 +214,17 @@ func (mr *MockBuildPublicationMockRecorder) Equal(arg0, arg1 any) *gomock.Call {
 }
 
 // Publish mocks base method.
-func (m *MockBuildPublication) Publish(arg0 context.Context, arg1 common.Build) error {
+func (m *MockBuildPublication) Publish(arg0 context.Context, arg1 common.Build, arg2 []common.SDKTarget) error {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "Publish", arg0, arg1)
+	ret := m.ctrl.Call(m, "Publish", arg0, arg1, arg2)
 	ret0, _ := ret[0].(error)
 	return ret0
 }
 
 // Publish indicates an expected call of Publish.
-func (mr *MockBuildPublicationMockRecorder) Publish(arg0, arg1 any) *gomock.Call {
+func (mr *MockBuildPublicationMockRecorder) Publish(arg0, arg1, arg2 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Publish", reflect.TypeOf((*MockBuildPublication)(nil).Publish), arg0, arg1)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Publish", reflect.TypeOf((*MockBuildPublication)(nil).Publish), arg0, arg1, arg2)
 }
 
 // MockSDKLintBackend is a mock of SDKLintBackend interface.
