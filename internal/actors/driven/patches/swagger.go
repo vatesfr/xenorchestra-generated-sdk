@@ -16,16 +16,18 @@ func patchSwaggerGeneratorCompatibility(path string) error {
 		return err
 	}
 
-	replacements := rewriteInvalidSettings(document)
-	if replacements != 9 {
-		return fmt.Errorf("expected 9 invalid settings schemas, found %d", replacements)
+	if rewriteInvalidSettings(document) == 0 {
+		return fmt.Errorf("expected invalid settings schemas to be rewritten")
 	}
-	protected, public, err := rewriteSecurityRequirements(document)
+	if hasEmptyPropertyName(document) {
+		return fmt.Errorf("a schema property with an empty name remains")
+	}
+	protected, _, err := rewriteSecurityRequirements(document)
 	if err != nil {
 		return err
 	}
-	if protected != 266 || public != 3 {
-		return fmt.Errorf("expected 266 protected and 3 public security requirements, found %d and %d", protected, public)
+	if protected == 0 {
+		return fmt.Errorf("expected protected security requirements to be rewritten")
 	}
 
 	components, err := objectAt(document, "components", "schemas")
@@ -83,6 +85,8 @@ func rewriteSecurityRequirements(value any) (protected, public int, err error) {
 			} else if _, exists := requirement["none"]; exists {
 				current["security"] = []any{}
 				public++
+			} else {
+				return 0, 0, fmt.Errorf("unknown security requirement: %#v", rawSecurity)
 			}
 		}
 		for key, child := range current {
@@ -107,6 +111,29 @@ func rewriteSecurityRequirements(value any) (protected, public int, err error) {
 		}
 	}
 	return protected, public, nil
+}
+
+func hasEmptyPropertyName(value any) bool {
+	switch current := value.(type) {
+	case map[string]any:
+		if properties, ok := current["properties"].(map[string]any); ok {
+			if _, exists := properties[""]; exists {
+				return true
+			}
+		}
+		for _, child := range current {
+			if hasEmptyPropertyName(child) {
+				return true
+			}
+		}
+	case []any:
+		for _, child := range current {
+			if hasEmptyPropertyName(child) {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func rewriteInvalidSettings(value any) int {

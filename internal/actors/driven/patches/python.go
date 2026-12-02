@@ -60,10 +60,10 @@ func patchGeneratedPython(root string) error {
 	if err := applyExactReplacements(readme, readmeReplacements); err != nil {
 		return fmt.Errorf("patch Python README: %w", err)
 	}
-	if err := replaceExactlyAcrossFiles(root, ".md", "# Defining the host is optional and defaults to /rest/v0", "# Set the absolute URL of your Xen Orchestra REST API", 334); err != nil {
+	if err := replaceExactlyAcrossFiles(root, ".md", "# Defining the host is optional and defaults to /rest/v0", "# Set the absolute URL of your Xen Orchestra REST API", atLeastOneReplacement); err != nil {
 		return fmt.Errorf("patch Python documentation hosts: %w", err)
 	}
-	if err := replaceExactlyAcrossFiles(root, ".md", `    host = "/rest/v0"`, `    host = "https://xoa.example/rest/v0"`, 334); err != nil {
+	if err := replaceExactlyAcrossFiles(root, ".md", `    host = "/rest/v0"`, `    host = "https://xoa.example/rest/v0"`, atLeastOneReplacement); err != nil {
 		return fmt.Errorf("patch Python documentation URLs: %w", err)
 	}
 	return nil

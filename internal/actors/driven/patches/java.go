@@ -26,25 +26,25 @@ func patchGeneratedJava(root string) error {
 	// Deserialize with the element type kept, so an array of objects cannot
 	// match the List<String> member of a collection first.
 	if err := replacePatternAcrossFiles(sources, ".java", javaReadListPattern,
-		"readValueAs(new com.fasterxml.jackson.core.type.TypeReference<List<$1>>() {})", 81); err != nil {
+		"readValueAs(new com.fasterxml.jackson.core.type.TypeReference<List<$1>>() {})", atLeastOneReplacement); err != nil {
 		return fmt.Errorf("patch Java list deserialization: %w", err)
 	}
-	if err := replacePatternAcrossFiles(sources, ".java", javaListClassPattern, "List.class", 162); err != nil {
+	if err := replacePatternAcrossFiles(sources, ".java", javaListClassPattern, "List.class", atLeastOneReplacement); err != nil {
 		return fmt.Errorf("patch Java list class literals: %w", err)
 	}
-	if err := replacePatternAcrossFiles(sources, ".java", javaListGetterPattern, "getListOf$1(", 81); err != nil {
+	if err := replacePatternAcrossFiles(sources, ".java", javaListGetterPattern, "getListOf$1(", atLeastOneReplacement); err != nil {
 		return fmt.Errorf("patch Java list getters: %w", err)
 	}
 	// The binary member of the NdjsonStream unions.
-	if err := replaceExactlyAcrossFiles(sources, ".java", "getbyte[](", "getBytes(", 38); err != nil {
+	if err := replaceExactlyAcrossFiles(sources, ".java", "getbyte[](", "getBytes(", atLeastOneReplacement); err != nil {
 		return fmt.Errorf("patch Java binary getters: %w", err)
 	}
-	if err := mergeJavaListConstructors(sources, 80); err != nil {
+	if err := mergeJavaListConstructors(sources); err != nil {
 		return fmt.Errorf("patch Java list constructors: %w", err)
 	}
 	// Numeric enums (UpdateVmRequestBody.VideoramEnum) wrap a BigDecimal in
 	// BigDecimal.valueOf, which only accepts long and double.
-	if err := replacePatternAcrossFiles(sources, ".java", javaNumericEnumPattern, "$1", 6); err != nil {
+	if err := replacePatternAcrossFiles(sources, ".java", javaNumericEnumPattern, "$1", atLeastOneReplacement); err != nil {
 		return fmt.Errorf("patch Java numeric enums: %w", err)
 	}
 	// The native library generates no authentication code at all. Xen
@@ -111,7 +111,7 @@ func patchGeneratedJava(root string) error {
 
 // mergeJavaListConstructors replaces the same-erasure X(List<A>), X(List<B>)
 // constructors of a union with a single X(List<?>).
-func mergeJavaListConstructors(root string, expected int) error {
+func mergeJavaListConstructors(root string) error {
 	merged := 0
 	err := filepath.WalkDir(root, func(path string, entry os.DirEntry, err error) error {
 		if err != nil {
@@ -144,8 +144,8 @@ func mergeJavaListConstructors(root string, expected int) error {
 	if err != nil {
 		return err
 	}
-	if merged != expected {
-		return fmt.Errorf("%s: expected %d list constructor(s) to merge, found %d", root, expected, merged)
+	if merged == 0 {
+		return fmt.Errorf("%s: expected list constructors to merge", root)
 	}
 	return nil
 }

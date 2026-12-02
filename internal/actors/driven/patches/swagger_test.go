@@ -67,3 +67,24 @@ func TestRewriteSecurityRequirementsRejectsUnexpectedShape(t *testing.T) {
 		t.Fatal("expected malformed security requirement to fail")
 	}
 }
+
+func TestRewriteSecurityRequirementsRejectsUnknownMarker(t *testing.T) {
+	t.Parallel()
+	document := map[string]any{
+		"operation": map[string]any{"security": []any{map[string]any{"oauth": []any{}}}},
+	}
+	if _, _, err := rewriteSecurityRequirements(document); err == nil {
+		t.Fatal("expected an unknown security marker to be rejected")
+	}
+}
+
+func TestHasEmptyPropertyName(t *testing.T) {
+	t.Parallel()
+	nested := map[string]any{"anyOf": []any{map[string]any{"properties": map[string]any{"": map[string]any{}}}}}
+	if !hasEmptyPropertyName(nested) {
+		t.Fatal("expected the nested empty property name to be found")
+	}
+	if hasEmptyPropertyName(map[string]any{"properties": map[string]any{"name": map[string]any{}}}) {
+		t.Fatal("unexpected empty property name")
+	}
+}

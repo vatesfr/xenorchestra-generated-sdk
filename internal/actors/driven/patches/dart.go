@@ -22,11 +22,15 @@ func patchGeneratedDart(root string) error {
 	if err := replacePatternAcrossFiles(
 		filepath.Join(root, "lib", "src", "api"),
 		".dart",
-		regexp.MustCompile(`encodeQueryParameter\(\s*_serializers,\s*([a-zA-Z0-9_]+),\s*const FullType\(((?:String|ExcludeSUPPORTEDVDIFORMATQcow2|XoListenerType))\),?\s*\)\.toString\(\)`),
+		regexp.MustCompile(`encodeQueryParameter\(\s*_serializers,\s*([a-zA-Z0-9_]+),\s*const FullType\(([A-Za-z0-9]+)\),?\s*\)\.toString\(\)`),
 		"encodePathParameter(_serializers, $1, const FullType($2))",
-		313,
+		atLeastOneReplacement,
 	); err != nil {
 		return fmt.Errorf("patch Dart path parameter encoding: %w", err)
+	}
+	if err := requireNoPatternAcrossFiles(filepath.Join(root, "lib", "src", "api"), ".dart",
+		regexp.MustCompile(`(?s)encodeQueryParameter\([^;]*?\)\.toString\(\)`), "unescaped path parameter"); err != nil {
+		return err
 	}
 	if err := replaceExactlyInFile(
 		filepath.Join(root, "lib", "src", "api_util.dart"),
@@ -51,16 +55,16 @@ func patchGeneratedDart(root string) error {
 		return fmt.Errorf("patch Dart path encoder: %w", err)
 	}
 	models := filepath.Join(root, "lib", "src", "model")
-	if err := replaceExactlyAcrossFiles(filepath.Join(root, "lib", "src", "api"), ".dart", "'where': ''", "'where': 'cookie'", 325); err != nil {
+	if err := replaceExactlyAcrossFiles(filepath.Join(root, "lib", "src", "api"), ".dart", "'where': ''", "'where': 'cookie'", atLeastOneReplacement); err != nil {
 		return err
 	}
-	if err := replaceExactlyAcrossFiles(models, ".dart", " get build;", " get buildInfo;", 3); err != nil {
+	if err := replaceExactlyAcrossFiles(models, ".dart", " get build;", " get buildInfo;", atLeastOneReplacement); err != nil {
 		return err
 	}
-	if err := replaceExactlyAcrossFiles(models, ".dart", "object.build", "object.buildInfo", 5); err != nil {
+	if err := replaceExactlyAcrossFiles(models, ".dart", "object.build", "object.buildInfo", atLeastOneReplacement); err != nil {
 		return err
 	}
-	if err := replaceExactlyAcrossFiles(models, ".dart", "result.build = valueDes;", "result.buildInfo = valueDes;", 3); err != nil {
+	if err := replaceExactlyAcrossFiles(models, ".dart", "result.build = valueDes;", "result.buildInfo = valueDes;", atLeastOneReplacement); err != nil {
 		return err
 	}
 	for _, replacement := range [][3]string{

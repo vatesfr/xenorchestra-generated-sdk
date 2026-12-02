@@ -82,3 +82,21 @@ func TestReplacePatternAcrossFilesRejectsUnexpectedCount(t *testing.T) {
 		t.Fatal("expected an occurrence-count error")
 	}
 }
+
+func TestRequireNoPatternAcrossFiles(t *testing.T) {
+	t.Parallel()
+	root := t.TempDir()
+	if err := os.WriteFile(filepath.Join(root, "api.dart"), []byte("encodePathParameter(x)"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	pattern := regexp.MustCompile(`encodeQueryParameter`)
+	if err := requireNoPatternAcrossFiles(root, ".dart", pattern, "defect"); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "other.dart"), []byte("encodeQueryParameter(x)"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := requireNoPatternAcrossFiles(root, ".dart", pattern, "defect"); err == nil {
+		t.Fatal("expected the remaining defect to be reported")
+	}
+}

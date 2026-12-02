@@ -43,13 +43,19 @@ func patchGeneratedRust(root string) error {
 		if count == 0 {
 			continue
 		}
-		if err := os.WriteFile(path, []byte(strings.ReplaceAll(string(data), basicAuthentication, cookieAuthentication)), 0o644); err != nil {
+		patched := strings.ReplaceAll(string(data), basicAuthentication, cookieAuthentication)
+		// A basic authentication block in another shape would be left
+		// without the cookie alternative.
+		if strings.Count(patched, "configuration.basic_auth") != strings.Count(patched, "authenticationToken=") {
+			return fmt.Errorf("%s: basic authentication without the cookie alternative remains", path)
+		}
+		if err := os.WriteFile(path, []byte(patched), 0o644); err != nil {
 			return err
 		}
 		authenticationFixes += count
 	}
-	if authenticationFixes != 325 {
-		return fmt.Errorf("expected 325 Rust cookie authentication fixes, applied %d", authenticationFixes)
+	if authenticationFixes == 0 {
+		return fmt.Errorf("expected Rust cookie authentication fixes")
 	}
 
 	if err := patchRustCollectionModels(root); err != nil {
@@ -102,8 +108,8 @@ func patchRustCollectionModels(root string) error {
 	if err != nil {
 		return err
 	}
-	if len(paths) != 38 {
-		return fmt.Errorf("expected 38 generated collection models, found %d", len(paths))
+	if len(paths) == 0 {
+		return fmt.Errorf("expected generated collection models")
 	}
 	modelPattern := regexp.MustCompile(`(?s)#\[derive\(Clone, Default, Debug, PartialEq, Serialize, Deserialize\)\]\s*pub struct ([A-Za-z0-9]+) \{\s*\}\s*impl [A-Za-z0-9]+ \{\s*pub fn new\(\) -> [A-Za-z0-9]+ \{\s*[A-Za-z0-9]+ \{\s*\}\s*\}\s*\}`)
 	modulePath := filepath.Join(modelsRoot, "mod.rs")

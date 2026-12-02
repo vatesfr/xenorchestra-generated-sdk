@@ -110,3 +110,24 @@ func replaceExactlyAcrossFiles(root, suffix, old, replacement string, expected i
 	}
 	return nil
 }
+
+// requireNoPatternAcrossFiles checks that a defect a patch fixes no longer
+// appears anywhere, whatever the size of the specification.
+func requireNoPatternAcrossFiles(root, suffix string, pattern *regexp.Regexp, defect string) error {
+	return filepath.WalkDir(root, func(path string, entry os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if entry.IsDir() || !strings.HasSuffix(entry.Name(), suffix) {
+			return nil
+		}
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		if match := pattern.Find(data); match != nil {
+			return fmt.Errorf("%s: %s remains: %q", path, defect, match)
+		}
+		return nil
+	})
+}
