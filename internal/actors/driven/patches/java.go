@@ -35,6 +35,18 @@ func patchGeneratedJava(root string) error {
 	if err := replacePatternAcrossFiles(sources, ".java", javaListGetterPattern, "getListOf$1(", atLeastOneReplacement); err != nil {
 		return fmt.Errorf("patch Java list getters: %w", err)
 	}
+	// The same applies to the Map<String, Object> member of the anyOf
+	// returned by actions that may answer with an arbitrary record.
+	if err := replaceExactlyAcrossFiles(sources, ".java", "readValueAs(Map<String, Object>.class)",
+		"readValueAs(new com.fasterxml.jackson.core.type.TypeReference<Map<String, Object>>() {})", atLeastOneReplacement); err != nil {
+		return fmt.Errorf("patch Java map deserialization: %w", err)
+	}
+	if err := replaceExactlyAcrossFiles(sources, ".java", "Map<String, Object>.class", "Map.class", atLeastOneReplacement); err != nil {
+		return fmt.Errorf("patch Java map class literals: %w", err)
+	}
+	if err := replaceExactlyAcrossFiles(sources, ".java", "getMap<String, Object>(", "getMap(", atLeastOneReplacement); err != nil {
+		return fmt.Errorf("patch Java map getters: %w", err)
+	}
 	// The binary member of the NdjsonStream unions.
 	if err := replaceExactlyAcrossFiles(sources, ".java", "getbyte[](", "getBytes(", atLeastOneReplacement); err != nil {
 		return fmt.Errorf("patch Java binary getters: %w", err)
@@ -42,8 +54,9 @@ func patchGeneratedJava(root string) error {
 	if err := mergeJavaListConstructors(sources); err != nil {
 		return fmt.Errorf("patch Java list constructors: %w", err)
 	}
-	// Numeric enums (UpdateVmRequestBody.VideoramEnum) wrap a BigDecimal in
-	// BigDecimal.valueOf, which only accepts long and double.
+	// Numeric enums (UpdateVmRequestBody.VideoramEnum, perf-alert
+	// alarmTriggerPeriod) wrap a BigDecimal in BigDecimal.valueOf, which only
+	// accepts long and double.
 	if err := replacePatternAcrossFiles(sources, ".java", javaNumericEnumPattern, "$1", atLeastOneReplacement); err != nil {
 		return fmt.Errorf("patch Java numeric enums: %w", err)
 	}

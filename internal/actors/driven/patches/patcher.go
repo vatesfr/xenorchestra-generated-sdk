@@ -87,7 +87,7 @@ func (p SourcePatcherActor) applyBase(artifact Artifact, target string) error {
 		p.announce("dart-dio-swagger/0001_generator_compatibility")
 		return patchSwaggerDartLanguage(target)
 	case JavaSwaggerArtifact:
-		p.announce("java-swagger/0001_no_op")
+		p.announce("java-swagger/0001_object_type_enums")
 		return patchSwaggerJavaLanguage(target)
 	case RustArtifact:
 		p.announce("rust/0001_fix_generated_code")
