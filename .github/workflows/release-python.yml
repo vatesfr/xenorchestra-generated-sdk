@@ -47,8 +47,10 @@ jobs:
           python -m build
           test "$(find dist -maxdepth 1 -name 'xenorchestra_python_sdk-*.whl' | wc -l)" -eq 1
           python -m twine check dist/*
-          python -m pip install --force-reinstall --no-deps dist/*.whl
-          python -c 'import xenorchestra_client'
+          # Import the built wheel with its dependencies, outside the source tree.
+          python -m venv "$RUNNER_TEMP/wheel-check"
+          "$RUNNER_TEMP/wheel-check/bin/python" -m pip install dist/*.whl
+          cd "$RUNNER_TEMP" && "$RUNNER_TEMP/wheel-check/bin/python" -c 'import xenorchestra_client'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: python-distributions
