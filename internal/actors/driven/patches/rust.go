@@ -61,6 +61,9 @@ func patchGeneratedRust(root string) error {
 	if err := patchRustCollectionModels(root); err != nil {
 		return err
 	}
+	if err := patchRustDefaultEnums(root); err != nil {
+		return err
+	}
 
 	manifest := filepath.Join(root, "Cargo.toml")
 	manifestReplacements := [][2]string{
@@ -250,4 +253,35 @@ impl Error for ResourceCollectionError {}
 		return fmt.Errorf("generated models unexpectedly contain resource_collection")
 	}
 	return os.WriteFile(modulePath, []byte(moduleExports+moduleContent), 0o644)
+}
+
+// patchRustDefaultEnums qualifies the Default trait in models that declare an
+// enum named Default. Plugin configuration schemas describe JSON Schema
+// documents, whose "default" property becomes such an enum and shadows the
+// trait in every impl of the module.
+func patchRustDefaultEnums(root string) error {
+	paths, err := filepath.Glob(filepath.Join(root, "src", "models", "*.rs"))
+	if err != nil {
+		return err
+	}
+	patched := 0
+	for _, path := range paths {
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		source := string(data)
+		if !strings.Contains(source, "\npub enum Default {") {
+			continue
+		}
+		source = strings.ReplaceAll(source, "\nimpl Default for ", "\nimpl std::default::Default for ")
+		if err := os.WriteFile(path, []byte(source), 0o644); err != nil {
+			return err
+		}
+		patched++
+	}
+	if patched == 0 {
+		return fmt.Errorf("expected Rust models declaring a Default enum")
+	}
+	return nil
 }

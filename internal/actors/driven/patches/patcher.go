@@ -78,7 +78,7 @@ func (p SourcePatcherActor) applyBase(artifact Artifact, target string) error {
 		p.announce("swagger/0001_generator_compatibility")
 		return patchSwaggerGeneratorCompatibility(target)
 	case RustSwaggerArtifact:
-		p.announce("rust-swagger/0001_no_op")
+		p.announce("rust-swagger/0001_untagged_unions")
 		return patchSwaggerRustLanguage(target)
 	case PythonSwaggerArtifact:
 		p.announce("python-swagger/0001_no_op")
