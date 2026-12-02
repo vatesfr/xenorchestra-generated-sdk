@@ -7,9 +7,12 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**firstname** | **String** |  |  [optional] |
+|**lastname** | **String** |  |  [optional] |
 |**name** | **String** |  |  |
 |**password** | **String** |  |  |
 |**permission** | [**PermissionEnum**](#PermissionEnum) |  |  [optional] |
+|**username** | **String** |  |  [optional] |
 
 
 

@@ -34,6 +34,9 @@ const PartialUnbrandXoAlarmObjectTypeEnum
     _$partialUnbrandXoAlarmObjectTypeEnum_vMTemplate =
     const PartialUnbrandXoAlarmObjectTypeEnum._('vMTemplate');
 const PartialUnbrandXoAlarmObjectTypeEnum
+    _$partialUnbrandXoAlarmObjectTypeEnum_VDI =
+    const PartialUnbrandXoAlarmObjectTypeEnum._('VDI');
+const PartialUnbrandXoAlarmObjectTypeEnum
     _$partialUnbrandXoAlarmObjectTypeEnum_message =
     const PartialUnbrandXoAlarmObjectTypeEnum._('message');
 const PartialUnbrandXoAlarmObjectTypeEnum
@@ -57,9 +60,6 @@ const PartialUnbrandXoAlarmObjectTypeEnum
 const PartialUnbrandXoAlarmObjectTypeEnum
     _$partialUnbrandXoAlarmObjectTypeEnum_PIF =
     const PartialUnbrandXoAlarmObjectTypeEnum._('PIF');
-const PartialUnbrandXoAlarmObjectTypeEnum
-    _$partialUnbrandXoAlarmObjectTypeEnum_VDI =
-    const PartialUnbrandXoAlarmObjectTypeEnum._('VDI');
 const PartialUnbrandXoAlarmObjectTypeEnum
     _$partialUnbrandXoAlarmObjectTypeEnum_vDISnapshot =
     const PartialUnbrandXoAlarmObjectTypeEnum._('vDISnapshot');
@@ -103,6 +103,8 @@ PartialUnbrandXoAlarmObjectTypeEnum
       return _$partialUnbrandXoAlarmObjectTypeEnum_VM;
     case 'vMTemplate':
       return _$partialUnbrandXoAlarmObjectTypeEnum_vMTemplate;
+    case 'VDI':
+      return _$partialUnbrandXoAlarmObjectTypeEnum_VDI;
     case 'message':
       return _$partialUnbrandXoAlarmObjectTypeEnum_message;
     case 'vgpu':
@@ -119,8 +121,6 @@ PartialUnbrandXoAlarmObjectTypeEnum
       return _$partialUnbrandXoAlarmObjectTypeEnum_PGPU;
     case 'PIF':
       return _$partialUnbrandXoAlarmObjectTypeEnum_PIF;
-    case 'VDI':
-      return _$partialUnbrandXoAlarmObjectTypeEnum_VDI;
     case 'vDISnapshot':
       return _$partialUnbrandXoAlarmObjectTypeEnum_vDISnapshot;
     case 'vDIUnmanaged':
@@ -152,6 +152,7 @@ final BuiltSet<PartialUnbrandXoAlarmObjectTypeEnum>
   _$partialUnbrandXoAlarmObjectTypeEnum_SR,
   _$partialUnbrandXoAlarmObjectTypeEnum_VM,
   _$partialUnbrandXoAlarmObjectTypeEnum_vMTemplate,
+  _$partialUnbrandXoAlarmObjectTypeEnum_VDI,
   _$partialUnbrandXoAlarmObjectTypeEnum_message,
   _$partialUnbrandXoAlarmObjectTypeEnum_vgpu,
   _$partialUnbrandXoAlarmObjectTypeEnum_gpuGroup,
@@ -160,7 +161,6 @@ final BuiltSet<PartialUnbrandXoAlarmObjectTypeEnum>
   _$partialUnbrandXoAlarmObjectTypeEnum_PCI,
   _$partialUnbrandXoAlarmObjectTypeEnum_PGPU,
   _$partialUnbrandXoAlarmObjectTypeEnum_PIF,
-  _$partialUnbrandXoAlarmObjectTypeEnum_VDI,
   _$partialUnbrandXoAlarmObjectTypeEnum_vDISnapshot,
   _$partialUnbrandXoAlarmObjectTypeEnum_vDIUnmanaged,
   _$partialUnbrandXoAlarmObjectTypeEnum_vgpuType,

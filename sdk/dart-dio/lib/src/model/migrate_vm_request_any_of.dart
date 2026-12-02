@@ -11,11 +11,15 @@ part 'migrate_vm_request_any_of.g.dart';
 /// MigrateVmRequestAnyOf
 ///
 /// Properties:
+/// * [bypassCpuCheck]
 /// * [hostId]
 /// * [migrationNetworkId]
 @BuiltValue()
 abstract class MigrateVmRequestAnyOf
     implements Built<MigrateVmRequestAnyOf, MigrateVmRequestAnyOfBuilder> {
+  @BuiltValueField(wireName: r'bypassCpuCheck')
+  bool? get bypassCpuCheck;
+
   @BuiltValueField(wireName: r'hostId')
   String get hostId;
 
@@ -51,6 +55,13 @@ class _$MigrateVmRequestAnyOfSerializer
     MigrateVmRequestAnyOf object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.bypassCpuCheck != null) {
+      yield r'bypassCpuCheck';
+      yield serializers.serialize(
+        object.bypassCpuCheck,
+        specifiedType: const FullType(bool),
+      );
+    }
     yield r'hostId';
     yield serializers.serialize(
       object.hostId,
@@ -88,6 +99,14 @@ class _$MigrateVmRequestAnyOfSerializer
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'bypassCpuCheck':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.bypassCpuCheck = valueDes;
+          break;
         case r'hostId':
           final valueDes = serializers.deserialize(
             value,

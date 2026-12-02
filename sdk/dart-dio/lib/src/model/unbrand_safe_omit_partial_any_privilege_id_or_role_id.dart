@@ -16,6 +16,7 @@ import 'unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_pbd.dart';
 import 'unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_pci.dart';
 import 'unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_pgpu.dart';
 import 'unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_pif.dart';
+import 'unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_plugin.dart';
 import 'unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_pool.dart';
 import 'unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_proxy.dart';
 import 'unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_restore_log.dart';
@@ -66,6 +67,7 @@ import 'package:xenorchestra_dart_sdk/src/model/unbrand_safe_omit_partial_any_pr
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_gpu_group.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_server.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_schedule.dart';
+import 'package:xenorchestra_dart_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_plugin.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_sm.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_pci.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_pool.dart';
@@ -98,7 +100,7 @@ abstract class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId
     implements
         Built<UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId,
             UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdBuilder> {
-  /// Any Of [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclPrivilege], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclRole], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAlarm], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchive], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupJob], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupLog], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepository], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGpuGroup], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGroup], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHost], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantMessage], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantNetwork], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPbd], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPci], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLog], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSchedule], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantServer], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSm], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSr], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantTask], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUser], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVbd], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdi], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiSnapshot], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiUnmanaged], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpu], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpuType], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVif], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVm], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmController], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmSnapshot], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmTemplate], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVtpm]
+  /// Any Of [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclPrivilege], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclRole], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAlarm], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchive], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupJob], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupLog], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepository], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGpuGroup], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGroup], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHost], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantMessage], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantNetwork], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPbd], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPci], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLog], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSchedule], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantServer], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSm], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSr], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantTask], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUser], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVbd], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdi], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiSnapshot], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiUnmanaged], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpu], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpuType], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVif], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVm], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmController], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmSnapshot], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmTemplate], [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVtpm]
   AnyOf get anyOf;
 
   UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId._();
@@ -324,6 +326,17 @@ class _$UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdSerializer
         return (UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdBuilder()
               ..anyOf = AnyOfDynamic(types: [
                 UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif
+              ], values: {
+                0: value
+              }))
+            .build();
+      case "plugin":
+        final value = serializers.deserialize(data,
+            specifiedType: const FullType(
+                UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin))!;
+        return (UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdBuilder()
+              ..anyOf = AnyOfDynamic(types: [
+                UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin
               ], values: {
                 0: value
               }))

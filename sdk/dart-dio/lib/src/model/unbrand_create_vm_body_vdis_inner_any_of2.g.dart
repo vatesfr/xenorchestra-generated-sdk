@@ -11,7 +11,7 @@ class _$UnbrandCreateVmBodyVdisInnerAnyOf2
   @override
   final bool destroy;
   @override
-  final String userdervice;
+  final String userdevice;
 
   factory _$UnbrandCreateVmBodyVdisInnerAnyOf2(
           [void Function(UnbrandCreateVmBodyVdisInnerAnyOf2Builder)?
@@ -19,7 +19,7 @@ class _$UnbrandCreateVmBodyVdisInnerAnyOf2
       (UnbrandCreateVmBodyVdisInnerAnyOf2Builder()..update(updates))._build();
 
   _$UnbrandCreateVmBodyVdisInnerAnyOf2._(
-      {required this.destroy, required this.userdervice})
+      {required this.destroy, required this.userdevice})
       : super._();
   @override
   UnbrandCreateVmBodyVdisInnerAnyOf2 rebuild(
@@ -35,14 +35,14 @@ class _$UnbrandCreateVmBodyVdisInnerAnyOf2
     if (identical(other, this)) return true;
     return other is UnbrandCreateVmBodyVdisInnerAnyOf2 &&
         destroy == other.destroy &&
-        userdervice == other.userdervice;
+        userdevice == other.userdevice;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
     _$hash = $jc(_$hash, destroy.hashCode);
-    _$hash = $jc(_$hash, userdervice.hashCode);
+    _$hash = $jc(_$hash, userdevice.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -51,7 +51,7 @@ class _$UnbrandCreateVmBodyVdisInnerAnyOf2
   String toString() {
     return (newBuiltValueToStringHelper(r'UnbrandCreateVmBodyVdisInnerAnyOf2')
           ..add('destroy', destroy)
-          ..add('userdervice', userdervice))
+          ..add('userdevice', userdevice))
         .toString();
   }
 }
@@ -66,9 +66,9 @@ class UnbrandCreateVmBodyVdisInnerAnyOf2Builder
   bool? get destroy => _$this._destroy;
   set destroy(bool? destroy) => _$this._destroy = destroy;
 
-  String? _userdervice;
-  String? get userdervice => _$this._userdervice;
-  set userdervice(String? userdervice) => _$this._userdervice = userdervice;
+  String? _userdevice;
+  String? get userdevice => _$this._userdevice;
+  set userdevice(String? userdevice) => _$this._userdevice = userdevice;
 
   UnbrandCreateVmBodyVdisInnerAnyOf2Builder() {
     UnbrandCreateVmBodyVdisInnerAnyOf2._defaults(this);
@@ -78,7 +78,7 @@ class UnbrandCreateVmBodyVdisInnerAnyOf2Builder
     final $v = _$v;
     if ($v != null) {
       _destroy = $v.destroy;
-      _userdervice = $v.userdervice;
+      _userdevice = $v.userdevice;
       _$v = null;
     }
     return this;
@@ -103,8 +103,8 @@ class UnbrandCreateVmBodyVdisInnerAnyOf2Builder
         _$UnbrandCreateVmBodyVdisInnerAnyOf2._(
           destroy: BuiltValueNullFieldError.checkNotNull(
               destroy, r'UnbrandCreateVmBodyVdisInnerAnyOf2', 'destroy'),
-          userdervice: BuiltValueNullFieldError.checkNotNull(userdervice,
-              r'UnbrandCreateVmBodyVdisInnerAnyOf2', 'userdervice'),
+          userdevice: BuiltValueNullFieldError.checkNotNull(
+              userdevice, r'UnbrandCreateVmBodyVdisInnerAnyOf2', 'userdevice'),
         );
     replace(_$result);
     return _$result;

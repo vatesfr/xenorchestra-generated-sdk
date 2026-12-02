@@ -9,12 +9,15 @@
 |------------ | ------------- | ------------- | -------------|
 |**authProviders** | **Object** | Construct a type with a set of properties K of type T |  [optional] |
 |**email** | **String** |  |  |
+|**firstname** | **String** |  |  [optional] |
 |**groups** | **List&lt;String&gt;** |  |  |
 |**id** | **String** |  |  |
+|**lastname** | **String** |  |  [optional] |
 |**name** | **String** |  |  [optional] |
 |**permission** | [**PermissionEnum**](#PermissionEnum) |  |  |
 |**preferences** | **Object** | Construct a type with a set of properties K of type T |  |
 |**pwHash** | **String** |  |  [optional] |
+|**username** | **String** |  |  [optional] |
 
 
 

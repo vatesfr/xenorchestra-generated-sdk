@@ -273,6 +273,7 @@ public class Example {
 | **403** | Forbidden |  -  |
 | **404** | Resource not found |  -  |
 | **409** | The server is already connected |  -  |
+| **500** | Internal server error, XenServer/XCP-ng error |  -  |
 
 ## connectServerWithHttpInfo
 
@@ -361,6 +362,7 @@ ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
 | **403** | Forbidden |  -  |
 | **404** | Resource not found |  -  |
 | **409** | The server is already connected |  -  |
+| **500** | Internal server error, XenServer/XCP-ng error |  -  |
 
 
 ## deleteServer

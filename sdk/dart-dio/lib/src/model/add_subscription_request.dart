@@ -20,7 +20,7 @@ abstract class AddSubscriptionRequest
     implements Built<AddSubscriptionRequest, AddSubscriptionRequestBuilder> {
   @BuiltValueField(wireName: r'collection')
   XoListenerType get collection;
-  // enum collectionEnum {  pool,  VBD,  host,  VIF,  VTPM,  VM-snapshot,  SR,  VM,  VM-template,  message,  vgpu,  gpuGroup,  network,  PBD,  PCI,  PGPU,  PIF,  VDI,  VDI-snapshot,  VDI-unmanaged,  vgpuType,  VM-controller,  SM,  alarm,  task,  };
+  // enum collectionEnum {  pool,  VBD,  host,  VIF,  VTPM,  VM-snapshot,  SR,  VM,  VM-template,  VDI,  message,  vgpu,  gpuGroup,  network,  PBD,  PCI,  PGPU,  PIF,  VDI-snapshot,  VDI-unmanaged,  vgpuType,  VM-controller,  SM,  alarm,  task,  user,  group,  acl-privilege,  acl-role,  plugin,  proxy,  server,  backup-repository,  backup-job,  backup-archive,  schedule,  authentication_token,  backup-log,  };
 
   @BuiltValueField(wireName: r'fields')
   JsonObject? get fields;

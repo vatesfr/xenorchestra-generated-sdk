@@ -342,8 +342,8 @@ void main() {
       // TODO
     });
 
-    // PartialUnbrandXoVmControllerXentools xentools
-    test('to test the property `xentools`', () async {
+    // PartialUnbrandXoVmControllerXenTools xenTools
+    test('to test the property `xenTools`', () async {
       // TODO
     });
 

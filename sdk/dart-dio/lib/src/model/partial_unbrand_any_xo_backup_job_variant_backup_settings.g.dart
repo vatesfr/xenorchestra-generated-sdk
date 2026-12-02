@@ -109,8 +109,7 @@ class _$PartialUnbrandAnyXoBackupJobVariantBackupSettings
   @override
   final bool? hideSuccessfulItems;
   @override
-  final PartialUnbrandAnyXoBackupJobVariantBackupSettingsLongTermRetention?
-      longTermRetention;
+  final XoBackupJobLongTermRetention? longTermRetention;
   @override
   final double? maxExportRate;
   @override
@@ -279,14 +278,11 @@ class PartialUnbrandAnyXoBackupJobVariantBackupSettingsBuilder
   set hideSuccessfulItems(bool? hideSuccessfulItems) =>
       _$this._hideSuccessfulItems = hideSuccessfulItems;
 
-  PartialUnbrandAnyXoBackupJobVariantBackupSettingsLongTermRetentionBuilder?
-      _longTermRetention;
-  PartialUnbrandAnyXoBackupJobVariantBackupSettingsLongTermRetentionBuilder
-      get longTermRetention => _$this._longTermRetention ??=
-          PartialUnbrandAnyXoBackupJobVariantBackupSettingsLongTermRetentionBuilder();
+  XoBackupJobLongTermRetentionBuilder? _longTermRetention;
+  XoBackupJobLongTermRetentionBuilder get longTermRetention =>
+      _$this._longTermRetention ??= XoBackupJobLongTermRetentionBuilder();
   set longTermRetention(
-          PartialUnbrandAnyXoBackupJobVariantBackupSettingsLongTermRetentionBuilder?
-              longTermRetention) =>
+          XoBackupJobLongTermRetentionBuilder? longTermRetention) =>
       _$this._longTermRetention = longTermRetention;
 
   double? _maxExportRate;

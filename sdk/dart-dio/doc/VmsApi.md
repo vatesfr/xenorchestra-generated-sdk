@@ -54,6 +54,7 @@ Method | HTTP request | Description
 [**hardRebootVm**](VmsApi.md#hardrebootvm) | **POST** /vms/{id}/actions/hard_reboot | 
 [**hardShutdownVm**](VmsApi.md#hardshutdownvm) | **POST** /vms/{id}/actions/hard_shutdown | 
 [**importVm**](VmsApi.md#importvm) | **POST** /pools/{id}/vms | 
+[**insertBrowserIso**](VmsApi.md#insertbrowseriso) | **POST** /vms/{id}/actions/insert_browser_iso | 
 [**migrateVm**](VmsApi.md#migratevm) | **POST** /vms/{id}/actions/migrate | 
 [**pauseVm**](VmsApi.md#pausevm) | **POST** /vms/{id}/actions/pause | 
 [**putVmControllerTag**](VmsApi.md#putvmcontrollertag) | **PUT** /vm-controllers/{id}/tags/{tag} | 
@@ -2550,12 +2551,65 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **insertBrowserIso**
+> insertBrowserIso(id, insertBrowserIsoRequest, sync_)
+
+
+
+Experimental, restricted to administrators.  Insert an ISO streamed from a browser in the CD drive of the VM: nothing is uploaded, and nothing is installed on the hosts. The ISO stays inserted for as long as the browser serving it stays connected, and is read: then it is ejected, see `POST /browser-media/{id}/actions/eject`. Meanwhile, the VM cannot migrate nor be suspended.  The VM must be halted, or running with an empty CD drive. A halted VM without CD drive gets a bootable one, which is removed with the ISO if the VM is halted by then, and is otherwise left empty. A VM protected by HA is refused, since the ISO is attached to a single host.  The browser serves the ISO over a WebSocket to `/api/browser-media`, authenticated by the `token` cookie of an administrator: 1. it sends `{\"name\": string, \"size\": number}`, the size being a multiple of 512 bytes between 32 KiB and 128 GiB; 2. it receives `{\"session\": string}`, the id of the browser media session, to pass as `browserMediaId`; 3. then it receives read requests `{\"id\": number, \"offset\": number, \"length\": number}` (at most 1 MiB), each    answered by a binary message: `id` as a big-endian uint32, followed by exactly `length` bytes of the ISO.  Closing the WebSocket ejects the ISO. The server closes it with code `4400` on a protocol error, `4408` once the ISO is not read anymore, `4410` once it is ejected, and `4503` when the feature is unavailable.
+
+### Example
+```dart
+import 'package:xenorchestra_dart_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraDartSdk().getVmsApi();
+final String id = f07ab729-c0e8-721c-45ec-f11276377030; // String | 
+final InsertBrowserIsoRequest insertBrowserIsoRequest = {"browserMediaId":"3f1d0c9e8b7a6f5e4d3c2b1a09f8e7d6"}; // InsertBrowserIsoRequest | 
+final bool sync_ = true; // bool | 
+
+try {
+    api.insertBrowserIso(id, insertBrowserIsoRequest, sync_);
+} on DioException catch (e) {
+    print('Exception when calling VmsApi->insertBrowserIso: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **insertBrowserIsoRequest** | [**InsertBrowserIsoRequest**](InsertBrowserIsoRequest.md)|  | 
+ **sync_** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **migrateVm**
 > CreateActionReturnTypeVoid migrateVm(id, migrateVmRequest, sync_)
 
 
 
-Required privileges: - resource: vm, action: migrate-send - resource: host, action: migrate-receive (on the destination host)  VIF mapping is not allowed for intra-pool migration  Networks and SRs must belong to the same pool as the destination host
+Required privileges: - resource: vm, action: migrate-send - resource: host, action: migrate-receive (on the destination host)  VIF mapping is not allowed for intra-pool migration  Networks and SRs must belong to the same pool as the destination host  Set `bypassCpuCheck` to `true` to retry a migration refused with `VM_INCOMPATIBLE_WITH_THIS_HOST` (e.g. CPU features mismatch between the source and the destination host)  **Warning**: when `bypassCpuCheck` is used, the VM may crash after the migration
 
 ### Example
 ```dart
@@ -3182,7 +3236,7 @@ Name | Type | Description  | Notes
 
 
 
-Partial update of a VM. Only the fields present in the body are modified; everything else is left untouched.  Operations are applied sequentially: if one fails, previously applied changes are not rolled back.  Required privilege per field provided in the body: - resource: vm, action: update:&lt;field&gt; (e.g. update:nameLabel, update:cpus, ...)  Special fields: - `xenStoreData` keys are automatically prefixed with `vm-data/` when missing
+Partial update of a VM. Only the fields present in the body are modified; everything else is left untouched.  Operations are applied sequentially: if one fails, previously applied changes are not rolled back.  Required privilege per field provided in the body: - resource: vm, action: update:&lt;field&gt; (e.g. update:nameLabel, update:cpus, ...)  Special fields: - `xenStoreData` keys are automatically prefixed with `vm-data/` when missing - `cpus` automatically set `cpusStaticMax` to the `cpus` value if `cpus` is higher than `vm.CPUs.max` - If `cpusStaticMax` is updated to a value that is incompatible with the VM topology, `vm.platform['cores-per-socket']` will be set to 1, unless `coresPerSocket` is explicitly specified
 
 ### Example
 ```dart

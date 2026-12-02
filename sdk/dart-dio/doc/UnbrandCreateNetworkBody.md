@@ -9,6 +9,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **description** | **String** |  | [optional] 
+**insecureNbd** | **bool** | NBD in clear, only on a network dedicated to backups. Mutually exclusive with `nbd` | [optional] 
 **mtu** | **double** |  | [optional] [default to 1500]
 **name** | **String** |  | 
 **nbd** | **bool** |  | [optional] 

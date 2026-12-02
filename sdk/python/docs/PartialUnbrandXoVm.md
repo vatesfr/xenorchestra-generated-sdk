@@ -68,7 +68,7 @@ Name | Type | Description | Notes
 **virtualization_mode** | [**DOMAINTYPE**](DOMAINTYPE.md) |  | [optional] 
 **vulnerabilities** | [**PartialUnbrandXoVmVulnerabilities**](PartialUnbrandXoVmVulnerabilities.md) |  | [optional] 
 **xen_store_data** | **object** | Construct a type with a set of properties K of type T | [optional] 
-**xentools** | [**PartialUnbrandXoVmControllerXentools**](PartialUnbrandXoVmControllerXentools.md) |  | [optional] 
+**xen_tools** | [**PartialUnbrandXoVmControllerXenTools**](PartialUnbrandXoVmControllerXenTools.md) |  | [optional] 
 
 ## Example
 

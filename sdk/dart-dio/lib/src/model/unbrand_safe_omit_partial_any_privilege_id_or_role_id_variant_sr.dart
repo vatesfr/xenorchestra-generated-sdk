@@ -23,7 +23,7 @@ abstract class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSr
             UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrBuilder> {
   @BuiltValueField(wireName: r'action')
   UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum? get action;
-  // enum actionEnum {  import,  forget,  update,  *,  create,  delete,  read,  migrate-receive,  update:tags,  import:vdi,  import:vm,  reclaim-space,  scan,  };
+  // enum actionEnum {  import,  forget,  update,  *,  create,  delete,  read,  reclaim-space,  migrate-receive,  update:tags,  import:vdi,  import:vdi:upload,  import:vdi:url,  import:vm,  scan,  };
 
   @BuiltValueField(wireName: r'effect')
   UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrEffectEnum? get effect;
@@ -226,6 +226,10 @@ class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
   static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
       read =
       _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_read;
+  @BuiltValueEnumConst(wireName: r'reclaim-space')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
+      reclaimSpace =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_reclaimSpace;
   @BuiltValueEnumConst(wireName: r'migrate-receive')
   static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
       migrateReceive =
@@ -238,14 +242,18 @@ class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
   static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
       importColonVdi =
       _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_importColonVdi;
+  @BuiltValueEnumConst(wireName: r'import:vdi:upload')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
+      importColonVdiColonUpload =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_importColonVdiColonUpload;
+  @BuiltValueEnumConst(wireName: r'import:vdi:url')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
+      importColonVdiColonUrl =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_importColonVdiColonUrl;
   @BuiltValueEnumConst(wireName: r'import:vm')
   static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
       importColonVm =
       _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_importColonVm;
-  @BuiltValueEnumConst(wireName: r'reclaim-space')
-  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
-      reclaimSpace =
-      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_reclaimSpace;
   @BuiltValueEnumConst(wireName: r'scan')
   static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
       scan =
@@ -291,16 +299,20 @@ class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
         return delete;
       case r'read':
         return read;
+      case r'reclaim-space':
+        return reclaimSpace;
       case r'migrate-receive':
         return migrateReceive;
       case r'update:tags':
         return updateColonTags;
       case r'import:vdi':
         return importColonVdi;
+      case r'import:vdi:upload':
+        return importColonVdiColonUpload;
+      case r'import:vdi:url':
+        return importColonVdiColonUrl;
       case r'import:vm':
         return importColonVm;
-      case r'reclaim-space':
-        return reclaimSpace;
       case r'scan':
         return scan;
       default:
@@ -317,11 +329,13 @@ class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
     if (identical(this, create)) return r'create';
     if (identical(this, delete)) return r'delete';
     if (identical(this, read)) return r'read';
+    if (identical(this, reclaimSpace)) return r'reclaim-space';
     if (identical(this, migrateReceive)) return r'migrate-receive';
     if (identical(this, updateColonTags)) return r'update:tags';
     if (identical(this, importColonVdi)) return r'import:vdi';
+    if (identical(this, importColonVdiColonUpload)) return r'import:vdi:upload';
+    if (identical(this, importColonVdiColonUrl)) return r'import:vdi:url';
     if (identical(this, importColonVm)) return r'import:vm';
-    if (identical(this, reclaimSpace)) return r'reclaim-space';
     if (identical(this, scan)) return r'scan';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';

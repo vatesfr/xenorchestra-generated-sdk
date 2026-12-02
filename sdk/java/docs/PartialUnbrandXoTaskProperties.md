@@ -32,6 +32,7 @@
 | SR | &quot;SR&quot; |
 | VM | &quot;VM&quot; |
 | VM_TEMPLATE | &quot;VM-template&quot; |
+| VDI | &quot;VDI&quot; |
 | MESSAGE | &quot;message&quot; |
 | VGPU | &quot;vgpu&quot; |
 | GPU_GROUP | &quot;gpuGroup&quot; |
@@ -40,7 +41,6 @@
 | PCI | &quot;PCI&quot; |
 | PGPU | &quot;PGPU&quot; |
 | PIF | &quot;PIF&quot; |
-| VDI | &quot;VDI&quot; |
 | VDI_SNAPSHOT | &quot;VDI-snapshot&quot; |
 | VDI_UNMANAGED | &quot;VDI-unmanaged&quot; |
 | VGPU_TYPE | &quot;vgpuType&quot; |
@@ -53,7 +53,9 @@
 | BACKUP_JOB | &quot;backup-job&quot; |
 | BACKUP_LOG | &quot;backup-log&quot; |
 | BACKUP_REPOSITORY | &quot;backup-repository&quot; |
+| BROWSER_MEDIA | &quot;browser-media&quot; |
 | GROUP | &quot;group&quot; |
+| PLUGIN | &quot;plugin&quot; |
 | RESTORE | &quot;restore&quot; |
 | RESTORE_LOG | &quot;restore-log&quot; |
 | SCHEDULE | &quot;schedule&quot; |

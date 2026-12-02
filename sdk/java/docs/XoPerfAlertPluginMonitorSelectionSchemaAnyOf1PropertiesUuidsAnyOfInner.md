@@ -1,0 +1,37 @@
+
+
+# XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInner
+
+## anyOf schemas
+* [XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInnerAnyOf](XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInnerAnyOf.md)
+* [XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInnerAnyOf](XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInnerAnyOf.md)
+
+## Example
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.model.XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInner;
+import tech.vates.xenorchestra.client.model.XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInnerAnyOf;
+import tech.vates.xenorchestra.client.model.XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInnerAnyOf;
+
+public class Example {
+    public static void main(String[] args) {
+        XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInner exampleXoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInner = new XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInner();
+
+        // create a new XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInnerAnyOf
+        XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInnerAnyOf exampleXoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInnerAnyOf = new XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInnerAnyOf();
+        // set XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInner to XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInnerAnyOf
+        exampleXoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInner.setActualInstance(exampleXoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInnerAnyOf);
+        // to get back the XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInnerAnyOf set earlier
+        XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInnerAnyOf testXoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInnerAnyOf = (XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInnerAnyOf) exampleXoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInner.getActualInstance();
+
+        // create a new XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInnerAnyOf
+        XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInnerAnyOf exampleXoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInnerAnyOf = new XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInnerAnyOf();
+        // set XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInner to XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInnerAnyOf
+        exampleXoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInner.setActualInstance(exampleXoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInnerAnyOf);
+        // to get back the XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInnerAnyOf set earlier
+        XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInnerAnyOf testXoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInnerAnyOf = (XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInnerAnyOf) exampleXoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInner.getActualInstance();
+    }
+}
+```
+
+

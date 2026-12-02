@@ -26,7 +26,7 @@ abstract class WithHrefPartialUnbrandAnyPrivilegeVariantUser
             WithHrefPartialUnbrandAnyPrivilegeVariantUserBuilder> {
   @BuiltValueField(wireName: r'action')
   WithHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum? get action;
-  // enum actionEnum {  update,  *,  create,  delete,  read,  update:name,  update:password,  update:permission,  update:preferences,  };
+  // enum actionEnum {  update,  *,  create,  delete,  read,  update:name,  update:firstname,  update:lastname,  update:password,  update:permission,  update:preferences,  update:username,  };
 
   @BuiltValueField(wireName: r'effect')
   WithHrefPartialUnbrandAnyPrivilegeVariantUserEffectEnum? get effect;
@@ -266,6 +266,14 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum
   static const WithHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum
       updateColonName =
       _$withHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonName;
+  @BuiltValueEnumConst(wireName: r'update:firstname')
+  static const WithHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum
+      updateColonFirstname =
+      _$withHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonFirstname;
+  @BuiltValueEnumConst(wireName: r'update:lastname')
+  static const WithHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum
+      updateColonLastname =
+      _$withHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonLastname;
   @BuiltValueEnumConst(wireName: r'update:password')
   static const WithHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum
       updateColonPassword =
@@ -278,6 +286,10 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum
   static const WithHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum
       updateColonPreferences =
       _$withHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonPreferences;
+  @BuiltValueEnumConst(wireName: r'update:username')
+  static const WithHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum
+      updateColonUsername =
+      _$withHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonUsername;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const WithHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum
       unknownDefaultOpenApi =
@@ -313,12 +325,18 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum
         return read;
       case r'update:name':
         return updateColonName;
+      case r'update:firstname':
+        return updateColonFirstname;
+      case r'update:lastname':
+        return updateColonLastname;
       case r'update:password':
         return updateColonPassword;
       case r'update:permission':
         return updateColonPermission;
       case r'update:preferences':
         return updateColonPreferences;
+      case r'update:username':
+        return updateColonUsername;
       default:
         return WithHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum._(value);
     }
@@ -331,9 +349,12 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantUserActionEnum
     if (identical(this, delete)) return r'delete';
     if (identical(this, read)) return r'read';
     if (identical(this, updateColonName)) return r'update:name';
+    if (identical(this, updateColonFirstname)) return r'update:firstname';
+    if (identical(this, updateColonLastname)) return r'update:lastname';
     if (identical(this, updateColonPassword)) return r'update:password';
     if (identical(this, updateColonPermission)) return r'update:permission';
     if (identical(this, updateColonPreferences)) return r'update:preferences';
+    if (identical(this, updateColonUsername)) return r'update:username';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

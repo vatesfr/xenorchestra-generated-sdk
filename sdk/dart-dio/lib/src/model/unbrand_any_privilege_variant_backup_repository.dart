@@ -25,7 +25,7 @@ abstract class UnbrandAnyPrivilegeVariantBackupRepository
             UnbrandAnyPrivilegeVariantBackupRepositoryBuilder> {
   @BuiltValueField(wireName: r'action')
   UnbrandAnyPrivilegeVariantBackupRepositoryActionEnum get action;
-  // enum actionEnum {  forget,  update,  *,  create,  read,  update:name,  benchmark,  update:enabled,  update:options,  update:proxy,  update:url,  };
+  // enum actionEnum {  forget,  update,  *,  create,  read,  update:name,  benchmark,  update:enabled,  update:options,  update:proxy,  update:url,  reclaim-space,  };
 
   @BuiltValueField(wireName: r'effect')
   UnbrandAnyPrivilegeVariantBackupRepositoryEffectEnum get effect;
@@ -250,6 +250,10 @@ class UnbrandAnyPrivilegeVariantBackupRepositoryActionEnum extends EnumClass {
   static const UnbrandAnyPrivilegeVariantBackupRepositoryActionEnum
       updateColonUrl =
       _$unbrandAnyPrivilegeVariantBackupRepositoryActionEnum_updateColonUrl;
+  @BuiltValueEnumConst(wireName: r'reclaim-space')
+  static const UnbrandAnyPrivilegeVariantBackupRepositoryActionEnum
+      reclaimSpace =
+      _$unbrandAnyPrivilegeVariantBackupRepositoryActionEnum_reclaimSpace;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const UnbrandAnyPrivilegeVariantBackupRepositoryActionEnum
       unknownDefaultOpenApi =
@@ -295,6 +299,8 @@ class UnbrandAnyPrivilegeVariantBackupRepositoryActionEnum extends EnumClass {
         return updateColonProxy;
       case r'update:url':
         return updateColonUrl;
+      case r'reclaim-space':
+        return reclaimSpace;
       default:
         return UnbrandAnyPrivilegeVariantBackupRepositoryActionEnum._(value);
     }
@@ -312,6 +318,7 @@ class UnbrandAnyPrivilegeVariantBackupRepositoryActionEnum extends EnumClass {
     if (identical(this, updateColonOptions)) return r'update:options';
     if (identical(this, updateColonProxy)) return r'update:proxy';
     if (identical(this, updateColonUrl)) return r'update:url';
+    if (identical(this, reclaimSpace)) return r'reclaim-space';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

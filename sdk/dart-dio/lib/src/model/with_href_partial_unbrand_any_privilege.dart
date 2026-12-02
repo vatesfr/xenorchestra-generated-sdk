@@ -16,6 +16,7 @@ import 'with_href_partial_unbrand_any_privilege_variant_pbd.dart';
 import 'with_href_partial_unbrand_any_privilege_variant_pci.dart';
 import 'with_href_partial_unbrand_any_privilege_variant_pgpu.dart';
 import 'with_href_partial_unbrand_any_privilege_variant_pif.dart';
+import 'with_href_partial_unbrand_any_privilege_variant_plugin.dart';
 import 'with_href_partial_unbrand_any_privilege_variant_pool.dart';
 import 'with_href_partial_unbrand_any_privilege_variant_proxy.dart';
 import 'with_href_partial_unbrand_any_privilege_variant_restore_log.dart';
@@ -75,6 +76,7 @@ import 'package:xenorchestra_dart_sdk/src/model/with_href_partial_unbrand_any_pr
 import 'package:xenorchestra_dart_sdk/src/model/with_href_partial_unbrand_any_privilege_variant_host.dart';
 import 'package:xenorchestra_dart_sdk/src/model/with_href_partial_unbrand_any_privilege_variant_pool.dart';
 import 'package:xenorchestra_dart_sdk/src/model/with_href_partial_unbrand_any_privilege_variant_vm_controller.dart';
+import 'package:xenorchestra_dart_sdk/src/model/with_href_partial_unbrand_any_privilege_variant_plugin.dart';
 import 'package:xenorchestra_dart_sdk/src/model/with_href_partial_unbrand_any_privilege_variant_user.dart';
 import 'package:xenorchestra_dart_sdk/src/model/with_href_partial_unbrand_any_privilege_variant_vdi.dart';
 import 'package:xenorchestra_dart_sdk/src/model/with_href_partial_unbrand_any_privilege_variant_vdi_snapshot.dart';
@@ -101,7 +103,7 @@ abstract class WithHrefPartialUnbrandAnyPrivilege
     implements
         Built<WithHrefPartialUnbrandAnyPrivilege,
             WithHrefPartialUnbrandAnyPrivilegeBuilder> {
-  /// Any Of [WithHrefPartialUnbrandAnyPrivilegeVariantAclPrivilege], [WithHrefPartialUnbrandAnyPrivilegeVariantAclRole], [WithHrefPartialUnbrandAnyPrivilegeVariantAlarm], [WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchive], [WithHrefPartialUnbrandAnyPrivilegeVariantBackupJob], [WithHrefPartialUnbrandAnyPrivilegeVariantBackupLog], [WithHrefPartialUnbrandAnyPrivilegeVariantBackupRepository], [WithHrefPartialUnbrandAnyPrivilegeVariantGpuGroup], [WithHrefPartialUnbrandAnyPrivilegeVariantGroup], [WithHrefPartialUnbrandAnyPrivilegeVariantHost], [WithHrefPartialUnbrandAnyPrivilegeVariantMessage], [WithHrefPartialUnbrandAnyPrivilegeVariantNetwork], [WithHrefPartialUnbrandAnyPrivilegeVariantPbd], [WithHrefPartialUnbrandAnyPrivilegeVariantPci], [WithHrefPartialUnbrandAnyPrivilegeVariantPgpu], [WithHrefPartialUnbrandAnyPrivilegeVariantPif], [WithHrefPartialUnbrandAnyPrivilegeVariantPool], [WithHrefPartialUnbrandAnyPrivilegeVariantProxy], [WithHrefPartialUnbrandAnyPrivilegeVariantRestoreLog], [WithHrefPartialUnbrandAnyPrivilegeVariantSchedule], [WithHrefPartialUnbrandAnyPrivilegeVariantServer], [WithHrefPartialUnbrandAnyPrivilegeVariantSm], [WithHrefPartialUnbrandAnyPrivilegeVariantSr], [WithHrefPartialUnbrandAnyPrivilegeVariantTask], [WithHrefPartialUnbrandAnyPrivilegeVariantUser], [WithHrefPartialUnbrandAnyPrivilegeVariantVbd], [WithHrefPartialUnbrandAnyPrivilegeVariantVdi], [WithHrefPartialUnbrandAnyPrivilegeVariantVdiSnapshot], [WithHrefPartialUnbrandAnyPrivilegeVariantVdiUnmanaged], [WithHrefPartialUnbrandAnyPrivilegeVariantVgpu], [WithHrefPartialUnbrandAnyPrivilegeVariantVgpuType], [WithHrefPartialUnbrandAnyPrivilegeVariantVif], [WithHrefPartialUnbrandAnyPrivilegeVariantVm], [WithHrefPartialUnbrandAnyPrivilegeVariantVmController], [WithHrefPartialUnbrandAnyPrivilegeVariantVmSnapshot], [WithHrefPartialUnbrandAnyPrivilegeVariantVmTemplate], [WithHrefPartialUnbrandAnyPrivilegeVariantVtpm]
+  /// Any Of [WithHrefPartialUnbrandAnyPrivilegeVariantAclPrivilege], [WithHrefPartialUnbrandAnyPrivilegeVariantAclRole], [WithHrefPartialUnbrandAnyPrivilegeVariantAlarm], [WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchive], [WithHrefPartialUnbrandAnyPrivilegeVariantBackupJob], [WithHrefPartialUnbrandAnyPrivilegeVariantBackupLog], [WithHrefPartialUnbrandAnyPrivilegeVariantBackupRepository], [WithHrefPartialUnbrandAnyPrivilegeVariantGpuGroup], [WithHrefPartialUnbrandAnyPrivilegeVariantGroup], [WithHrefPartialUnbrandAnyPrivilegeVariantHost], [WithHrefPartialUnbrandAnyPrivilegeVariantMessage], [WithHrefPartialUnbrandAnyPrivilegeVariantNetwork], [WithHrefPartialUnbrandAnyPrivilegeVariantPbd], [WithHrefPartialUnbrandAnyPrivilegeVariantPci], [WithHrefPartialUnbrandAnyPrivilegeVariantPgpu], [WithHrefPartialUnbrandAnyPrivilegeVariantPif], [WithHrefPartialUnbrandAnyPrivilegeVariantPlugin], [WithHrefPartialUnbrandAnyPrivilegeVariantPool], [WithHrefPartialUnbrandAnyPrivilegeVariantProxy], [WithHrefPartialUnbrandAnyPrivilegeVariantRestoreLog], [WithHrefPartialUnbrandAnyPrivilegeVariantSchedule], [WithHrefPartialUnbrandAnyPrivilegeVariantServer], [WithHrefPartialUnbrandAnyPrivilegeVariantSm], [WithHrefPartialUnbrandAnyPrivilegeVariantSr], [WithHrefPartialUnbrandAnyPrivilegeVariantTask], [WithHrefPartialUnbrandAnyPrivilegeVariantUser], [WithHrefPartialUnbrandAnyPrivilegeVariantVbd], [WithHrefPartialUnbrandAnyPrivilegeVariantVdi], [WithHrefPartialUnbrandAnyPrivilegeVariantVdiSnapshot], [WithHrefPartialUnbrandAnyPrivilegeVariantVdiUnmanaged], [WithHrefPartialUnbrandAnyPrivilegeVariantVgpu], [WithHrefPartialUnbrandAnyPrivilegeVariantVgpuType], [WithHrefPartialUnbrandAnyPrivilegeVariantVif], [WithHrefPartialUnbrandAnyPrivilegeVariantVm], [WithHrefPartialUnbrandAnyPrivilegeVariantVmController], [WithHrefPartialUnbrandAnyPrivilegeVariantVmSnapshot], [WithHrefPartialUnbrandAnyPrivilegeVariantVmTemplate], [WithHrefPartialUnbrandAnyPrivilegeVariantVtpm]
   AnyOf get anyOf;
 
   WithHrefPartialUnbrandAnyPrivilege._();
@@ -334,6 +336,17 @@ class _$WithHrefPartialUnbrandAnyPrivilegeSerializer
         return (WithHrefPartialUnbrandAnyPrivilegeBuilder()
               ..anyOf = AnyOfDynamic(
                   types: [WithHrefPartialUnbrandAnyPrivilegeVariantPif],
+                  values: {0: value}))
+            .build();
+      case "plugin":
+        if (!data.containsKey("href"))
+          throw ArgumentError("Missing required field href");
+        final value = serializers.deserialize(data,
+            specifiedType: const FullType(
+                WithHrefPartialUnbrandAnyPrivilegeVariantPlugin))!;
+        return (WithHrefPartialUnbrandAnyPrivilegeBuilder()
+              ..anyOf = AnyOfDynamic(
+                  types: [WithHrefPartialUnbrandAnyPrivilegeVariantPlugin],
                   values: {0: value}))
             .build();
       case "pool":

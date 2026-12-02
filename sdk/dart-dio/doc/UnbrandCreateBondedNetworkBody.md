@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **bondMode** | [**BONDMODE**](BONDMODE.md) |  | 
 **description** | **String** |  | [optional] 
+**insecureNbd** | **bool** | NBD in clear, only on a network dedicated to backups. Mutually exclusive with `nbd` | [optional] 
 **mtu** | **double** |  | [optional] [default to 1500]
 **name** | **String** |  | 
 **nbd** | **bool** |  | [optional] 

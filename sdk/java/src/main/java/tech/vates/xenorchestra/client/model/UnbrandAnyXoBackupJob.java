@@ -82,6 +82,7 @@ public class UnbrandAnyXoBackupJob extends AbstractOpenApiSchema {
   if (!tree.has("sourceRemote")) throw new JsonMappingException(parser, "Missing required field sourceRemote");
   if (!tree.has("remotes")) throw new JsonMappingException(parser, "Missing required field remotes");
   if (!tree.has("settings")) throw new JsonMappingException(parser, "Missing required field settings");
+  if(tree.hasNonNull("filter") && !tree.get("filter").isObject())throw new JsonMappingException(parser, "Invalid object field filter");
   if(tree.hasNonNull("id") && !tree.get("id").isTextual())throw new JsonMappingException(parser, "Invalid string field id");
   if(tree.get("id").isNull())throw new JsonMappingException(parser, "Null required field id");
   if(tree.hasNonNull("mode") && !tree.get("mode").isTextual())throw new JsonMappingException(parser, "Invalid string field mode");

@@ -22,6 +22,7 @@ part 'unbrand_xo_server.g.dart';
 /// * [label]
 /// * [master]
 /// * [poolId]
+/// * [poolMembersAddresses]
 /// * [poolNameDescription]
 /// * [poolNameLabel]
 /// * [readOnly]
@@ -58,6 +59,9 @@ abstract class UnbrandXoServer
   @BuiltValueField(wireName: r'poolId')
   String? get poolId;
 
+  @BuiltValueField(wireName: r'poolMembersAddresses')
+  BuiltList<String>? get poolMembersAddresses;
+
   @BuiltValueField(wireName: r'poolNameDescription')
   String? get poolNameDescription;
 
@@ -69,7 +73,7 @@ abstract class UnbrandXoServer
 
   @BuiltValueField(wireName: r'status')
   UnbrandXoServerStatusEnum get status;
-  // enum statusEnum {  connected,  disconnected,  connecting,  };
+  // enum statusEnum {  connected,  disconnecting,  disconnected,  connecting,  };
 
   @BuiltValueField(wireName: r'username')
   String get username;
@@ -154,6 +158,13 @@ class _$UnbrandXoServerSerializer
       yield serializers.serialize(
         object.poolId,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.poolMembersAddresses != null) {
+      yield r'poolMembersAddresses';
+      yield serializers.serialize(
+        object.poolMembersAddresses,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
     if (object.poolNameDescription != null) {
@@ -279,6 +290,15 @@ class _$UnbrandXoServerSerializer
           if (valueDes == null) continue;
           result.poolId = valueDes;
           break;
+        case r'poolMembersAddresses':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType:
+                const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.poolMembersAddresses.replace(valueDes);
+          break;
         case r'poolNameDescription':
           final valueDes = serializers.deserialize(
             value,
@@ -349,6 +369,9 @@ class UnbrandXoServerStatusEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'connected')
   static const UnbrandXoServerStatusEnum connected =
       _$unbrandXoServerStatusEnum_connected;
+  @BuiltValueEnumConst(wireName: r'disconnecting')
+  static const UnbrandXoServerStatusEnum disconnecting =
+      _$unbrandXoServerStatusEnum_disconnecting;
   @BuiltValueEnumConst(wireName: r'disconnected')
   static const UnbrandXoServerStatusEnum disconnected =
       _$unbrandXoServerStatusEnum_disconnected;
@@ -374,6 +397,8 @@ class UnbrandXoServerStatusEnum extends EnumClass {
     switch (value) {
       case r'connected':
         return connected;
+      case r'disconnecting':
+        return disconnecting;
       case r'disconnected':
         return disconnected;
       case r'connecting':
@@ -385,6 +410,7 @@ class UnbrandXoServerStatusEnum extends EnumClass {
 
   String get value {
     if (identical(this, connected)) return r'connected';
+    if (identical(this, disconnecting)) return r'disconnecting';
     if (identical(this, disconnected)) return r'disconnected';
     if (identical(this, connecting)) return r'connecting';
     if (identical(this, unknownDefaultOpenApi))

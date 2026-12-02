@@ -7,6 +7,10 @@ part of 'with_href_partial_unbrand_any_privilege_variant_backup_archive.dart';
 // **************************************************************************
 
 const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
+    _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_export_ =
+    const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._(
+        'export_');
+const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_star =
     const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._(
         'star');
@@ -14,6 +18,10 @@ const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_read =
     const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._(
         'read');
+const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
+    _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_mount =
+    const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._(
+        'mount');
 const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_unknownDefaultOpenApi =
     const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._(
@@ -23,10 +31,14 @@ WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnumValueOf(
         String name) {
   switch (name) {
+    case 'export_':
+      return _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_export_;
     case 'star':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_star;
     case 'read':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_read;
+    case 'mount':
+      return _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_mount;
     case 'unknownDefaultOpenApi':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_unknownDefaultOpenApi;
     default:
@@ -38,8 +50,10 @@ final BuiltSet<WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum>
     _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnumValues =
     BuiltSet<
         WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum>(const <WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum>[
+  _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_export_,
   _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_star,
   _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_read,
+  _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_mount,
   _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_unknownDefaultOpenApi,
 ]);
 

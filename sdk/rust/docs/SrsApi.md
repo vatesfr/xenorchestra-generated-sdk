@@ -17,6 +17,7 @@ Method | HTTP request | Description
 [**reclaim_space_sr**](SrsApi.md#reclaim_space_sr) | **POST** /srs/{id}/actions/reclaim_space | 
 [**scan_sr**](SrsApi.md#scan_sr) | **POST** /srs/{id}/actions/scan | 
 [**sr_import_vdi**](SrsApi.md#sr_import_vdi) | **POST** /srs/{id}/vdis | 
+[**sr_import_vdi_from_url**](SrsApi.md#sr_import_vdi_from_url) | **POST** /srs/{id}/actions/import_vdi_from_url | 
 
 
 
@@ -409,7 +410,7 @@ Name | Type | Description  | Required | Notes
 > models::CreateAclV2Privilege201Response sr_import_vdi(id, body, name_label, name_description, raw)
 
 
-Import an exported VDI  Required privilege: - resource: sr, action: import:vdi
+Import an exported VDI  Required privilege: - resource: sr, action: import:vdi:upload
 
 ### Parameters
 
@@ -433,6 +434,38 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/octet-stream
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## sr_import_vdi_from_url
+
+> sr_import_vdi_from_url(id, import_vdi_from_url_body, sync)
+
+
+Import a VDI from a URL  The XO server fetches the URL and streams its content straight to the SR, without storing it on the XO server.  Requirements:  - The URL must be reachable by the XO server.  - The URL must use `http` or `https`.  - The URL must not contain a username/password (`https://user:password@...`).  - The remote server must send a `Content-Length` header.  Only ISO SRs are supported for now.  Warning: The XO server sends a GET request to the given URL, whatever its address. It can reach internal services, and the response can then be read by exporting the imported VDI.  Required privilege: - resource: sr, action: import:vdi:url
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**import_vdi_from_url_body** | [**ImportVdiFromUrlBody**](ImportVdiFromUrlBody.md) |  | [required] |
+**sync** | Option<**bool**> |  |  |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

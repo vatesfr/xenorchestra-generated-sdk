@@ -76,7 +76,7 @@ abstract class UnbrandCreateVmBody
 
   @BuiltValueField(wireName: r'hvmBootFirmware')
   UnbrandCreateVmBodyHvmBootFirmwareEnum? get hvmBootFirmware;
-  // enum hvmBootFirmwareEnum {  uefi,  bios,  };
+  // enum hvmBootFirmwareEnum {  bios,  uefi,  };
 
   @BuiltValueField(wireName: r'install')
   UnbrandCreateVmBodyInstall? get install;
@@ -599,12 +599,12 @@ class _OpenUnbrandCreateVmBodyHighAvailabilityEnumSerializer
 }
 
 class UnbrandCreateVmBodyHvmBootFirmwareEnum extends EnumClass {
-  @BuiltValueEnumConst(wireName: r'uefi')
-  static const UnbrandCreateVmBodyHvmBootFirmwareEnum uefi =
-      _$unbrandCreateVmBodyHvmBootFirmwareEnum_uefi;
   @BuiltValueEnumConst(wireName: r'bios')
   static const UnbrandCreateVmBodyHvmBootFirmwareEnum bios =
       _$unbrandCreateVmBodyHvmBootFirmwareEnum_bios;
+  @BuiltValueEnumConst(wireName: r'uefi')
+  static const UnbrandCreateVmBodyHvmBootFirmwareEnum uefi =
+      _$unbrandCreateVmBodyHvmBootFirmwareEnum_uefi;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const UnbrandCreateVmBodyHvmBootFirmwareEnum unknownDefaultOpenApi =
       _$unbrandCreateVmBodyHvmBootFirmwareEnum_unknownDefaultOpenApi;
@@ -622,18 +622,18 @@ class UnbrandCreateVmBodyHvmBootFirmwareEnum extends EnumClass {
 
   static UnbrandCreateVmBodyHvmBootFirmwareEnum fromValue(String value) {
     switch (value) {
-      case r'uefi':
-        return uefi;
       case r'bios':
         return bios;
+      case r'uefi':
+        return uefi;
       default:
         return UnbrandCreateVmBodyHvmBootFirmwareEnum._(value);
     }
   }
 
   String get value {
-    if (identical(this, uefi)) return r'uefi';
     if (identical(this, bios)) return r'bios';
+    if (identical(this, uefi)) return r'uefi';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

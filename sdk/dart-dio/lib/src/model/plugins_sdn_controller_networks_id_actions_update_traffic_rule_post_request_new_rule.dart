@@ -15,6 +15,7 @@ part 'plugins_sdn_controller_networks_id_actions_update_traffic_rule_post_reques
 /// * [direction]
 /// * [ipRange]
 /// * [port]
+/// * [priority]
 /// * [protocol]
 @BuiltValue()
 abstract class PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule
@@ -33,6 +34,9 @@ abstract class PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequest
 
   @BuiltValueField(wireName: r'port')
   num? get port;
+
+  @BuiltValueField(wireName: r'priority')
+  num? get priority;
 
   @BuiltValueField(wireName: r'protocol')
   String? get protocol;
@@ -103,6 +107,13 @@ class _$PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule
       yield r'port';
       yield serializers.serialize(
         object.port,
+        specifiedType: const FullType.nullable(num),
+      );
+    }
+    if (object.priority != null) {
+      yield r'priority';
+      yield serializers.serialize(
+        object.priority,
         specifiedType: const FullType(num),
       );
     }
@@ -171,6 +182,14 @@ class _$PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule
           ) as num?;
           if (valueDes == null) continue;
           result.port = valueDes;
+          break;
+        case r'priority':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
+          result.priority = valueDes;
           break;
         case r'protocol':
           final valueDes = serializers.deserialize(

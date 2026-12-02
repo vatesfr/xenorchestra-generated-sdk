@@ -11,12 +11,15 @@ class _$CreateAclV2RoleRequest extends CreateAclV2RoleRequest {
   final String? description;
   @override
   final String name;
+  @override
+  final BuiltList<SimplifySafeOmitAnyPrivilegeIdOrRoleId>? privileges;
 
   factory _$CreateAclV2RoleRequest(
           [void Function(CreateAclV2RoleRequestBuilder)? updates]) =>
       (CreateAclV2RoleRequestBuilder()..update(updates))._build();
 
-  _$CreateAclV2RoleRequest._({this.description, required this.name})
+  _$CreateAclV2RoleRequest._(
+      {this.description, required this.name, this.privileges})
       : super._();
   @override
   CreateAclV2RoleRequest rebuild(
@@ -32,7 +35,8 @@ class _$CreateAclV2RoleRequest extends CreateAclV2RoleRequest {
     if (identical(other, this)) return true;
     return other is CreateAclV2RoleRequest &&
         description == other.description &&
-        name == other.name;
+        name == other.name &&
+        privileges == other.privileges;
   }
 
   @override
@@ -40,6 +44,7 @@ class _$CreateAclV2RoleRequest extends CreateAclV2RoleRequest {
     var _$hash = 0;
     _$hash = $jc(_$hash, description.hashCode);
     _$hash = $jc(_$hash, name.hashCode);
+    _$hash = $jc(_$hash, privileges.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -48,7 +53,8 @@ class _$CreateAclV2RoleRequest extends CreateAclV2RoleRequest {
   String toString() {
     return (newBuiltValueToStringHelper(r'CreateAclV2RoleRequest')
           ..add('description', description)
-          ..add('name', name))
+          ..add('name', name)
+          ..add('privileges', privileges))
         .toString();
   }
 }
@@ -65,6 +71,14 @@ class CreateAclV2RoleRequestBuilder
   String? get name => _$this._name;
   set name(String? name) => _$this._name = name;
 
+  ListBuilder<SimplifySafeOmitAnyPrivilegeIdOrRoleId>? _privileges;
+  ListBuilder<SimplifySafeOmitAnyPrivilegeIdOrRoleId> get privileges =>
+      _$this._privileges ??=
+          ListBuilder<SimplifySafeOmitAnyPrivilegeIdOrRoleId>();
+  set privileges(
+          ListBuilder<SimplifySafeOmitAnyPrivilegeIdOrRoleId>? privileges) =>
+      _$this._privileges = privileges;
+
   CreateAclV2RoleRequestBuilder() {
     CreateAclV2RoleRequest._defaults(this);
   }
@@ -74,6 +88,7 @@ class CreateAclV2RoleRequestBuilder
     if ($v != null) {
       _description = $v.description;
       _name = $v.name;
+      _privileges = $v.privileges?.toBuilder();
       _$v = null;
     }
     return this;
@@ -93,12 +108,26 @@ class CreateAclV2RoleRequestBuilder
   CreateAclV2RoleRequest build() => _build();
 
   _$CreateAclV2RoleRequest _build() {
-    final _$result = _$v ??
-        _$CreateAclV2RoleRequest._(
-          description: description,
-          name: BuiltValueNullFieldError.checkNotNull(
-              name, r'CreateAclV2RoleRequest', 'name'),
-        );
+    _$CreateAclV2RoleRequest _$result;
+    try {
+      _$result = _$v ??
+          _$CreateAclV2RoleRequest._(
+            description: description,
+            name: BuiltValueNullFieldError.checkNotNull(
+                name, r'CreateAclV2RoleRequest', 'name'),
+            privileges: _privileges?.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'privileges';
+        _privileges?.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'CreateAclV2RoleRequest', _$failedField, e.toString());
+      }
+      rethrow;
+    }
     replace(_$result);
     return _$result;
   }

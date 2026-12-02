@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **new_rule** | [**PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule**](PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule.md) |  | 
-**old_rule** | [**PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestOldRule**](PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestOldRule.md) |  | 
+**old_rule** | [**PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest**](PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest.md) |  | 
 
 ## Example
 

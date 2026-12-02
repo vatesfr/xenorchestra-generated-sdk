@@ -25,6 +25,7 @@ part 'partial_unbrand_xo_sr.g.dart';
 /// * [currentOperations] - Construct a type with a set of properties K of type T
 /// * [id]
 /// * [inMaintenanceMode]
+/// * [isToolsSr]
 /// * [nameDescription]
 /// * [nameLabel]
 /// * [otherConfig] - Construct a type with a set of properties K of type T
@@ -79,6 +80,9 @@ abstract class PartialUnbrandXoSr
 
   @BuiltValueField(wireName: r'inMaintenanceMode')
   bool? get inMaintenanceMode;
+
+  @BuiltValueField(wireName: r'is_tools_sr')
+  bool? get isToolsSr;
 
   @BuiltValueField(wireName: r'name_description')
   String? get nameDescription;
@@ -223,6 +227,13 @@ class _$PartialUnbrandXoSrSerializer
       yield r'inMaintenanceMode';
       yield serializers.serialize(
         object.inMaintenanceMode,
+        specifiedType: const FullType(bool),
+      );
+    }
+    if (object.isToolsSr != null) {
+      yield r'is_tools_sr';
+      yield serializers.serialize(
+        object.isToolsSr,
         specifiedType: const FullType(bool),
       );
     }
@@ -428,6 +439,14 @@ class _$PartialUnbrandXoSrSerializer
           ) as bool?;
           if (valueDes == null) continue;
           result.inMaintenanceMode = valueDes;
+          break;
+        case r'is_tools_sr':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.isToolsSr = valueDes;
           break;
         case r'name_description':
           final valueDes = serializers.deserialize(

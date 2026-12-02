@@ -31,6 +31,7 @@
 | UPDATE_OPTIONS | &quot;update:options&quot; |
 | UPDATE_PROXY | &quot;update:proxy&quot; |
 | UPDATE_URL | &quot;update:url&quot; |
+| RECLAIM_SPACE | &quot;reclaim-space&quot; |
 | UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 

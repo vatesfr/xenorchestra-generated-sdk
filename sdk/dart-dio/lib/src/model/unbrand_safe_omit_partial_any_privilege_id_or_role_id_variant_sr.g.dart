@@ -35,6 +35,10 @@ const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
     const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum._(
         'read');
 const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
+    _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_reclaimSpace =
+    const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum._(
+        'reclaimSpace');
+const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
     _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_migrateReceive =
     const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum._(
         'migrateReceive');
@@ -47,13 +51,17 @@ const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
     const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum._(
         'importColonVdi');
 const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
+    _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_importColonVdiColonUpload =
+    const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum._(
+        'importColonVdiColonUpload');
+const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
+    _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_importColonVdiColonUrl =
+    const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum._(
+        'importColonVdiColonUrl');
+const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
     _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_importColonVm =
     const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum._(
         'importColonVm');
-const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
-    _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_reclaimSpace =
-    const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum._(
-        'reclaimSpace');
 const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
     _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_scan =
     const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum._(
@@ -81,16 +89,20 @@ UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_delete;
     case 'read':
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_read;
+    case 'reclaimSpace':
+      return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_reclaimSpace;
     case 'migrateReceive':
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_migrateReceive;
     case 'updateColonTags':
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_updateColonTags;
     case 'importColonVdi':
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_importColonVdi;
+    case 'importColonVdiColonUpload':
+      return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_importColonVdiColonUpload;
+    case 'importColonVdiColonUrl':
+      return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_importColonVdiColonUrl;
     case 'importColonVm':
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_importColonVm;
-    case 'reclaimSpace':
-      return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_reclaimSpace;
     case 'scan':
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_scan;
     case 'unknownDefaultOpenApi':
@@ -111,11 +123,13 @@ final BuiltSet<UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum>
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_create,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_delete,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_read,
+  _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_reclaimSpace,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_migrateReceive,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_updateColonTags,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_importColonVdi,
+  _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_importColonVdiColonUpload,
+  _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_importColonVdiColonUrl,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_importColonVm,
-  _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_reclaimSpace,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_scan,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum_unknownDefaultOpenApi,
 ]);

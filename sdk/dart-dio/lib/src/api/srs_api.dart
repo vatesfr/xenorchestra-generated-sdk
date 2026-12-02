@@ -12,8 +12,10 @@ import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
 import 'package:xenorchestra_dart_sdk/src/api_util.dart';
 import 'package:xenorchestra_dart_sdk/src/model/create_acl_v2_privilege201_response.dart';
+import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_id_unbrand_xo_vdi91_id93.dart';
 import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_void.dart';
 import 'package:xenorchestra_dart_sdk/src/model/create_sr_body.dart';
+import 'package:xenorchestra_dart_sdk/src/model/import_vdi_from_url_body.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_sr.dart';
 
 class SrsApi {
@@ -1173,7 +1175,7 @@ class SrsApi {
   }
 
   /// srImportVdi
-  /// Import an exported VDI  Required privilege: - resource: sr, action: import:vdi
+  /// Import an exported VDI  Required privilege: - resource: sr, action: import:vdi:upload
   ///
   /// Parameters:
   /// * [id]
@@ -1298,5 +1300,98 @@ class SrsApi {
       statusMessage: _response.statusMessage,
       extra: _response.extra,
     );
+  }
+
+  /// srImportVdiFromUrl
+  /// Import a VDI from a URL  The XO server fetches the URL and streams its content straight to the SR, without storing it on the XO server.  Requirements:  - The URL must be reachable by the XO server.  - The URL must use &#x60;http&#x60; or &#x60;https&#x60;.  - The URL must not contain a username/password (&#x60;https://user:password@...&#x60;).  - The remote server must send a &#x60;Content-Length&#x60; header.  Only ISO SRs are supported for now.  Warning: The XO server sends a GET request to the given URL, whatever its address. It can reach internal services, and the response can then be read by exporting the imported VDI.  Required privilege: - resource: sr, action: import:vdi:url
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [importVdiFromUrlBody]
+  /// * [sync_]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future]
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<void>> srImportVdiFromUrl({
+    required String id,
+    required ImportVdiFromUrlBody importVdiFromUrlBody,
+    bool? sync_,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/srs/{id}/actions/import_vdi_from_url'.replaceAll(
+        '{' r'id' '}',
+        encodePathParameter(_serializers, id, const FullType(String)));
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'basic',
+            'name': 'basic',
+          },
+          {
+            'type': 'apiKey',
+            'name': 'token',
+            'keyName': 'authenticationToken',
+            'where': 'cookie',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (sync_ != null)
+        r'sync':
+            encodeQueryParameter(_serializers, sync_, const FullType(bool)),
+    };
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(ImportVdiFromUrlBody);
+      _bodyData =
+          _serializers.serialize(importVdiFromUrlBody, specifiedType: _type);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    return _response;
   }
 }

@@ -15,12 +15,15 @@ part 'partial_unbrand_xo_user.g.dart';
 /// Properties:
 /// * [authProviders] - Construct a type with a set of properties K of type T
 /// * [email]
+/// * [firstname]
 /// * [groups]
 /// * [id]
+/// * [lastname]
 /// * [name]
 /// * [permission]
 /// * [preferences] - Construct a type with a set of properties K of type T
 /// * [pwHash]
+/// * [username]
 @BuiltValue()
 abstract class PartialUnbrandXoUser
     implements Built<PartialUnbrandXoUser, PartialUnbrandXoUserBuilder> {
@@ -31,12 +34,19 @@ abstract class PartialUnbrandXoUser
   @BuiltValueField(wireName: r'email')
   String? get email;
 
+  @BuiltValueField(wireName: r'firstname')
+  String? get firstname;
+
   @BuiltValueField(wireName: r'groups')
   BuiltList<String>? get groups;
 
   @BuiltValueField(wireName: r'id')
   String? get id;
 
+  @BuiltValueField(wireName: r'lastname')
+  String? get lastname;
+
+  @Deprecated('name has been deprecated')
   @BuiltValueField(wireName: r'name')
   String? get name;
 
@@ -50,6 +60,9 @@ abstract class PartialUnbrandXoUser
 
   @BuiltValueField(wireName: r'pw_hash')
   String? get pwHash;
+
+  @BuiltValueField(wireName: r'username')
+  String? get username;
 
   PartialUnbrandXoUser._();
 
@@ -94,6 +107,13 @@ class _$PartialUnbrandXoUserSerializer
         specifiedType: const FullType(String),
       );
     }
+    if (object.firstname != null) {
+      yield r'firstname';
+      yield serializers.serialize(
+        object.firstname,
+        specifiedType: const FullType(String),
+      );
+    }
     if (object.groups != null) {
       yield r'groups';
       yield serializers.serialize(
@@ -105,6 +125,13 @@ class _$PartialUnbrandXoUserSerializer
       yield r'id';
       yield serializers.serialize(
         object.id,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.lastname != null) {
+      yield r'lastname';
+      yield serializers.serialize(
+        object.lastname,
         specifiedType: const FullType(String),
       );
     }
@@ -133,6 +160,13 @@ class _$PartialUnbrandXoUserSerializer
       yield r'pw_hash';
       yield serializers.serialize(
         object.pwHash,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.username != null) {
+      yield r'username';
+      yield serializers.serialize(
+        object.username,
         specifiedType: const FullType(String),
       );
     }
@@ -177,6 +211,14 @@ class _$PartialUnbrandXoUserSerializer
           if (valueDes == null) continue;
           result.email = valueDes;
           break;
+        case r'firstname':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.firstname = valueDes;
+          break;
         case r'groups':
           final valueDes = serializers.deserialize(
             value,
@@ -193,6 +235,14 @@ class _$PartialUnbrandXoUserSerializer
           ) as String?;
           if (valueDes == null) continue;
           result.id = valueDes;
+          break;
+        case r'lastname':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.lastname = valueDes;
           break;
         case r'name':
           final valueDes = serializers.deserialize(
@@ -226,6 +276,14 @@ class _$PartialUnbrandXoUserSerializer
           ) as String?;
           if (valueDes == null) continue;
           result.pwHash = valueDes;
+          break;
+        case r'username':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.username = valueDes;
           break;
         default:
           unhandled.add(key);

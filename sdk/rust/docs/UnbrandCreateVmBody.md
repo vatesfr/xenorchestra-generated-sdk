@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **destroy_cloud_config_vdi** | Option<**bool**> |  | [optional]
 **gpu_group** | Option<**String**> |  | [optional]
 **high_availability** | Option<**HighAvailability**> |  (enum: , best-effort, restart) | [optional]
-**hvm_boot_firmware** | Option<**HvmBootFirmware**> |  (enum: uefi, bios) | [optional]
+**hvm_boot_firmware** | Option<**HvmBootFirmware**> |  (enum: bios, uefi) | [optional]
 **install** | Option<[**models::UnbrandCreateVmBodyInstall**](UnbrandCreateVmBodyInstall.md)> |  | [optional]
 **memory** | Option<**f64**> |  | [optional]
 **name_description** | Option<**String**> |  | [optional]

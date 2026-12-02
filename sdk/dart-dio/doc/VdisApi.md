@@ -35,6 +35,7 @@ Method | HTTP request | Description
 [**putVdiSnapshotTag**](VdisApi.md#putvdisnapshottag) | **PUT** /vdi-snapshots/{id}/tags/{tag} | 
 [**putVdiTag**](VdisApi.md#putvditag) | **PUT** /vdis/{id}/tags/{tag} | 
 [**srImportVdi**](VdisApi.md#srimportvdi) | **POST** /srs/{id}/vdis | 
+[**srImportVdiFromUrl**](VdisApi.md#srimportvdifromurl) | **POST** /srs/{id}/actions/import_vdi_from_url | 
 [**updateVdi**](VdisApi.md#updatevdi) | **PATCH** /vdis/{id} | 
 
 
@@ -43,7 +44,7 @@ Method | HTTP request | Description
 
 
 
-Create an empty VDI.  Required privileges: - resource: sr, action: import:vdi (on the target SR) - resource: vdi, action: create
+Create an empty VDI.  Required privileges: - resource: vdi, action: create
 
 ### Example
 ```dart
@@ -308,7 +309,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 
 final api = XenorchestraDartSdk().getVdisApi();
 final String id = c77f9955-c1d2-4b39-aa1c-73cdb2dacb7e; // String | 
-final ExcludeSUPPORTEDVDIFORMATQcow2 format = ; // ExcludeSUPPORTEDVDIFORMATQcow2 | 
+final SUPPORTEDVDIEXPORTFORMAT format = ; // SUPPORTEDVDIEXPORTFORMAT | 
 
 try {
     final response = api.exportVdiContent(id, format);
@@ -323,7 +324,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
- **format** | [**ExcludeSUPPORTEDVDIFORMATQcow2**](.md)|  | 
+ **format** | [**SUPPORTEDVDIEXPORTFORMAT**](.md)|  | 
 
 ### Return type
 
@@ -360,7 +361,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 
 final api = XenorchestraDartSdk().getVdisApi();
 final String id = d2727772-735b-478f-b6f9-11e7db56dfd0; // String | 
-final ExcludeSUPPORTEDVDIFORMATQcow2 format = ; // ExcludeSUPPORTEDVDIFORMATQcow2 | 
+final SUPPORTEDVDIEXPORTFORMAT format = ; // SUPPORTEDVDIEXPORTFORMAT | 
 
 try {
     final response = api.exportVdiSnapshotContent(id, format);
@@ -375,7 +376,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
- **format** | [**ExcludeSUPPORTEDVDIFORMATQcow2**](.md)|  | 
+ **format** | [**SUPPORTEDVDIEXPORTFORMAT**](.md)|  | 
 
 ### Return type
 
@@ -1421,7 +1422,7 @@ void (empty response body)
 
 
 
-Import an exported VDI  Required privilege: - resource: sr, action: import:vdi
+Import an exported VDI  Required privilege: - resource: sr, action: import:vdi:upload
 
 ### Example
 ```dart
@@ -1470,6 +1471,59 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/octet-stream
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **srImportVdiFromUrl**
+> srImportVdiFromUrl(id, importVdiFromUrlBody, sync_)
+
+
+
+Import a VDI from a URL  The XO server fetches the URL and streams its content straight to the SR, without storing it on the XO server.  Requirements:  - The URL must be reachable by the XO server.  - The URL must use `http` or `https`.  - The URL must not contain a username/password (`https://user:password@...`).  - The remote server must send a `Content-Length` header.  Only ISO SRs are supported for now.  Warning: The XO server sends a GET request to the given URL, whatever its address. It can reach internal services, and the response can then be read by exporting the imported VDI.  Required privilege: - resource: sr, action: import:vdi:url
+
+### Example
+```dart
+import 'package:xenorchestra_dart_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraDartSdk().getVdisApi();
+final String id = c4284e12-37c9-7967-b9e8-83ef229c3e03; // String | 
+final ImportVdiFromUrlBody importVdiFromUrlBody = {"name_description":"Debian 13 installer","name_label":"debian-13.iso","url":"https://example.com/debian-13.iso"}; // ImportVdiFromUrlBody | 
+final bool sync_ = true; // bool | 
+
+try {
+    api.srImportVdiFromUrl(id, importVdiFromUrlBody, sync_);
+} on DioException catch (e) {
+    print('Exception when calling VdisApi->srImportVdiFromUrl: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **importVdiFromUrlBody** | [**ImportVdiFromUrlBody**](ImportVdiFromUrlBody.md)|  | 
+ **sync_** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

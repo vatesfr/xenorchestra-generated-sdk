@@ -21,5 +21,19 @@ void main() {
       // TODO
     });
 
+    // Returns the state of the proxy appliance updater (e.g. `xoa-up-to-date`, or a state ending with `-upgrade-needed`)  Before reading the state, sets the updater channel to the one expected by Xen Orchestra. A successful result is cached for 60 seconds per proxy, errors are not cached.  Required privilege: - resource: proxy, action: read
+    //
+    //Future<ReturnTypeXoAppAtGetProxyApplianceUpdaterState> getProxyApplianceUpdaterState(String id) async
+    test('test getProxyApplianceUpdaterState', () async {
+      // TODO
+    });
+
+    // Checks that the proxy can be reached  Required privilege: - resource: proxy, action: read
+    //
+    //Future<GetProxyHealth200Response> getProxyHealth(String id) async
+    test('test getProxyHealth', () async {
+      // TODO
+    });
+
   });
 }

@@ -1,0 +1,29 @@
+import 'package:test/test.dart';
+import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+
+// tests for XoPerfAlertPluginMonitorSelection
+void main() {
+  final instance = XoPerfAlertPluginMonitorSelectionBuilder();
+  // TODO add properties to the builder and call build()
+
+  group(XoPerfAlertPluginMonitorSelection, () {
+    // if true, `uuids` will not be monitored
+    // bool excludeUuids
+    test('to test the property `excludeUuids`', () async {
+      // TODO
+    });
+
+    // monitor all running objects
+    // bool smartMode
+    test('to test the property `smartMode`', () async {
+      // TODO
+    });
+
+    // must be empty unless `excludeUuids` is true
+    // BuiltList<String> uuids
+    test('to test the property `uuids`', () async {
+      // TODO
+    });
+
+  });
+}

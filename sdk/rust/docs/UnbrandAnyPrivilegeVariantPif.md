@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**action** | **Action** |  (enum: update, *, read, update:management) | 
+**action** | **Action** |  (enum: update, *, read, update:dns, update:gateway, update:ip, update:management, update:mode, update:netmask) | 
 **effect** | **Effect** |  (enum: allow, deny) | 
 **id** | **String** |  | 
 **resource** | **Resource** |  (enum: pif) | 

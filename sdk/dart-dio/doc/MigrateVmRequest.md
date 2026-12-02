@@ -8,6 +8,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**bypassCpuCheck** | **bool** |  | [optional] 
 **hostId** | **String** |  | 
 **migrationNetworkId** | **String** |  | [optional] 
 **networkIdByVifId** | **BuiltMap&lt;String, String&gt;** |  | [optional] 

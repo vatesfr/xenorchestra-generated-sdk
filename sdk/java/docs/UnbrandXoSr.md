@@ -19,6 +19,7 @@
 |**currentOperations** | **Object** | Construct a type with a set of properties K of type T |  |
 |**id** | **String** |  |  |
 |**inMaintenanceMode** | **Boolean** |  |  |
+|**isToolsSr** | **Boolean** |  |  |
 |**nameDescription** | **String** |  |  |
 |**nameLabel** | **String** |  |  |
 |**otherConfig** | **Object** | Construct a type with a set of properties K of type T |  |

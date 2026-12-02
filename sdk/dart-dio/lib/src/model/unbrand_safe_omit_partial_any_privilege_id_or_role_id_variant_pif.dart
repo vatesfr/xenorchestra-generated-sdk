@@ -23,7 +23,7 @@ abstract class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif
             UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifBuilder> {
   @BuiltValueField(wireName: r'action')
   UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum? get action;
-  // enum actionEnum {  update,  *,  read,  update:management,  };
+  // enum actionEnum {  update,  *,  read,  update:dns,  update:gateway,  update:ip,  update:management,  update:mode,  update:netmask,  };
 
   @BuiltValueField(wireName: r'effect')
   UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifEffectEnum? get effect;
@@ -210,10 +210,30 @@ class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum
   static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum
       read =
       _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum_read;
+  @BuiltValueEnumConst(wireName: r'update:dns')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum
+      updateColonDns =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum_updateColonDns;
+  @BuiltValueEnumConst(wireName: r'update:gateway')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum
+      updateColonGateway =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum_updateColonGateway;
+  @BuiltValueEnumConst(wireName: r'update:ip')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum
+      updateColonIp =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum_updateColonIp;
   @BuiltValueEnumConst(wireName: r'update:management')
   static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum
       updateColonManagement =
       _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum_updateColonManagement;
+  @BuiltValueEnumConst(wireName: r'update:mode')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum
+      updateColonMode =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum_updateColonMode;
+  @BuiltValueEnumConst(wireName: r'update:netmask')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum
+      updateColonNetmask =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum_updateColonNetmask;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum
       unknownDefaultOpenApi =
@@ -247,8 +267,18 @@ class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum
         return star;
       case r'read':
         return read;
+      case r'update:dns':
+        return updateColonDns;
+      case r'update:gateway':
+        return updateColonGateway;
+      case r'update:ip':
+        return updateColonIp;
       case r'update:management':
         return updateColonManagement;
+      case r'update:mode':
+        return updateColonMode;
+      case r'update:netmask':
+        return updateColonNetmask;
       default:
         return UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum
             ._(value);
@@ -259,7 +289,12 @@ class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum
     if (identical(this, update)) return r'update';
     if (identical(this, star)) return r'*';
     if (identical(this, read)) return r'read';
+    if (identical(this, updateColonDns)) return r'update:dns';
+    if (identical(this, updateColonGateway)) return r'update:gateway';
+    if (identical(this, updateColonIp)) return r'update:ip';
     if (identical(this, updateColonManagement)) return r'update:management';
+    if (identical(this, updateColonMode)) return r'update:mode';
+    if (identical(this, updateColonNetmask)) return r'update:netmask';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

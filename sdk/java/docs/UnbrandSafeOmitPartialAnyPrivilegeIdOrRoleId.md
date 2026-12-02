@@ -19,6 +19,7 @@
 * [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPci](UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPci.md)
 * [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu](UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu.md)
 * [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif](UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif.md)
+* [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin](UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin.md)
 * [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool](UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool.md)
 * [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy](UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy.md)
 * [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLog](UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLog.md)
@@ -61,6 +62,7 @@ import tech.vates.xenorchestra.client.model.UnbrandSafeOmitPartialAnyPrivilegeId
 import tech.vates.xenorchestra.client.model.UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPci;
 import tech.vates.xenorchestra.client.model.UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu;
 import tech.vates.xenorchestra.client.model.UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif;
+import tech.vates.xenorchestra.client.model.UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin;
 import tech.vates.xenorchestra.client.model.UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool;
 import tech.vates.xenorchestra.client.model.UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy;
 import tech.vates.xenorchestra.client.model.UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLog;
@@ -198,6 +200,13 @@ public class Example {
         exampleUnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId.setActualInstance(exampleUnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif);
         // to get back the UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif set earlier
         UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif testUnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif = (UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif) exampleUnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId.getActualInstance();
+
+        // create a new UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin
+        UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin exampleUnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin = new UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin();
+        // set UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId to UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin
+        exampleUnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId.setActualInstance(exampleUnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin);
+        // to get back the UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin set earlier
+        UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin testUnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin = (UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin) exampleUnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId.getActualInstance();
 
         // create a new UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool
         UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool exampleUnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool = new UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool();

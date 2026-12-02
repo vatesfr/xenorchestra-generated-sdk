@@ -72,7 +72,7 @@ Name | Type | Description | Notes
 **viridian** | **bool** |  | [optional] 
 **virtualizationMode** | [**DOMAINTYPE**](DOMAINTYPE.md) |  | [optional] 
 **xenStoreData** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | [optional] 
-**xentools** | [**PartialUnbrandXoVmControllerXentools**](PartialUnbrandXoVmControllerXentools.md) |  | [optional] 
+**xenTools** | [**PartialUnbrandXoVmControllerXenTools**](PartialUnbrandXoVmControllerXenTools.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

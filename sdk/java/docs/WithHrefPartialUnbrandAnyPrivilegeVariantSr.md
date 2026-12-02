@@ -28,11 +28,13 @@
 | CREATE | &quot;create&quot; |
 | DELETE | &quot;delete&quot; |
 | READ | &quot;read&quot; |
+| RECLAIM_SPACE | &quot;reclaim-space&quot; |
 | MIGRATE_RECEIVE | &quot;migrate-receive&quot; |
 | UPDATE_TAGS | &quot;update:tags&quot; |
 | IMPORT_VDI | &quot;import:vdi&quot; |
+| IMPORT_VDI_UPLOAD | &quot;import:vdi:upload&quot; |
+| IMPORT_VDI_URL | &quot;import:vdi:url&quot; |
 | IMPORT_VM | &quot;import:vm&quot; |
-| RECLAIM_SPACE | &quot;reclaim-space&quot; |
 | SCAN | &quot;scan&quot; |
 | UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 

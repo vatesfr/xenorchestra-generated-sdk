@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **current_operations** | **serde_json::Value** | Construct a type with a set of properties K of type T | 
 **id** | **String** |  | 
 **in_maintenance_mode** | **bool** |  | 
+**is_tools_sr** | **bool** |  | 
 **name_description** | **String** |  | 
 **name_label** | **String** |  | 
 **other_config** | **serde_json::Value** | Construct a type with a set of properties K of type T | 

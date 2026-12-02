@@ -19,6 +19,7 @@
 * [UnbrandAnyPrivilegeVariantPci](UnbrandAnyPrivilegeVariantPci.md)
 * [UnbrandAnyPrivilegeVariantPgpu](UnbrandAnyPrivilegeVariantPgpu.md)
 * [UnbrandAnyPrivilegeVariantPif](UnbrandAnyPrivilegeVariantPif.md)
+* [UnbrandAnyPrivilegeVariantPlugin](UnbrandAnyPrivilegeVariantPlugin.md)
 * [UnbrandAnyPrivilegeVariantPool](UnbrandAnyPrivilegeVariantPool.md)
 * [UnbrandAnyPrivilegeVariantProxy](UnbrandAnyPrivilegeVariantProxy.md)
 * [UnbrandAnyPrivilegeVariantRestoreLog](UnbrandAnyPrivilegeVariantRestoreLog.md)
@@ -61,6 +62,7 @@ import tech.vates.xenorchestra.client.model.UnbrandAnyPrivilegeVariantPbd;
 import tech.vates.xenorchestra.client.model.UnbrandAnyPrivilegeVariantPci;
 import tech.vates.xenorchestra.client.model.UnbrandAnyPrivilegeVariantPgpu;
 import tech.vates.xenorchestra.client.model.UnbrandAnyPrivilegeVariantPif;
+import tech.vates.xenorchestra.client.model.UnbrandAnyPrivilegeVariantPlugin;
 import tech.vates.xenorchestra.client.model.UnbrandAnyPrivilegeVariantPool;
 import tech.vates.xenorchestra.client.model.UnbrandAnyPrivilegeVariantProxy;
 import tech.vates.xenorchestra.client.model.UnbrandAnyPrivilegeVariantRestoreLog;
@@ -198,6 +200,13 @@ public class Example {
         exampleUnbrandAnyPrivilege.setActualInstance(exampleUnbrandAnyPrivilegeVariantPif);
         // to get back the UnbrandAnyPrivilegeVariantPif set earlier
         UnbrandAnyPrivilegeVariantPif testUnbrandAnyPrivilegeVariantPif = (UnbrandAnyPrivilegeVariantPif) exampleUnbrandAnyPrivilege.getActualInstance();
+
+        // create a new UnbrandAnyPrivilegeVariantPlugin
+        UnbrandAnyPrivilegeVariantPlugin exampleUnbrandAnyPrivilegeVariantPlugin = new UnbrandAnyPrivilegeVariantPlugin();
+        // set UnbrandAnyPrivilege to UnbrandAnyPrivilegeVariantPlugin
+        exampleUnbrandAnyPrivilege.setActualInstance(exampleUnbrandAnyPrivilegeVariantPlugin);
+        // to get back the UnbrandAnyPrivilegeVariantPlugin set earlier
+        UnbrandAnyPrivilegeVariantPlugin testUnbrandAnyPrivilegeVariantPlugin = (UnbrandAnyPrivilegeVariantPlugin) exampleUnbrandAnyPrivilege.getActualInstance();
 
         // create a new UnbrandAnyPrivilegeVariantPool
         UnbrandAnyPrivilegeVariantPool exampleUnbrandAnyPrivilegeVariantPool = new UnbrandAnyPrivilegeVariantPool();

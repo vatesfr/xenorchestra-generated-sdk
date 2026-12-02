@@ -14,6 +14,7 @@ Method | HTTP request | Description
 [**getPifMessages**](PifsApi.md#getpifmessages) | **GET** /pifs/{id}/messages | 
 [**getPifTasks**](PifsApi.md#getpiftasks) | **GET** /pifs/{id}/tasks | 
 [**getPifs**](PifsApi.md#getpifs) | **GET** /pifs | 
+[**hostScanPifs**](PifsApi.md#hostscanpifs) | **POST** /hosts/{id}/actions/scan_pifs | 
 
 
 # **getPif**
@@ -292,6 +293,58 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**BuiltList&lt;JsonObject&gt;**](JsonObject.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **hostScanPifs**
+> CreateActionReturnTypeVoid hostScanPifs(id, sync_)
+
+
+
+Required privilege: - resource: host, action: scan-pifs  Scan for physical interfaces on a host and create PIF objects to represent them. Host must be running.
+
+### Example
+```dart
+import 'package:xenorchestra_dart_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraDartSdk().getPifsApi();
+final String id = b61a5c92-700e-4966-a13b-00633f03eea8; // String | 
+final bool sync_ = true; // bool | 
+
+try {
+    final response = api.hostScanPifs(id, sync_);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling PifsApi->hostScanPifs: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **sync_** | **bool**|  | [optional] 
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
 
 ### Authorization
 

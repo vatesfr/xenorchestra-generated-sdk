@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**action** | Option<**Action**> |  (enum: *, read) | [optional]
+**action** | Option<**Action**> |  (enum: export, *, read, mount) | [optional]
 **effect** | Option<**Effect**> |  (enum: allow, deny) | [optional]
 **id** | Option<**String**> |  | [optional]
 **resource** | Option<**Resource**> |  (enum: backup-archive) | [optional]

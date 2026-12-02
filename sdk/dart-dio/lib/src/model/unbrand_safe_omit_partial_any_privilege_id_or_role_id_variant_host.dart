@@ -23,7 +23,7 @@ abstract class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHost
             UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostBuilder> {
   @BuiltValueField(wireName: r'action')
   UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum? get action;
-  // enum actionEnum {  export,  shutdown,  start,  forget,  update,  *,  read,  allow-vm,  detach,  disable,  enable,  evacuate,  export:logs,  join-pool,  migrate-receive,  reboot,  reboot:clean,  reboot:smart,  restart-toolstack,  shutdown:clean,  shutdown:emergency,  update:tags,  };
+  // enum actionEnum {  export,  shutdown,  start,  forget,  update,  *,  read,  allow-vm,  detach,  disable,  enable,  evacuate,  export:logs,  join-pool,  migrate-receive,  reboot,  reboot:clean,  reboot:smart,  restart-toolstack,  scan-pifs,  shutdown:clean,  shutdown:emergency,  update:tags,  probe,  probe:nfs,  probe:zfs,  probe:hba,  probe:iscsiiqn,  probe:iscsilun,  probe:iscsi-exists,  probe:hba-exists,  probe:nfs-exists,  };
 
   @BuiltValueField(wireName: r'effect')
   UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostEffectEnum? get effect;
@@ -274,6 +274,10 @@ class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
   static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
       restartToolstack =
       _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum_restartToolstack;
+  @BuiltValueEnumConst(wireName: r'scan-pifs')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
+      scanPifs =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum_scanPifs;
   @BuiltValueEnumConst(wireName: r'shutdown:clean')
   static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
       shutdownColonClean =
@@ -286,6 +290,42 @@ class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
   static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
       updateColonTags =
       _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum_updateColonTags;
+  @BuiltValueEnumConst(wireName: r'probe')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
+      probe =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum_probe;
+  @BuiltValueEnumConst(wireName: r'probe:nfs')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
+      probeColonNfs =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum_probeColonNfs;
+  @BuiltValueEnumConst(wireName: r'probe:zfs')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
+      probeColonZfs =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum_probeColonZfs;
+  @BuiltValueEnumConst(wireName: r'probe:hba')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
+      probeColonHba =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum_probeColonHba;
+  @BuiltValueEnumConst(wireName: r'probe:iscsiiqn')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
+      probeColonIscsiiqn =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum_probeColonIscsiiqn;
+  @BuiltValueEnumConst(wireName: r'probe:iscsilun')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
+      probeColonIscsilun =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum_probeColonIscsilun;
+  @BuiltValueEnumConst(wireName: r'probe:iscsi-exists')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
+      probeColonIscsiExists =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum_probeColonIscsiExists;
+  @BuiltValueEnumConst(wireName: r'probe:hba-exists')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
+      probeColonHbaExists =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum_probeColonHbaExists;
+  @BuiltValueEnumConst(wireName: r'probe:nfs-exists')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
+      probeColonNfsExists =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum_probeColonNfsExists;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
       unknownDefaultOpenApi =
@@ -351,12 +391,32 @@ class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
         return rebootColonSmart;
       case r'restart-toolstack':
         return restartToolstack;
+      case r'scan-pifs':
+        return scanPifs;
       case r'shutdown:clean':
         return shutdownColonClean;
       case r'shutdown:emergency':
         return shutdownColonEmergency;
       case r'update:tags':
         return updateColonTags;
+      case r'probe':
+        return probe;
+      case r'probe:nfs':
+        return probeColonNfs;
+      case r'probe:zfs':
+        return probeColonZfs;
+      case r'probe:hba':
+        return probeColonHba;
+      case r'probe:iscsiiqn':
+        return probeColonIscsiiqn;
+      case r'probe:iscsilun':
+        return probeColonIscsilun;
+      case r'probe:iscsi-exists':
+        return probeColonIscsiExists;
+      case r'probe:hba-exists':
+        return probeColonHbaExists;
+      case r'probe:nfs-exists':
+        return probeColonNfsExists;
       default:
         return UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
             ._(value);
@@ -383,9 +443,19 @@ class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
     if (identical(this, rebootColonClean)) return r'reboot:clean';
     if (identical(this, rebootColonSmart)) return r'reboot:smart';
     if (identical(this, restartToolstack)) return r'restart-toolstack';
+    if (identical(this, scanPifs)) return r'scan-pifs';
     if (identical(this, shutdownColonClean)) return r'shutdown:clean';
     if (identical(this, shutdownColonEmergency)) return r'shutdown:emergency';
     if (identical(this, updateColonTags)) return r'update:tags';
+    if (identical(this, probe)) return r'probe';
+    if (identical(this, probeColonNfs)) return r'probe:nfs';
+    if (identical(this, probeColonZfs)) return r'probe:zfs';
+    if (identical(this, probeColonHba)) return r'probe:hba';
+    if (identical(this, probeColonIscsiiqn)) return r'probe:iscsiiqn';
+    if (identical(this, probeColonIscsilun)) return r'probe:iscsilun';
+    if (identical(this, probeColonIscsiExists)) return r'probe:iscsi-exists';
+    if (identical(this, probeColonHbaExists)) return r'probe:hba-exists';
+    if (identical(this, probeColonNfsExists)) return r'probe:nfs-exists';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

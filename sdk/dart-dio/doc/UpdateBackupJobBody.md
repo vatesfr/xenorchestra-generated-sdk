@@ -1,0 +1,26 @@
+# xenorchestra_dart_sdk.model.UpdateBackupJobBody
+
+## Load the model package
+```dart
+import 'package:xenorchestra_dart_sdk/api.dart';
+```
+
+## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**compression** | **String** |  | [optional] 
+**mode** | **String** |  | [optional] 
+**name** | **String** |  | [optional] 
+**proxy** | **String** |  | [optional] 
+**remotes** | [**JsonObject**](.md) |  | [optional] 
+**settings** | [**PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettings**](PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettings.md) |  | [optional] 
+**srs** | [**JsonObject**](.md) |  | [optional] 
+**vms** | [**JsonObject**](.md) |  | [optional] 
+**pools** | [**JsonObject**](.md) |  | [optional] 
+**xoMetadata** | **bool** |  | [optional] 
+**filter** | [**PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter**](PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter.md) |  | [optional] 
+**sourceRemote** | **String** |  | [optional] 
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

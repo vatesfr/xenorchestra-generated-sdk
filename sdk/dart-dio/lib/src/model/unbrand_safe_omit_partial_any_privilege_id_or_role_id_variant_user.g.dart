@@ -31,6 +31,14 @@ const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum
     const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum._(
         'updateColonName');
 const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum
+    _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonFirstname =
+    const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum._(
+        'updateColonFirstname');
+const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum
+    _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonLastname =
+    const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum._(
+        'updateColonLastname');
+const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum
     _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonPassword =
     const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum._(
         'updateColonPassword');
@@ -42,6 +50,10 @@ const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum
     _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonPreferences =
     const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum._(
         'updateColonPreferences');
+const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum
+    _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonUsername =
+    const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum._(
+        'updateColonUsername');
 const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum
     _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_unknownDefaultOpenApi =
     const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum._(
@@ -63,12 +75,18 @@ UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_read;
     case 'updateColonName':
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonName;
+    case 'updateColonFirstname':
+      return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonFirstname;
+    case 'updateColonLastname':
+      return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonLastname;
     case 'updateColonPassword':
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonPassword;
     case 'updateColonPermission':
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonPermission;
     case 'updateColonPreferences':
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonPreferences;
+    case 'updateColonUsername':
+      return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonUsername;
     case 'unknownDefaultOpenApi':
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_unknownDefaultOpenApi;
     default:
@@ -87,9 +105,12 @@ final BuiltSet<
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_delete,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_read,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonName,
+  _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonFirstname,
+  _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonLastname,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonPassword,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonPermission,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonPreferences,
+  _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonUsername,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum_unknownDefaultOpenApi,
 ]);
 

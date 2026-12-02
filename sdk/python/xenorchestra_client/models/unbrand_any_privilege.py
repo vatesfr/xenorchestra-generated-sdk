@@ -19,6 +19,7 @@ from xenorchestra_client.models.unbrand_any_privilege_variant_pbd import Unbrand
 from xenorchestra_client.models.unbrand_any_privilege_variant_pci import UnbrandAnyPrivilegeVariantPci
 from xenorchestra_client.models.unbrand_any_privilege_variant_pgpu import UnbrandAnyPrivilegeVariantPgpu
 from xenorchestra_client.models.unbrand_any_privilege_variant_pif import UnbrandAnyPrivilegeVariantPif
+from xenorchestra_client.models.unbrand_any_privilege_variant_plugin import UnbrandAnyPrivilegeVariantPlugin
 from xenorchestra_client.models.unbrand_any_privilege_variant_pool import UnbrandAnyPrivilegeVariantPool
 from xenorchestra_client.models.unbrand_any_privilege_variant_proxy import UnbrandAnyPrivilegeVariantProxy
 from xenorchestra_client.models.unbrand_any_privilege_variant_restore_log import UnbrandAnyPrivilegeVariantRestoreLog
@@ -42,14 +43,14 @@ from xenorchestra_client.models.unbrand_any_privilege_variant_vm import UnbrandA
 from xenorchestra_client.models.unbrand_any_privilege_variant_vtpm import UnbrandAnyPrivilegeVariantVtpm
 
 class UnbrandAnyPrivilege(BaseModel):
-    actual_instance: SkipValidation[Union[UnbrandAnyPrivilegeVariantAclPrivilege, UnbrandAnyPrivilegeVariantAclRole, UnbrandAnyPrivilegeVariantAlarm, UnbrandAnyPrivilegeVariantBackupArchive, UnbrandAnyPrivilegeVariantBackupJob, UnbrandAnyPrivilegeVariantBackupLog, UnbrandAnyPrivilegeVariantBackupRepository, UnbrandAnyPrivilegeVariantGroup, UnbrandAnyPrivilegeVariantGpuGroup, UnbrandAnyPrivilegeVariantHost, UnbrandAnyPrivilegeVariantMessage, UnbrandAnyPrivilegeVariantNetwork, UnbrandAnyPrivilegeVariantPbd, UnbrandAnyPrivilegeVariantPci, UnbrandAnyPrivilegeVariantPgpu, UnbrandAnyPrivilegeVariantPif, UnbrandAnyPrivilegeVariantPool, UnbrandAnyPrivilegeVariantProxy, UnbrandAnyPrivilegeVariantRestoreLog, UnbrandAnyPrivilegeVariantSchedule, UnbrandAnyPrivilegeVariantServer, UnbrandAnyPrivilegeVariantSm, UnbrandAnyPrivilegeVariantSr, UnbrandAnyPrivilegeVariantTask, UnbrandAnyPrivilegeVariantUser, UnbrandAnyPrivilegeVariantVbd, UnbrandAnyPrivilegeVariantVdiSnapshot, UnbrandAnyPrivilegeVariantVdiUnmanaged, UnbrandAnyPrivilegeVariantVdi, UnbrandAnyPrivilegeVariantVgpu, UnbrandAnyPrivilegeVariantVgpuType, UnbrandAnyPrivilegeVariantVif, UnbrandAnyPrivilegeVariantVmController, UnbrandAnyPrivilegeVariantVmSnapshot, UnbrandAnyPrivilegeVariantVmTemplate, UnbrandAnyPrivilegeVariantVm, UnbrandAnyPrivilegeVariantVtpm, dict[str, Any]]]
+    actual_instance: SkipValidation[Union[UnbrandAnyPrivilegeVariantAclPrivilege, UnbrandAnyPrivilegeVariantAclRole, UnbrandAnyPrivilegeVariantAlarm, UnbrandAnyPrivilegeVariantBackupArchive, UnbrandAnyPrivilegeVariantBackupJob, UnbrandAnyPrivilegeVariantBackupLog, UnbrandAnyPrivilegeVariantBackupRepository, UnbrandAnyPrivilegeVariantGroup, UnbrandAnyPrivilegeVariantGpuGroup, UnbrandAnyPrivilegeVariantHost, UnbrandAnyPrivilegeVariantMessage, UnbrandAnyPrivilegeVariantNetwork, UnbrandAnyPrivilegeVariantPbd, UnbrandAnyPrivilegeVariantPci, UnbrandAnyPrivilegeVariantPgpu, UnbrandAnyPrivilegeVariantPif, UnbrandAnyPrivilegeVariantPlugin, UnbrandAnyPrivilegeVariantPool, UnbrandAnyPrivilegeVariantProxy, UnbrandAnyPrivilegeVariantRestoreLog, UnbrandAnyPrivilegeVariantSchedule, UnbrandAnyPrivilegeVariantServer, UnbrandAnyPrivilegeVariantSm, UnbrandAnyPrivilegeVariantSr, UnbrandAnyPrivilegeVariantTask, UnbrandAnyPrivilegeVariantUser, UnbrandAnyPrivilegeVariantVbd, UnbrandAnyPrivilegeVariantVdiSnapshot, UnbrandAnyPrivilegeVariantVdiUnmanaged, UnbrandAnyPrivilegeVariantVdi, UnbrandAnyPrivilegeVariantVgpu, UnbrandAnyPrivilegeVariantVgpuType, UnbrandAnyPrivilegeVariantVif, UnbrandAnyPrivilegeVariantVmController, UnbrandAnyPrivilegeVariantVmSnapshot, UnbrandAnyPrivilegeVariantVmTemplate, UnbrandAnyPrivilegeVariantVm, UnbrandAnyPrivilegeVariantVtpm, dict[str, Any]]]
     model_config = ConfigDict(validate_assignment=True)
     @field_validator('actual_instance')
     @classmethod
     def _check_actual(cls, value):
         if isinstance(value, dict):
             return cls._decode(value)
-        if not isinstance(value, (UnbrandAnyPrivilegeVariantAclPrivilege, UnbrandAnyPrivilegeVariantAclRole, UnbrandAnyPrivilegeVariantAlarm, UnbrandAnyPrivilegeVariantBackupArchive, UnbrandAnyPrivilegeVariantBackupJob, UnbrandAnyPrivilegeVariantBackupLog, UnbrandAnyPrivilegeVariantBackupRepository, UnbrandAnyPrivilegeVariantGroup, UnbrandAnyPrivilegeVariantGpuGroup, UnbrandAnyPrivilegeVariantHost, UnbrandAnyPrivilegeVariantMessage, UnbrandAnyPrivilegeVariantNetwork, UnbrandAnyPrivilegeVariantPbd, UnbrandAnyPrivilegeVariantPci, UnbrandAnyPrivilegeVariantPgpu, UnbrandAnyPrivilegeVariantPif, UnbrandAnyPrivilegeVariantPool, UnbrandAnyPrivilegeVariantProxy, UnbrandAnyPrivilegeVariantRestoreLog, UnbrandAnyPrivilegeVariantSchedule, UnbrandAnyPrivilegeVariantServer, UnbrandAnyPrivilegeVariantSm, UnbrandAnyPrivilegeVariantSr, UnbrandAnyPrivilegeVariantTask, UnbrandAnyPrivilegeVariantUser, UnbrandAnyPrivilegeVariantVbd, UnbrandAnyPrivilegeVariantVdiSnapshot, UnbrandAnyPrivilegeVariantVdiUnmanaged, UnbrandAnyPrivilegeVariantVdi, UnbrandAnyPrivilegeVariantVgpu, UnbrandAnyPrivilegeVariantVgpuType, UnbrandAnyPrivilegeVariantVif, UnbrandAnyPrivilegeVariantVmController, UnbrandAnyPrivilegeVariantVmSnapshot, UnbrandAnyPrivilegeVariantVmTemplate, UnbrandAnyPrivilegeVariantVm, UnbrandAnyPrivilegeVariantVtpm,)):
+        if not isinstance(value, (UnbrandAnyPrivilegeVariantAclPrivilege, UnbrandAnyPrivilegeVariantAclRole, UnbrandAnyPrivilegeVariantAlarm, UnbrandAnyPrivilegeVariantBackupArchive, UnbrandAnyPrivilegeVariantBackupJob, UnbrandAnyPrivilegeVariantBackupLog, UnbrandAnyPrivilegeVariantBackupRepository, UnbrandAnyPrivilegeVariantGroup, UnbrandAnyPrivilegeVariantGpuGroup, UnbrandAnyPrivilegeVariantHost, UnbrandAnyPrivilegeVariantMessage, UnbrandAnyPrivilegeVariantNetwork, UnbrandAnyPrivilegeVariantPbd, UnbrandAnyPrivilegeVariantPci, UnbrandAnyPrivilegeVariantPgpu, UnbrandAnyPrivilegeVariantPif, UnbrandAnyPrivilegeVariantPlugin, UnbrandAnyPrivilegeVariantPool, UnbrandAnyPrivilegeVariantProxy, UnbrandAnyPrivilegeVariantRestoreLog, UnbrandAnyPrivilegeVariantSchedule, UnbrandAnyPrivilegeVariantServer, UnbrandAnyPrivilegeVariantSm, UnbrandAnyPrivilegeVariantSr, UnbrandAnyPrivilegeVariantTask, UnbrandAnyPrivilegeVariantUser, UnbrandAnyPrivilegeVariantVbd, UnbrandAnyPrivilegeVariantVdiSnapshot, UnbrandAnyPrivilegeVariantVdiUnmanaged, UnbrandAnyPrivilegeVariantVdi, UnbrandAnyPrivilegeVariantVgpu, UnbrandAnyPrivilegeVariantVgpuType, UnbrandAnyPrivilegeVariantVif, UnbrandAnyPrivilegeVariantVmController, UnbrandAnyPrivilegeVariantVmSnapshot, UnbrandAnyPrivilegeVariantVmTemplate, UnbrandAnyPrivilegeVariantVm, UnbrandAnyPrivilegeVariantVtpm,)):
             raise ValueError('Invalid union value')
         return value
     @classmethod
@@ -253,6 +254,18 @@ class UnbrandAnyPrivilege(BaseModel):
             if "roleId" not in data:
                 raise ValueError("Missing required field roleId")
             return UnbrandAnyPrivilegeVariantPif.from_dict(data)
+        if tag == "plugin":
+            if "id" not in data:
+                raise ValueError("Missing required field id")
+            if "resource" not in data:
+                raise ValueError("Missing required field resource")
+            if "action" not in data:
+                raise ValueError("Missing required field action")
+            if "effect" not in data:
+                raise ValueError("Missing required field effect")
+            if "roleId" not in data:
+                raise ValueError("Missing required field roleId")
+            return UnbrandAnyPrivilegeVariantPlugin.from_dict(data)
         if tag == "pool":
             if "id" not in data:
                 raise ValueError("Missing required field id")

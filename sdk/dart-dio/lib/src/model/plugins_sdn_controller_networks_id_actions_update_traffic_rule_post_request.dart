@@ -4,7 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:xenorchestra_dart_sdk/src/model/plugins_sdn_controller_networks_id_actions_update_traffic_rule_post_request_new_rule.dart';
-import 'package:xenorchestra_dart_sdk/src/model/plugins_sdn_controller_networks_id_actions_update_traffic_rule_post_request_old_rule.dart';
+import 'package:xenorchestra_dart_sdk/src/model/plugins_sdn_controller_networks_id_actions_add_traffic_rule_post_request.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -25,8 +25,7 @@ abstract class PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequest
       get newRule;
 
   @BuiltValueField(wireName: r'oldRule')
-  PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestOldRule
-      get oldRule;
+  PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest get oldRule;
 
   PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequest._();
 
@@ -78,7 +77,7 @@ class _$PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestSeriali
     yield serializers.serialize(
       object.oldRule,
       specifiedType: const FullType(
-          PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestOldRule),
+          PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest),
     );
   }
 
@@ -118,8 +117,8 @@ class _$PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestSeriali
           final valueDes = serializers.deserialize(
             value,
             specifiedType: const FullType(
-                PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestOldRule),
-          ) as PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestOldRule;
+                PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest),
+          ) as PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest;
           result.oldRule.replace(valueDes);
           break;
         default:

@@ -43,7 +43,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
 final api = XenorchestraDartSdk().getUsersApi();
-final CreateUserRequest createUserRequest = {"name":"new user","password":"password","permission":"none"}; // CreateUserRequest | 
+final CreateUserRequest createUserRequest = {"firstname":"Ada","lastname":"Lovelace","name":"new user","password":"password","permission":"none","username":"ada.lovelace"}; // CreateUserRequest | 
 
 try {
     final response = api.createUser(createUserRequest);
@@ -412,7 +412,7 @@ Name | Type | Description  | Notes
 
 
 
-Returns all ACL privileges that match the following privilege: - resource: acl-privilege, action: read (if not self)
+An admin has no privileges listed as RBAC does not apply to them  Returns all ACL privileges that match the following privilege: - resource: acl-privilege, action: read (if not self)
 
 ### Example
 ```dart
@@ -688,7 +688,7 @@ Name | Type | Description  | Notes
 
 
 
-You cannot change your own `permission` (even with the right privilege)  Required privileges: - resource: user, action: update (grants all fields) - resource: user, action: update:name (if name is passed) - resource: user, action: update:password (if password is passed) - resource: user, action: update:permission (if permission is passed) - resource: user, action: update:preferences (if preferences is passed)
+You cannot change your own `permission` (even with the right privilege)  Required privileges: - resource: user, action: update (grants all fields) - resource: user, action: update:firstname (if firstname is passed) - resource: user, action: update:lastname (if lastname is passed) - resource: user, action: update:name (if name is passed) - resource: user, action: update:password (if password is passed) - resource: user, action: update:permission (if permission is passed) - resource: user, action: update:preferences (if preferences is passed) - resource: user, action: update:username (if username is passed)
 
 ### Example
 ```dart

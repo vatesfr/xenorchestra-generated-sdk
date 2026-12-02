@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **cbt_destroy_snapshot_data** | Option<**bool**> |  | [optional]
 **checkpoint_snapshot** | Option<**bool**> |  | [optional]
 **concurrency** | Option<**f64**> |  | [optional]
-**long_term_retention** | Option<[**models::XoVmBackupJobGeneralSettingsAllOfLongTermRetention**](XoVmBackupJobGeneralSettingsAllOfLongTermRetention.md)> |  | [optional]
+**long_term_retention** | Option<[**models::XoBackupJobLongTermRetention**](XoBackupJobLongTermRetention.md)> |  | [optional]
 **max_export_rate** | Option<**f64**> |  | [optional]
 **merge_backups_synchronously** | Option<**bool**> |  | [optional]
 **n_retries_vm_backup_failures** | Option<**f64**> |  | [optional]

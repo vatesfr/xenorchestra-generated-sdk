@@ -26,7 +26,7 @@ abstract class WithHrefPartialUnbrandAnyPrivilegeVariantSr
             WithHrefPartialUnbrandAnyPrivilegeVariantSrBuilder> {
   @BuiltValueField(wireName: r'action')
   WithHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum? get action;
-  // enum actionEnum {  import,  forget,  update,  *,  create,  delete,  read,  migrate-receive,  update:tags,  import:vdi,  import:vm,  reclaim-space,  scan,  };
+  // enum actionEnum {  import,  forget,  update,  *,  create,  delete,  read,  reclaim-space,  migrate-receive,  update:tags,  import:vdi,  import:vdi:upload,  import:vdi:url,  import:vm,  scan,  };
 
   @BuiltValueField(wireName: r'effect')
   WithHrefPartialUnbrandAnyPrivilegeVariantSrEffectEnum? get effect;
@@ -266,6 +266,10 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'read')
   static const WithHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum read =
       _$withHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum_read;
+  @BuiltValueEnumConst(wireName: r'reclaim-space')
+  static const WithHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum
+      reclaimSpace =
+      _$withHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum_reclaimSpace;
   @BuiltValueEnumConst(wireName: r'migrate-receive')
   static const WithHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum
       migrateReceive =
@@ -278,14 +282,18 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum extends EnumClass {
   static const WithHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum
       importColonVdi =
       _$withHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum_importColonVdi;
+  @BuiltValueEnumConst(wireName: r'import:vdi:upload')
+  static const WithHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum
+      importColonVdiColonUpload =
+      _$withHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum_importColonVdiColonUpload;
+  @BuiltValueEnumConst(wireName: r'import:vdi:url')
+  static const WithHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum
+      importColonVdiColonUrl =
+      _$withHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum_importColonVdiColonUrl;
   @BuiltValueEnumConst(wireName: r'import:vm')
   static const WithHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum
       importColonVm =
       _$withHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum_importColonVm;
-  @BuiltValueEnumConst(wireName: r'reclaim-space')
-  static const WithHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum
-      reclaimSpace =
-      _$withHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum_reclaimSpace;
   @BuiltValueEnumConst(wireName: r'scan')
   static const WithHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum scan =
       _$withHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum_scan;
@@ -326,16 +334,20 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum extends EnumClass {
         return delete;
       case r'read':
         return read;
+      case r'reclaim-space':
+        return reclaimSpace;
       case r'migrate-receive':
         return migrateReceive;
       case r'update:tags':
         return updateColonTags;
       case r'import:vdi':
         return importColonVdi;
+      case r'import:vdi:upload':
+        return importColonVdiColonUpload;
+      case r'import:vdi:url':
+        return importColonVdiColonUrl;
       case r'import:vm':
         return importColonVm;
-      case r'reclaim-space':
-        return reclaimSpace;
       case r'scan':
         return scan;
       default:
@@ -351,11 +363,13 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantSrActionEnum extends EnumClass {
     if (identical(this, create)) return r'create';
     if (identical(this, delete)) return r'delete';
     if (identical(this, read)) return r'read';
+    if (identical(this, reclaimSpace)) return r'reclaim-space';
     if (identical(this, migrateReceive)) return r'migrate-receive';
     if (identical(this, updateColonTags)) return r'update:tags';
     if (identical(this, importColonVdi)) return r'import:vdi';
+    if (identical(this, importColonVdiColonUpload)) return r'import:vdi:upload';
+    if (identical(this, importColonVdiColonUrl)) return r'import:vdi:url';
     if (identical(this, importColonVm)) return r'import:vm';
-    if (identical(this, reclaimSpace)) return r'reclaim-space';
     if (identical(this, scan)) return r'scan';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';

@@ -11,6 +11,8 @@ import 'package:dio/dio.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
 import 'package:xenorchestra_dart_sdk/src/api_util.dart';
+import 'package:xenorchestra_dart_sdk/src/model/get_proxy_health200_response.dart';
+import 'package:xenorchestra_dart_sdk/src/model/return_type_xo_app_at_get_proxy_appliance_updater_state.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_proxy.dart';
 
 class ProxiesApi {
@@ -213,6 +215,187 @@ class ProxiesApi {
     }
 
     return Response<UnbrandXoProxy>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// getProxyApplianceUpdaterState
+  /// Returns the state of the proxy appliance updater (e.g. &#x60;xoa-up-to-date&#x60;, or a state ending with &#x60;-upgrade-needed&#x60;)  Before reading the state, sets the updater channel to the one expected by Xen Orchestra. A successful result is cached for 60 seconds per proxy, errors are not cached.  Required privilege: - resource: proxy, action: read
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ReturnTypeXoAppAtGetProxyApplianceUpdaterState] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ReturnTypeXoAppAtGetProxyApplianceUpdaterState>>
+      getProxyApplianceUpdaterState({
+    required String id,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/proxies/{id}/appliance_updater_state'.replaceAll(
+        '{' r'id' '}',
+        encodePathParameter(_serializers, id, const FullType(String)));
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'basic',
+            'name': 'basic',
+          },
+          {
+            'type': 'apiKey',
+            'name': 'token',
+            'keyName': 'authenticationToken',
+            'where': 'cookie',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ReturnTypeXoAppAtGetProxyApplianceUpdaterState? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(
+                  ReturnTypeXoAppAtGetProxyApplianceUpdaterState),
+            ) as ReturnTypeXoAppAtGetProxyApplianceUpdaterState;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ReturnTypeXoAppAtGetProxyApplianceUpdaterState>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// getProxyHealth
+  /// Checks that the proxy can be reached  Required privilege: - resource: proxy, action: read
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [GetProxyHealth200Response] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<GetProxyHealth200Response>> getProxyHealth({
+    required String id,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/proxies/{id}/health'.replaceAll('{' r'id' '}',
+        encodePathParameter(_serializers, id, const FullType(String)));
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'basic',
+            'name': 'basic',
+          },
+          {
+            'type': 'apiKey',
+            'name': 'token',
+            'keyName': 'authenticationToken',
+            'where': 'cookie',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    GetProxyHealth200Response? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(GetProxyHealth200Response),
+            ) as GetProxyHealth200Response;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<GetProxyHealth200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

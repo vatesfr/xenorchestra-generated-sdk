@@ -4,14 +4,14 @@
 
 ## anyOf schemas
 * [CreateAclV2Privilege201Response](CreateAclV2Privilege201Response.md)
-* [CreateActionReturnTypeBenchmarkRepositoryResultAnyOf](CreateActionReturnTypeBenchmarkRepositoryResultAnyOf.md)
+* [CreateActionReturnTypeBackupArchiveDiskMountAnyOf](CreateActionReturnTypeBackupArchiveDiskMountAnyOf.md)
 
 ## Example
 ```java
 // Import classes:
 import tech.vates.xenorchestra.client.model.CreateActionReturnTypeIdString;
 import tech.vates.xenorchestra.client.model.CreateAclV2Privilege201Response;
-import tech.vates.xenorchestra.client.model.CreateActionReturnTypeBenchmarkRepositoryResultAnyOf;
+import tech.vates.xenorchestra.client.model.CreateActionReturnTypeBackupArchiveDiskMountAnyOf;
 
 public class Example {
     public static void main(String[] args) {
@@ -24,12 +24,12 @@ public class Example {
         // to get back the CreateAclV2Privilege201Response set earlier
         CreateAclV2Privilege201Response testCreateAclV2Privilege201Response = (CreateAclV2Privilege201Response) exampleCreateActionReturnTypeIdString.getActualInstance();
 
-        // create a new CreateActionReturnTypeBenchmarkRepositoryResultAnyOf
-        CreateActionReturnTypeBenchmarkRepositoryResultAnyOf exampleCreateActionReturnTypeBenchmarkRepositoryResultAnyOf = new CreateActionReturnTypeBenchmarkRepositoryResultAnyOf();
-        // set CreateActionReturnTypeIdString to CreateActionReturnTypeBenchmarkRepositoryResultAnyOf
-        exampleCreateActionReturnTypeIdString.setActualInstance(exampleCreateActionReturnTypeBenchmarkRepositoryResultAnyOf);
-        // to get back the CreateActionReturnTypeBenchmarkRepositoryResultAnyOf set earlier
-        CreateActionReturnTypeBenchmarkRepositoryResultAnyOf testCreateActionReturnTypeBenchmarkRepositoryResultAnyOf = (CreateActionReturnTypeBenchmarkRepositoryResultAnyOf) exampleCreateActionReturnTypeIdString.getActualInstance();
+        // create a new CreateActionReturnTypeBackupArchiveDiskMountAnyOf
+        CreateActionReturnTypeBackupArchiveDiskMountAnyOf exampleCreateActionReturnTypeBackupArchiveDiskMountAnyOf = new CreateActionReturnTypeBackupArchiveDiskMountAnyOf();
+        // set CreateActionReturnTypeIdString to CreateActionReturnTypeBackupArchiveDiskMountAnyOf
+        exampleCreateActionReturnTypeIdString.setActualInstance(exampleCreateActionReturnTypeBackupArchiveDiskMountAnyOf);
+        // to get back the CreateActionReturnTypeBackupArchiveDiskMountAnyOf set earlier
+        CreateActionReturnTypeBackupArchiveDiskMountAnyOf testCreateActionReturnTypeBackupArchiveDiskMountAnyOf = (CreateActionReturnTypeBackupArchiveDiskMountAnyOf) exampleCreateActionReturnTypeIdString.getActualInstance();
     }
 }
 ```

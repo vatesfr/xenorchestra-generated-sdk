@@ -38,18 +38,29 @@ final BuiltSet<CreateUserRequestPermissionEnum>
 
 class _$CreateUserRequest extends CreateUserRequest {
   @override
+  final String? firstname;
+  @override
+  final String? lastname;
+  @override
   final String name;
   @override
   final String password;
   @override
   final CreateUserRequestPermissionEnum? permission;
+  @override
+  final String? username;
 
   factory _$CreateUserRequest(
           [void Function(CreateUserRequestBuilder)? updates]) =>
       (CreateUserRequestBuilder()..update(updates))._build();
 
   _$CreateUserRequest._(
-      {required this.name, required this.password, this.permission})
+      {this.firstname,
+      this.lastname,
+      required this.name,
+      required this.password,
+      this.permission,
+      this.username})
       : super._();
   @override
   CreateUserRequest rebuild(void Function(CreateUserRequestBuilder) updates) =>
@@ -63,17 +74,23 @@ class _$CreateUserRequest extends CreateUserRequest {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is CreateUserRequest &&
+        firstname == other.firstname &&
+        lastname == other.lastname &&
         name == other.name &&
         password == other.password &&
-        permission == other.permission;
+        permission == other.permission &&
+        username == other.username;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, firstname.hashCode);
+    _$hash = $jc(_$hash, lastname.hashCode);
     _$hash = $jc(_$hash, name.hashCode);
     _$hash = $jc(_$hash, password.hashCode);
     _$hash = $jc(_$hash, permission.hashCode);
+    _$hash = $jc(_$hash, username.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -81,9 +98,12 @@ class _$CreateUserRequest extends CreateUserRequest {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'CreateUserRequest')
+          ..add('firstname', firstname)
+          ..add('lastname', lastname)
           ..add('name', name)
           ..add('password', password)
-          ..add('permission', permission))
+          ..add('permission', permission)
+          ..add('username', username))
         .toString();
   }
 }
@@ -91,6 +111,14 @@ class _$CreateUserRequest extends CreateUserRequest {
 class CreateUserRequestBuilder
     implements Builder<CreateUserRequest, CreateUserRequestBuilder> {
   _$CreateUserRequest? _$v;
+
+  String? _firstname;
+  String? get firstname => _$this._firstname;
+  set firstname(String? firstname) => _$this._firstname = firstname;
+
+  String? _lastname;
+  String? get lastname => _$this._lastname;
+  set lastname(String? lastname) => _$this._lastname = lastname;
 
   String? _name;
   String? get name => _$this._name;
@@ -105,6 +133,10 @@ class CreateUserRequestBuilder
   set permission(CreateUserRequestPermissionEnum? permission) =>
       _$this._permission = permission;
 
+  String? _username;
+  String? get username => _$this._username;
+  set username(String? username) => _$this._username = username;
+
   CreateUserRequestBuilder() {
     CreateUserRequest._defaults(this);
   }
@@ -112,9 +144,12 @@ class CreateUserRequestBuilder
   CreateUserRequestBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _firstname = $v.firstname;
+      _lastname = $v.lastname;
       _name = $v.name;
       _password = $v.password;
       _permission = $v.permission;
+      _username = $v.username;
       _$v = null;
     }
     return this;
@@ -136,11 +171,14 @@ class CreateUserRequestBuilder
   _$CreateUserRequest _build() {
     final _$result = _$v ??
         _$CreateUserRequest._(
+          firstname: firstname,
+          lastname: lastname,
           name: BuiltValueNullFieldError.checkNotNull(
               name, r'CreateUserRequest', 'name'),
           password: BuiltValueNullFieldError.checkNotNull(
               password, r'CreateUserRequest', 'password'),
           permission: permission,
+          username: username,
         );
     replace(_$result);
     return _$result;

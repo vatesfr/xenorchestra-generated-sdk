@@ -13,6 +13,7 @@
 | Sr | SR |
 | Vm | VM |
 | VmTemplate | VM-template |
+| Vdi | VDI |
 | Message | message |
 | Vgpu | vgpu |
 | GpuGroup | gpuGroup |
@@ -21,7 +22,6 @@
 | Pci | PCI |
 | Pgpu | PGPU |
 | Pif | PIF |
-| Vdi | VDI |
 | VdiSnapshot | VDI-snapshot |
 | VdiUnmanaged | VDI-unmanaged |
 | VgpuType | vgpuType |
@@ -29,6 +29,19 @@
 | Sm | SM |
 | Alarm | alarm |
 | Task | task |
+| User | user |
+| Group | group |
+| AclPrivilege | acl-privilege |
+| AclRole | acl-role |
+| Plugin | plugin |
+| Proxy | proxy |
+| Server | server |
+| BackupRepository | backup-repository |
+| BackupJob | backup-job |
+| BackupArchive | backup-archive |
+| Schedule | schedule |
+| AuthenticationToken | authentication_token |
+| BackupLog | backup-log |
 | UnknownDefaultOpenApi | unknown_default_open_api |
 
 

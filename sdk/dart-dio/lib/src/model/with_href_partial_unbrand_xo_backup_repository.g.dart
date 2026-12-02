@@ -9,7 +9,9 @@ part of 'with_href_partial_unbrand_xo_backup_repository.dart';
 class _$WithHrefPartialUnbrandXoBackupRepository
     extends WithHrefPartialUnbrandXoBackupRepository {
   @override
-  final BuiltList<PartialUnbrandXoBackupRepositoryBenchmarksInner>? benchmarks;
+  final double? available;
+  @override
+  final BuiltList<XoBackupRepositoryBenchmark>? benchmarks;
   @override
   final bool? enabled;
   @override
@@ -25,7 +27,11 @@ class _$WithHrefPartialUnbrandXoBackupRepository
   @override
   final String? proxy;
   @override
+  final double? size;
+  @override
   final String? url;
+  @override
+  final double? used;
 
   factory _$WithHrefPartialUnbrandXoBackupRepository(
           [void Function(WithHrefPartialUnbrandXoBackupRepositoryBuilder)?
@@ -34,7 +40,8 @@ class _$WithHrefPartialUnbrandXoBackupRepository
           ._build();
 
   _$WithHrefPartialUnbrandXoBackupRepository._(
-      {this.benchmarks,
+      {this.available,
+      this.benchmarks,
       this.enabled,
       this.error,
       required this.href,
@@ -42,7 +49,9 @@ class _$WithHrefPartialUnbrandXoBackupRepository
       this.name,
       this.options,
       this.proxy,
-      this.url})
+      this.size,
+      this.url,
+      this.used})
       : super._();
   @override
   WithHrefPartialUnbrandXoBackupRepository rebuild(
@@ -58,6 +67,7 @@ class _$WithHrefPartialUnbrandXoBackupRepository
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is WithHrefPartialUnbrandXoBackupRepository &&
+        available == other.available &&
         benchmarks == other.benchmarks &&
         enabled == other.enabled &&
         error == other.error &&
@@ -66,12 +76,15 @@ class _$WithHrefPartialUnbrandXoBackupRepository
         name == other.name &&
         options == other.options &&
         proxy == other.proxy &&
-        url == other.url;
+        size == other.size &&
+        url == other.url &&
+        used == other.used;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, available.hashCode);
     _$hash = $jc(_$hash, benchmarks.hashCode);
     _$hash = $jc(_$hash, enabled.hashCode);
     _$hash = $jc(_$hash, error.hashCode);
@@ -80,7 +93,9 @@ class _$WithHrefPartialUnbrandXoBackupRepository
     _$hash = $jc(_$hash, name.hashCode);
     _$hash = $jc(_$hash, options.hashCode);
     _$hash = $jc(_$hash, proxy.hashCode);
+    _$hash = $jc(_$hash, size.hashCode);
     _$hash = $jc(_$hash, url.hashCode);
+    _$hash = $jc(_$hash, used.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -89,6 +104,7 @@ class _$WithHrefPartialUnbrandXoBackupRepository
   String toString() {
     return (newBuiltValueToStringHelper(
             r'WithHrefPartialUnbrandXoBackupRepository')
+          ..add('available', available)
           ..add('benchmarks', benchmarks)
           ..add('enabled', enabled)
           ..add('error', error)
@@ -97,7 +113,9 @@ class _$WithHrefPartialUnbrandXoBackupRepository
           ..add('name', name)
           ..add('options', options)
           ..add('proxy', proxy)
-          ..add('url', url))
+          ..add('size', size)
+          ..add('url', url)
+          ..add('used', used))
         .toString();
   }
 }
@@ -108,13 +126,14 @@ class WithHrefPartialUnbrandXoBackupRepositoryBuilder
             WithHrefPartialUnbrandXoBackupRepositoryBuilder> {
   _$WithHrefPartialUnbrandXoBackupRepository? _$v;
 
-  ListBuilder<PartialUnbrandXoBackupRepositoryBenchmarksInner>? _benchmarks;
-  ListBuilder<PartialUnbrandXoBackupRepositoryBenchmarksInner> get benchmarks =>
-      _$this._benchmarks ??=
-          ListBuilder<PartialUnbrandXoBackupRepositoryBenchmarksInner>();
-  set benchmarks(
-          ListBuilder<PartialUnbrandXoBackupRepositoryBenchmarksInner>?
-              benchmarks) =>
+  double? _available;
+  double? get available => _$this._available;
+  set available(double? available) => _$this._available = available;
+
+  ListBuilder<XoBackupRepositoryBenchmark>? _benchmarks;
+  ListBuilder<XoBackupRepositoryBenchmark> get benchmarks =>
+      _$this._benchmarks ??= ListBuilder<XoBackupRepositoryBenchmark>();
+  set benchmarks(ListBuilder<XoBackupRepositoryBenchmark>? benchmarks) =>
       _$this._benchmarks = benchmarks;
 
   bool? _enabled;
@@ -146,9 +165,17 @@ class WithHrefPartialUnbrandXoBackupRepositoryBuilder
   String? get proxy => _$this._proxy;
   set proxy(String? proxy) => _$this._proxy = proxy;
 
+  double? _size;
+  double? get size => _$this._size;
+  set size(double? size) => _$this._size = size;
+
   String? _url;
   String? get url => _$this._url;
   set url(String? url) => _$this._url = url;
+
+  double? _used;
+  double? get used => _$this._used;
+  set used(double? used) => _$this._used = used;
 
   WithHrefPartialUnbrandXoBackupRepositoryBuilder() {
     WithHrefPartialUnbrandXoBackupRepository._defaults(this);
@@ -157,6 +184,7 @@ class WithHrefPartialUnbrandXoBackupRepositoryBuilder
   WithHrefPartialUnbrandXoBackupRepositoryBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _available = $v.available;
       _benchmarks = $v.benchmarks?.toBuilder();
       _enabled = $v.enabled;
       _error = $v.error?.toBuilder();
@@ -165,7 +193,9 @@ class WithHrefPartialUnbrandXoBackupRepositoryBuilder
       _name = $v.name;
       _options = $v.options;
       _proxy = $v.proxy;
+      _size = $v.size;
       _url = $v.url;
+      _used = $v.used;
       _$v = null;
     }
     return this;
@@ -190,6 +220,7 @@ class WithHrefPartialUnbrandXoBackupRepositoryBuilder
     try {
       _$result = _$v ??
           _$WithHrefPartialUnbrandXoBackupRepository._(
+            available: available,
             benchmarks: _benchmarks?.build(),
             enabled: enabled,
             error: _error?.build(),
@@ -199,7 +230,9 @@ class WithHrefPartialUnbrandXoBackupRepositoryBuilder
             name: name,
             options: options,
             proxy: proxy,
+            size: size,
             url: url,
+            used: used,
           );
     } catch (_) {
       late String _$failedField;

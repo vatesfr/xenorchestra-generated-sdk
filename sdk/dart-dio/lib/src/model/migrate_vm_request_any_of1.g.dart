@@ -8,6 +8,8 @@ part of 'migrate_vm_request_any_of1.dart';
 
 class _$MigrateVmRequestAnyOf1 extends MigrateVmRequestAnyOf1 {
   @override
+  final bool? bypassCpuCheck;
+  @override
   final String hostId;
   @override
   final String? migrationNetworkId;
@@ -23,7 +25,8 @@ class _$MigrateVmRequestAnyOf1 extends MigrateVmRequestAnyOf1 {
       (MigrateVmRequestAnyOf1Builder()..update(updates))._build();
 
   _$MigrateVmRequestAnyOf1._(
-      {required this.hostId,
+      {this.bypassCpuCheck,
+      required this.hostId,
       this.migrationNetworkId,
       this.networkIdByVifId,
       this.srId,
@@ -42,6 +45,7 @@ class _$MigrateVmRequestAnyOf1 extends MigrateVmRequestAnyOf1 {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is MigrateVmRequestAnyOf1 &&
+        bypassCpuCheck == other.bypassCpuCheck &&
         hostId == other.hostId &&
         migrationNetworkId == other.migrationNetworkId &&
         networkIdByVifId == other.networkIdByVifId &&
@@ -52,6 +56,7 @@ class _$MigrateVmRequestAnyOf1 extends MigrateVmRequestAnyOf1 {
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, bypassCpuCheck.hashCode);
     _$hash = $jc(_$hash, hostId.hashCode);
     _$hash = $jc(_$hash, migrationNetworkId.hashCode);
     _$hash = $jc(_$hash, networkIdByVifId.hashCode);
@@ -64,6 +69,7 @@ class _$MigrateVmRequestAnyOf1 extends MigrateVmRequestAnyOf1 {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'MigrateVmRequestAnyOf1')
+          ..add('bypassCpuCheck', bypassCpuCheck)
           ..add('hostId', hostId)
           ..add('migrationNetworkId', migrationNetworkId)
           ..add('networkIdByVifId', networkIdByVifId)
@@ -76,6 +82,11 @@ class _$MigrateVmRequestAnyOf1 extends MigrateVmRequestAnyOf1 {
 class MigrateVmRequestAnyOf1Builder
     implements Builder<MigrateVmRequestAnyOf1, MigrateVmRequestAnyOf1Builder> {
   _$MigrateVmRequestAnyOf1? _$v;
+
+  bool? _bypassCpuCheck;
+  bool? get bypassCpuCheck => _$this._bypassCpuCheck;
+  set bypassCpuCheck(bool? bypassCpuCheck) =>
+      _$this._bypassCpuCheck = bypassCpuCheck;
 
   String? _hostId;
   String? get hostId => _$this._hostId;
@@ -109,6 +120,7 @@ class MigrateVmRequestAnyOf1Builder
   MigrateVmRequestAnyOf1Builder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _bypassCpuCheck = $v.bypassCpuCheck;
       _hostId = $v.hostId;
       _migrationNetworkId = $v.migrationNetworkId;
       _networkIdByVifId = $v.networkIdByVifId?.toBuilder();
@@ -137,6 +149,7 @@ class MigrateVmRequestAnyOf1Builder
     try {
       _$result = _$v ??
           _$MigrateVmRequestAnyOf1._(
+            bypassCpuCheck: bypassCpuCheck,
             hostId: BuiltValueNullFieldError.checkNotNull(
                 hostId, r'MigrateVmRequestAnyOf1', 'hostId'),
             migrationNetworkId: migrationNetworkId,

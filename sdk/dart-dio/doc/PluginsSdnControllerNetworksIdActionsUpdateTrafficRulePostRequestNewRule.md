@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **direction** | **String** |  | [optional] 
 **ipRange** | **String** |  | [optional] 
 **port** | **num** |  | [optional] 
+**priority** | **num** |  | [optional] 
 **protocol** | **String** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

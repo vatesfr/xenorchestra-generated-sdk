@@ -77,6 +77,11 @@ void main() {
       // TODO
     });
 
+    // PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter filter
+    test('to test the property `filter`', () async {
+      // TODO
+    });
+
     // String sourceRemote
     test('to test the property `sourceRemote`', () async {
       // TODO

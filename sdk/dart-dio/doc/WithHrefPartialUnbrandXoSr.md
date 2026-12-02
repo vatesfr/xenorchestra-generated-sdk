@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **href** | **String** |  | 
 **id** | **String** |  | [optional] 
 **inMaintenanceMode** | **bool** |  | [optional] 
+**isToolsSr** | **bool** |  | [optional] 
 **nameDescription** | **String** |  | [optional] 
 **nameLabel** | **String** |  | [optional] 
 **otherConfig** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | [optional] 

@@ -133,10 +133,87 @@ void main() {
       // TODO
     });
 
+    // Required privilege: - resource: host, action: scan-pifs  Scan for physical interfaces on a host and create PIF objects to represent them. Host must be running.
+    //
+    //Future<CreateActionReturnTypeVoid> hostScanPifs(String id, { bool sync_ }) async
+    test('test hostScanPifs', () async {
+      // TODO
+    });
+
     // Required privilege: - resource: pif, action: update:management  Reconfigure the management interface of the host to use the given PIF.  The target PIF must already have an IP address configured.
     //
     //Future<CreateActionReturnTypeVoid> managementReconfigure(String id, ManagementReconfigureRequest managementReconfigureRequest, { bool sync_ }) async
     test('test managementReconfigure', () async {
+      // TODO
+    });
+
+    // Required privilege: - resource: pif, actions: update:dns, update:gateway, update:ip, update:management,   update:mode, update:netmask (on the target PIF and on the previous management PIF)  Move the management IP configuration (IP, netmask, gateway, DNS) of the host to the given PIF, then remove it from the previous management PIF.  The target PIF must be attached and must not have an IP address configured. The current management PIF must use a static IP configuration.
+    //
+    //Future<CreateActionReturnTypeVoid> moveManagementIp(String id, MoveManagementIpRequest moveManagementIpRequest, { bool sync_ }) async
+    test('test moveManagementIp', () async {
+      // TODO
+    });
+
+    // Get the IPMI inventory of a host: product context and the raw sensor list.  Required privilege: - resource: host, action: read
+    //
+    //Future<PluginsIpmiSensorsHostsIdIpmiGet200Response> pluginsIpmiSensorsHostsIdIpmiGet(String id) async
+    test('test pluginsIpmiSensorsHostsIdIpmiGet', () async {
+      // TODO
+    });
+
+    // Detects all HBA devices on the host  Required privilege: - resource: host, action: probe:hba
+    //
+    //Future probeHba(String id, { bool sync_ }) async
+    test('test probeHba', () async {
+      // TODO
+    });
+
+    // Detect if this HBA already exists in XAPI returns a table of SR UUID, empty if no existing connections  Required privilege: - resource: host, action: probe:hba-exists
+    //
+    //Future probeHbaExists(String id, ProbeHbaExistsRequest probeHbaExistsRequest, { bool sync_ }) async
+    test('test probeHbaExists', () async {
+      // TODO
+    });
+
+    // Detects if this target already exists in XAPI returns a table of SR UUID, empty if no existing connections  Required privilege: - resource: host, action: probe:iscsi-exists
+    //
+    //Future probeIscsiExists(String id, ProbeIscsiExistsRequest probeIscsiExistsRequest, { bool sync_ }) async
+    test('test probeIscsiExists', () async {
+      // TODO
+    });
+
+    // Detects all iSCSI IQN on a Target (iSCSI \"server\") returns a table of IQN or empty table if no iSCSI connection to the target  Required privilege: - resource: host, action: probe:iscsiiqn
+    //
+    //Future probeIscsiIqns(String id, ProbeIscsiIqnsRequest probeIscsiIqnsRequest, { bool sync_ }) async
+    test('test probeIscsiIqns', () async {
+      // TODO
+    });
+
+    // Detects all iSCSI ID and LUNs on a Target and return a LUN table  Required privilege: - resource: host, action: probe:iscsilun
+    //
+    //Future probeIscsiLuns(String id, ProbeIscsiLunsRequest probeIscsiLunsRequest, { bool sync_ }) async
+    test('test probeIscsiLuns', () async {
+      // TODO
+    });
+
+    // Detects all NFS shares (exports) on a NFS server and returns a table of exports with their paths and ACLs  Required privilege: - resource: host, action: probe:nfs
+    //
+    //Future probeNfs(String id, ProbeNfsRequest probeNfsRequest, { bool sync_ }) async
+    test('test probeNfs', () async {
+      // TODO
+    });
+
+    // Detects if this NFS SR already exists in XAPI returns a table of SR UUID, empty if no existing connections  Required privilege: - resource: host, action: probe:nfs-exists
+    //
+    //Future probeNfsExists(String id, ProbeNfsExistsRequest probeNfsExistsRequest, { bool sync_ }) async
+    test('test probeNfsExists', () async {
+      // TODO
+    });
+
+    // Detects all ZFS pools and returns a dict of pools with their parameters { <poolname>: {<paramdict>}}  Required privilege: - resource: host, action: probe:zfs
+    //
+    //Future probeZfs(String id, { bool sync_ }) async
+    test('test probeZfs', () async {
       // TODO
     });
 
@@ -147,7 +224,7 @@ void main() {
       // TODO
     });
 
-    // Required privilege: - resource: host, action: restart-toolstack  Restart a host's toolstack.
+    // Required privilege: - resource: host, action: restart-toolstack  Restart a host's toolstack. (requires the pool's HA to be disabled)
     //
     //Future<CreateActionReturnTypeVoid> restartHostToolstack(String id, { bool sync_, RestartHostToolstackRequest restartHostToolstackRequest }) async
     test('test restartHostToolstack', () async {

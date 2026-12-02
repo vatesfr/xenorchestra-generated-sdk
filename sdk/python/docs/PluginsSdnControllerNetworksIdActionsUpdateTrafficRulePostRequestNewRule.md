@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **direction** | **str** |  | [optional] 
 **ip_range** | **str** |  | [optional] 
 **port** | **float** |  | [optional] 
+**priority** | **float** |  | [optional] 
 **protocol** | **str** |  | [optional] 
 
 ## Example

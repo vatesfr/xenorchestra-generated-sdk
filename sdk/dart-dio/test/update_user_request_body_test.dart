@@ -7,6 +7,16 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(UpdateUserRequestBody, () {
+    // String firstname
+    test('to test the property `firstname`', () async {
+      // TODO
+    });
+
+    // String lastname
+    test('to test the property `lastname`', () async {
+      // TODO
+    });
+
     // String name
     test('to test the property `name`', () async {
       // TODO
@@ -25,6 +35,11 @@ void main() {
     // Construct a type with a set of properties K of type T
     // JsonObject preferences
     test('to test the property `preferences`', () async {
+      // TODO
+    });
+
+    // String username
+    test('to test the property `username`', () async {
       // TODO
     });
 

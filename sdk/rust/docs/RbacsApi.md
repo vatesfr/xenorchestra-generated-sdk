@@ -63,7 +63,7 @@ Name | Type | Description  | Required | Notes
 > attach_acl_v2_user(id, user_id)
 
 
-Attach an ACL V2 role to a user.  Required privilege: - resource: acl-role, action: update:users
+Attach an ACL V2 role to a user.  An admin cannot be given a role: the RBAC does not apply to them.  Required privilege: - resource: acl-role, action: update:users
 
 ### Parameters
 
@@ -156,7 +156,7 @@ Name | Type | Description  | Required | Notes
 > models::CreateAclV2Privilege201Response create_acl_v2_role(create_acl_v2_role_request)
 
 
-Required privilege: - resource: acl-role, action: create
+Required privilege: - resource: acl-role, action: create - resource: acl-privilege, action: create (if privileges is passed)
 
 ### Parameters
 
@@ -573,7 +573,7 @@ Name | Type | Description  | Required | Notes
 > models::SendObjectsPartialUnbrandAnyPrivilege get_user_privileges(id, fields, ndjson, filter, limit)
 
 
-Returns all ACL privileges that match the following privilege: - resource: acl-privilege, action: read (if not self)
+An admin has no privileges listed as RBAC does not apply to them  Returns all ACL privileges that match the following privilege: - resource: acl-privilege, action: read (if not self)
 
 ### Parameters
 

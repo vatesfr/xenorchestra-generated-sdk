@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **description** | **str** |  | [optional] 
 **name** | **str** |  | 
+**privileges** | [**List[SimplifySafeOmitAnyPrivilegeIdOrRoleId]**](SimplifySafeOmitAnyPrivilegeIdOrRoleId.md) |  | [optional] 
 
 ## Example
 

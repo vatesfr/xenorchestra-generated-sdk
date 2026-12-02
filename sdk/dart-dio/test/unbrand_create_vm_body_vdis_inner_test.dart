@@ -37,10 +37,5 @@ void main() {
       // TODO
     });
 
-    // String userdervice
-    test('to test the property `userdervice`', () async {
-      // TODO
-    });
-
   });
 }

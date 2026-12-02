@@ -19,6 +19,7 @@
 * [PartialUnbrandAnyPrivilegeVariantPci](PartialUnbrandAnyPrivilegeVariantPci.md)
 * [PartialUnbrandAnyPrivilegeVariantPgpu](PartialUnbrandAnyPrivilegeVariantPgpu.md)
 * [PartialUnbrandAnyPrivilegeVariantPif](PartialUnbrandAnyPrivilegeVariantPif.md)
+* [PartialUnbrandAnyPrivilegeVariantPlugin](PartialUnbrandAnyPrivilegeVariantPlugin.md)
 * [PartialUnbrandAnyPrivilegeVariantPool](PartialUnbrandAnyPrivilegeVariantPool.md)
 * [PartialUnbrandAnyPrivilegeVariantProxy](PartialUnbrandAnyPrivilegeVariantProxy.md)
 * [PartialUnbrandAnyPrivilegeVariantRestoreLog](PartialUnbrandAnyPrivilegeVariantRestoreLog.md)
@@ -61,6 +62,7 @@ import tech.vates.xenorchestra.client.model.PartialUnbrandAnyPrivilegeVariantPbd
 import tech.vates.xenorchestra.client.model.PartialUnbrandAnyPrivilegeVariantPci;
 import tech.vates.xenorchestra.client.model.PartialUnbrandAnyPrivilegeVariantPgpu;
 import tech.vates.xenorchestra.client.model.PartialUnbrandAnyPrivilegeVariantPif;
+import tech.vates.xenorchestra.client.model.PartialUnbrandAnyPrivilegeVariantPlugin;
 import tech.vates.xenorchestra.client.model.PartialUnbrandAnyPrivilegeVariantPool;
 import tech.vates.xenorchestra.client.model.PartialUnbrandAnyPrivilegeVariantProxy;
 import tech.vates.xenorchestra.client.model.PartialUnbrandAnyPrivilegeVariantRestoreLog;
@@ -198,6 +200,13 @@ public class Example {
         examplePartialUnbrandAnyPrivilege.setActualInstance(examplePartialUnbrandAnyPrivilegeVariantPif);
         // to get back the PartialUnbrandAnyPrivilegeVariantPif set earlier
         PartialUnbrandAnyPrivilegeVariantPif testPartialUnbrandAnyPrivilegeVariantPif = (PartialUnbrandAnyPrivilegeVariantPif) examplePartialUnbrandAnyPrivilege.getActualInstance();
+
+        // create a new PartialUnbrandAnyPrivilegeVariantPlugin
+        PartialUnbrandAnyPrivilegeVariantPlugin examplePartialUnbrandAnyPrivilegeVariantPlugin = new PartialUnbrandAnyPrivilegeVariantPlugin();
+        // set PartialUnbrandAnyPrivilege to PartialUnbrandAnyPrivilegeVariantPlugin
+        examplePartialUnbrandAnyPrivilege.setActualInstance(examplePartialUnbrandAnyPrivilegeVariantPlugin);
+        // to get back the PartialUnbrandAnyPrivilegeVariantPlugin set earlier
+        PartialUnbrandAnyPrivilegeVariantPlugin testPartialUnbrandAnyPrivilegeVariantPlugin = (PartialUnbrandAnyPrivilegeVariantPlugin) examplePartialUnbrandAnyPrivilege.getActualInstance();
 
         // create a new PartialUnbrandAnyPrivilegeVariantPool
         PartialUnbrandAnyPrivilegeVariantPool examplePartialUnbrandAnyPrivilegeVariantPool = new PartialUnbrandAnyPrivilegeVariantPool();

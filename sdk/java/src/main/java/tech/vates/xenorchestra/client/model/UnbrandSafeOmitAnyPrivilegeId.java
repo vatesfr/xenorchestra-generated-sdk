@@ -30,6 +30,7 @@ public class UnbrandSafeOmitAnyPrivilegeId extends AbstractOpenApiSchema {
  if(getActualInstance() instanceof UnbrandSafeOmitAnyPrivilegeIdVariantPci)return ((UnbrandSafeOmitAnyPrivilegeIdVariantPci)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof UnbrandSafeOmitAnyPrivilegeIdVariantPgpu)return ((UnbrandSafeOmitAnyPrivilegeIdVariantPgpu)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof UnbrandSafeOmitAnyPrivilegeIdVariantPif)return ((UnbrandSafeOmitAnyPrivilegeIdVariantPif)getActualInstance()).toUrlQueryString(prefix);
+ if(getActualInstance() instanceof UnbrandSafeOmitAnyPrivilegeIdVariantPlugin)return ((UnbrandSafeOmitAnyPrivilegeIdVariantPlugin)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof UnbrandSafeOmitAnyPrivilegeIdVariantPool)return ((UnbrandSafeOmitAnyPrivilegeIdVariantPool)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof UnbrandSafeOmitAnyPrivilegeIdVariantProxy)return ((UnbrandSafeOmitAnyPrivilegeIdVariantProxy)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof UnbrandSafeOmitAnyPrivilegeIdVariantRestoreLog)return ((UnbrandSafeOmitAnyPrivilegeIdVariantRestoreLog)getActualInstance()).toUrlQueryString(prefix);
@@ -71,6 +72,7 @@ public class UnbrandSafeOmitAnyPrivilegeId extends AbstractOpenApiSchema {
  schemas.put("UnbrandSafeOmitAnyPrivilegeIdVariantPci",UnbrandSafeOmitAnyPrivilegeIdVariantPci.class);
  schemas.put("UnbrandSafeOmitAnyPrivilegeIdVariantPgpu",UnbrandSafeOmitAnyPrivilegeIdVariantPgpu.class);
  schemas.put("UnbrandSafeOmitAnyPrivilegeIdVariantPif",UnbrandSafeOmitAnyPrivilegeIdVariantPif.class);
+ schemas.put("UnbrandSafeOmitAnyPrivilegeIdVariantPlugin",UnbrandSafeOmitAnyPrivilegeIdVariantPlugin.class);
  schemas.put("UnbrandSafeOmitAnyPrivilegeIdVariantPool",UnbrandSafeOmitAnyPrivilegeIdVariantPool.class);
  schemas.put("UnbrandSafeOmitAnyPrivilegeIdVariantProxy",UnbrandSafeOmitAnyPrivilegeIdVariantProxy.class);
  schemas.put("UnbrandSafeOmitAnyPrivilegeIdVariantRestoreLog",UnbrandSafeOmitAnyPrivilegeIdVariantRestoreLog.class);
@@ -126,6 +128,8 @@ public class UnbrandSafeOmitAnyPrivilegeId extends AbstractOpenApiSchema {
  public UnbrandSafeOmitAnyPrivilegeIdVariantPgpu getUnbrandSafeOmitAnyPrivilegeIdVariantPgpu(){return (UnbrandSafeOmitAnyPrivilegeIdVariantPgpu)getActualInstance();}
  public UnbrandSafeOmitAnyPrivilegeId(UnbrandSafeOmitAnyPrivilegeIdVariantPif value){this();setActualInstance(value);}
  public UnbrandSafeOmitAnyPrivilegeIdVariantPif getUnbrandSafeOmitAnyPrivilegeIdVariantPif(){return (UnbrandSafeOmitAnyPrivilegeIdVariantPif)getActualInstance();}
+ public UnbrandSafeOmitAnyPrivilegeId(UnbrandSafeOmitAnyPrivilegeIdVariantPlugin value){this();setActualInstance(value);}
+ public UnbrandSafeOmitAnyPrivilegeIdVariantPlugin getUnbrandSafeOmitAnyPrivilegeIdVariantPlugin(){return (UnbrandSafeOmitAnyPrivilegeIdVariantPlugin)getActualInstance();}
  public UnbrandSafeOmitAnyPrivilegeId(UnbrandSafeOmitAnyPrivilegeIdVariantPool value){this();setActualInstance(value);}
  public UnbrandSafeOmitAnyPrivilegeIdVariantPool getUnbrandSafeOmitAnyPrivilegeIdVariantPool(){return (UnbrandSafeOmitAnyPrivilegeIdVariantPool)getActualInstance();}
  public UnbrandSafeOmitAnyPrivilegeId(UnbrandSafeOmitAnyPrivilegeIdVariantProxy value){this();setActualInstance(value);}
@@ -419,6 +423,21 @@ public class UnbrandSafeOmitAnyPrivilegeId extends AbstractOpenApiSchema {
   if(tree.get("roleId").isNull())throw new JsonMappingException(parser, "Null required field roleId");
   if(tree.hasNonNull("selector") && !tree.get("selector").isTextual())throw new JsonMappingException(parser, "Invalid string field selector");
   result.setActualInstance(parser.getCodec().treeToValue(tree,UnbrandSafeOmitAnyPrivilegeIdVariantPif.class));return result;
+ case "plugin":
+  if (!tree.has("resource")) throw new JsonMappingException(parser, "Missing required field resource");
+  if (!tree.has("action")) throw new JsonMappingException(parser, "Missing required field action");
+  if (!tree.has("effect")) throw new JsonMappingException(parser, "Missing required field effect");
+  if (!tree.has("roleId")) throw new JsonMappingException(parser, "Missing required field roleId");
+  if(tree.hasNonNull("action") && !tree.get("action").isTextual())throw new JsonMappingException(parser, "Invalid string field action");
+  if(tree.get("action").isNull())throw new JsonMappingException(parser, "Null required field action");
+  if(tree.hasNonNull("effect") && !tree.get("effect").isTextual())throw new JsonMappingException(parser, "Invalid string field effect");
+  if(tree.get("effect").isNull())throw new JsonMappingException(parser, "Null required field effect");
+  if(tree.hasNonNull("resource") && !tree.get("resource").isTextual())throw new JsonMappingException(parser, "Invalid string field resource");
+  if(tree.get("resource").isNull())throw new JsonMappingException(parser, "Null required field resource");
+  if(tree.hasNonNull("roleId") && !tree.get("roleId").isTextual())throw new JsonMappingException(parser, "Invalid string field roleId");
+  if(tree.get("roleId").isNull())throw new JsonMappingException(parser, "Null required field roleId");
+  if(tree.hasNonNull("selector") && !tree.get("selector").isTextual())throw new JsonMappingException(parser, "Invalid string field selector");
+  result.setActualInstance(parser.getCodec().treeToValue(tree,UnbrandSafeOmitAnyPrivilegeIdVariantPlugin.class));return result;
  case "pool":
   if (!tree.has("resource")) throw new JsonMappingException(parser, "Missing required field resource");
   if (!tree.has("action")) throw new JsonMappingException(parser, "Missing required field action");

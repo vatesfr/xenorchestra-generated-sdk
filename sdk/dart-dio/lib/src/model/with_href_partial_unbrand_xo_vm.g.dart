@@ -199,7 +199,7 @@ class _$WithHrefPartialUnbrandXoVm extends WithHrefPartialUnbrandXoVm {
   @override
   final JsonObject? xenStoreData;
   @override
-  final PartialUnbrandXoVmControllerXentools? xentools;
+  final PartialUnbrandXoVmControllerXenTools? xenTools;
 
   factory _$WithHrefPartialUnbrandXoVm(
           [void Function(WithHrefPartialUnbrandXoVmBuilder)? updates]) =>
@@ -269,7 +269,7 @@ class _$WithHrefPartialUnbrandXoVm extends WithHrefPartialUnbrandXoVm {
       this.virtualizationMode,
       this.vulnerabilities,
       this.xenStoreData,
-      this.xentools})
+      this.xenTools})
       : super._();
   @override
   WithHrefPartialUnbrandXoVm rebuild(
@@ -347,7 +347,7 @@ class _$WithHrefPartialUnbrandXoVm extends WithHrefPartialUnbrandXoVm {
         virtualizationMode == other.virtualizationMode &&
         vulnerabilities == other.vulnerabilities &&
         xenStoreData == other.xenStoreData &&
-        xentools == other.xentools;
+        xenTools == other.xenTools;
   }
 
   @override
@@ -416,7 +416,7 @@ class _$WithHrefPartialUnbrandXoVm extends WithHrefPartialUnbrandXoVm {
     _$hash = $jc(_$hash, virtualizationMode.hashCode);
     _$hash = $jc(_$hash, vulnerabilities.hashCode);
     _$hash = $jc(_$hash, xenStoreData.hashCode);
-    _$hash = $jc(_$hash, xentools.hashCode);
+    _$hash = $jc(_$hash, xenTools.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -487,7 +487,7 @@ class _$WithHrefPartialUnbrandXoVm extends WithHrefPartialUnbrandXoVm {
           ..add('virtualizationMode', virtualizationMode)
           ..add('vulnerabilities', vulnerabilities)
           ..add('xenStoreData', xenStoreData)
-          ..add('xentools', xentools))
+          ..add('xenTools', xenTools))
         .toString();
   }
 }
@@ -784,11 +784,11 @@ class WithHrefPartialUnbrandXoVmBuilder
   set xenStoreData(JsonObject? xenStoreData) =>
       _$this._xenStoreData = xenStoreData;
 
-  PartialUnbrandXoVmControllerXentoolsBuilder? _xentools;
-  PartialUnbrandXoVmControllerXentoolsBuilder get xentools =>
-      _$this._xentools ??= PartialUnbrandXoVmControllerXentoolsBuilder();
-  set xentools(PartialUnbrandXoVmControllerXentoolsBuilder? xentools) =>
-      _$this._xentools = xentools;
+  PartialUnbrandXoVmControllerXenToolsBuilder? _xenTools;
+  PartialUnbrandXoVmControllerXenToolsBuilder get xenTools =>
+      _$this._xenTools ??= PartialUnbrandXoVmControllerXenToolsBuilder();
+  set xenTools(PartialUnbrandXoVmControllerXenToolsBuilder? xenTools) =>
+      _$this._xenTools = xenTools;
 
   WithHrefPartialUnbrandXoVmBuilder() {
     WithHrefPartialUnbrandXoVm._defaults(this);
@@ -860,7 +860,7 @@ class WithHrefPartialUnbrandXoVmBuilder
       _virtualizationMode = $v.virtualizationMode;
       _vulnerabilities = $v.vulnerabilities?.toBuilder();
       _xenStoreData = $v.xenStoreData;
-      _xentools = $v.xentools?.toBuilder();
+      _xenTools = $v.xenTools?.toBuilder();
       _$v = null;
     }
     return this;
@@ -948,7 +948,7 @@ class WithHrefPartialUnbrandXoVmBuilder
             virtualizationMode: virtualizationMode,
             vulnerabilities: _vulnerabilities?.build(),
             xenStoreData: xenStoreData,
-            xentools: _xentools?.build(),
+            xenTools: _xenTools?.build(),
           );
     } catch (_) {
       late String _$failedField;
@@ -989,8 +989,8 @@ class WithHrefPartialUnbrandXoVmBuilder
         _$failedField = 'vulnerabilities';
         _vulnerabilities?.build();
 
-        _$failedField = 'xentools';
-        _xentools?.build();
+        _$failedField = 'xenTools';
+        _xenTools?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'WithHrefPartialUnbrandXoVm', _$failedField, e.toString());

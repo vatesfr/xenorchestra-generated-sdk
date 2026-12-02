@@ -13,13 +13,22 @@ part 'update_user_request_body.g.dart';
 /// UpdateUserRequestBody
 ///
 /// Properties:
+/// * [firstname]
+/// * [lastname]
 /// * [name]
 /// * [password]
 /// * [permission]
 /// * [preferences] - Construct a type with a set of properties K of type T
+/// * [username]
 @BuiltValue()
 abstract class UpdateUserRequestBody
     implements Built<UpdateUserRequestBody, UpdateUserRequestBodyBuilder> {
+  @BuiltValueField(wireName: r'firstname')
+  String? get firstname;
+
+  @BuiltValueField(wireName: r'lastname')
+  String? get lastname;
+
   @BuiltValueField(wireName: r'name')
   String? get name;
 
@@ -33,6 +42,9 @@ abstract class UpdateUserRequestBody
   /// Construct a type with a set of properties K of type T
   @BuiltValueField(wireName: r'preferences')
   JsonObject? get preferences;
+
+  @BuiltValueField(wireName: r'username')
+  String? get username;
 
   UpdateUserRequestBody._();
 
@@ -63,6 +75,20 @@ class _$UpdateUserRequestBodySerializer
     UpdateUserRequestBody object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.firstname != null) {
+      yield r'firstname';
+      yield serializers.serialize(
+        object.firstname,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.lastname != null) {
+      yield r'lastname';
+      yield serializers.serialize(
+        object.lastname,
+        specifiedType: const FullType(String),
+      );
+    }
     if (object.name != null) {
       yield r'name';
       yield serializers.serialize(
@@ -91,6 +117,13 @@ class _$UpdateUserRequestBodySerializer
         specifiedType: const FullType(JsonObject),
       );
     }
+    if (object.username != null) {
+      yield r'username';
+      yield serializers.serialize(
+        object.username,
+        specifiedType: const FullType(String),
+      );
+    }
   }
 
   @override
@@ -116,6 +149,22 @@ class _$UpdateUserRequestBodySerializer
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'firstname':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.firstname = valueDes;
+          break;
+        case r'lastname':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.lastname = valueDes;
+          break;
         case r'name':
           final valueDes = serializers.deserialize(
             value,
@@ -148,6 +197,14 @@ class _$UpdateUserRequestBodySerializer
           ) as JsonObject?;
           if (valueDes == null) continue;
           result.preferences = valueDes;
+          break;
+        case r'username':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.username = valueDes;
           break;
         default:
           unhandled.add(key);

@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**bypass_cpu_check** | **bool** |  | [optional] 
 **host_id** | **str** |  | 
 **migration_network_id** | **str** |  | [optional] 
 **network_id_by_vif_id** | **Dict[str, str]** |  | [optional] 

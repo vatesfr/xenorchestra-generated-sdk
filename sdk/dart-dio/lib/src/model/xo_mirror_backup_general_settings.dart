@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:xenorchestra_dart_sdk/src/model/xo_backup_job_long_term_retention.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -15,12 +16,14 @@ part 'xo_mirror_backup_general_settings.g.dart';
 /// * [backupReportTpl]
 /// * [concurrency]
 /// * [hideSuccessfulItems]
+/// * [longTermRetention]
 /// * [maxExportRate]
 /// * [mergeBackupsSynchronously]
 /// * [nRetriesVmBackupFailures]
 /// * [reportRecipients]
 /// * [reportWhen]
 /// * [timeout]
+/// * [timezone]
 @BuiltValue()
 abstract class XoMirrorBackupGeneralSettings
     implements
@@ -28,13 +31,16 @@ abstract class XoMirrorBackupGeneralSettings
             XoMirrorBackupGeneralSettingsBuilder> {
   @BuiltValueField(wireName: r'backupReportTpl')
   XoMirrorBackupGeneralSettingsBackupReportTplEnum? get backupReportTpl;
-  // enum backupReportTplEnum {  compactMjml,  };
+  // enum backupReportTplEnum {  compactMjml,  mjml,  };
 
   @BuiltValueField(wireName: r'concurrency')
   double? get concurrency;
 
   @BuiltValueField(wireName: r'hideSuccessfulItems')
   bool? get hideSuccessfulItems;
+
+  @BuiltValueField(wireName: r'longTermRetention')
+  XoBackupJobLongTermRetention? get longTermRetention;
 
   @BuiltValueField(wireName: r'maxExportRate')
   double? get maxExportRate;
@@ -49,11 +55,14 @@ abstract class XoMirrorBackupGeneralSettings
   BuiltList<String>? get reportRecipients;
 
   @BuiltValueField(wireName: r'reportWhen')
-  XoMirrorBackupGeneralSettingsReportWhenEnum get reportWhen;
-  // enum reportWhenEnum {  failure,  };
+  XoMirrorBackupGeneralSettingsReportWhenEnum? get reportWhen;
+  // enum reportWhenEnum {  always,  error,  failure,  never,  };
 
   @BuiltValueField(wireName: r'timeout')
   double? get timeout;
+
+  @BuiltValueField(wireName: r'timezone')
+  String? get timezone;
 
   XoMirrorBackupGeneralSettings._();
 
@@ -107,6 +116,13 @@ class _$XoMirrorBackupGeneralSettingsSerializer
         specifiedType: const FullType(bool),
       );
     }
+    if (object.longTermRetention != null) {
+      yield r'longTermRetention';
+      yield serializers.serialize(
+        object.longTermRetention,
+        specifiedType: const FullType(XoBackupJobLongTermRetention),
+      );
+    }
     if (object.maxExportRate != null) {
       yield r'maxExportRate';
       yield serializers.serialize(
@@ -135,17 +151,26 @@ class _$XoMirrorBackupGeneralSettingsSerializer
         specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
-    yield r'reportWhen';
-    yield serializers.serialize(
-      object.reportWhen,
-      specifiedType:
-          const FullType(XoMirrorBackupGeneralSettingsReportWhenEnum),
-    );
+    if (object.reportWhen != null) {
+      yield r'reportWhen';
+      yield serializers.serialize(
+        object.reportWhen,
+        specifiedType:
+            const FullType(XoMirrorBackupGeneralSettingsReportWhenEnum),
+      );
+    }
     if (object.timeout != null) {
       yield r'timeout';
       yield serializers.serialize(
         object.timeout,
         specifiedType: const FullType(double),
+      );
+    }
+    if (object.timezone != null) {
+      yield r'timezone';
+      yield serializers.serialize(
+        object.timezone,
+        specifiedType: const FullType(String),
       );
     }
   }
@@ -198,6 +223,15 @@ class _$XoMirrorBackupGeneralSettingsSerializer
           if (valueDes == null) continue;
           result.hideSuccessfulItems = valueDes;
           break;
+        case r'longTermRetention':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType:
+                const FullType.nullable(XoBackupJobLongTermRetention),
+          ) as XoBackupJobLongTermRetention?;
+          if (valueDes == null) continue;
+          result.longTermRetention.replace(valueDes);
+          break;
         case r'maxExportRate':
           final valueDes = serializers.deserialize(
             value,
@@ -234,9 +268,10 @@ class _$XoMirrorBackupGeneralSettingsSerializer
         case r'reportWhen':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType:
-                const FullType(XoMirrorBackupGeneralSettingsReportWhenEnum),
-          ) as XoMirrorBackupGeneralSettingsReportWhenEnum;
+            specifiedType: const FullType.nullable(
+                XoMirrorBackupGeneralSettingsReportWhenEnum),
+          ) as XoMirrorBackupGeneralSettingsReportWhenEnum?;
+          if (valueDes == null) continue;
           result.reportWhen = valueDes;
           break;
         case r'timeout':
@@ -246,6 +281,14 @@ class _$XoMirrorBackupGeneralSettingsSerializer
           ) as double?;
           if (valueDes == null) continue;
           result.timeout = valueDes;
+          break;
+        case r'timezone':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.timezone = valueDes;
           break;
         default:
           unhandled.add(key);
@@ -280,6 +323,9 @@ class XoMirrorBackupGeneralSettingsBackupReportTplEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'compactMjml')
   static const XoMirrorBackupGeneralSettingsBackupReportTplEnum compactMjml =
       _$xoMirrorBackupGeneralSettingsBackupReportTplEnum_compactMjml;
+  @BuiltValueEnumConst(wireName: r'mjml')
+  static const XoMirrorBackupGeneralSettingsBackupReportTplEnum mjml =
+      _$xoMirrorBackupGeneralSettingsBackupReportTplEnum_mjml;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const XoMirrorBackupGeneralSettingsBackupReportTplEnum
       unknownDefaultOpenApi =
@@ -304,6 +350,8 @@ class XoMirrorBackupGeneralSettingsBackupReportTplEnum extends EnumClass {
     switch (value) {
       case r'compactMjml':
         return compactMjml;
+      case r'mjml':
+        return mjml;
       default:
         return XoMirrorBackupGeneralSettingsBackupReportTplEnum._(value);
     }
@@ -311,6 +359,7 @@ class XoMirrorBackupGeneralSettingsBackupReportTplEnum extends EnumClass {
 
   String get value {
     if (identical(this, compactMjml)) return r'compactMjml';
+    if (identical(this, mjml)) return r'mjml';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;
@@ -351,9 +400,18 @@ class _OpenXoMirrorBackupGeneralSettingsBackupReportTplEnumSerializer
 }
 
 class XoMirrorBackupGeneralSettingsReportWhenEnum extends EnumClass {
+  @BuiltValueEnumConst(wireName: r'always')
+  static const XoMirrorBackupGeneralSettingsReportWhenEnum always =
+      _$xoMirrorBackupGeneralSettingsReportWhenEnum_always;
+  @BuiltValueEnumConst(wireName: r'error')
+  static const XoMirrorBackupGeneralSettingsReportWhenEnum error =
+      _$xoMirrorBackupGeneralSettingsReportWhenEnum_error;
   @BuiltValueEnumConst(wireName: r'failure')
   static const XoMirrorBackupGeneralSettingsReportWhenEnum failure =
       _$xoMirrorBackupGeneralSettingsReportWhenEnum_failure;
+  @BuiltValueEnumConst(wireName: r'never')
+  static const XoMirrorBackupGeneralSettingsReportWhenEnum never =
+      _$xoMirrorBackupGeneralSettingsReportWhenEnum_never;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const XoMirrorBackupGeneralSettingsReportWhenEnum
       unknownDefaultOpenApi =
@@ -374,15 +432,24 @@ class XoMirrorBackupGeneralSettingsReportWhenEnum extends EnumClass {
 
   static XoMirrorBackupGeneralSettingsReportWhenEnum fromValue(String value) {
     switch (value) {
+      case r'always':
+        return always;
+      case r'error':
+        return error;
       case r'failure':
         return failure;
+      case r'never':
+        return never;
       default:
         return XoMirrorBackupGeneralSettingsReportWhenEnum._(value);
     }
   }
 
   String get value {
+    if (identical(this, always)) return r'always';
+    if (identical(this, error)) return r'error';
     if (identical(this, failure)) return r'failure';
+    if (identical(this, never)) return r'never';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

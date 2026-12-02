@@ -30,6 +30,7 @@ public class WithHrefPartialUnbrandAnyPrivilege extends AbstractOpenApiSchema {
  if(getActualInstance() instanceof WithHrefPartialUnbrandAnyPrivilegeVariantPci)return ((WithHrefPartialUnbrandAnyPrivilegeVariantPci)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof WithHrefPartialUnbrandAnyPrivilegeVariantPgpu)return ((WithHrefPartialUnbrandAnyPrivilegeVariantPgpu)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof WithHrefPartialUnbrandAnyPrivilegeVariantPif)return ((WithHrefPartialUnbrandAnyPrivilegeVariantPif)getActualInstance()).toUrlQueryString(prefix);
+ if(getActualInstance() instanceof WithHrefPartialUnbrandAnyPrivilegeVariantPlugin)return ((WithHrefPartialUnbrandAnyPrivilegeVariantPlugin)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof WithHrefPartialUnbrandAnyPrivilegeVariantPool)return ((WithHrefPartialUnbrandAnyPrivilegeVariantPool)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof WithHrefPartialUnbrandAnyPrivilegeVariantProxy)return ((WithHrefPartialUnbrandAnyPrivilegeVariantProxy)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof WithHrefPartialUnbrandAnyPrivilegeVariantRestoreLog)return ((WithHrefPartialUnbrandAnyPrivilegeVariantRestoreLog)getActualInstance()).toUrlQueryString(prefix);
@@ -71,6 +72,7 @@ public class WithHrefPartialUnbrandAnyPrivilege extends AbstractOpenApiSchema {
  schemas.put("WithHrefPartialUnbrandAnyPrivilegeVariantPci",WithHrefPartialUnbrandAnyPrivilegeVariantPci.class);
  schemas.put("WithHrefPartialUnbrandAnyPrivilegeVariantPgpu",WithHrefPartialUnbrandAnyPrivilegeVariantPgpu.class);
  schemas.put("WithHrefPartialUnbrandAnyPrivilegeVariantPif",WithHrefPartialUnbrandAnyPrivilegeVariantPif.class);
+ schemas.put("WithHrefPartialUnbrandAnyPrivilegeVariantPlugin",WithHrefPartialUnbrandAnyPrivilegeVariantPlugin.class);
  schemas.put("WithHrefPartialUnbrandAnyPrivilegeVariantPool",WithHrefPartialUnbrandAnyPrivilegeVariantPool.class);
  schemas.put("WithHrefPartialUnbrandAnyPrivilegeVariantProxy",WithHrefPartialUnbrandAnyPrivilegeVariantProxy.class);
  schemas.put("WithHrefPartialUnbrandAnyPrivilegeVariantRestoreLog",WithHrefPartialUnbrandAnyPrivilegeVariantRestoreLog.class);
@@ -126,6 +128,8 @@ public class WithHrefPartialUnbrandAnyPrivilege extends AbstractOpenApiSchema {
  public WithHrefPartialUnbrandAnyPrivilegeVariantPgpu getWithHrefPartialUnbrandAnyPrivilegeVariantPgpu(){return (WithHrefPartialUnbrandAnyPrivilegeVariantPgpu)getActualInstance();}
  public WithHrefPartialUnbrandAnyPrivilege(WithHrefPartialUnbrandAnyPrivilegeVariantPif value){this();setActualInstance(value);}
  public WithHrefPartialUnbrandAnyPrivilegeVariantPif getWithHrefPartialUnbrandAnyPrivilegeVariantPif(){return (WithHrefPartialUnbrandAnyPrivilegeVariantPif)getActualInstance();}
+ public WithHrefPartialUnbrandAnyPrivilege(WithHrefPartialUnbrandAnyPrivilegeVariantPlugin value){this();setActualInstance(value);}
+ public WithHrefPartialUnbrandAnyPrivilegeVariantPlugin getWithHrefPartialUnbrandAnyPrivilegeVariantPlugin(){return (WithHrefPartialUnbrandAnyPrivilegeVariantPlugin)getActualInstance();}
  public WithHrefPartialUnbrandAnyPrivilege(WithHrefPartialUnbrandAnyPrivilegeVariantPool value){this();setActualInstance(value);}
  public WithHrefPartialUnbrandAnyPrivilegeVariantPool getWithHrefPartialUnbrandAnyPrivilegeVariantPool(){return (WithHrefPartialUnbrandAnyPrivilegeVariantPool)getActualInstance();}
  public WithHrefPartialUnbrandAnyPrivilege(WithHrefPartialUnbrandAnyPrivilegeVariantProxy value){this();setActualInstance(value);}
@@ -356,6 +360,17 @@ public class WithHrefPartialUnbrandAnyPrivilege extends AbstractOpenApiSchema {
   if(tree.hasNonNull("roleId") && !tree.get("roleId").isTextual())throw new JsonMappingException(parser, "Invalid string field roleId");
   if(tree.hasNonNull("selector") && !tree.get("selector").isTextual())throw new JsonMappingException(parser, "Invalid string field selector");
   result.setActualInstance(parser.getCodec().treeToValue(tree,WithHrefPartialUnbrandAnyPrivilegeVariantPif.class));return result;
+ case "plugin":
+  if (!tree.has("href")) throw new JsonMappingException(parser, "Missing required field href");
+  if(tree.hasNonNull("action") && !tree.get("action").isTextual())throw new JsonMappingException(parser, "Invalid string field action");
+  if(tree.hasNonNull("effect") && !tree.get("effect").isTextual())throw new JsonMappingException(parser, "Invalid string field effect");
+  if(tree.hasNonNull("href") && !tree.get("href").isTextual())throw new JsonMappingException(parser, "Invalid string field href");
+  if(tree.get("href").isNull())throw new JsonMappingException(parser, "Null required field href");
+  if(tree.hasNonNull("id") && !tree.get("id").isTextual())throw new JsonMappingException(parser, "Invalid string field id");
+  if(tree.hasNonNull("resource") && !tree.get("resource").isTextual())throw new JsonMappingException(parser, "Invalid string field resource");
+  if(tree.hasNonNull("roleId") && !tree.get("roleId").isTextual())throw new JsonMappingException(parser, "Invalid string field roleId");
+  if(tree.hasNonNull("selector") && !tree.get("selector").isTextual())throw new JsonMappingException(parser, "Invalid string field selector");
+  result.setActualInstance(parser.getCodec().treeToValue(tree,WithHrefPartialUnbrandAnyPrivilegeVariantPlugin.class));return result;
  case "pool":
   if (!tree.has("href")) throw new JsonMappingException(parser, "Missing required field href");
   if(tree.hasNonNull("action") && !tree.get("action").isTextual())throw new JsonMappingException(parser, "Invalid string field action");

@@ -8,6 +8,8 @@ part of 'unbrand_xo_server.dart';
 
 const UnbrandXoServerStatusEnum _$unbrandXoServerStatusEnum_connected =
     const UnbrandXoServerStatusEnum._('connected');
+const UnbrandXoServerStatusEnum _$unbrandXoServerStatusEnum_disconnecting =
+    const UnbrandXoServerStatusEnum._('disconnecting');
 const UnbrandXoServerStatusEnum _$unbrandXoServerStatusEnum_disconnected =
     const UnbrandXoServerStatusEnum._('disconnected');
 const UnbrandXoServerStatusEnum _$unbrandXoServerStatusEnum_connecting =
@@ -20,6 +22,8 @@ UnbrandXoServerStatusEnum _$unbrandXoServerStatusEnumValueOf(String name) {
   switch (name) {
     case 'connected':
       return _$unbrandXoServerStatusEnum_connected;
+    case 'disconnecting':
+      return _$unbrandXoServerStatusEnum_disconnecting;
     case 'disconnected':
       return _$unbrandXoServerStatusEnum_disconnected;
     case 'connecting':
@@ -34,6 +38,7 @@ UnbrandXoServerStatusEnum _$unbrandXoServerStatusEnumValueOf(String name) {
 final BuiltSet<UnbrandXoServerStatusEnum> _$unbrandXoServerStatusEnumValues =
     BuiltSet<UnbrandXoServerStatusEnum>(const <UnbrandXoServerStatusEnum>[
   _$unbrandXoServerStatusEnum_connected,
+  _$unbrandXoServerStatusEnum_disconnecting,
   _$unbrandXoServerStatusEnum_disconnected,
   _$unbrandXoServerStatusEnum_connecting,
   _$unbrandXoServerStatusEnum_unknownDefaultOpenApi,
@@ -59,6 +64,8 @@ class _$UnbrandXoServer extends UnbrandXoServer {
   @override
   final String? poolId;
   @override
+  final BuiltList<String>? poolMembersAddresses;
+  @override
   final String? poolNameDescription;
   @override
   final String? poolNameLabel;
@@ -82,6 +89,7 @@ class _$UnbrandXoServer extends UnbrandXoServer {
       this.label,
       this.master,
       this.poolId,
+      this.poolMembersAddresses,
       this.poolNameDescription,
       this.poolNameLabel,
       required this.readOnly,
@@ -108,6 +116,7 @@ class _$UnbrandXoServer extends UnbrandXoServer {
         label == other.label &&
         master == other.master &&
         poolId == other.poolId &&
+        poolMembersAddresses == other.poolMembersAddresses &&
         poolNameDescription == other.poolNameDescription &&
         poolNameLabel == other.poolNameLabel &&
         readOnly == other.readOnly &&
@@ -127,6 +136,7 @@ class _$UnbrandXoServer extends UnbrandXoServer {
     _$hash = $jc(_$hash, label.hashCode);
     _$hash = $jc(_$hash, master.hashCode);
     _$hash = $jc(_$hash, poolId.hashCode);
+    _$hash = $jc(_$hash, poolMembersAddresses.hashCode);
     _$hash = $jc(_$hash, poolNameDescription.hashCode);
     _$hash = $jc(_$hash, poolNameLabel.hashCode);
     _$hash = $jc(_$hash, readOnly.hashCode);
@@ -148,6 +158,7 @@ class _$UnbrandXoServer extends UnbrandXoServer {
           ..add('label', label)
           ..add('master', master)
           ..add('poolId', poolId)
+          ..add('poolMembersAddresses', poolMembersAddresses)
           ..add('poolNameDescription', poolNameDescription)
           ..add('poolNameLabel', poolNameLabel)
           ..add('readOnly', readOnly)
@@ -199,6 +210,12 @@ class UnbrandXoServerBuilder
   String? get poolId => _$this._poolId;
   set poolId(String? poolId) => _$this._poolId = poolId;
 
+  ListBuilder<String>? _poolMembersAddresses;
+  ListBuilder<String> get poolMembersAddresses =>
+      _$this._poolMembersAddresses ??= ListBuilder<String>();
+  set poolMembersAddresses(ListBuilder<String>? poolMembersAddresses) =>
+      _$this._poolMembersAddresses = poolMembersAddresses;
+
   String? _poolNameDescription;
   String? get poolNameDescription => _$this._poolNameDescription;
   set poolNameDescription(String? poolNameDescription) =>
@@ -237,6 +254,7 @@ class UnbrandXoServerBuilder
       _label = $v.label;
       _master = $v.master;
       _poolId = $v.poolId;
+      _poolMembersAddresses = $v.poolMembersAddresses?.toBuilder();
       _poolNameDescription = $v.poolNameDescription;
       _poolNameLabel = $v.poolNameLabel;
       _readOnly = $v.readOnly;
@@ -278,6 +296,7 @@ class UnbrandXoServerBuilder
             label: label,
             master: master,
             poolId: poolId,
+            poolMembersAddresses: _poolMembersAddresses?.build(),
             poolNameDescription: poolNameDescription,
             poolNameLabel: poolNameLabel,
             readOnly: BuiltValueNullFieldError.checkNotNull(
@@ -292,6 +311,9 @@ class UnbrandXoServerBuilder
       try {
         _$failedField = 'error';
         _error?.build();
+
+        _$failedField = 'poolMembersAddresses';
+        _poolMembersAddresses?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'UnbrandXoServer', _$failedField, e.toString());

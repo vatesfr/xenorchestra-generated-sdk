@@ -6,6 +6,7 @@ Make all properties in T optional
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**filter** | [**PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter**](PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter.md) |  | [optional] 
 **id** | **str** |  | [optional] 
 **mode** | **str** |  | [optional] 
 **name** | **str** |  | [optional] 

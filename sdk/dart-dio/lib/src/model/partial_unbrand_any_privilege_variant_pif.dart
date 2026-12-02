@@ -25,7 +25,7 @@ abstract class PartialUnbrandAnyPrivilegeVariantPif
             PartialUnbrandAnyPrivilegeVariantPifBuilder> {
   @BuiltValueField(wireName: r'action')
   PartialUnbrandAnyPrivilegeVariantPifActionEnum? get action;
-  // enum actionEnum {  update,  *,  read,  update:management,  };
+  // enum actionEnum {  update,  *,  read,  update:dns,  update:gateway,  update:ip,  update:management,  update:mode,  update:netmask,  };
 
   @BuiltValueField(wireName: r'effect')
   PartialUnbrandAnyPrivilegeVariantPifEffectEnum? get effect;
@@ -234,10 +234,27 @@ class PartialUnbrandAnyPrivilegeVariantPifActionEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'read')
   static const PartialUnbrandAnyPrivilegeVariantPifActionEnum read =
       _$partialUnbrandAnyPrivilegeVariantPifActionEnum_read;
+  @BuiltValueEnumConst(wireName: r'update:dns')
+  static const PartialUnbrandAnyPrivilegeVariantPifActionEnum updateColonDns =
+      _$partialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonDns;
+  @BuiltValueEnumConst(wireName: r'update:gateway')
+  static const PartialUnbrandAnyPrivilegeVariantPifActionEnum
+      updateColonGateway =
+      _$partialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonGateway;
+  @BuiltValueEnumConst(wireName: r'update:ip')
+  static const PartialUnbrandAnyPrivilegeVariantPifActionEnum updateColonIp =
+      _$partialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonIp;
   @BuiltValueEnumConst(wireName: r'update:management')
   static const PartialUnbrandAnyPrivilegeVariantPifActionEnum
       updateColonManagement =
       _$partialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonManagement;
+  @BuiltValueEnumConst(wireName: r'update:mode')
+  static const PartialUnbrandAnyPrivilegeVariantPifActionEnum updateColonMode =
+      _$partialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonMode;
+  @BuiltValueEnumConst(wireName: r'update:netmask')
+  static const PartialUnbrandAnyPrivilegeVariantPifActionEnum
+      updateColonNetmask =
+      _$partialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonNetmask;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const PartialUnbrandAnyPrivilegeVariantPifActionEnum
       unknownDefaultOpenApi =
@@ -265,8 +282,18 @@ class PartialUnbrandAnyPrivilegeVariantPifActionEnum extends EnumClass {
         return star;
       case r'read':
         return read;
+      case r'update:dns':
+        return updateColonDns;
+      case r'update:gateway':
+        return updateColonGateway;
+      case r'update:ip':
+        return updateColonIp;
       case r'update:management':
         return updateColonManagement;
+      case r'update:mode':
+        return updateColonMode;
+      case r'update:netmask':
+        return updateColonNetmask;
       default:
         return PartialUnbrandAnyPrivilegeVariantPifActionEnum._(value);
     }
@@ -276,7 +303,12 @@ class PartialUnbrandAnyPrivilegeVariantPifActionEnum extends EnumClass {
     if (identical(this, update)) return r'update';
     if (identical(this, star)) return r'*';
     if (identical(this, read)) return r'read';
+    if (identical(this, updateColonDns)) return r'update:dns';
+    if (identical(this, updateColonGateway)) return r'update:gateway';
+    if (identical(this, updateColonIp)) return r'update:ip';
     if (identical(this, updateColonManagement)) return r'update:management';
+    if (identical(this, updateColonMode)) return r'update:mode';
+    if (identical(this, updateColonNetmask)) return r'update:netmask';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

@@ -22,7 +22,18 @@ Method | HTTP request | Description
 [**get_hosts**](HostsApi.md#get_hosts) | **GET** /hosts | 
 [**get_missing_patches**](HostsApi.md#get_missing_patches) | **GET** /hosts/{id}/missing_patches | 
 [**gethost_smt**](HostsApi.md#gethost_smt) | **GET** /hosts/{id}/smt | 
+[**host_scan_pifs**](HostsApi.md#host_scan_pifs) | **POST** /hosts/{id}/actions/scan_pifs | 
 [**management_reconfigure**](HostsApi.md#management_reconfigure) | **POST** /hosts/{id}/actions/management_reconfigure | 
+[**move_management_ip**](HostsApi.md#move_management_ip) | **POST** /hosts/{id}/actions/move_management_ip | 
+[**plugins_ipmi_sensors_hosts_id_ipmi_get**](HostsApi.md#plugins_ipmi_sensors_hosts_id_ipmi_get) | **GET** /plugins/ipmi-sensors/hosts/{id}/ipmi | 
+[**probe_hba**](HostsApi.md#probe_hba) | **POST** /hosts/{id}/actions/probe_hba | 
+[**probe_hba_exists**](HostsApi.md#probe_hba_exists) | **POST** /hosts/{id}/actions/probe_hba_exists | 
+[**probe_iscsi_exists**](HostsApi.md#probe_iscsi_exists) | **POST** /hosts/{id}/actions/probe_iscsi_exists | 
+[**probe_iscsi_iqns**](HostsApi.md#probe_iscsi_iqns) | **POST** /hosts/{id}/actions/probe_iscsi_iqns | 
+[**probe_iscsi_luns**](HostsApi.md#probe_iscsi_luns) | **POST** /hosts/{id}/actions/probe_iscsi_luns | 
+[**probe_nfs**](HostsApi.md#probe_nfs) | **POST** /hosts/{id}/actions/probe_nfs | 
+[**probe_nfs_exists**](HostsApi.md#probe_nfs_exists) | **POST** /hosts/{id}/actions/probe_nfs_exists | 
+[**probe_zfs**](HostsApi.md#probe_zfs) | **POST** /hosts/{id}/actions/probe_zfs | 
 [**put_host_tag**](HostsApi.md#put_host_tag) | **PUT** /hosts/{id}/tags/{tag} | 
 [**restart_host_toolstack**](HostsApi.md#restart_host_toolstack) | **POST** /hosts/{id}/actions/restart_toolstack | 
 [**smart_reboot_host**](HostsApi.md#smart_reboot_host) | **POST** /hosts/{id}/actions/smart_reboot | 
@@ -1729,6 +1740,100 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **host_scan_pifs**
+> CreateActionReturnTypeVoid host_scan_pifs(id, sync=sync)
+
+Required privilege:
+- resource: host, action: scan-pifs
+
+Scan for physical interfaces on a host and create PIF objects to represent them. Host must be running.
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.create_action_return_type_void import CreateActionReturnTypeVoid
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.HostsApi(api_client)
+    id = 'b61a5c92-700e-4966-a13b-00633f03eea8' # str | 
+    sync = True # bool |  (optional)
+
+    try:
+        api_response = api_instance.host_scan_pifs(id, sync=sync)
+        print("The response of HostsApi->host_scan_pifs:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HostsApi->host_scan_pifs: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **sync** | **bool**|  | [optional] 
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Action executed asynchronously |  -  |
+**204** | No content |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+**409** | Incorrect state |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **management_reconfigure**
 > CreateActionReturnTypeVoid management_reconfigure(id, management_reconfigure_request, sync=sync)
 
@@ -1829,6 +1934,931 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **move_management_ip**
+> CreateActionReturnTypeVoid move_management_ip(id, move_management_ip_request, sync=sync)
+
+Required privilege:
+- resource: pif, actions: update:dns, update:gateway, update:ip, update:management,
+  update:mode, update:netmask (on the target PIF and on the previous management PIF)
+
+Move the management IP configuration (IP, netmask, gateway, DNS) of the host
+to the given PIF, then remove it from the previous management PIF.
+
+The target PIF must be attached and must not have an IP address configured.
+The current management PIF must use a static IP configuration.
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.create_action_return_type_void import CreateActionReturnTypeVoid
+from xenorchestra_client.models.move_management_ip_request import MoveManagementIpRequest
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.HostsApi(api_client)
+    id = 'b61a5c92-700e-4966-a13b-00633f03eea8' # str | 
+    move_management_ip_request = {"pifId":"d9e42451-3794-089f-de81-4ee0e6137bee"} # MoveManagementIpRequest | 
+    sync = True # bool |  (optional)
+
+    try:
+        api_response = api_instance.move_management_ip(id, move_management_ip_request, sync=sync)
+        print("The response of HostsApi->move_management_ip:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HostsApi->move_management_ip: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **move_management_ip_request** | [**MoveManagementIpRequest**](MoveManagementIpRequest.md)|  | 
+ **sync** | **bool**|  | [optional] 
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Action executed asynchronously |  -  |
+**204** | No content |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+**409** | Incorrect state |  -  |
+**422** | Invalid parameters |  -  |
+**500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **plugins_ipmi_sensors_hosts_id_ipmi_get**
+> PluginsIpmiSensorsHostsIdIpmiGet200Response plugins_ipmi_sensors_hosts_id_ipmi_get(id)
+
+Get the IPMI inventory of a host: product context and the raw sensor list.
+
+Required privilege:
+- resource: host, action: read
+
+### Example
+
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.plugins_ipmi_sensors_hosts_id_ipmi_get200_response import PluginsIpmiSensorsHostsIdIpmiGet200Response
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.HostsApi(api_client)
+    id = '5b2c9e6a-1d3f-4c7b-9f2e-8a1b0c4d5e6f' # str | 
+
+    try:
+        api_response = api_instance.plugins_ipmi_sensors_hosts_id_ipmi_get(id)
+        print("The response of HostsApi->plugins_ipmi_sensors_hosts_id_ipmi_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HostsApi->plugins_ipmi_sensors_hosts_id_ipmi_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+
+### Return type
+
+[**PluginsIpmiSensorsHostsIdIpmiGet200Response**](PluginsIpmiSensorsHostsIdIpmiGet200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Raw IPMI sensor inventory with product context |  -  |
+**403** | Access denied |  -  |
+**404** | Host not found |  -  |
+**503** | The host has no available IPMI device |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **probe_hba**
+> probe_hba(id, sync=sync)
+
+Detects all HBA devices on the host
+
+Required privilege:
+- resource: host, action: probe:hba
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.HostsApi(api_client)
+    id = 'c4284e12-37c9-7967-b9e8-83ef229c3e03' # str | 
+    sync = True # bool |  (optional)
+
+    try:
+        api_instance.probe_hba(id, sync=sync)
+    except Exception as e:
+        print("Exception when calling HostsApi->probe_hba: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **sync** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**202** | Action executed asynchronously |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+**500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **probe_hba_exists**
+> probe_hba_exists(id, probe_hba_exists_request, sync=sync)
+
+Detect if this HBA already exists in XAPI
+returns a table of SR UUID, empty if no existing connections
+
+Required privilege:
+- resource: host, action: probe:hba-exists
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.probe_hba_exists_request import ProbeHbaExistsRequest
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.HostsApi(api_client)
+    id = 'c4284e12-37c9-7967-b9e8-83ef229c3e03' # str | 
+    probe_hba_exists_request = {"scsiId":"360014050023c9f066c030d1185f8e7e2"} # ProbeHbaExistsRequest | 
+    sync = True # bool |  (optional)
+
+    try:
+        api_instance.probe_hba_exists(id, probe_hba_exists_request, sync=sync)
+    except Exception as e:
+        print("Exception when calling HostsApi->probe_hba_exists: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **probe_hba_exists_request** | [**ProbeHbaExistsRequest**](ProbeHbaExistsRequest.md)|  | 
+ **sync** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**202** | Action executed asynchronously |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+**500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **probe_iscsi_exists**
+> probe_iscsi_exists(id, probe_iscsi_exists_request, sync=sync)
+
+Detects if this target already exists in XAPI
+returns a table of SR UUID, empty if no existing connections
+
+Required privilege:
+- resource: host, action: probe:iscsi-exists
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.probe_iscsi_exists_request import ProbeIscsiExistsRequest
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.HostsApi(api_client)
+    id = 'c4284e12-37c9-7967-b9e8-83ef229c3e03' # str | 
+    probe_iscsi_exists_request = {"chapPassword":"chapPassword","chapUser":"chapUser","port":3260,"targetIp":"192.168.1.100","targetIqn":"iqn.2018-01.com.example:storage.lun0"} # ProbeIscsiExistsRequest | 
+    sync = True # bool |  (optional)
+
+    try:
+        api_instance.probe_iscsi_exists(id, probe_iscsi_exists_request, sync=sync)
+    except Exception as e:
+        print("Exception when calling HostsApi->probe_iscsi_exists: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **probe_iscsi_exists_request** | [**ProbeIscsiExistsRequest**](ProbeIscsiExistsRequest.md)|  | 
+ **sync** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**202** | Action executed asynchronously |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+**500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **probe_iscsi_iqns**
+> probe_iscsi_iqns(id, probe_iscsi_iqns_request, sync=sync)
+
+Detects all iSCSI IQN on a Target (iSCSI "server")
+returns a table of IQN or empty table if no iSCSI connection to the target
+
+Required privilege:
+- resource: host, action: probe:iscsiiqn
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.probe_iscsi_iqns_request import ProbeIscsiIqnsRequest
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.HostsApi(api_client)
+    id = 'c4284e12-37c9-7967-b9e8-83ef229c3e03' # str | 
+    probe_iscsi_iqns_request = {"chapPassword":"chapPassword","chapUser":"chapUser","port":3260,"targetIp":"192.168.1.100"} # ProbeIscsiIqnsRequest | 
+    sync = True # bool |  (optional)
+
+    try:
+        api_instance.probe_iscsi_iqns(id, probe_iscsi_iqns_request, sync=sync)
+    except Exception as e:
+        print("Exception when calling HostsApi->probe_iscsi_iqns: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **probe_iscsi_iqns_request** | [**ProbeIscsiIqnsRequest**](ProbeIscsiIqnsRequest.md)|  | 
+ **sync** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**202** | Action executed asynchronously |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+**500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **probe_iscsi_luns**
+> probe_iscsi_luns(id, probe_iscsi_luns_request, sync=sync)
+
+Detects all iSCSI ID and LUNs on a Target and return a LUN table
+
+Required privilege:
+- resource: host, action: probe:iscsilun
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.probe_iscsi_luns_request import ProbeIscsiLunsRequest
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.HostsApi(api_client)
+    id = 'c4284e12-37c9-7967-b9e8-83ef229c3e03' # str | 
+    probe_iscsi_luns_request = {"chapPassword":"chapPassword","chapUser":"chapUser","port":3260,"targetIp":"192.168.1.100","targetIqn":"iqn.2018-01.com.example:storage.lun0"} # ProbeIscsiLunsRequest | 
+    sync = True # bool |  (optional)
+
+    try:
+        api_instance.probe_iscsi_luns(id, probe_iscsi_luns_request, sync=sync)
+    except Exception as e:
+        print("Exception when calling HostsApi->probe_iscsi_luns: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **probe_iscsi_luns_request** | [**ProbeIscsiLunsRequest**](ProbeIscsiLunsRequest.md)|  | 
+ **sync** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**202** | Action executed asynchronously |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+**500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **probe_nfs**
+> probe_nfs(id, probe_nfs_request, sync=sync)
+
+Detects all NFS shares (exports) on a NFS server and returns a table of exports with their paths and ACLs
+
+Required privilege:
+- resource: host, action: probe:nfs
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.probe_nfs_request import ProbeNfsRequest
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.HostsApi(api_client)
+    id = 'c4284e12-37c9-7967-b9e8-83ef229c3e03' # str | 
+    probe_nfs_request = {"nfsVersion":"4","server":"192.168.1.1"} # ProbeNfsRequest | 
+    sync = True # bool |  (optional)
+
+    try:
+        api_instance.probe_nfs(id, probe_nfs_request, sync=sync)
+    except Exception as e:
+        print("Exception when calling HostsApi->probe_nfs: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **probe_nfs_request** | [**ProbeNfsRequest**](ProbeNfsRequest.md)|  | 
+ **sync** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**202** | Action executed asynchronously |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+**500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **probe_nfs_exists**
+> probe_nfs_exists(id, probe_nfs_exists_request, sync=sync)
+
+Detects if this NFS SR already exists in XAPI
+returns a table of SR UUID, empty if no existing connections
+
+Required privilege:
+- resource: host, action: probe:nfs-exists
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.probe_nfs_exists_request import ProbeNfsExistsRequest
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.HostsApi(api_client)
+    id = 'c4284e12-37c9-7967-b9e8-83ef229c3e03' # str | 
+    probe_nfs_exists_request = {"nfsVersion":"4","server":"192.168.1.1","serverPath":"/srv/nfs"} # ProbeNfsExistsRequest | 
+    sync = True # bool |  (optional)
+
+    try:
+        api_instance.probe_nfs_exists(id, probe_nfs_exists_request, sync=sync)
+    except Exception as e:
+        print("Exception when calling HostsApi->probe_nfs_exists: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **probe_nfs_exists_request** | [**ProbeNfsExistsRequest**](ProbeNfsExistsRequest.md)|  | 
+ **sync** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**202** | Action executed asynchronously |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+**500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **probe_zfs**
+> probe_zfs(id, sync=sync)
+
+Detects all ZFS pools and returns a dict of pools with their parameters { <poolname>: {<paramdict>}}
+
+Required privilege:
+- resource: host, action: probe:zfs
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.HostsApi(api_client)
+    id = 'c4284e12-37c9-7967-b9e8-83ef229c3e03' # str | 
+    sync = True # bool |  (optional)
+
+    try:
+        api_instance.probe_zfs(id, sync=sync)
+    except Exception as e:
+        print("Exception when calling HostsApi->probe_zfs: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **sync** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**202** | Action executed asynchronously |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+**500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **put_host_tag**
 > put_host_tag(id, tag)
 
@@ -1922,7 +2952,7 @@ void (empty response body)
 Required privilege:
 - resource: host, action: restart-toolstack
 
-Restart a host's toolstack.
+Restart a host's toolstack. (requires the pool's HA to be disabled)
 
 ### Example
 
@@ -2009,6 +3039,7 @@ Name | Type | Description  | Notes
 **401** | Authentication required |  -  |
 **403** | Forbidden |  -  |
 **404** | Resource not found |  -  |
+**409** | Incorrect state |  -  |
 **500** | Internal server error, XenServer/XCP-ng error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

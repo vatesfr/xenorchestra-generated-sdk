@@ -9,11 +9,13 @@ part of 'serializers.dart';
 Serializers _$serializers = (Serializers().toBuilder()
       ..add(AddHostRequest.serializer)
       ..add(AddSubscriptionRequest.serializer)
+      ..add(AwaitedReturnTypeXoAppAtReclaimSpaceInner.serializer)
       ..add(AwaitedReturnTypeXoAppAtTestRemote.serializer)
       ..add(AwaitedReturnTypeXoAppAtTestRemoteAnyOf.serializer)
       ..add(AwaitedReturnTypeXoAppAtTestRemoteAnyOf1.serializer)
       ..add(BACKUPTYPE.serializer)
       ..add(BONDMODE.serializer)
+      ..add(BackupArchiveDiskMount.serializer)
       ..add(BaseCreateNetworkBody.serializer)
       ..add(BrandedHost.serializer)
       ..add(BrandedHostUndefinedEnum.serializer)
@@ -21,8 +23,26 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(BrandedPIFUndefinedEnum.serializer)
       ..add(BrandedTask.serializer)
       ..add(BrandedTaskUndefinedEnum.serializer)
+      ..add(BrandedV2vCluster.serializer)
+      ..add(BrandedV2vClusterUndefinedEnum.serializer)
+      ..add(BrandedV2vDatacenter.serializer)
+      ..add(BrandedV2vDatacenterUndefinedEnum.serializer)
+      ..add(BrandedV2vDatastore.serializer)
+      ..add(BrandedV2vDatastoreUndefinedEnum.serializer)
+      ..add(BrandedV2vDisk.serializer)
+      ..add(BrandedV2vDiskUndefinedEnum.serializer)
+      ..add(BrandedV2vHost.serializer)
+      ..add(BrandedV2vHostUndefinedEnum.serializer)
+      ..add(BrandedV2vNic.serializer)
+      ..add(BrandedV2vNicUndefinedEnum.serializer)
+      ..add(BrandedV2vPortGroup.serializer)
+      ..add(BrandedV2vPortGroupUndefinedEnum.serializer)
+      ..add(BrandedV2vVm.serializer)
+      ..add(BrandedV2vVmUndefinedEnum.serializer)
       ..add(BrandedVDI.serializer)
       ..add(BrandedVDIUndefinedEnum.serializer)
+      ..add(BrandedXoBackupDiskPartition.serializer)
+      ..add(BrandedXoBackupDiskPartitionUndefinedEnum.serializer)
       ..add(CleanRebootHostRequest.serializer)
       ..add(CleanShutdownHostRequest.serializer)
       ..add(CloneVmRequest.serializer)
@@ -32,15 +52,31 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(CopyAclV2RoleRequest.serializer)
       ..add(CreateAclV2Privilege201Response.serializer)
       ..add(CreateAclV2RoleRequest.serializer)
+      ..add(CreateActionReturnTypeBackupArchiveDiskMount.serializer)
+      ..add(CreateActionReturnTypeBackupArchiveDiskMountAnyOf.serializer)
       ..add(CreateActionReturnTypeBenchmarkRepositoryResult.serializer)
-      ..add(CreateActionReturnTypeBenchmarkRepositoryResultAnyOf.serializer)
       ..add(CreateActionReturnTypeIdString.serializer)
       ..add(CreateActionReturnTypeIdUnbrandXoNetwork91Id93.serializer)
       ..add(CreateActionReturnTypeIdUnbrandXoVdi91Id93.serializer)
       ..add(CreateActionReturnTypeIdUnbrandXoVm91Id93.serializer)
       ..add(CreateActionReturnTypeIdXenApiVmAtUuid.serializer)
+      ..add(CreateActionReturnTypeReclaimSpaceResult.serializer)
+      ..add(CreateActionReturnTypeRecordStringUnknown.serializer)
+      ..add(CreateActionReturnTypeStringArray.serializer)
+      ..add(CreateActionReturnTypeV2vStartResult.serializer)
+      ..add(CreateActionReturnTypeVdiIdXoVdiAtId.serializer)
+      ..add(CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf.serializer)
       ..add(CreateActionReturnTypeVoid.serializer)
+      ..add(CreateActionReturnTypeXoSrHbaExportArray.serializer)
+      ..add(CreateActionReturnTypeXoSrIscsiIqnsExportArray.serializer)
+      ..add(CreateActionReturnTypeXoSrIscsiLunsExportArray.serializer)
+      ..add(CreateActionReturnTypeXoSrNfsExportArray.serializer)
+      ..add(CreateBackupJobBody.serializer)
+      ..add(CreateBackupJobSchedule.serializer)
       ..add(CreateGroupRequest.serializer)
+      ..add(CreateMetadataBackupJobBody.serializer)
+      ..add(CreateMirrorBackupJobBody.serializer)
+      ..add(CreateScheduleBody.serializer)
       ..add(CreateSrBody.serializer)
       ..add(CreateSrBodySRTypeEnum.serializer)
       ..add(CreateUserRequest.serializer)
@@ -48,6 +84,7 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(CreateVbdRequest.serializer)
       ..add(CreateVdiBody.serializer)
       ..add(CreateVifBody.serializer)
+      ..add(CreateVmBackupJobBody.serializer)
       ..add(DOMAINTYPE.serializer)
       ..add(DashboardBackupRepositoriesSizeInfo.serializer)
       ..add(DashboardBackupRepositoriesSizeInfoOther.serializer)
@@ -61,11 +98,16 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(DashboardBackupsInfoVmsProtection.serializer)
       ..add(DisableRequest.serializer)
       ..add(ExcludeSUPPORTEDVDIFORMATQcow2.serializer)
+      ..add(FinalizeRollingUpdateBody.serializer)
+      ..add(GetBackupArchiveDiskFiles200ResponseInner.serializer)
+      ..add(GetProxyHealth200Response.serializer)
       ..add(GethostSmt200Response.serializer)
       ..add(HOSTPOWERSTATE.serializer)
       ..add(HasNoAuthorization.serializer)
       ..add(IPCONFIGURATIONMODE.serializer)
       ..add(IPV6CONFIGURATIONMODE.serializer)
+      ..add(ImportVdiFromUrlBody.serializer)
+      ..add(InsertBrowserIsoRequest.serializer)
       ..add(InsertableXoServer.serializer)
       ..add(IsEmptyData.serializer)
       ..add(IsMaybeExpiredDashboardBackupRepositoriesSizeInfo.serializer)
@@ -78,10 +120,21 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(MigrateVmRequest.serializer)
       ..add(MigrateVmRequestAnyOf.serializer)
       ..add(MigrateVmRequestAnyOf1.serializer)
+      ..add(MirrorBackupJobScheduleSettings.serializer)
+      ..add(MirrorBackupJobScheduleSettingsHealthCheckVmsWithTags.serializer)
       ..add(MissingPatchesInfo.serializer)
       ..add(MissingPatchesInfoNHostsEol.serializer)
+      ..add(MountLiveDiskBody.serializer)
+      ..add(MoveManagementIpRequest.serializer)
+      ..add(NonXapiListenerType.serializer)
       ..add(PGPUDOM0ACCESS.serializer)
       ..add(PRIMARYADDRESSTYPE.serializer)
+      ..add(PartialOmitUnbrandXoMetadataBackupJobIdOrTypeOrUserId.serializer)
+      ..add(PartialOmitUnbrandXoMirrorBackupJobIdOrType.serializer)
+      ..add(PartialOmitUnbrandXoMirrorBackupJobIdOrTypeModeEnum.serializer)
+      ..add(PartialOmitUnbrandXoVmBackupJobIdOrType.serializer)
+      ..add(PartialOmitUnbrandXoVmBackupJobIdOrTypeCompressionEnum.serializer)
+      ..add(PartialOmitUnbrandXoVmBackupJobIdOrTypeModeEnum.serializer)
       ..add(PartialRecordVMOPERATIONSBooleanOrStringOrNull.serializer)
       ..add(PartialRecordVMOPERATIONSBooleanOrStringOrNullAssertOperationValid
           .serializer)
@@ -155,6 +208,10 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(PartialUnbrandAnyPrivilegeVariantPifActionEnum.serializer)
       ..add(PartialUnbrandAnyPrivilegeVariantPifEffectEnum.serializer)
       ..add(PartialUnbrandAnyPrivilegeVariantPifResourceEnum.serializer)
+      ..add(PartialUnbrandAnyPrivilegeVariantPlugin.serializer)
+      ..add(PartialUnbrandAnyPrivilegeVariantPluginActionEnum.serializer)
+      ..add(PartialUnbrandAnyPrivilegeVariantPluginEffectEnum.serializer)
+      ..add(PartialUnbrandAnyPrivilegeVariantPluginResourceEnum.serializer)
       ..add(PartialUnbrandAnyPrivilegeVariantPool.serializer)
       ..add(PartialUnbrandAnyPrivilegeVariantPoolActionEnum.serializer)
       ..add(PartialUnbrandAnyPrivilegeVariantPoolEffectEnum.serializer)
@@ -248,11 +305,6 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(PartialUnbrandAnyXoBackupJobVariantBackupSettings.serializer)
       ..add(PartialUnbrandAnyXoBackupJobVariantBackupSettingsBackupReportTplEnum
           .serializer)
-      ..add(PartialUnbrandAnyXoBackupJobVariantBackupSettingsLongTermRetention
-          .serializer)
-      ..add(
-          PartialUnbrandAnyXoBackupJobVariantBackupSettingsLongTermRetentionDaily
-              .serializer)
       ..add(PartialUnbrandAnyXoBackupJobVariantBackupSettingsReportWhenEnum
           .serializer)
       ..add(PartialUnbrandAnyXoBackupJobVariantBackupTypeEnum.serializer)
@@ -268,6 +320,10 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(
           PartialUnbrandAnyXoBackupJobVariantMetadataBackupTypeEnum.serializer)
       ..add(PartialUnbrandAnyXoBackupJobVariantMirrorBackup.serializer)
+      ..add(PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter.serializer)
+      ..add(PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilterVm.serializer)
+      ..add(PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilterVmUuid
+          .serializer)
       ..add(PartialUnbrandAnyXoBackupJobVariantMirrorBackupModeEnum.serializer)
       ..add(PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettings.serializer)
       ..add(
@@ -291,7 +347,19 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(PartialUnbrandXoBackupLogMessageEnum.serializer)
       ..add(PartialUnbrandXoBackupLogStatusEnum.serializer)
       ..add(PartialUnbrandXoBackupRepository.serializer)
-      ..add(PartialUnbrandXoBackupRepositoryBenchmarksInner.serializer)
+      ..add(PartialUnbrandXoBrowserMediaSession.serializer)
+      ..add(PartialUnbrandXoBrowserMediaSessionVariantConnected.serializer)
+      ..add(PartialUnbrandXoBrowserMediaSessionVariantConnectedStatusEnum
+          .serializer)
+      ..add(PartialUnbrandXoBrowserMediaSessionVariantEjecting.serializer)
+      ..add(PartialUnbrandXoBrowserMediaSessionVariantEjectingStatusEnum
+          .serializer)
+      ..add(PartialUnbrandXoBrowserMediaSessionVariantInserted.serializer)
+      ..add(PartialUnbrandXoBrowserMediaSessionVariantInsertedStatusEnum
+          .serializer)
+      ..add(PartialUnbrandXoBrowserMediaSessionVariantInserting.serializer)
+      ..add(PartialUnbrandXoBrowserMediaSessionVariantInsertingStatusEnum
+          .serializer)
       ..add(PartialUnbrandXoGroup.serializer)
       ..add(PartialUnbrandXoHost.serializer)
       ..add(PartialUnbrandXoHostCertificatesInner.serializer)
@@ -321,6 +389,51 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(PartialUnbrandXoPciTypeEnum.serializer)
       ..add(PartialUnbrandXoPgpu.serializer)
       ..add(PartialUnbrandXoPgpuTypeEnum.serializer)
+      ..add(PartialUnbrandXoPlugin.serializer)
+      ..add(PartialUnbrandXoPluginVariantAudit.serializer)
+      ..add(PartialUnbrandXoPluginVariantAuditNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantAuthGithub.serializer)
+      ..add(PartialUnbrandXoPluginVariantAuthGithubNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantAuthGoogle.serializer)
+      ..add(PartialUnbrandXoPluginVariantAuthGoogleNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantAuthLdap.serializer)
+      ..add(PartialUnbrandXoPluginVariantAuthLdapNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantAuthOidc.serializer)
+      ..add(PartialUnbrandXoPluginVariantAuthOidcNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantAuthSaml.serializer)
+      ..add(PartialUnbrandXoPluginVariantAuthSamlNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantBackupReports.serializer)
+      ..add(PartialUnbrandXoPluginVariantBackupReportsNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantIpmiSensors.serializer)
+      ..add(PartialUnbrandXoPluginVariantIpmiSensorsConfigurationPresets
+          .serializer)
+      ..add(PartialUnbrandXoPluginVariantIpmiSensorsNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantLoadBalancer.serializer)
+      ..add(PartialUnbrandXoPluginVariantLoadBalancerNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantNetbox.serializer)
+      ..add(PartialUnbrandXoPluginVariantNetboxNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantOpenmetrics.serializer)
+      ..add(PartialUnbrandXoPluginVariantOpenmetricsNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantPerfAlert.serializer)
+      ..add(PartialUnbrandXoPluginVariantPerfAlertNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantSdnController.serializer)
+      ..add(PartialUnbrandXoPluginVariantSdnControllerNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantTestPlugin.serializer)
+      ..add(PartialUnbrandXoPluginVariantTestPluginNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantTransportEmail.serializer)
+      ..add(PartialUnbrandXoPluginVariantTransportEmailNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantTransportIcinga2.serializer)
+      ..add(PartialUnbrandXoPluginVariantTransportIcinga2NameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantTransportNagios.serializer)
+      ..add(PartialUnbrandXoPluginVariantTransportNagiosNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantTransportSlack.serializer)
+      ..add(PartialUnbrandXoPluginVariantTransportSlackNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantTransportXmpp.serializer)
+      ..add(PartialUnbrandXoPluginVariantTransportXmppNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantUsageReport.serializer)
+      ..add(PartialUnbrandXoPluginVariantUsageReportNameEnum.serializer)
+      ..add(PartialUnbrandXoPluginVariantWebHooks.serializer)
+      ..add(PartialUnbrandXoPluginVariantWebHooksNameEnum.serializer)
       ..add(PartialUnbrandXoPool.serializer)
       ..add(PartialUnbrandXoPoolTypeEnum.serializer)
       ..add(PartialUnbrandXoProxy.serializer)
@@ -364,8 +477,8 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(PartialUnbrandXoVmControllerHighAvailabilityEnum.serializer)
       ..add(PartialUnbrandXoVmControllerMemory.serializer)
       ..add(PartialUnbrandXoVmControllerTypeEnum.serializer)
-      ..add(PartialUnbrandXoVmControllerXentools.serializer)
-      ..add(PartialUnbrandXoVmControllerXentoolsAnyOf.serializer)
+      ..add(PartialUnbrandXoVmControllerXenTools.serializer)
+      ..add(PartialUnbrandXoVmControllerXenToolsAnyOf.serializer)
       ..add(PartialUnbrandXoVmHighAvailabilityEnum.serializer)
       ..add(PartialUnbrandXoVmSnapshot.serializer)
       ..add(PartialUnbrandXoVmSnapshotHighAvailabilityEnum.serializer)
@@ -419,20 +532,53 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(
           PickUnbrandVmDashboardAtQuickInfoExcludeKeyofUnbrandVmDashboardAtQuickInfoCreationOsVersion
               .serializer)
+      ..add(
+          PickUnbrandXoMetadataBackupJobExcludeKeyofUnbrandXoMetadataBackupJobIdOrUserId
+              .serializer)
+      ..add(
+          PickUnbrandXoMetadataBackupJobExcludeKeyofUnbrandXoMetadataBackupJobIdOrUserIdTypeEnum
+              .serializer)
+      ..add(PickUnbrandXoMirrorBackupJobExcludeKeyofUnbrandXoMirrorBackupJobId
+          .serializer)
+      ..add(
+          PickUnbrandXoMirrorBackupJobExcludeKeyofUnbrandXoMirrorBackupJobIdModeEnum
+              .serializer)
+      ..add(
+          PickUnbrandXoMirrorBackupJobExcludeKeyofUnbrandXoMirrorBackupJobIdTypeEnum
+              .serializer)
+      ..add(
+          PickUnbrandXoVmBackupJobExcludeKeyofUnbrandXoVmBackupJobId.serializer)
+      ..add(
+          PickUnbrandXoVmBackupJobExcludeKeyofUnbrandXoVmBackupJobIdCompressionEnum
+              .serializer)
+      ..add(PickUnbrandXoVmBackupJobExcludeKeyofUnbrandXoVmBackupJobIdModeEnum
+          .serializer)
+      ..add(PickUnbrandXoVmBackupJobExcludeKeyofUnbrandXoVmBackupJobIdTypeEnum
+          .serializer)
       ..add(PingResponse.serializer)
       ..add(PingResponseResultEnum.serializer)
+      ..add(PluginTestRequestBody.serializer)
+      ..add(PluginsAuditRecordsGet200ResponseInner.serializer)
+      ..add(PluginsAuditRecordsGet200ResponseInnerData.serializer)
+      ..add(PluginsAuditRecordsGet200ResponseInnerSubject.serializer)
+      ..add(PluginsIpmiSensorsHostsIdIpmiGet200Response.serializer)
+      ..add(PluginsIpmiSensorsHostsIdIpmiGet200ResponseSensorsInner.serializer)
+      ..add(PluginsIpmiSensorsHostsIdIpmiGet200ResponseSensorsInnerDataTypeEnum
+          .serializer)
+      ..add(PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest
+          .serializer)
       ..add(PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequest
           .serializer)
       ..add(
           PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule
               .serializer)
+      ..add(PluginsSdnControllerPoolsActionsCreatePrivateNetworkPost201Response
+          .serializer)
+      ..add(PluginsSdnControllerPoolsActionsCreatePrivateNetworkPostRequest
+          .serializer)
       ..add(
-          PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestOldRule
+          PluginsSdnControllerPoolsActionsCreatePrivateNetworkPostRequestEncapsulationEnum
               .serializer)
-      ..add(PluginsSdnControllerVifsIdActionsUpdateTrafficRulePostRequest
-          .serializer)
-      ..add(PluginsSdnControllerVifsIdActionsUpdateTrafficRulePostRequestOldRule
-          .serializer)
       ..add(PoolDashboard.serializer)
       ..add(PoolDashboardCpuProvisioning.serializer)
       ..add(PoolDashboardHosts.serializer)
@@ -449,19 +595,328 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(PoolDashboardVmsStatus.serializer)
       ..add(PoolDashboardVmsTopFiveUsage.serializer)
       ..add(PoolDashboardVmsTopFiveUsageRamInner.serializer)
+      ..add(PoolRollingUpdateRecovery.serializer)
+      ..add(PoolRollingUpdateRecoveryBlocked.serializer)
+      ..add(PoolRollingUpdateRecoveryBlockedStatusEnum.serializer)
+      ..add(PoolRollingUpdateRecoveryError.serializer)
+      ..add(PoolRollingUpdateRecoveryHost.serializer)
+      ..add(PoolRollingUpdateRecoveryHostLastError.serializer)
+      ..add(PoolRollingUpdateRecoveryHostStatusEnum.serializer)
+      ..add(PoolRollingUpdateRecoveryOperatorChange.serializer)
+      ..add(PoolRollingUpdateRecoveryOperatorChangeExpectedEnum.serializer)
+      ..add(PoolRollingUpdateRecoveryOperatorChangeObservedEnum.serializer)
+      ..add(PoolRollingUpdateRecoveryOperatorChangeTypeEnum.serializer)
+      ..add(PoolRollingUpdateRecoveryPlanChange.serializer)
+      ..add(PoolRollingUpdateRecoveryRun.serializer)
+      ..add(PoolRollingUpdateRecoveryRunStatusEnum.serializer)
+      ..add(PoolRollingUpdateRecoveryRunVariantEnum.serializer)
+      ..add(PoolRollingUpdateRecoveryStep.serializer)
+      ..add(PoolRollingUpdateRecoveryStepStatusEnum.serializer)
+      ..add(PoolRollingUpdateRecoveryVmConflict.serializer)
+      ..add(PoolRollingUpdateRecoveryVmConflictReasonEnum.serializer)
       ..add(PostDeprecatedAuthenticationTokens201Response.serializer)
       ..add(PostDeprecatedAuthenticationTokensRequest.serializer)
       ..add(PostDeprecatedAuthenticationTokensRequestClient.serializer)
       ..add(PostDeprecatedAuthenticationTokensRequestExpiresIn.serializer)
+      ..add(ProbeHbaExistsRequest.serializer)
+      ..add(ProbeIscsiExistsRequest.serializer)
+      ..add(ProbeIscsiIqnsRequest.serializer)
+      ..add(ProbeIscsiLunsRequest.serializer)
+      ..add(ProbeNfsExistsRequest.serializer)
+      ..add(ProbeNfsRequest.serializer)
       ..add(PromiseWriteInStreamError.serializer)
+      ..add(ReclaimSpaceBackupRepositoryRequest.serializer)
       ..add(RecordXoHostAtIdXapiHostStatsOrErrorRecordStringUnknownValue
           .serializer)
       ..add(RecordXoHostAtIdXapiHostStatsOrErrorRecordStringUnknownValueAnyOf
           .serializer)
       ..add(RestartHostToolstackRequest.serializer)
+      ..add(ResumeRollingUpdateBody.serializer)
+      ..add(ReturnTypeXoAppAtGetProxyApplianceUpdaterState.serializer)
       ..add(ReturnTypeXoAppAtPingRemote.serializer)
       ..add(RevertSnapshotVmRequest.serializer)
-      ..add(RollingRebootRequest.serializer)
+      ..add(RollingPoolActionBody.serializer)
+      ..add(RollingPoolUpdateBody.serializer)
+      ..add(SUPPORTEDVDIEXPORTFORMAT.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleId.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAclPrivilege.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAclPrivilegeActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAclPrivilegeEffectEnum
+          .serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAclPrivilegeResourceEnum
+              .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAclRole.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAclRoleActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAclRoleEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAclRoleResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAlarm.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAlarmActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAlarmEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAlarmResourceEnum
+          .serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchive.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveEffectEnum
+          .serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveResourceEnum
+              .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupJob.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupJobActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupJobEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupJobResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupLog.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupLogActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupLogEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupLogResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupRepository
+          .serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum
+              .serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupRepositoryEffectEnum
+              .serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupRepositoryResourceEnum
+              .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantGpuGroup.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantGpuGroupActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantGpuGroupEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantGpuGroupResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantGroup.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantGroupActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantGroupEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantGroupResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantHost.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantHostActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantHostEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantHostResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantMessage.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantMessageActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantMessageEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantMessageResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetwork.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPbd.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPbdActionEnum.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPbdEffectEnum.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPbdResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPci.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPciActionEnum.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPciEffectEnum.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPciResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPgpu.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPgpuActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPgpuEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPgpuResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPif.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifEffectEnum.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPlugin.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPluginActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPluginEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPluginResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPool.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPoolActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPoolEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPoolResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxy.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantRestoreLog.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantRestoreLogActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantRestoreLogEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantRestoreLogResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantSchedule.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantScheduleActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantScheduleEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantScheduleResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantServer.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantServerActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantServerEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantServerResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantSm.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantSmActionEnum.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantSmEffectEnum.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantSmResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantSr.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantSrActionEnum.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantSrEffectEnum.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantSrResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantTask.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantTaskActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantTaskEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantTaskResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUser.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVbd.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVbdActionEnum.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVbdEffectEnum.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVbdResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVdi.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVdiActionEnum.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVdiEffectEnum.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVdiResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVdiSnapshot.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVdiSnapshotActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVdiSnapshotEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVdiSnapshotResourceEnum
+          .serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVdiUnmanaged.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVdiUnmanagedActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVdiUnmanagedEffectEnum
+          .serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVdiUnmanagedResourceEnum
+              .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVgpu.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVgpuActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVgpuEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVgpuResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVgpuType.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVgpuTypeActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVgpuTypeEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVgpuTypeResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVif.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifEffectEnum.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVm.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum.serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmController.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmControllerActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmControllerEffectEnum
+          .serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmControllerResourceEnum
+              .serializer)
+      ..add(
+          SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmEffectEnum.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmSnapshot.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmSnapshotActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmSnapshotEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmSnapshotResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmTemplate.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmTemplateActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmTemplateEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmTemplateResourceEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVtpm.serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVtpmActionEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVtpmEffectEnum
+          .serializer)
+      ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVtpmResourceEnum
+          .serializer)
       ..add(SmartRebootHostRequest.serializer)
       ..add(SnapshotVmRequest.serializer)
       ..add(SrSizeInfo.serializer)
@@ -532,6 +987,10 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(UnbrandAnyPrivilegeVariantPifActionEnum.serializer)
       ..add(UnbrandAnyPrivilegeVariantPifEffectEnum.serializer)
       ..add(UnbrandAnyPrivilegeVariantPifResourceEnum.serializer)
+      ..add(UnbrandAnyPrivilegeVariantPlugin.serializer)
+      ..add(UnbrandAnyPrivilegeVariantPluginActionEnum.serializer)
+      ..add(UnbrandAnyPrivilegeVariantPluginEffectEnum.serializer)
+      ..add(UnbrandAnyPrivilegeVariantPluginResourceEnum.serializer)
       ..add(UnbrandAnyPrivilegeVariantPool.serializer)
       ..add(UnbrandAnyPrivilegeVariantPoolActionEnum.serializer)
       ..add(UnbrandAnyPrivilegeVariantPoolEffectEnum.serializer)
@@ -713,6 +1172,10 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum.serializer)
       ..add(UnbrandSafeOmitAnyPrivilegeIdVariantPifEffectEnum.serializer)
       ..add(UnbrandSafeOmitAnyPrivilegeIdVariantPifResourceEnum.serializer)
+      ..add(UnbrandSafeOmitAnyPrivilegeIdVariantPlugin.serializer)
+      ..add(UnbrandSafeOmitAnyPrivilegeIdVariantPluginActionEnum.serializer)
+      ..add(UnbrandSafeOmitAnyPrivilegeIdVariantPluginEffectEnum.serializer)
+      ..add(UnbrandSafeOmitAnyPrivilegeIdVariantPluginResourceEnum.serializer)
       ..add(UnbrandSafeOmitAnyPrivilegeIdVariantPool.serializer)
       ..add(UnbrandSafeOmitAnyPrivilegeIdVariantPoolActionEnum.serializer)
       ..add(UnbrandSafeOmitAnyPrivilegeIdVariantPoolEffectEnum.serializer)
@@ -952,6 +1415,15 @@ Serializers _$serializers = (Serializers().toBuilder()
           .serializer)
       ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifResourceEnum
           .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin.serializer)
+      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPluginActionEnum
+          .serializer)
+      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPluginEffectEnum
+          .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPluginResourceEnum
+              .serializer)
       ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool.serializer)
       ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPoolActionEnum
           .serializer)
@@ -1158,6 +1630,15 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(UnbrandXoBackupLogMessageEnum.serializer)
       ..add(UnbrandXoBackupLogStatusEnum.serializer)
       ..add(UnbrandXoBackupRepository.serializer)
+      ..add(UnbrandXoBrowserMediaSession.serializer)
+      ..add(UnbrandXoBrowserMediaSessionVariantConnected.serializer)
+      ..add(UnbrandXoBrowserMediaSessionVariantConnectedStatusEnum.serializer)
+      ..add(UnbrandXoBrowserMediaSessionVariantEjecting.serializer)
+      ..add(UnbrandXoBrowserMediaSessionVariantEjectingStatusEnum.serializer)
+      ..add(UnbrandXoBrowserMediaSessionVariantInserted.serializer)
+      ..add(UnbrandXoBrowserMediaSessionVariantInsertedStatusEnum.serializer)
+      ..add(UnbrandXoBrowserMediaSessionVariantInserting.serializer)
+      ..add(UnbrandXoBrowserMediaSessionVariantInsertingStatusEnum.serializer)
       ..add(UnbrandXoGroup.serializer)
       ..add(UnbrandXoHost.serializer)
       ..add(UnbrandXoHostTypeEnum.serializer)
@@ -1173,6 +1654,49 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(UnbrandXoPgpuTypeEnum.serializer)
       ..add(UnbrandXoPif.serializer)
       ..add(UnbrandXoPifTypeEnum.serializer)
+      ..add(UnbrandXoPlugin.serializer)
+      ..add(UnbrandXoPluginVariantAudit.serializer)
+      ..add(UnbrandXoPluginVariantAuditNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantAuthGithub.serializer)
+      ..add(UnbrandXoPluginVariantAuthGithubNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantAuthGoogle.serializer)
+      ..add(UnbrandXoPluginVariantAuthGoogleNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantAuthLdap.serializer)
+      ..add(UnbrandXoPluginVariantAuthLdapNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantAuthOidc.serializer)
+      ..add(UnbrandXoPluginVariantAuthOidcNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantAuthSaml.serializer)
+      ..add(UnbrandXoPluginVariantAuthSamlNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantBackupReports.serializer)
+      ..add(UnbrandXoPluginVariantBackupReportsNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantIpmiSensors.serializer)
+      ..add(UnbrandXoPluginVariantIpmiSensorsNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantLoadBalancer.serializer)
+      ..add(UnbrandXoPluginVariantLoadBalancerNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantNetbox.serializer)
+      ..add(UnbrandXoPluginVariantNetboxNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantOpenmetrics.serializer)
+      ..add(UnbrandXoPluginVariantOpenmetricsNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantPerfAlert.serializer)
+      ..add(UnbrandXoPluginVariantPerfAlertNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantSdnController.serializer)
+      ..add(UnbrandXoPluginVariantSdnControllerNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantTestPlugin.serializer)
+      ..add(UnbrandXoPluginVariantTestPluginNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantTransportEmail.serializer)
+      ..add(UnbrandXoPluginVariantTransportEmailNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantTransportIcinga2.serializer)
+      ..add(UnbrandXoPluginVariantTransportIcinga2NameEnum.serializer)
+      ..add(UnbrandXoPluginVariantTransportNagios.serializer)
+      ..add(UnbrandXoPluginVariantTransportNagiosNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantTransportSlack.serializer)
+      ..add(UnbrandXoPluginVariantTransportSlackNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantTransportXmpp.serializer)
+      ..add(UnbrandXoPluginVariantTransportXmppNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantUsageReport.serializer)
+      ..add(UnbrandXoPluginVariantUsageReportNameEnum.serializer)
+      ..add(UnbrandXoPluginVariantWebHooks.serializer)
+      ..add(UnbrandXoPluginVariantWebHooksNameEnum.serializer)
       ..add(UnbrandXoPool.serializer)
       ..add(UnbrandXoPoolTypeEnum.serializer)
       ..add(UnbrandXoProxy.serializer)
@@ -1223,7 +1747,10 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(UnbrandedVmDashboardBackupsInfoVmProtectionEnum.serializer)
       ..add(UnbrandedVmDashboardQuickInfo.serializer)
       ..add(UpdateAclV2RoleRequest.serializer)
+      ..add(UpdateBackupJobBody.serializer)
       ..add(UpdateGroupRequestBody.serializer)
+      ..add(UpdatePluginRequestBody.serializer)
+      ..add(UpdateScheduleBody.serializer)
       ..add(UpdateUserRequestBody.serializer)
       ..add(UpdateUserRequestBodyPermissionEnum.serializer)
       ..add(UpdateVdiRequestBody.serializer)
@@ -1237,11 +1764,22 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(UpdateVmRequestBodyVgaEnum.serializer)
       ..add(UpdateVmRequestBodyVideoramEnum.serializer)
       ..add(UpdateVmRequestBodyVirtualizationModeEnum.serializer)
+      ..add(V2VDISKMODE.serializer)
+      ..add(V2VFIRMWARE.serializer)
+      ..add(V2VVMPOWERSTATE.serializer)
+      ..add(V2vConnection.serializer)
+      ..add(V2vDefaults.serializer)
+      ..add(V2vInventoryBody.serializer)
+      ..add(V2vPlatform.serializer)
+      ..add(V2vStartBody.serializer)
+      ..add(V2vStartVm.serializer)
+      ..add(V2vVmOptions.serializer)
       ..add(VBDMODE.serializer)
       ..add(VBDTYPE.serializer)
       ..add(VDITYPE.serializer)
       ..add(VIFLOCKINGMODE.serializer)
       ..add(VMPOWERSTATE.serializer)
+      ..add(VmBackupJobScheduleSettings.serializer)
       ..add(WithHrefPartialUnbrandAnyPrivilege.serializer)
       ..add(WithHrefPartialUnbrandAnyPrivilegeVariantAclPrivilege.serializer)
       ..add(WithHrefPartialUnbrandAnyPrivilegeVariantAclPrivilegeActionEnum
@@ -1340,6 +1878,13 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum.serializer)
       ..add(WithHrefPartialUnbrandAnyPrivilegeVariantPifEffectEnum.serializer)
       ..add(WithHrefPartialUnbrandAnyPrivilegeVariantPifResourceEnum.serializer)
+      ..add(WithHrefPartialUnbrandAnyPrivilegeVariantPlugin.serializer)
+      ..add(
+          WithHrefPartialUnbrandAnyPrivilegeVariantPluginActionEnum.serializer)
+      ..add(
+          WithHrefPartialUnbrandAnyPrivilegeVariantPluginEffectEnum.serializer)
+      ..add(WithHrefPartialUnbrandAnyPrivilegeVariantPluginResourceEnum
+          .serializer)
       ..add(WithHrefPartialUnbrandAnyPrivilegeVariantPool.serializer)
       ..add(WithHrefPartialUnbrandAnyPrivilegeVariantPoolActionEnum.serializer)
       ..add(WithHrefPartialUnbrandAnyPrivilegeVariantPoolEffectEnum.serializer)
@@ -1482,6 +2027,25 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(WithHrefPartialUnbrandXoBackupLogMessageEnum.serializer)
       ..add(WithHrefPartialUnbrandXoBackupLogStatusEnum.serializer)
       ..add(WithHrefPartialUnbrandXoBackupRepository.serializer)
+      ..add(WithHrefPartialUnbrandXoBrowserMediaSession.serializer)
+      ..add(WithHrefPartialUnbrandXoBrowserMediaSessionVariantConnected
+          .serializer)
+      ..add(
+          WithHrefPartialUnbrandXoBrowserMediaSessionVariantConnectedStatusEnum
+              .serializer)
+      ..add(
+          WithHrefPartialUnbrandXoBrowserMediaSessionVariantEjecting.serializer)
+      ..add(WithHrefPartialUnbrandXoBrowserMediaSessionVariantEjectingStatusEnum
+          .serializer)
+      ..add(
+          WithHrefPartialUnbrandXoBrowserMediaSessionVariantInserted.serializer)
+      ..add(WithHrefPartialUnbrandXoBrowserMediaSessionVariantInsertedStatusEnum
+          .serializer)
+      ..add(WithHrefPartialUnbrandXoBrowserMediaSessionVariantInserting
+          .serializer)
+      ..add(
+          WithHrefPartialUnbrandXoBrowserMediaSessionVariantInsertingStatusEnum
+              .serializer)
       ..add(WithHrefPartialUnbrandXoGroup.serializer)
       ..add(WithHrefPartialUnbrandXoHost.serializer)
       ..add(WithHrefPartialUnbrandXoHostTypeEnum.serializer)
@@ -1500,6 +2064,57 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(WithHrefPartialUnbrandXoPciTypeEnum.serializer)
       ..add(WithHrefPartialUnbrandXoPgpu.serializer)
       ..add(WithHrefPartialUnbrandXoPgpuTypeEnum.serializer)
+      ..add(WithHrefPartialUnbrandXoPlugin.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantAudit.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantAuditNameEnum.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantAuthGithub.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantAuthGithubNameEnum.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantAuthGoogle.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantAuthGoogleNameEnum.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantAuthLdap.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantAuthLdapNameEnum.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantAuthOidc.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantAuthOidcNameEnum.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantAuthSaml.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantAuthSamlNameEnum.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantBackupReports.serializer)
+      ..add(
+          WithHrefPartialUnbrandXoPluginVariantBackupReportsNameEnum.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantIpmiSensors.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantIpmiSensorsNameEnum.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantLoadBalancer.serializer)
+      ..add(
+          WithHrefPartialUnbrandXoPluginVariantLoadBalancerNameEnum.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantNetbox.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantNetboxNameEnum.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantOpenmetrics.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantOpenmetricsNameEnum.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantPerfAlert.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantPerfAlertNameEnum.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantSdnController.serializer)
+      ..add(
+          WithHrefPartialUnbrandXoPluginVariantSdnControllerNameEnum.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantTestPlugin.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantTestPluginNameEnum.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantTransportEmail.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantTransportEmailNameEnum
+          .serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantTransportIcinga2.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantTransportIcinga2NameEnum
+          .serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantTransportNagios.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantTransportNagiosNameEnum
+          .serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantTransportSlack.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantTransportSlackNameEnum
+          .serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantTransportXmpp.serializer)
+      ..add(
+          WithHrefPartialUnbrandXoPluginVariantTransportXmppNameEnum.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantUsageReport.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantUsageReportNameEnum.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantWebHooks.serializer)
+      ..add(WithHrefPartialUnbrandXoPluginVariantWebHooksNameEnum.serializer)
       ..add(WithHrefPartialUnbrandXoPool.serializer)
       ..add(WithHrefPartialUnbrandXoPoolTypeEnum.serializer)
       ..add(WithHrefPartialUnbrandXoProxy.serializer)
@@ -1552,9 +2167,11 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(WithHrefPartialUnbrandedXoPifTypeEnum.serializer)
       ..add(WithHrefPartialUnbrandedXoVif.serializer)
       ..add(WithHrefPartialUnbrandedXoVifTypeEnum.serializer)
+      ..add(WithSchedules.serializer)
       ..add(XapiHostStatsRaw.serializer)
       ..add(XapiHostStatsRawIoThroughput.serializer)
       ..add(XapiHostStatsRawPifs.serializer)
+      ..add(XapiListenerType.serializer)
       ..add(XapiStatsGranularity.serializer)
       ..add(XapiStatsResponseXapiHostStatsRaw.serializer)
       ..add(XapiStatsResponseXapiVmStatsRaw.serializer)
@@ -1562,22 +2179,697 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(XapiVmStatsRawXvds.serializer)
       ..add(XcpPatches.serializer)
       ..add(XcpPatchesChangelog.serializer)
+      ..add(XoAuditPluginConfiguration.serializer)
+      ..add(XoAuditPluginConfigurationSchema.serializer)
+      ..add(XoAuditPluginConfigurationSchemaProperties.serializer)
+      ..add(XoAuditPluginConfigurationSchemaPropertiesActive.serializer)
+      ..add(XoAuditPluginConfigurationSchemaPropertiesActiveTypeEnum.serializer)
+      ..add(XoAuditPluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoAuthGithubPluginConfiguration.serializer)
+      ..add(XoAuthGithubPluginConfigurationSchema.serializer)
+      ..add(XoAuthGithubPluginConfigurationSchemaProperties.serializer)
+      ..add(XoAuthGithubPluginConfigurationSchemaPropertiesClientID.serializer)
+      ..add(XoAuthGithubPluginConfigurationSchemaPropertiesClientIDTypeEnum
+          .serializer)
+      ..add(XoAuthGithubPluginConfigurationSchemaRequired_Enum.serializer)
+      ..add(XoAuthGithubPluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoAuthGooglePluginConfiguration.serializer)
+      ..add(XoAuthGooglePluginConfigurationSchema.serializer)
+      ..add(XoAuthGooglePluginConfigurationSchemaProperties.serializer)
+      ..add(
+          XoAuthGooglePluginConfigurationSchemaPropertiesCallbackURL.serializer)
+      ..add(XoAuthGooglePluginConfigurationSchemaPropertiesCallbackURLTypeEnum
+          .serializer)
+      ..add(XoAuthGooglePluginConfigurationSchemaPropertiesScope.serializer)
+      ..add(XoAuthGooglePluginConfigurationSchemaPropertiesScopeDefault_Enum
+          .serializer)
+      ..add(XoAuthGooglePluginConfigurationSchemaPropertiesScopeEnum_Enum
+          .serializer)
+      ..add(XoAuthGooglePluginConfigurationSchemaRequired_Enum.serializer)
+      ..add(XoAuthGooglePluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoAuthGooglePluginConfigurationScopeEnum.serializer)
+      ..add(XoAuthLdapPluginConfiguration.serializer)
+      ..add(XoAuthLdapPluginConfigurationBind.serializer)
+      ..add(XoAuthLdapPluginConfigurationGroups.serializer)
+      ..add(XoAuthLdapPluginConfigurationGroupsMembersMapping.serializer)
+      ..add(XoAuthLdapPluginConfigurationSchema.serializer)
+      ..add(XoAuthLdapPluginConfigurationSchemaProperties.serializer)
+      ..add(XoAuthLdapPluginConfigurationSchemaPropertiesAdditionalDomains
+          .serializer)
+      ..add(
+          XoAuthLdapPluginConfigurationSchemaPropertiesAdditionalDomainsTypeEnum
+              .serializer)
+      ..add(XoAuthLdapPluginConfigurationSchemaRequired_Enum.serializer)
+      ..add(XoAuthLdapPluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoAuthLdapPluginDomain.serializer)
+      ..add(XoAuthLdapPluginDomainSchema.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaProperties.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesBase.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesBaseTypeEnum.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesBind.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesBindProperties.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesBindRequired_Enum.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesBindTypeEnum.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesCertificateAuthorities
+          .serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesCertificateAuthoritiesTypeEnum
+          .serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesCheckCertificate.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesCheckCertificateTypeEnum
+          .serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesFilter.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesFilterTypeEnum.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesGroups.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesGroupsProperties.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesGroupsPropertiesMembersMapping
+          .serializer)
+      ..add(
+          XoAuthLdapPluginDomainSchemaPropertiesGroupsPropertiesMembersMappingProperties
+              .serializer)
+      ..add(
+          XoAuthLdapPluginDomainSchemaPropertiesGroupsPropertiesMembersMappingRequired_Enum
+              .serializer)
+      ..add(
+          XoAuthLdapPluginDomainSchemaPropertiesGroupsPropertiesMembersMappingTypeEnum
+              .serializer)
+      ..add(
+          XoAuthLdapPluginDomainSchemaPropertiesGroupsRequired_Enum.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesGroupsTypeEnum.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesStartTls.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaPropertiesStartTlsTypeEnum.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaRequired_Enum.serializer)
+      ..add(XoAuthLdapPluginDomainSchemaTypeEnum.serializer)
+      ..add(XoAuthLdapPluginTestData.serializer)
+      ..add(XoAuthLdapPluginTestSchema.serializer)
+      ..add(XoAuthLdapPluginTestSchemaProperties.serializer)
+      ..add(XoAuthLdapPluginTestSchemaRequired_Enum.serializer)
+      ..add(XoAuthLdapPluginTestSchemaTypeEnum.serializer)
+      ..add(XoAuthOidcPluginAdvancedConfiguration.serializer)
+      ..add(XoAuthOidcPluginConfiguration.serializer)
+      ..add(XoAuthOidcPluginConfigurationAnyOf.serializer)
+      ..add(XoAuthOidcPluginConfigurationAnyOf1.serializer)
+      ..add(XoAuthOidcPluginConfigurationSchema.serializer)
+      ..add(XoAuthOidcPluginConfigurationSchemaAnyOfInner.serializer)
+      ..add(XoAuthOidcPluginConfigurationSchemaAnyOfInnerAnyOf.serializer)
+      ..add(XoAuthOidcPluginConfigurationSchemaAnyOfInnerAnyOf1.serializer)
+      ..add(XoAuthOidcPluginConfigurationSchemaAnyOfInnerAnyOf1Properties
+          .serializer)
+      ..add(
+          XoAuthOidcPluginConfigurationSchemaAnyOfInnerAnyOf1PropertiesAdvanced
+              .serializer)
+      ..add(
+          XoAuthOidcPluginConfigurationSchemaAnyOfInnerAnyOf1PropertiesAdvancedRequired_Enum
+              .serializer)
+      ..add(
+          XoAuthOidcPluginConfigurationSchemaAnyOfInnerAnyOf1PropertiesAdvancedTypeEnum
+              .serializer)
+      ..add(XoAuthOidcPluginConfigurationSchemaAnyOfInnerAnyOf1Required_Enum
+          .serializer)
+      ..add(XoAuthOidcPluginConfigurationSchemaAnyOfInnerAnyOfRequired_Enum
+          .serializer)
+      ..add(XoAuthOidcPluginConfigurationSchemaProperties.serializer)
+      ..add(XoAuthOidcPluginConfigurationSchemaPropertiesAdvanced.serializer)
+      ..add(XoAuthOidcPluginConfigurationSchemaPropertiesAdvancedDefault
+          .serializer)
+      ..add(XoAuthOidcPluginConfigurationSchemaPropertiesAdvancedProperties
+          .serializer)
+      ..add(
+          XoAuthOidcPluginConfigurationSchemaPropertiesAdvancedPropertiesAuthorizationURL
+              .serializer)
+      ..add(
+          XoAuthOidcPluginConfigurationSchemaPropertiesAdvancedPropertiesAuthorizationURLTypeEnum
+              .serializer)
+      ..add(XoAuthOidcPluginConfigurationSchemaPropertiesAdvancedTypeEnum
+          .serializer)
+      ..add(XoAuthOidcPluginConfigurationSchemaRequired_Enum.serializer)
+      ..add(XoAuthOidcPluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoAuthOidcPluginManualAdvancedConfiguration.serializer)
+      ..add(XoAuthSamlPluginConfiguration.serializer)
+      ..add(XoAuthSamlPluginConfigurationSchema.serializer)
+      ..add(XoAuthSamlPluginConfigurationSchemaProperties.serializer)
+      ..add(XoAuthSamlPluginConfigurationSchemaPropertiesCert.serializer)
+      ..add(
+          XoAuthSamlPluginConfigurationSchemaPropertiesCertTypeEnum.serializer)
+      ..add(XoAuthSamlPluginConfigurationSchemaRequired_Enum.serializer)
+      ..add(XoAuthSamlPluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoBackupDiskPartition.serializer)
+      ..add(XoBackupDiskPartitionType.serializer)
       ..add(XoBackupJobGeneralSettings.serializer)
       ..add(XoBackupJobGeneralSettingsBackupReportTplEnum.serializer)
       ..add(XoBackupJobGeneralSettingsReportWhenEnum.serializer)
+      ..add(XoBackupJobLongTermRetention.serializer)
+      ..add(XoBackupJobLongTermRetentionDaily.serializer)
+      ..add(XoBackupReportsPluginConfiguration.serializer)
+      ..add(XoBackupReportsPluginConfigurationSchema.serializer)
+      ..add(XoBackupReportsPluginConfigurationSchemaProperties.serializer)
+      ..add(
+          XoBackupReportsPluginConfigurationSchemaPropertiesToMails.serializer)
+      ..add(XoBackupReportsPluginConfigurationSchemaPropertiesToMailsTypeEnum
+          .serializer)
+      ..add(XoBackupReportsPluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoBackupReportsPluginTestData.serializer)
+      ..add(XoBackupReportsPluginTestSchema.serializer)
+      ..add(XoBackupReportsPluginTestSchemaProperties.serializer)
+      ..add(XoBackupReportsPluginTestSchemaRequired_Enum.serializer)
+      ..add(XoBackupReportsPluginTestSchemaTypeEnum.serializer)
+      ..add(XoBackupRepositoryBenchmark.serializer)
       ..add(XoGuiRoutes.serializer)
+      ..add(XoIpmiSensorsPluginConfiguration.serializer)
+      ..add(XoIpmiSensorsPluginConfigurationSchema.serializer)
+      ..add(XoIpmiSensorsPluginConfigurationSchemaProperties.serializer)
+      ..add(XoIpmiSensorsPluginConfigurationSchemaPropertiesVendors.serializer)
+      ..add(XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsDefaultInner
+          .serializer)
+      ..add(
+          XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsDefaultInnerSensorRegexps
+              .serializer)
+      ..add(XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsItems
+          .serializer)
+      ..add(
+          XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsItemsProperties
+              .serializer)
+      ..add(
+          XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsItemsPropertiesSensorRegexps
+              .serializer)
+      ..add(
+          XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsItemsPropertiesSensorRegexpsProperties
+              .serializer)
+      ..add(
+          XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsItemsPropertiesSensorRegexpsPropertiesBmcStatus
+              .serializer)
+      ..add(
+          XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsItemsPropertiesSensorRegexpsPropertiesBmcStatusTypeEnum
+              .serializer)
+      ..add(
+          XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsItemsPropertiesSensorRegexpsTypeEnum
+              .serializer)
+      ..add(XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsItemsTypeEnum
+          .serializer)
+      ..add(XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsTypeEnum
+          .serializer)
+      ..add(XoIpmiSensorsPluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoIpmiSensorsPluginConfigurationVendorsInner.serializer)
+      ..add(
+          XoIpmiSensorsPluginConfigurationVendorsInnerSensorRegexps.serializer)
       ..add(XoListenerType.serializer)
+      ..add(XoLoadBalancerPluginConfiguration.serializer)
+      ..add(XoLoadBalancerPluginConfigurationAdvanced.serializer)
+      ..add(XoLoadBalancerPluginConfigurationPlansInner.serializer)
+      ..add(XoLoadBalancerPluginConfigurationPlansInnerBalanceVcpus.serializer)
+      ..add(XoLoadBalancerPluginConfigurationPlansInnerModeEnum.serializer)
+      ..add(XoLoadBalancerPluginConfigurationPlansInnerThresholds.serializer)
+      ..add(XoLoadBalancerPluginConfigurationSchema.serializer)
+      ..add(XoLoadBalancerPluginConfigurationSchemaProperties.serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesAdvanced.serializer)
+      ..add(XoLoadBalancerPluginConfigurationSchemaPropertiesAdvancedDefault
+          .serializer)
+      ..add(XoLoadBalancerPluginConfigurationSchemaPropertiesAdvancedProperties
+          .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesAdvancedPropertiesMaxConcurrentMigrations
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesAdvancedPropertiesMaxConcurrentMigrationsTypeEnum
+              .serializer)
+      ..add(XoLoadBalancerPluginConfigurationSchemaPropertiesAdvancedTypeEnum
+          .serializer)
+      ..add(XoLoadBalancerPluginConfigurationSchemaPropertiesIgnoredVmTags
+          .serializer)
+      ..add(XoLoadBalancerPluginConfigurationSchemaPropertiesIgnoredVmTagsItems
+          .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesIgnoredVmTagsItemsDollarTypeEnum
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesIgnoredVmTagsItemsTypeEnum
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesIgnoredVmTagsTypeEnum
+              .serializer)
+      ..add(XoLoadBalancerPluginConfigurationSchemaPropertiesPlans.serializer)
+      ..add(XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItems
+          .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsProperties
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesBalanceVcpus
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesBalanceVcpusDefault
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesExcludedHosts
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesExcludedHostsItems
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesExcludedHostsItemsDollarTypeEnum
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesExcludedHostsItemsTypeEnum
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesExcludedHostsTypeEnum
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesMode
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesModeEnum_Enum
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesPools
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesPoolsItems
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesPoolsItemsDollarTypeEnum
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesPoolsItemsTypeEnum
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesPoolsTypeEnum
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesThresholds
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesThresholdsProperties
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesThresholdsPropertiesCpu
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesThresholdsPropertiesCpuTypeEnum
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesThresholdsTypeEnum
+              .serializer)
+      ..add(
+          XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsRequired_Enum
+              .serializer)
+      ..add(XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsTypeEnum
+          .serializer)
+      ..add(XoLoadBalancerPluginConfigurationSchemaPropertiesPlansTypeEnum
+          .serializer)
+      ..add(XoLoadBalancerPluginConfigurationSchemaTypeEnum.serializer)
       ..add(XoMetadataBackupJobScheduleSettings.serializer)
       ..add(XoMirrorBackupGeneralSettings.serializer)
       ..add(XoMirrorBackupGeneralSettingsBackupReportTplEnum.serializer)
       ..add(XoMirrorBackupGeneralSettingsReportWhenEnum.serializer)
+      ..add(XoNetboxPluginConfiguration.serializer)
+      ..add(XoNetboxPluginConfigurationSchema.serializer)
+      ..add(XoNetboxPluginConfigurationSchemaProperties.serializer)
+      ..add(XoNetboxPluginConfigurationSchemaPropertiesAllowUnauthorized
+          .serializer)
+      ..add(XoNetboxPluginConfigurationSchemaPropertiesAllowUnauthorizedTypeEnum
+          .serializer)
+      ..add(XoNetboxPluginConfigurationSchemaPropertiesPools.serializer)
+      ..add(XoNetboxPluginConfigurationSchemaPropertiesPoolsItems.serializer)
+      ..add(XoNetboxPluginConfigurationSchemaPropertiesPoolsItemsDollarTypeEnum
+          .serializer)
+      ..add(XoNetboxPluginConfigurationSchemaPropertiesPoolsItemsTypeEnum
+          .serializer)
+      ..add(XoNetboxPluginConfigurationSchemaPropertiesPoolsTypeEnum.serializer)
+      ..add(XoNetboxPluginConfigurationSchemaPropertiesSyncInterval.serializer)
+      ..add(XoNetboxPluginConfigurationSchemaPropertiesSyncIntervalTypeEnum
+          .serializer)
+      ..add(XoNetboxPluginConfigurationSchemaRequired_Enum.serializer)
+      ..add(XoNetboxPluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoOpenmetricsPluginConfiguration.serializer)
+      ..add(XoOpenmetricsPluginConfigurationSchema.serializer)
+      ..add(XoOpenmetricsPluginConfigurationSchemaProperties.serializer)
+      ..add(XoOpenmetricsPluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoPerfAlertPluginConfiguration.serializer)
+      ..add(XoPerfAlertPluginConfigurationSchema.serializer)
+      ..add(XoPerfAlertPluginConfigurationSchemaProperties.serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitors.serializer)
+      ..add(XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItems
+          .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsProperties
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesAlarmTriggerLevel
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesAlarmTriggerLevelTypeEnum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesAlarmTriggerPeriod
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesAlarmTriggerPeriodDefault_Enum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesAlarmTriggerPeriodEnum_Enum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesAlarmTriggerPeriodTypeEnum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesComparator
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesComparatorDefault_Enum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesComparatorEnum_Enum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesComparatorTypeEnum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesVariableName
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesVariableNameDefault_Enum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesVariableNameEnum_Enum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesVariableNameTypeEnum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsTypeEnum
+              .serializer)
+      ..add(XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsTypeEnum
+          .serializer)
+      ..add(XoPerfAlertPluginConfigurationSchemaPropertiesSrMonitors.serializer)
+      ..add(XoPerfAlertPluginConfigurationSchemaPropertiesSrMonitorsItems
+          .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesSrMonitorsItemsProperties
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesSrMonitorsItemsPropertiesUuids
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesSrMonitorsItemsPropertiesUuidsItems
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesSrMonitorsItemsPropertiesUuidsItemsDollarTypeEnum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesSrMonitorsItemsPropertiesUuidsItemsTypeEnum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesSrMonitorsItemsPropertiesUuidsTypeEnum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesSrMonitorsItemsPropertiesVariableName
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesSrMonitorsItemsPropertiesVariableNameDefault_Enum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesSrMonitorsItemsPropertiesVariableNameEnum_Enum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesSrMonitorsItemsPropertiesVariableNameTypeEnum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesSrMonitorsItemsTypeEnum
+              .serializer)
+      ..add(XoPerfAlertPluginConfigurationSchemaPropertiesSrMonitorsTypeEnum
+          .serializer)
+      ..add(XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitors.serializer)
+      ..add(XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitorsItems
+          .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitorsItemsProperties
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitorsItemsPropertiesUuids
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitorsItemsPropertiesUuidsItems
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitorsItemsPropertiesUuidsItemsDollarTypeEnum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitorsItemsPropertiesUuidsItemsTypeEnum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitorsItemsPropertiesUuidsTypeEnum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitorsItemsTypeEnum
+              .serializer)
+      ..add(XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitorsTypeEnum
+          .serializer)
+      ..add(XoPerfAlertPluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoPerfAlertPluginHostMonitor.serializer)
+      ..add(XoPerfAlertPluginHostMonitorAlarmTriggerPeriodEnum.serializer)
+      ..add(XoPerfAlertPluginHostMonitorComparatorEnum.serializer)
+      ..add(XoPerfAlertPluginHostMonitorVariableNameEnum.serializer)
+      ..add(XoPerfAlertPluginMonitorSelection.serializer)
+      ..add(XoPerfAlertPluginMonitorSelectionAnyOf.serializer)
+      ..add(XoPerfAlertPluginMonitorSelectionAnyOf1.serializer)
+      ..add(XoPerfAlertPluginMonitorSelectionSchema.serializer)
+      ..add(XoPerfAlertPluginMonitorSelectionSchemaAnyOf.serializer)
+      ..add(XoPerfAlertPluginMonitorSelectionSchemaAnyOf1.serializer)
+      ..add(XoPerfAlertPluginMonitorSelectionSchemaAnyOf1Properties.serializer)
+      ..add(XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuids
+          .serializer)
+      ..add(
+          XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInner
+              .serializer)
+      ..add(
+          XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInnerAnyOf
+              .serializer)
+      ..add(
+          XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInnerAnyOfTypeEnum
+              .serializer)
+      ..add(
+          XoPerfAlertPluginMonitorSelectionSchemaAnyOf1Required_Enum.serializer)
+      ..add(XoPerfAlertPluginMonitorSelectionSchemaAnyOf2.serializer)
+      ..add(XoPerfAlertPluginMonitorSelectionSchemaAnyOf2Properties.serializer)
+      ..add(
+          XoPerfAlertPluginMonitorSelectionSchemaAnyOf2Required_Enum.serializer)
+      ..add(XoPerfAlertPluginMonitorSelectionSchemaAnyOfProperties.serializer)
+      ..add(XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuids
+          .serializer)
+      ..add(
+          XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInner
+              .serializer)
+      ..add(
+          XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInnerAnyOf
+              .serializer)
+      ..add(
+          XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInnerAnyOf1
+              .serializer)
+      ..add(XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesSmartMode
+          .serializer)
+      ..add(
+          XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesSmartModeAnyOfInner
+              .serializer)
+      ..add(XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesUuids
+          .serializer)
+      ..add(XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesUuidsTypeEnum
+          .serializer)
+      ..add(
+          XoPerfAlertPluginMonitorSelectionSchemaAnyOfRequired_Enum.serializer)
+      ..add(XoPerfAlertPluginMonitorSettingsCpuUsageOrMemoryUsage.serializer)
+      ..add(XoPerfAlertPluginMonitorSettingsCpuUsageOrMemoryUsageComparatorEnum
+          .serializer)
+      ..add(
+          XoPerfAlertPluginMonitorSettingsCpuUsageOrMemoryUsageVariableNameEnum
+              .serializer)
+      ..add(XoPerfAlertPluginMonitorSettingsStorageUsage.serializer)
+      ..add(
+          XoPerfAlertPluginMonitorSettingsStorageUsageComparatorEnum.serializer)
+      ..add(XoPerfAlertPluginMonitorSettingsStorageUsageVariableNameEnum
+          .serializer)
+      ..add(XoPerfAlertPluginSrMonitor.serializer)
+      ..add(XoPerfAlertPluginSrMonitorComparatorEnum.serializer)
+      ..add(XoPerfAlertPluginSrMonitorVariableNameEnum.serializer)
+      ..add(XoPerfAlertPluginVmMonitor.serializer)
+      ..add(XoPerfAlertPluginVmMonitorAlarmTriggerPeriodEnum.serializer)
+      ..add(XoPerfAlertPluginVmMonitorComparatorEnum.serializer)
+      ..add(XoPerfAlertPluginVmMonitorVariableNameEnum.serializer)
+      ..add(XoPluginConfiguration.serializer)
+      ..add(XoPluginTestData.serializer)
+      ..add(XoSdnControllerPluginConfiguration.serializer)
+      ..add(XoSdnControllerPluginConfigurationSchema.serializer)
+      ..add(XoSdnControllerPluginConfigurationSchemaProperties.serializer)
+      ..add(XoSdnControllerPluginConfigurationSchemaPropertiesOverrideCerts
+          .serializer)
+      ..add(
+          XoSdnControllerPluginConfigurationSchemaPropertiesOverrideCertsTypeEnum
+              .serializer)
+      ..add(XoSdnControllerPluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoSrHbaExport.serializer)
+      ..add(XoSrIscsiIqnsExport.serializer)
+      ..add(XoSrIscsiLunsExport.serializer)
+      ..add(XoSrNfsExport.serializer)
       ..add(XoTask.serializer)
       ..add(XoTaskProperties.serializer)
       ..add(XoTaskPropertiesObjectTypeEnum.serializer)
       ..add(XoTaskStatusEnum.serializer)
+      ..add(XoTestPluginPluginConfiguration.serializer)
+      ..add(XoTestPluginPluginConfigurationSchema.serializer)
+      ..add(XoTestPluginPluginConfigurationSchemaProperties.serializer)
+      ..add(XoTestPluginPluginConfigurationSchemaRequired_Enum.serializer)
+      ..add(XoTestPluginPluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoTestPluginPluginTestData.serializer)
+      ..add(XoTestPluginPluginTestSchema.serializer)
+      ..add(XoTestPluginPluginTestSchemaProperties.serializer)
+      ..add(XoTestPluginPluginTestSchemaRequired_Enum.serializer)
+      ..add(XoTestPluginPluginTestSchemaTypeEnum.serializer)
+      ..add(XoTransportEmailPluginConfiguration.serializer)
+      ..add(XoTransportEmailPluginConfigurationFrom.serializer)
+      ..add(XoTransportEmailPluginConfigurationSchema.serializer)
+      ..add(XoTransportEmailPluginConfigurationSchemaProperties.serializer)
+      ..add(XoTransportEmailPluginConfigurationSchemaPropertiesFrom.serializer)
+      ..add(XoTransportEmailPluginConfigurationSchemaPropertiesFromProperties
+          .serializer)
+      ..add(XoTransportEmailPluginConfigurationSchemaPropertiesFromRequired_Enum
+          .serializer)
+      ..add(XoTransportEmailPluginConfigurationSchemaPropertiesFromTypeEnum
+          .serializer)
+      ..add(XoTransportEmailPluginConfigurationSchemaPropertiesTransport
+          .serializer)
+      ..add(
+          XoTransportEmailPluginConfigurationSchemaPropertiesTransportProperties
+              .serializer)
+      ..add(
+          XoTransportEmailPluginConfigurationSchemaPropertiesTransportPropertiesPort
+              .serializer)
+      ..add(
+          XoTransportEmailPluginConfigurationSchemaPropertiesTransportPropertiesPortTypeEnum
+              .serializer)
+      ..add(
+          XoTransportEmailPluginConfigurationSchemaPropertiesTransportPropertiesSecure
+              .serializer)
+      ..add(
+          XoTransportEmailPluginConfigurationSchemaPropertiesTransportRequired_Enum
+              .serializer)
+      ..add(XoTransportEmailPluginConfigurationSchemaPropertiesTransportTypeEnum
+          .serializer)
+      ..add(XoTransportEmailPluginConfigurationSchemaRequired_Enum.serializer)
+      ..add(XoTransportEmailPluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoTransportEmailPluginConfigurationTransport.serializer)
+      ..add(XoTransportEmailPluginConfigurationTransportSecure.serializer)
+      ..add(XoTransportEmailPluginTestData.serializer)
+      ..add(XoTransportEmailPluginTestSchema.serializer)
+      ..add(XoTransportEmailPluginTestSchemaProperties.serializer)
+      ..add(XoTransportEmailPluginTestSchemaRequired_Enum.serializer)
+      ..add(XoTransportEmailPluginTestSchemaTypeEnum.serializer)
+      ..add(XoTransportIcinga2PluginConfiguration.serializer)
+      ..add(XoTransportIcinga2PluginConfigurationSchema.serializer)
+      ..add(XoTransportIcinga2PluginConfigurationSchemaProperties.serializer)
+      ..add(XoTransportIcinga2PluginConfigurationSchemaRequired_Enum.serializer)
+      ..add(XoTransportIcinga2PluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoTransportNagiosPluginConfiguration.serializer)
+      ..add(XoTransportNagiosPluginConfigurationSchema.serializer)
+      ..add(XoTransportNagiosPluginConfigurationSchemaProperties.serializer)
+      ..add(XoTransportNagiosPluginConfigurationSchemaPropertiesHost.serializer)
+      ..add(XoTransportNagiosPluginConfigurationSchemaPropertiesHostTypeEnum
+          .serializer)
+      ..add(XoTransportNagiosPluginConfigurationSchemaRequired_Enum.serializer)
+      ..add(XoTransportNagiosPluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoTransportNagiosPluginTestData.serializer)
+      ..add(XoTransportNagiosPluginTestSchema.serializer)
+      ..add(XoTransportNagiosPluginTestSchemaProperties.serializer)
+      ..add(XoTransportNagiosPluginTestSchemaRequired_Enum.serializer)
+      ..add(XoTransportNagiosPluginTestSchemaTypeEnum.serializer)
+      ..add(XoTransportSlackPluginConfiguration.serializer)
+      ..add(XoTransportSlackPluginConfigurationSchema.serializer)
+      ..add(XoTransportSlackPluginConfigurationSchemaProperties.serializer)
+      ..add(XoTransportSlackPluginConfigurationSchemaRequired_Enum.serializer)
+      ..add(XoTransportSlackPluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoTransportXmppPluginConfiguration.serializer)
+      ..add(XoTransportXmppPluginConfigurationSchema.serializer)
+      ..add(XoTransportXmppPluginConfigurationSchemaProperties.serializer)
+      ..add(XoTransportXmppPluginConfigurationSchemaPropertiesPort.serializer)
+      ..add(XoTransportXmppPluginConfigurationSchemaPropertiesPortTypeEnum
+          .serializer)
+      ..add(XoTransportXmppPluginConfigurationSchemaRequired_Enum.serializer)
+      ..add(XoTransportXmppPluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoUsageReportPluginConfiguration.serializer)
+      ..add(XoUsageReportPluginConfigurationPeriodicityEnum.serializer)
+      ..add(XoUsageReportPluginConfigurationSchema.serializer)
+      ..add(XoUsageReportPluginConfigurationSchemaProperties.serializer)
+      ..add(XoUsageReportPluginConfigurationSchemaPropertiesEmails.serializer)
+      ..add(XoUsageReportPluginConfigurationSchemaPropertiesEmailsTypeEnum
+          .serializer)
+      ..add(XoUsageReportPluginConfigurationSchemaPropertiesPeriodicity
+          .serializer)
+      ..add(XoUsageReportPluginConfigurationSchemaPropertiesPeriodicityEnum_Enum
+          .serializer)
+      ..add(XoUsageReportPluginConfigurationSchemaPropertiesPeriodicityTypeEnum
+          .serializer)
+      ..add(XoUsageReportPluginConfigurationSchemaRequired_Enum.serializer)
+      ..add(XoUsageReportPluginConfigurationSchemaTypeEnum.serializer)
+      ..add(XoV2vCluster.serializer)
+      ..add(XoV2vDatacenter.serializer)
+      ..add(XoV2vDatastore.serializer)
+      ..add(XoV2vDisk.serializer)
+      ..add(XoV2vHost.serializer)
+      ..add(XoV2vInventory.serializer)
+      ..add(XoV2vNic.serializer)
+      ..add(XoV2vPortGroup.serializer)
+      ..add(XoV2vStatus.serializer)
+      ..add(XoV2vStatusVectura.serializer)
+      ..add(XoV2vStatusVecturaVariantError.serializer)
+      ..add(XoV2vStatusVecturaVariantErrorStatusEnum.serializer)
+      ..add(XoV2vStatusVecturaVariantSuccess.serializer)
+      ..add(XoV2vStatusVecturaVariantSuccessStatusEnum.serializer)
+      ..add(XoV2vVm.serializer)
       ..add(XoVmBackupJobGeneralSettings.serializer)
       ..add(XoVmBackupJobGeneralSettingsBackupReportTplEnum.serializer)
       ..add(XoVmBackupJobGeneralSettingsReportWhenEnum.serializer)
+      ..add(XoWebHooksPluginConfiguration.serializer)
+      ..add(XoWebHooksPluginConfigurationHooksInner.serializer)
+      ..add(XoWebHooksPluginConfigurationHooksInnerFormatEnum.serializer)
+      ..add(XoWebHooksPluginConfigurationHooksInnerTypeEnum.serializer)
+      ..add(XoWebHooksPluginConfigurationSchema.serializer)
+      ..add(XoWebHooksPluginConfigurationSchemaProperties.serializer)
+      ..add(XoWebHooksPluginConfigurationSchemaPropertiesHooks.serializer)
+      ..add(XoWebHooksPluginConfigurationSchemaPropertiesHooksItems.serializer)
+      ..add(XoWebHooksPluginConfigurationSchemaPropertiesHooksItemsProperties
+          .serializer)
+      ..add(
+          XoWebHooksPluginConfigurationSchemaPropertiesHooksItemsPropertiesFormat
+              .serializer)
+      ..add(
+          XoWebHooksPluginConfigurationSchemaPropertiesHooksItemsPropertiesFormatDefault_Enum
+              .serializer)
+      ..add(
+          XoWebHooksPluginConfigurationSchemaPropertiesHooksItemsPropertiesFormatEnum_Enum
+              .serializer)
+      ..add(
+          XoWebHooksPluginConfigurationSchemaPropertiesHooksItemsPropertiesMethod
+              .serializer)
+      ..add(
+          XoWebHooksPluginConfigurationSchemaPropertiesHooksItemsPropertiesMethodTypeEnum
+              .serializer)
+      ..add(
+          XoWebHooksPluginConfigurationSchemaPropertiesHooksItemsPropertiesType
+              .serializer)
+      ..add(
+          XoWebHooksPluginConfigurationSchemaPropertiesHooksItemsPropertiesTypeEnum_Enum
+              .serializer)
+      ..add(
+          XoWebHooksPluginConfigurationSchemaPropertiesHooksItemsPropertiesTypeTypeEnum
+              .serializer)
+      ..add(XoWebHooksPluginConfigurationSchemaPropertiesHooksItemsRequired_Enum
+          .serializer)
+      ..add(XoWebHooksPluginConfigurationSchemaPropertiesHooksItemsTypeEnum
+          .serializer)
+      ..add(
+          XoWebHooksPluginConfigurationSchemaPropertiesHooksTypeEnum.serializer)
+      ..add(XoWebHooksPluginConfigurationSchemaRequired_Enum.serializer)
+      ..add(XoWebHooksPluginConfigurationSchemaTypeEnum.serializer)
       ..add(XoaDashboard.serializer)
       ..add(XoaDashboardBackupRepositories.serializer)
       ..add(XoaDashboardBackups.serializer)
@@ -1607,6 +2899,19 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(BrandedV2vDatastore)]),
+          () => ListBuilder<BrandedV2vDatastore>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(XoV2vDisk)]),
+          () => ListBuilder<XoV2vDisk>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(XoV2vNic)]),
+          () => ListBuilder<XoV2vNic>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(BrandedV2vHost)]),
+          () => ListBuilder<BrandedV2vHost>())
       ..addBuilderFactory(
           const FullType(BuiltList,
               const [const FullType(DashboardBackupsInfoIssuesInner)]),
@@ -1722,39 +3027,6 @@ Serializers _$serializers = (Serializers().toBuilder()
           () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
-            const FullType(PartialUnbrandXoBackupRepositoryBenchmarksInner)
-          ]),
-          () => ListBuilder<PartialUnbrandXoBackupRepositoryBenchmarksInner>())
-      ..addBuilderFactory(
-          const FullType(BuiltMap, const [
-            const FullType(String),
-            const FullType.nullable(JsonObject)
-          ]),
-          () => MapBuilder<String, JsonObject?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType(PartialUnbrandXoBackupRepositoryBenchmarksInner)
-          ]),
-          () => ListBuilder<PartialUnbrandXoBackupRepositoryBenchmarksInner>())
-      ..addBuilderFactory(
-          const FullType(BuiltMap, const [
-            const FullType(String),
-            const FullType.nullable(JsonObject)
-          ]),
-          () => MapBuilder<String, JsonObject?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType(PartialUnbrandXoBackupRepositoryBenchmarksInner)
-          ]),
-          () => ListBuilder<PartialUnbrandXoBackupRepositoryBenchmarksInner>())
-      ..addBuilderFactory(
-          const FullType(BuiltMap, const [
-            const FullType(String),
-            const FullType.nullable(JsonObject)
-          ]),
-          () => MapBuilder<String, JsonObject?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
             const FullType(PartialUnbrandXoVmBackupArchiveDisksInner)
           ]),
           () => ListBuilder<PartialUnbrandXoVmBackupArchiveDisksInner>())
@@ -1777,6 +3049,13 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())
       ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                PluginsIpmiSensorsHostsIdIpmiGet200ResponseSensorsInner)
+          ]),
+          () => ListBuilder<
+              PluginsIpmiSensorsHostsIdIpmiGet200ResponseSensorsInner>())
+      ..addBuilderFactory(
           const FullType(BuiltList,
               const [const FullType(PoolDashboardHostsTopFiveUsageCpuInner)]),
           () => ListBuilder<PoolDashboardHostsTopFiveUsageCpuInner>())
@@ -1797,6 +3076,262 @@ Serializers _$serializers = (Serializers().toBuilder()
               const [const FullType(PoolDashboardSrsTopFiveUsageInner)]),
           () => ListBuilder<PoolDashboardSrsTopFiveUsageInner>())
       ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(SimplifySafeOmitAnyPrivilegeIdOrRoleId)]),
+          () => ListBuilder<SimplifySafeOmitAnyPrivilegeIdOrRoleId>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())
       ..addBuilderFactory(
@@ -2564,6 +4099,31 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(XoLoadBalancerPluginConfigurationPlansInner)
+          ]),
+          () => ListBuilder<XoLoadBalancerPluginConfigurationPlansInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType(PoolRollingUpdateRecoveryHost)
+          ]),
+          () => MapBuilder<String, PoolRollingUpdateRecoveryHost>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PoolRollingUpdateRecoveryOperatorChange)]),
+          () => ListBuilder<PoolRollingUpdateRecoveryOperatorChange>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PoolRollingUpdateRecoveryVmConflict)]),
+          () => ListBuilder<PoolRollingUpdateRecoveryVmConflict>())
       ..addBuilderFactory(
           const FullType(
               BuiltList, const [const FullType(UnbrandCreateVmBodyVdisInner)]),
@@ -2580,6 +4140,429 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(
               BuiltList, const [const FullType(UnbrandVmDashboardRun)]),
           () => ListBuilder<UnbrandVmDashboardRun>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(V2vStartVm)]),
+          () => ListBuilder<V2vStartVm>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(XoAuthGithubPluginConfigurationSchemaRequired_Enum)
+          ]),
+          () =>
+              ListBuilder<XoAuthGithubPluginConfigurationSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoAuthGooglePluginConfigurationSchemaPropertiesScopeEnum_Enum)
+          ]),
+          () => ListBuilder<
+              XoAuthGooglePluginConfigurationSchemaPropertiesScopeEnum_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(XoAuthGooglePluginConfigurationSchemaRequired_Enum)
+          ]),
+          () =>
+              ListBuilder<XoAuthGooglePluginConfigurationSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(XoAuthLdapPluginConfigurationSchemaRequired_Enum)
+          ]),
+          () => ListBuilder<XoAuthLdapPluginConfigurationSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(XoAuthLdapPluginDomain)]),
+          () => ListBuilder<XoAuthLdapPluginDomain>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoAuthLdapPluginDomainSchemaPropertiesBindRequired_Enum)
+          ]),
+          () => ListBuilder<
+              XoAuthLdapPluginDomainSchemaPropertiesBindRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoAuthLdapPluginDomainSchemaPropertiesGroupsPropertiesMembersMappingRequired_Enum)
+          ]),
+          () => ListBuilder<
+              XoAuthLdapPluginDomainSchemaPropertiesGroupsPropertiesMembersMappingRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoAuthLdapPluginDomainSchemaPropertiesGroupsRequired_Enum)
+          ]),
+          () => ListBuilder<
+              XoAuthLdapPluginDomainSchemaPropertiesGroupsRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(XoAuthLdapPluginDomainSchemaRequired_Enum)
+          ]),
+          () => ListBuilder<XoAuthLdapPluginDomainSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(XoAuthLdapPluginTestSchemaRequired_Enum)]),
+          () => ListBuilder<XoAuthLdapPluginTestSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(XoAuthOidcPluginConfigurationSchemaAnyOfInner)
+          ]),
+          () => ListBuilder<XoAuthOidcPluginConfigurationSchemaAnyOfInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(XoAuthOidcPluginConfigurationSchemaRequired_Enum)
+          ]),
+          () => ListBuilder<XoAuthOidcPluginConfigurationSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoAuthOidcPluginConfigurationSchemaAnyOfInnerAnyOf1PropertiesAdvancedRequired_Enum)
+          ]),
+          () => ListBuilder<
+              XoAuthOidcPluginConfigurationSchemaAnyOfInnerAnyOf1PropertiesAdvancedRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoAuthOidcPluginConfigurationSchemaAnyOfInnerAnyOf1Required_Enum)
+          ]),
+          () => ListBuilder<
+              XoAuthOidcPluginConfigurationSchemaAnyOfInnerAnyOf1Required_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoAuthOidcPluginConfigurationSchemaAnyOfInnerAnyOfRequired_Enum)
+          ]),
+          () => ListBuilder<
+              XoAuthOidcPluginConfigurationSchemaAnyOfInnerAnyOfRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(XoAuthSamlPluginConfigurationSchemaRequired_Enum)
+          ]),
+          () => ListBuilder<XoAuthSamlPluginConfigurationSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(XoBackupReportsPluginTestSchemaRequired_Enum)
+          ]),
+          () => ListBuilder<XoBackupReportsPluginTestSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(XoBackupRepositoryBenchmark)]),
+          () => ListBuilder<XoBackupRepositoryBenchmark>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(XoBackupRepositoryBenchmark)]),
+          () => ListBuilder<XoBackupRepositoryBenchmark>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(XoBackupRepositoryBenchmark)]),
+          () => ListBuilder<XoBackupRepositoryBenchmark>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsDefaultInner)
+          ]),
+          () => ListBuilder<
+              XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsDefaultInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(XoIpmiSensorsPluginConfigurationVendorsInner)
+          ]),
+          () => ListBuilder<XoIpmiSensorsPluginConfigurationVendorsInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesBalanceVcpusDefault)
+          ]),
+          () => ListBuilder<
+              XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesBalanceVcpusDefault>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesBalanceVcpusDefault)
+          ]),
+          () => ListBuilder<
+              XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesBalanceVcpusDefault>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesModeEnum_Enum)
+          ]),
+          () => ListBuilder<
+              XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesModeEnum_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsRequired_Enum)
+          ]),
+          () => ListBuilder<
+              XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(XoNetboxPluginConfigurationSchemaRequired_Enum)
+          ]),
+          () => ListBuilder<XoNetboxPluginConfigurationSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesAlarmTriggerPeriodEnum_Enum)
+          ]),
+          () => ListBuilder<
+              XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesAlarmTriggerPeriodEnum_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesComparatorEnum_Enum)
+          ]),
+          () => ListBuilder<
+              XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesComparatorEnum_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesVariableNameEnum_Enum)
+          ]),
+          () => ListBuilder<
+              XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesVariableNameEnum_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoPerfAlertPluginConfigurationSchemaPropertiesSrMonitorsItemsPropertiesVariableNameEnum_Enum)
+          ]),
+          () => ListBuilder<
+              XoPerfAlertPluginConfigurationSchemaPropertiesSrMonitorsItemsPropertiesVariableNameEnum_Enum>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(XoPerfAlertPluginHostMonitor)]),
+          () => ListBuilder<XoPerfAlertPluginHostMonitor>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(XoPerfAlertPluginSrMonitor)]),
+          () => ListBuilder<XoPerfAlertPluginSrMonitor>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(XoPerfAlertPluginVmMonitor)]),
+          () => ListBuilder<XoPerfAlertPluginVmMonitor>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(XoPerfAlertPluginMonitorSelectionSchema)]),
+          () => ListBuilder<XoPerfAlertPluginMonitorSelectionSchema>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(XoPerfAlertPluginMonitorSelectionSchema)]),
+          () => ListBuilder<XoPerfAlertPluginMonitorSelectionSchema>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(XoPerfAlertPluginMonitorSelectionSchema)]),
+          () => ListBuilder<XoPerfAlertPluginMonitorSelectionSchema>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInner)
+          ]),
+          () => ListBuilder<
+              XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoPerfAlertPluginMonitorSelectionSchemaAnyOf1Required_Enum)
+          ]),
+          () => ListBuilder<
+              XoPerfAlertPluginMonitorSelectionSchemaAnyOf1Required_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoPerfAlertPluginMonitorSelectionSchemaAnyOf2Required_Enum)
+          ]),
+          () => ListBuilder<
+              XoPerfAlertPluginMonitorSelectionSchemaAnyOf2Required_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInner)
+          ]),
+          () => ListBuilder<
+              XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesExcludeUuidsAnyOfInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesSmartModeAnyOfInner)
+          ]),
+          () => ListBuilder<
+              XoPerfAlertPluginMonitorSelectionSchemaAnyOfPropertiesSmartModeAnyOfInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoPerfAlertPluginMonitorSelectionSchemaAnyOfRequired_Enum)
+          ]),
+          () => ListBuilder<
+              XoPerfAlertPluginMonitorSelectionSchemaAnyOfRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(XoTestPluginPluginConfigurationSchemaRequired_Enum)
+          ]),
+          () =>
+              ListBuilder<XoTestPluginPluginConfigurationSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(XoTestPluginPluginTestSchemaRequired_Enum)
+          ]),
+          () => ListBuilder<XoTestPluginPluginTestSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoTransportEmailPluginConfigurationSchemaPropertiesFromRequired_Enum)
+          ]),
+          () => ListBuilder<
+              XoTransportEmailPluginConfigurationSchemaPropertiesFromRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoTransportEmailPluginConfigurationSchemaPropertiesTransportRequired_Enum)
+          ]),
+          () => ListBuilder<
+              XoTransportEmailPluginConfigurationSchemaPropertiesTransportRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoTransportEmailPluginConfigurationSchemaRequired_Enum)
+          ]),
+          () => ListBuilder<
+              XoTransportEmailPluginConfigurationSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(XoTransportEmailPluginTestSchemaRequired_Enum)
+          ]),
+          () => ListBuilder<XoTransportEmailPluginTestSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoTransportIcinga2PluginConfigurationSchemaRequired_Enum)
+          ]),
+          () => ListBuilder<
+              XoTransportIcinga2PluginConfigurationSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoTransportNagiosPluginConfigurationSchemaRequired_Enum)
+          ]),
+          () => ListBuilder<
+              XoTransportNagiosPluginConfigurationSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(XoTransportNagiosPluginTestSchemaRequired_Enum)
+          ]),
+          () => ListBuilder<XoTransportNagiosPluginTestSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoTransportSlackPluginConfigurationSchemaRequired_Enum)
+          ]),
+          () => ListBuilder<
+              XoTransportSlackPluginConfigurationSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoTransportXmppPluginConfigurationSchemaRequired_Enum)
+          ]),
+          () => ListBuilder<
+              XoTransportXmppPluginConfigurationSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoUsageReportPluginConfigurationSchemaPropertiesPeriodicityEnum_Enum)
+          ]),
+          () => ListBuilder<
+              XoUsageReportPluginConfigurationSchemaPropertiesPeriodicityEnum_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(XoUsageReportPluginConfigurationSchemaRequired_Enum)
+          ]),
+          () => ListBuilder<
+              XoUsageReportPluginConfigurationSchemaRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(XoV2vCluster)]),
+          () => ListBuilder<XoV2vCluster>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(XoV2vDatacenter)]),
+          () => ListBuilder<XoV2vDatacenter>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(XoV2vDatastore)]),
+          () => ListBuilder<XoV2vDatastore>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(XoV2vHost)]),
+          () => ListBuilder<XoV2vHost>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(XoV2vPortGroup)]),
+          () => ListBuilder<XoV2vPortGroup>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(XoV2vVm)]),
+          () => ListBuilder<XoV2vVm>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(XoWebHooksPluginConfigurationHooksInner)]),
+          () => ListBuilder<XoWebHooksPluginConfigurationHooksInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoWebHooksPluginConfigurationSchemaPropertiesHooksItemsPropertiesFormatEnum_Enum)
+          ]),
+          () => ListBuilder<
+              XoWebHooksPluginConfigurationSchemaPropertiesHooksItemsPropertiesFormatEnum_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoWebHooksPluginConfigurationSchemaPropertiesHooksItemsPropertiesTypeEnum_Enum)
+          ]),
+          () => ListBuilder<
+              XoWebHooksPluginConfigurationSchemaPropertiesHooksItemsPropertiesTypeEnum_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                XoWebHooksPluginConfigurationSchemaPropertiesHooksItemsRequired_Enum)
+          ]),
+          () => ListBuilder<
+              XoWebHooksPluginConfigurationSchemaPropertiesHooksItemsRequired_Enum>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(XoWebHooksPluginConfigurationSchemaRequired_Enum)
+          ]),
+          () => ListBuilder<XoWebHooksPluginConfigurationSchemaRequired_Enum>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(double)]),
           () => ListBuilder<double>())
@@ -2718,6 +4701,36 @@ Serializers _$serializers = (Serializers().toBuilder()
           ]),
           () => MapBuilder<String, BuiltList<double?>>())
       ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType(CreateBackupJobSchedule)
+          ]),
+          () => MapBuilder<String, CreateBackupJobSchedule>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType(CreateBackupJobSchedule)
+          ]),
+          () => MapBuilder<String, CreateBackupJobSchedule>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType(CreateBackupJobSchedule)
+          ]),
+          () => MapBuilder<String, CreateBackupJobSchedule>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType(CreateBackupJobSchedule)
+          ]),
+          () => MapBuilder<String, CreateBackupJobSchedule>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType(PoolRollingUpdateRecoveryStep)
+          ]),
+          () => MapBuilder<String, PoolRollingUpdateRecoveryStep>())
+      ..addBuilderFactory(
           const FullType(
               BuiltMap, const [const FullType(String), const FullType(String)]),
           () => MapBuilder<String, String>())
@@ -2772,17 +4785,26 @@ Serializers _$serializers = (Serializers().toBuilder()
           ]),
           () => MapBuilder<String, JsonObject?>())
       ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
           const FullType(BuiltMap, const [
             const FullType(String),
             const FullType.nullable(JsonObject)
           ]),
           () => MapBuilder<String, JsonObject?>())
       ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
           const FullType(BuiltMap, const [
             const FullType(String),
             const FullType.nullable(JsonObject)
           ]),
-          () => MapBuilder<String, JsonObject?>()))
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>()))
     .build();
 
 // ignore_for_file: deprecated_member_use_from_same_package,type=lint

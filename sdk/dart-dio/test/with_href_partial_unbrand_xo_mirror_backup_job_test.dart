@@ -7,6 +7,11 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(WithHrefPartialUnbrandXoMirrorBackupJob, () {
+    // PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter filter
+    test('to test the property `filter`', () async {
+      // TODO
+    });
+
     // String href
     test('to test the property `href`', () async {
       // TODO

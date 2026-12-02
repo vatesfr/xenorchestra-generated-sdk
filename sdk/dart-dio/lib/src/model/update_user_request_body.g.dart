@@ -40,6 +40,10 @@ final BuiltSet<UpdateUserRequestBodyPermissionEnum>
 
 class _$UpdateUserRequestBody extends UpdateUserRequestBody {
   @override
+  final String? firstname;
+  @override
+  final String? lastname;
+  @override
   final String? name;
   @override
   final String? password;
@@ -47,13 +51,21 @@ class _$UpdateUserRequestBody extends UpdateUserRequestBody {
   final UpdateUserRequestBodyPermissionEnum? permission;
   @override
   final JsonObject? preferences;
+  @override
+  final String? username;
 
   factory _$UpdateUserRequestBody(
           [void Function(UpdateUserRequestBodyBuilder)? updates]) =>
       (UpdateUserRequestBodyBuilder()..update(updates))._build();
 
   _$UpdateUserRequestBody._(
-      {this.name, this.password, this.permission, this.preferences})
+      {this.firstname,
+      this.lastname,
+      this.name,
+      this.password,
+      this.permission,
+      this.preferences,
+      this.username})
       : super._();
   @override
   UpdateUserRequestBody rebuild(
@@ -68,19 +80,25 @@ class _$UpdateUserRequestBody extends UpdateUserRequestBody {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is UpdateUserRequestBody &&
+        firstname == other.firstname &&
+        lastname == other.lastname &&
         name == other.name &&
         password == other.password &&
         permission == other.permission &&
-        preferences == other.preferences;
+        preferences == other.preferences &&
+        username == other.username;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, firstname.hashCode);
+    _$hash = $jc(_$hash, lastname.hashCode);
     _$hash = $jc(_$hash, name.hashCode);
     _$hash = $jc(_$hash, password.hashCode);
     _$hash = $jc(_$hash, permission.hashCode);
     _$hash = $jc(_$hash, preferences.hashCode);
+    _$hash = $jc(_$hash, username.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -88,10 +106,13 @@ class _$UpdateUserRequestBody extends UpdateUserRequestBody {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'UpdateUserRequestBody')
+          ..add('firstname', firstname)
+          ..add('lastname', lastname)
           ..add('name', name)
           ..add('password', password)
           ..add('permission', permission)
-          ..add('preferences', preferences))
+          ..add('preferences', preferences)
+          ..add('username', username))
         .toString();
   }
 }
@@ -99,6 +120,14 @@ class _$UpdateUserRequestBody extends UpdateUserRequestBody {
 class UpdateUserRequestBodyBuilder
     implements Builder<UpdateUserRequestBody, UpdateUserRequestBodyBuilder> {
   _$UpdateUserRequestBody? _$v;
+
+  String? _firstname;
+  String? get firstname => _$this._firstname;
+  set firstname(String? firstname) => _$this._firstname = firstname;
+
+  String? _lastname;
+  String? get lastname => _$this._lastname;
+  set lastname(String? lastname) => _$this._lastname = lastname;
 
   String? _name;
   String? get name => _$this._name;
@@ -117,6 +146,10 @@ class UpdateUserRequestBodyBuilder
   JsonObject? get preferences => _$this._preferences;
   set preferences(JsonObject? preferences) => _$this._preferences = preferences;
 
+  String? _username;
+  String? get username => _$this._username;
+  set username(String? username) => _$this._username = username;
+
   UpdateUserRequestBodyBuilder() {
     UpdateUserRequestBody._defaults(this);
   }
@@ -124,10 +157,13 @@ class UpdateUserRequestBodyBuilder
   UpdateUserRequestBodyBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _firstname = $v.firstname;
+      _lastname = $v.lastname;
       _name = $v.name;
       _password = $v.password;
       _permission = $v.permission;
       _preferences = $v.preferences;
+      _username = $v.username;
       _$v = null;
     }
     return this;
@@ -149,10 +185,13 @@ class UpdateUserRequestBodyBuilder
   _$UpdateUserRequestBody _build() {
     final _$result = _$v ??
         _$UpdateUserRequestBody._(
+          firstname: firstname,
+          lastname: lastname,
           name: name,
           password: password,
           permission: permission,
           preferences: preferences,
+          username: username,
         );
     replace(_$result);
     return _$result;

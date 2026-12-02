@@ -16,6 +16,8 @@ All URIs are relative to */rest/v0*
 | [**getRepositoriesWithHttpInfo**](BackupRepositoriesApi.md#getRepositoriesWithHttpInfo) | **GET** /backup-repositories |  |
 | [**getRepository**](BackupRepositoriesApi.md#getRepository) | **GET** /backup-repositories/{id} |  |
 | [**getRepositoryWithHttpInfo**](BackupRepositoriesApi.md#getRepositoryWithHttpInfo) | **GET** /backup-repositories/{id} |  |
+| [**reclaimSpaceBackupRepository**](BackupRepositoriesApi.md#reclaimSpaceBackupRepository) | **POST** /backup-repositories/{id}/actions/reclaim-space |  |
+| [**reclaimSpaceBackupRepositoryWithHttpInfo**](BackupRepositoriesApi.md#reclaimSpaceBackupRepositoryWithHttpInfo) | **POST** /backup-repositories/{id}/actions/reclaim-space |  |
 | [**updateBackupRepository**](BackupRepositoriesApi.md#updateBackupRepository) | **PATCH** /backup-repositories/{id} |  |
 | [**updateBackupRepositoryWithHttpInfo**](BackupRepositoriesApi.md#updateBackupRepositoryWithHttpInfo) | **PATCH** /backup-repositories/{id} |  |
 
@@ -1039,6 +1041,182 @@ ApiResponse<[**UnbrandXoBackupRepository**](UnbrandXoBackupRepository.md)>
 | **401** | Authentication required |  -  |
 | **403** | Forbidden |  -  |
 | **404** | Resource not found |  -  |
+
+
+## reclaimSpaceBackupRepository
+
+> void reclaimSpaceBackupRepository(id, sync, reclaimSpaceBackupRepositoryRequest)
+
+
+
+Reclaim space from disk when a backup doesnt have its metadata  Required privilege: - resource: backup-repository, action: reclaim-space
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.BackupRepositoriesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        BackupRepositoriesApi apiInstance = new BackupRepositoriesApi(defaultClient);
+        String id = "c4284e12-37c9-7967-b9e8-83ef229c3e03"; // String | 
+        Boolean sync = true; // Boolean | 
+        ReclaimSpaceBackupRepositoryRequest reclaimSpaceBackupRepositoryRequest = new ReclaimSpaceBackupRepositoryRequest(); // ReclaimSpaceBackupRepositoryRequest | 
+        try {
+            apiInstance.reclaimSpaceBackupRepository(id, sync, reclaimSpaceBackupRepositoryRequest);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling BackupRepositoriesApi#reclaimSpaceBackupRepository");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **sync** | **Boolean**|  | [optional] |
+| **reclaimSpaceBackupRepositoryRequest** | [**ReclaimSpaceBackupRepositoryRequest**](ReclaimSpaceBackupRepositoryRequest.md)|  | [optional] |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **202** | Action executed asynchronously |  -  |
+| **400** | Reclaim space failed |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **500** | Internal server error, XenServer/XCP-ng error |  -  |
+| **502** | Backup repository unreachable |  -  |
+
+## reclaimSpaceBackupRepositoryWithHttpInfo
+
+> ApiResponse<Void> reclaimSpaceBackupRepositoryWithHttpInfo(id, sync, reclaimSpaceBackupRepositoryRequest)
+
+
+
+Reclaim space from disk when a backup doesnt have its metadata  Required privilege: - resource: backup-repository, action: reclaim-space
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.BackupRepositoriesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        BackupRepositoriesApi apiInstance = new BackupRepositoriesApi(defaultClient);
+        String id = "c4284e12-37c9-7967-b9e8-83ef229c3e03"; // String | 
+        Boolean sync = true; // Boolean | 
+        ReclaimSpaceBackupRepositoryRequest reclaimSpaceBackupRepositoryRequest = new ReclaimSpaceBackupRepositoryRequest(); // ReclaimSpaceBackupRepositoryRequest | 
+        try {
+            ApiResponse<Void> response = apiInstance.reclaimSpaceBackupRepositoryWithHttpInfo(id, sync, reclaimSpaceBackupRepositoryRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling BackupRepositoriesApi#reclaimSpaceBackupRepository");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **sync** | **Boolean**|  | [optional] |
+| **reclaimSpaceBackupRepositoryRequest** | [**ReclaimSpaceBackupRepositoryRequest**](ReclaimSpaceBackupRepositoryRequest.md)|  | [optional] |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **202** | Action executed asynchronously |  -  |
+| **400** | Reclaim space failed |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **500** | Internal server error, XenServer/XCP-ng error |  -  |
+| **502** | Backup repository unreachable |  -  |
 
 
 ## updateBackupRepository

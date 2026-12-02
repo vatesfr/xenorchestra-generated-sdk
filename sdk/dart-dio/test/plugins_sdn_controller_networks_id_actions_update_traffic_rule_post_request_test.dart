@@ -12,7 +12,7 @@ void main() {
       // TODO
     });
 
-    // PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestOldRule oldRule
+    // PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest oldRule
     test('to test the property `oldRule`', () async {
       // TODO
     });

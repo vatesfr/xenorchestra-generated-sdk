@@ -18,6 +18,7 @@ pub enum PartialUnbrandAnyPrivilege {
     Pci(Box<super::PartialUnbrandAnyPrivilegeVariantPci>),
     Pgpu(Box<super::PartialUnbrandAnyPrivilegeVariantPgpu>),
     Pif(Box<super::PartialUnbrandAnyPrivilegeVariantPif>),
+    Plugin(Box<super::PartialUnbrandAnyPrivilegeVariantPlugin>),
     Pool(Box<super::PartialUnbrandAnyPrivilegeVariantPool>),
     Proxy(Box<super::PartialUnbrandAnyPrivilegeVariantProxy>),
     RestoreLog(Box<super::PartialUnbrandAnyPrivilegeVariantRestoreLog>),
@@ -65,6 +66,7 @@ impl Serialize for PartialUnbrandAnyPrivilege {
             Self::Pci(value) => value.serialize(serializer),
             Self::Pgpu(value) => value.serialize(serializer),
             Self::Pif(value) => value.serialize(serializer),
+            Self::Plugin(value) => value.serialize(serializer),
             Self::Pool(value) => value.serialize(serializer),
             Self::Proxy(value) => value.serialize(serializer),
             Self::RestoreLog(value) => value.serialize(serializer),
@@ -180,6 +182,11 @@ impl<'de> Deserialize<'de> for PartialUnbrandAnyPrivilege {
             Some("pif") => {
                 serde_json::from_value::<super::PartialUnbrandAnyPrivilegeVariantPif>(value)
                     .map(|v| Self::Pif(Box::new(v)))
+                    .map_err(serde::de::Error::custom)
+            }
+            Some("plugin") => {
+                serde_json::from_value::<super::PartialUnbrandAnyPrivilegeVariantPlugin>(value)
+                    .map(|v| Self::Plugin(Box::new(v)))
                     .map_err(serde::de::Error::custom)
             }
             Some("pool") => {

@@ -1,0 +1,396 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+
+// ignore_for_file: unused_element
+import 'package:xenorchestra_dart_sdk/src/model/xo_audit_plugin_configuration.dart';
+import 'package:xenorchestra_dart_sdk/src/model/xo_audit_plugin_configuration_schema.dart';
+import 'package:built_collection/built_collection.dart';
+import 'package:built_value/built_value.dart';
+import 'package:built_value/serializer.dart';
+
+part 'unbrand_xo_plugin_variant_audit.g.dart';
+
+/// UnbrandXoPluginVariantAudit
+///
+/// Properties:
+/// * [autoload]
+/// * [configuration]
+/// * [configurationSchema]
+/// * [configured] - whether the plugin can be loaded: not configurable, configured, or accepting an empty configuration (in which case it has no saved `configuration`)
+/// * [description]
+/// * [id]
+/// * [keywords]
+/// * [loaded]
+/// * [loading]
+/// * [name]
+/// * [testable]
+/// * [unloadable]
+/// * [version]
+@BuiltValue()
+abstract class UnbrandXoPluginVariantAudit
+    implements
+        Built<UnbrandXoPluginVariantAudit, UnbrandXoPluginVariantAuditBuilder> {
+  @BuiltValueField(wireName: r'autoload')
+  bool get autoload;
+
+  @BuiltValueField(wireName: r'configuration')
+  XoAuditPluginConfiguration? get configuration;
+
+  @BuiltValueField(wireName: r'configurationSchema')
+  XoAuditPluginConfigurationSchema get configurationSchema;
+
+  /// whether the plugin can be loaded: not configurable, configured, or accepting an empty configuration (in which case it has no saved `configuration`)
+  @BuiltValueField(wireName: r'configured')
+  bool get configured;
+
+  @BuiltValueField(wireName: r'description')
+  String? get description;
+
+  @BuiltValueField(wireName: r'id')
+  String get id;
+
+  @BuiltValueField(wireName: r'keywords')
+  BuiltList<String>? get keywords;
+
+  @BuiltValueField(wireName: r'loaded')
+  bool? get loaded;
+
+  @BuiltValueField(wireName: r'loading')
+  bool? get loading;
+
+  @BuiltValueField(wireName: r'name')
+  UnbrandXoPluginVariantAuditNameEnum get name;
+  // enum nameEnum {  audit,  };
+
+  @BuiltValueField(wireName: r'testable')
+  bool get testable;
+
+  @BuiltValueField(wireName: r'unloadable')
+  bool get unloadable;
+
+  @BuiltValueField(wireName: r'version')
+  String? get version;
+
+  UnbrandXoPluginVariantAudit._();
+
+  factory UnbrandXoPluginVariantAudit(
+          [void updates(UnbrandXoPluginVariantAuditBuilder b)]) =
+      _$UnbrandXoPluginVariantAudit;
+
+  @BuiltValueHook(initializeBuilder: true)
+  static void _defaults(UnbrandXoPluginVariantAuditBuilder b) => b;
+
+  @BuiltValueSerializer(custom: true)
+  static Serializer<UnbrandXoPluginVariantAudit> get serializer =>
+      _$UnbrandXoPluginVariantAuditSerializer();
+}
+
+class _$UnbrandXoPluginVariantAuditSerializer
+    implements PrimitiveSerializer<UnbrandXoPluginVariantAudit> {
+  @override
+  final Iterable<Type> types = const [
+    UnbrandXoPluginVariantAudit,
+    _$UnbrandXoPluginVariantAudit
+  ];
+
+  @override
+  final String wireName = r'UnbrandXoPluginVariantAudit';
+
+  Iterable<Object?> _serializeProperties(
+    Serializers serializers,
+    UnbrandXoPluginVariantAudit object, {
+    FullType specifiedType = FullType.unspecified,
+  }) sync* {
+    yield r'autoload';
+    yield serializers.serialize(
+      object.autoload,
+      specifiedType: const FullType(bool),
+    );
+    if (object.configuration != null) {
+      yield r'configuration';
+      yield serializers.serialize(
+        object.configuration,
+        specifiedType: const FullType(XoAuditPluginConfiguration),
+      );
+    }
+    yield r'configurationSchema';
+    yield serializers.serialize(
+      object.configurationSchema,
+      specifiedType: const FullType(XoAuditPluginConfigurationSchema),
+    );
+    yield r'configured';
+    yield serializers.serialize(
+      object.configured,
+      specifiedType: const FullType(bool),
+    );
+    if (object.description != null) {
+      yield r'description';
+      yield serializers.serialize(
+        object.description,
+        specifiedType: const FullType(String),
+      );
+    }
+    yield r'id';
+    yield serializers.serialize(
+      object.id,
+      specifiedType: const FullType(String),
+    );
+    if (object.keywords != null) {
+      yield r'keywords';
+      yield serializers.serialize(
+        object.keywords,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.loaded != null) {
+      yield r'loaded';
+      yield serializers.serialize(
+        object.loaded,
+        specifiedType: const FullType(bool),
+      );
+    }
+    if (object.loading != null) {
+      yield r'loading';
+      yield serializers.serialize(
+        object.loading,
+        specifiedType: const FullType(bool),
+      );
+    }
+    yield r'name';
+    yield serializers.serialize(
+      object.name,
+      specifiedType: const FullType(UnbrandXoPluginVariantAuditNameEnum),
+    );
+    yield r'testable';
+    yield serializers.serialize(
+      object.testable,
+      specifiedType: const FullType(bool),
+    );
+    yield r'unloadable';
+    yield serializers.serialize(
+      object.unloadable,
+      specifiedType: const FullType(bool),
+    );
+    if (object.version != null) {
+      yield r'version';
+      yield serializers.serialize(
+        object.version,
+        specifiedType: const FullType(String),
+      );
+    }
+  }
+
+  @override
+  Object serialize(
+    Serializers serializers,
+    UnbrandXoPluginVariantAudit object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    return _serializeProperties(serializers, object,
+            specifiedType: specifiedType)
+        .toList();
+  }
+
+  void _deserializeProperties(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+    required List<Object?> serializedList,
+    required UnbrandXoPluginVariantAuditBuilder result,
+    required List<Object?> unhandled,
+  }) {
+    for (var i = 0; i < serializedList.length; i += 2) {
+      final key = serializedList[i] as String;
+      final value = serializedList[i + 1];
+      switch (key) {
+        case r'autoload':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.autoload = valueDes;
+          break;
+        case r'configuration':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(XoAuditPluginConfiguration),
+          ) as XoAuditPluginConfiguration?;
+          if (valueDes == null) continue;
+          result.configuration.replace(valueDes);
+          break;
+        case r'configurationSchema':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(XoAuditPluginConfigurationSchema),
+          ) as XoAuditPluginConfigurationSchema;
+          result.configurationSchema.replace(valueDes);
+          break;
+        case r'configured':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.configured = valueDes;
+          break;
+        case r'description':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.description = valueDes;
+          break;
+        case r'id':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.id = valueDes;
+          break;
+        case r'keywords':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType:
+                const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.keywords.replace(valueDes);
+          break;
+        case r'loaded':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.loaded = valueDes;
+          break;
+        case r'loading':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.loading = valueDes;
+          break;
+        case r'name':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(UnbrandXoPluginVariantAuditNameEnum),
+          ) as UnbrandXoPluginVariantAuditNameEnum;
+          result.name = valueDes;
+          break;
+        case r'testable':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.testable = valueDes;
+          break;
+        case r'unloadable':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.unloadable = valueDes;
+          break;
+        case r'version':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.version = valueDes;
+          break;
+        default:
+          unhandled.add(key);
+          unhandled.add(value);
+          break;
+      }
+    }
+  }
+
+  @override
+  UnbrandXoPluginVariantAudit deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = UnbrandXoPluginVariantAuditBuilder();
+    final serializedList = (serialized as Iterable<Object?>).toList();
+    final unhandled = <Object?>[];
+    _deserializeProperties(
+      serializers,
+      serialized,
+      specifiedType: specifiedType,
+      serializedList: serializedList,
+      unhandled: unhandled,
+      result: result,
+    );
+    return result.build();
+  }
+}
+
+class UnbrandXoPluginVariantAuditNameEnum extends EnumClass {
+  @BuiltValueEnumConst(wireName: r'audit')
+  static const UnbrandXoPluginVariantAuditNameEnum audit =
+      _$unbrandXoPluginVariantAuditNameEnum_audit;
+  @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
+  static const UnbrandXoPluginVariantAuditNameEnum unknownDefaultOpenApi =
+      _$unbrandXoPluginVariantAuditNameEnum_unknownDefaultOpenApi;
+
+  @BuiltValueSerializer(custom: true)
+  static Serializer<UnbrandXoPluginVariantAuditNameEnum> get serializer =>
+      _OpenUnbrandXoPluginVariantAuditNameEnumSerializer();
+
+  const UnbrandXoPluginVariantAuditNameEnum._(String name) : super(name);
+
+  static BuiltSet<UnbrandXoPluginVariantAuditNameEnum> get values =>
+      _$unbrandXoPluginVariantAuditNameEnumValues;
+  static UnbrandXoPluginVariantAuditNameEnum valueOf(String name) =>
+      _$unbrandXoPluginVariantAuditNameEnumValueOf(name);
+
+  static UnbrandXoPluginVariantAuditNameEnum fromValue(String value) {
+    switch (value) {
+      case r'audit':
+        return audit;
+      default:
+        return UnbrandXoPluginVariantAuditNameEnum._(value);
+    }
+  }
+
+  String get value {
+    if (identical(this, audit)) return r'audit';
+    if (identical(this, unknownDefaultOpenApi))
+      return r'unknown_default_open_api';
+    return name;
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is UnbrandXoPluginVariantAuditNameEnum && value == other.value;
+  @override
+  int get hashCode => value.hashCode;
+}
+
+class _OpenUnbrandXoPluginVariantAuditNameEnumSerializer
+    implements PrimitiveSerializer<UnbrandXoPluginVariantAuditNameEnum> {
+  @override
+  final Iterable<Type> types = const [UnbrandXoPluginVariantAuditNameEnum];
+  @override
+  final String wireName = 'UnbrandXoPluginVariantAuditNameEnum';
+  @override
+  Object serialize(
+          Serializers serializers, UnbrandXoPluginVariantAuditNameEnum object,
+          {FullType specifiedType = FullType.unspecified}) =>
+      object.value;
+  @override
+  UnbrandXoPluginVariantAuditNameEnum deserialize(
+      Serializers serializers, Object serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    if (serialized is! String)
+      throw ArgumentError(
+          'Expected a string for UnbrandXoPluginVariantAuditNameEnum');
+    return UnbrandXoPluginVariantAuditNameEnum.fromValue(serialized);
+  }
+}

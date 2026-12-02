@@ -7,11 +7,19 @@ part of 'unbrand_safe_omit_any_privilege_id_variant_backup_archive.dart';
 // **************************************************************************
 
 const UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_export_ =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum._(
+        'export_');
+const UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_star =
     const UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum._('star');
 const UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_read =
     const UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum._('read');
+const UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_mount =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum._(
+        'mount');
 const UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_unknownDefaultOpenApi =
     const UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum._(
@@ -21,10 +29,14 @@ UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnumValueOf(
         String name) {
   switch (name) {
+    case 'export_':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_export_;
     case 'star':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_star;
     case 'read':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_read;
+    case 'mount':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_mount;
     case 'unknownDefaultOpenApi':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_unknownDefaultOpenApi;
     default:
@@ -36,8 +48,10 @@ final BuiltSet<UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum>
     _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnumValues =
     BuiltSet<
         UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum>(const <UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum>[
+  _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_export_,
   _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_star,
   _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_read,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_mount,
   _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_unknownDefaultOpenApi,
 ]);
 

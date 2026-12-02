@@ -4,9 +4,216 @@ All URIs are relative to */rest/v0*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**download_backup_archive_disk_files**](BackupArchivesApi.md#download_backup_archive_disk_files) | **GET** /backup-archives/{id}/disks/{diskId}/files.{format} | 
+[**download_backup_archive_partition_files**](BackupArchivesApi.md#download_backup_archive_partition_files) | **GET** /backup-archives/{id}/disks/{diskId}/partitions/{partitionId}/files.{format} | 
 [**get_backup_archive**](BackupArchivesApi.md#get_backup_archive) | **GET** /backup-archives/{id} | 
+[**get_backup_archive_disk_files**](BackupArchivesApi.md#get_backup_archive_disk_files) | **GET** /backup-archives/{id}/disks/{diskId}/files | 
+[**get_backup_archive_disk_partitions**](BackupArchivesApi.md#get_backup_archive_disk_partitions) | **GET** /backup-archives/{id}/disks/{diskId}/partitions | 
+[**get_backup_archive_partition_files**](BackupArchivesApi.md#get_backup_archive_partition_files) | **GET** /backup-archives/{id}/disks/{diskId}/partitions/{partitionId}/files | 
 [**get_backup_archives**](BackupArchivesApi.md#get_backup_archives) | **GET** /backup-archives | 
+[**mount_live_disk**](BackupArchivesApi.md#mount_live_disk) | **POST** /backup-archives/{id}/actions/mount_live_disk | 
+[**unmount_live_disk**](BackupArchivesApi.md#unmount_live_disk) | **POST** /backup-archives/{id}/live_disks/{liveDiskId}/actions/unmount | 
 
+
+# **download_backup_archive_disk_files**
+> bytes download_backup_archive_disk_files(id, disk_id, format, paths)
+
+Downloads the selected files from a bare disk (no partition table) of a backup archive as a tgz or zip archive.
+Symbolic links are not supported: a path going through one is refused, and the links found while
+walking a directory are skipped.
+
+Required privileges:
+- resource: backup-archive, action: mount
+- resource: backup-archive, action: read
+- resource: backup-archive, action: export
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.BackupArchivesApi(api_client)
+    id = '231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json' # str | 
+    disk_id = '/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/f1f3c902-dcaa-4ec6-943e-6162c9d85fb2/20250801T080832Z.vhd' # str | 
+    format = 'format_example' # str | 
+    paths = ['[\"/etc/passwd\"]'] # List[str] | 
+
+    try:
+        api_response = api_instance.download_backup_archive_disk_files(id, disk_id, format, paths)
+        print("The response of BackupArchivesApi->download_backup_archive_disk_files:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling BackupArchivesApi->download_backup_archive_disk_files: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **disk_id** | **str**|  | 
+ **format** | **str**|  | 
+ **paths** | [**List[str]**](str.md)|  | 
+
+### Return type
+
+**bytes**
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/octet-stream
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Download started |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **download_backup_archive_partition_files**
+> bytes download_backup_archive_partition_files(id, disk_id, partition_id, format, paths)
+
+Downloads the selected files from a partition of a backup archive disk as a tgz or zip archive.
+Symbolic links are not supported: a path going through one is refused, and the links found while
+walking a directory are skipped.
+
+Required privileges:
+- resource: backup-archive, action: mount
+- resource: backup-archive, action: read
+- resource: backup-archive, action: export
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.BackupArchivesApi(api_client)
+    id = '231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json' # str | 
+    disk_id = '/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/f1f3c902-dcaa-4ec6-943e-6162c9d85fb2/20250801T080832Z.vhd' # str | 
+    partition_id = '6c2d1b4a-0f3e-4c8d-9a1b-2e5f7c9d0a3b' # str | 
+    format = 'format_example' # str | 
+    paths = ['[\"/etc/passwd\",\"/etc/hosts\"]'] # List[str] | 
+
+    try:
+        api_response = api_instance.download_backup_archive_partition_files(id, disk_id, partition_id, format, paths)
+        print("The response of BackupArchivesApi->download_backup_archive_partition_files:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling BackupArchivesApi->download_backup_archive_partition_files: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **disk_id** | **str**|  | 
+ **partition_id** | **str**|  | 
+ **format** | **str**|  | 
+ **paths** | [**List[str]**](str.md)|  | 
+
+### Return type
+
+**bytes**
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/octet-stream
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Download started |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_backup_archive**
 > UnbrandXoVmBackupArchive get_backup_archive(id)
@@ -74,6 +281,296 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**UnbrandXoVmBackupArchive**](UnbrandXoVmBackupArchive.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_backup_archive_disk_files**
+> List[GetBackupArchiveDiskFiles200ResponseInner] get_backup_archive_disk_files(id, disk_id, path=path)
+
+Returns the list of files at the given path on a bare disk (no partition table) of a backup archive.
+Symbolic links are not supported: a path going through one is refused, and the links found while
+walking a directory are skipped.
+
+Required privileges:
+- resource: backup-archive, action: mount
+- resource: backup-archive, action: read
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.get_backup_archive_disk_files200_response_inner import GetBackupArchiveDiskFiles200ResponseInner
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.BackupArchivesApi(api_client)
+    id = '231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json' # str | 
+    disk_id = '/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/f1f3c902-dcaa-4ec6-943e-6162c9d85fb2/20250801T080832Z.vhd' # str | 
+    path = '/etc' # str |  (optional)
+
+    try:
+        api_response = api_instance.get_backup_archive_disk_files(id, disk_id, path=path)
+        print("The response of BackupArchivesApi->get_backup_archive_disk_files:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling BackupArchivesApi->get_backup_archive_disk_files: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **disk_id** | **str**|  | 
+ **path** | **str**|  | [optional] 
+
+### Return type
+
+[**List[GetBackupArchiveDiskFiles200ResponseInner]**](GetBackupArchiveDiskFiles200ResponseInner.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_backup_archive_disk_partitions**
+> List[XoBackupDiskPartition] get_backup_archive_disk_partitions(id, disk_id)
+
+Returns the list of partitions of a disk in a backup archive.
+Returns an empty array for disks without a partition table (use the files endpoints directly).
+
+Required privileges:
+- resource: backup-archive, action: mount
+- resource: backup-archive, action: read
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.xo_backup_disk_partition import XoBackupDiskPartition
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.BackupArchivesApi(api_client)
+    id = '231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json' # str | 
+    disk_id = '/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/f1f3c902-dcaa-4ec6-943e-6162c9d85fb2/20250801T080832Z.vhd' # str | 
+
+    try:
+        api_response = api_instance.get_backup_archive_disk_partitions(id, disk_id)
+        print("The response of BackupArchivesApi->get_backup_archive_disk_partitions:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling BackupArchivesApi->get_backup_archive_disk_partitions: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **disk_id** | **str**|  | 
+
+### Return type
+
+[**List[XoBackupDiskPartition]**](XoBackupDiskPartition.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_backup_archive_partition_files**
+> List[GetBackupArchiveDiskFiles200ResponseInner] get_backup_archive_partition_files(id, disk_id, partition_id, path=path)
+
+Returns the list of files at the given path inside a partition of a backup archive disk.
+Symbolic links are not supported: a path going through one is refused, and the links found while
+walking a directory are skipped.
+
+Required privileges:
+- resource: backup-archive, action: mount
+- resource: backup-archive, action: read
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.get_backup_archive_disk_files200_response_inner import GetBackupArchiveDiskFiles200ResponseInner
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.BackupArchivesApi(api_client)
+    id = '231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json' # str | 
+    disk_id = '/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/f1f3c902-dcaa-4ec6-943e-6162c9d85fb2/20250801T080832Z.vhd' # str | 
+    partition_id = '6c2d1b4a-0f3e-4c8d-9a1b-2e5f7c9d0a3b' # str | 
+    path = '/etc' # str |  (optional)
+
+    try:
+        api_response = api_instance.get_backup_archive_partition_files(id, disk_id, partition_id, path=path)
+        print("The response of BackupArchivesApi->get_backup_archive_partition_files:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling BackupArchivesApi->get_backup_archive_partition_files: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **disk_id** | **str**|  | 
+ **partition_id** | **str**|  | 
+ **path** | **str**|  | [optional] 
+
+### Return type
+
+[**List[GetBackupArchiveDiskFiles200ResponseInner]**](GetBackupArchiveDiskFiles200ResponseInner.md)
 
 ### Authorization
 
@@ -191,6 +688,201 @@ Name | Type | Description  | Notes
 **200** | Ok |  -  |
 **400** | Bad request |  -  |
 **401** | Authentication required |  -  |
+**404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **mount_live_disk**
+> BackupArchiveDiskMount mount_live_disk(id, mount_live_disk_body, sync=sync)
+
+Restricted to administrators.
+
+Serve one disk of this archive as a read-only iSCSI LUN and attach it to a host as an SR, so its
+content is readable without being restored. Nothing is copied: the disk is read from the backup
+repository on demand.
+
+The returned `id` is the `liveDiskId` to pass to `POST {id}/live_disks/{liveDiskId}/actions/unmount`.
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.backup_archive_disk_mount import BackupArchiveDiskMount
+from xenorchestra_client.models.mount_live_disk_body import MountLiveDiskBody
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.BackupArchivesApi(api_client)
+    id = '231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json' # str | 
+    mount_live_disk_body = {"diskId":"/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/f1f3c902-dcaa-4ec6-943e-6162c9d85fb2/20250801T080832Z.vhd","hostId":"b61a5c92-700e-4966-a13b-00633f03eea8"} # MountLiveDiskBody | 
+    sync = True # bool |  (optional)
+
+    try:
+        api_response = api_instance.mount_live_disk(id, mount_live_disk_body, sync=sync)
+        print("The response of BackupArchivesApi->mount_live_disk:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling BackupArchivesApi->mount_live_disk: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **mount_live_disk_body** | [**MountLiveDiskBody**](MountLiveDiskBody.md)|  | 
+ **sync** | **bool**|  | [optional] 
+
+### Return type
+
+[**BackupArchiveDiskMount**](BackupArchiveDiskMount.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Resource created |  -  |
+**202** | Action executed asynchronously |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+**422** | Invalid parameters |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **unmount_live_disk**
+> CreateActionReturnTypeVoid unmount_live_disk(id, live_disk_id, sync=sync)
+
+Restricted to administrators.
+
+Detach a disk mounted by `POST {id}/actions/mount_live_disk`: the SR is unplugged and forgotten, and the
+iSCSI target is stopped.
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.create_action_return_type_void import CreateActionReturnTypeVoid
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.BackupArchivesApi(api_client)
+    id = '231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json' # str | 
+    live_disk_id = '6b1f0e9c2a7d4f83b5c1d9e0a4f76b28' # str | 
+    sync = True # bool |  (optional)
+
+    try:
+        api_response = api_instance.unmount_live_disk(id, live_disk_id, sync=sync)
+        print("The response of BackupArchivesApi->unmount_live_disk:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling BackupArchivesApi->unmount_live_disk: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **live_disk_id** | **str**|  | 
+ **sync** | **bool**|  | [optional] 
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Action executed asynchronously |  -  |
+**204** | No content |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
 **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

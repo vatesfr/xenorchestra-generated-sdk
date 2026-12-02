@@ -26,6 +26,7 @@
 | SR | &quot;SR&quot; |
 | VM | &quot;VM&quot; |
 | VM_TEMPLATE | &quot;VM-template&quot; |
+| VDI | &quot;VDI&quot; |
 | MESSAGE | &quot;message&quot; |
 | VGPU | &quot;vgpu&quot; |
 | GPU_GROUP | &quot;gpuGroup&quot; |
@@ -34,7 +35,6 @@
 | PCI | &quot;PCI&quot; |
 | PGPU | &quot;PGPU&quot; |
 | PIF | &quot;PIF&quot; |
-| VDI | &quot;VDI&quot; |
 | VDI_SNAPSHOT | &quot;VDI-snapshot&quot; |
 | VDI_UNMANAGED | &quot;VDI-unmanaged&quot; |
 | VGPU_TYPE | &quot;vgpuType&quot; |

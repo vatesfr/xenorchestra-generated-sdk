@@ -27,6 +27,11 @@ void main() {
       // TODO
     });
 
+    // num priority
+    test('to test the property `priority`', () async {
+      // TODO
+    });
+
     // String protocol
     test('to test the property `protocol`', () async {
       // TODO

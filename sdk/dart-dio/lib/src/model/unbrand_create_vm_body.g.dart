@@ -45,11 +45,11 @@ final BuiltSet<UnbrandCreateVmBodyHighAvailabilityEnum>
 ]);
 
 const UnbrandCreateVmBodyHvmBootFirmwareEnum
-    _$unbrandCreateVmBodyHvmBootFirmwareEnum_uefi =
-    const UnbrandCreateVmBodyHvmBootFirmwareEnum._('uefi');
-const UnbrandCreateVmBodyHvmBootFirmwareEnum
     _$unbrandCreateVmBodyHvmBootFirmwareEnum_bios =
     const UnbrandCreateVmBodyHvmBootFirmwareEnum._('bios');
+const UnbrandCreateVmBodyHvmBootFirmwareEnum
+    _$unbrandCreateVmBodyHvmBootFirmwareEnum_uefi =
+    const UnbrandCreateVmBodyHvmBootFirmwareEnum._('uefi');
 const UnbrandCreateVmBodyHvmBootFirmwareEnum
     _$unbrandCreateVmBodyHvmBootFirmwareEnum_unknownDefaultOpenApi =
     const UnbrandCreateVmBodyHvmBootFirmwareEnum._('unknownDefaultOpenApi');
@@ -57,10 +57,10 @@ const UnbrandCreateVmBodyHvmBootFirmwareEnum
 UnbrandCreateVmBodyHvmBootFirmwareEnum
     _$unbrandCreateVmBodyHvmBootFirmwareEnumValueOf(String name) {
   switch (name) {
-    case 'uefi':
-      return _$unbrandCreateVmBodyHvmBootFirmwareEnum_uefi;
     case 'bios':
       return _$unbrandCreateVmBodyHvmBootFirmwareEnum_bios;
+    case 'uefi':
+      return _$unbrandCreateVmBodyHvmBootFirmwareEnum_uefi;
     case 'unknownDefaultOpenApi':
       return _$unbrandCreateVmBodyHvmBootFirmwareEnum_unknownDefaultOpenApi;
     default:
@@ -71,8 +71,8 @@ UnbrandCreateVmBodyHvmBootFirmwareEnum
 final BuiltSet<UnbrandCreateVmBodyHvmBootFirmwareEnum>
     _$unbrandCreateVmBodyHvmBootFirmwareEnumValues = BuiltSet<
         UnbrandCreateVmBodyHvmBootFirmwareEnum>(const <UnbrandCreateVmBodyHvmBootFirmwareEnum>[
-  _$unbrandCreateVmBodyHvmBootFirmwareEnum_uefi,
   _$unbrandCreateVmBodyHvmBootFirmwareEnum_bios,
+  _$unbrandCreateVmBodyHvmBootFirmwareEnum_uefi,
   _$unbrandCreateVmBodyHvmBootFirmwareEnum_unknownDefaultOpenApi,
 ]);
 

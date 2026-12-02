@@ -7,6 +7,11 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(UnbrandUnbrandedXoMirrorBackupJob, () {
+    // PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter filter
+    test('to test the property `filter`', () async {
+      // TODO
+    });
+
     // String id
     test('to test the property `id`', () async {
       // TODO

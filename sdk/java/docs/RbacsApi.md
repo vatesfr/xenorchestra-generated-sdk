@@ -223,7 +223,7 @@ ApiResponse<Void>
 
 
 
-Attach an ACL V2 role to a user.  Required privilege: - resource: acl-role, action: update:users
+Attach an ACL V2 role to a user.  An admin cannot be given a role: the RBAC does not apply to them.  Required privilege: - resource: acl-role, action: update:users
 
 ### Example
 
@@ -298,7 +298,7 @@ null (empty response body)
 | **401** | Authentication required |  -  |
 | **403** | Forbidden |  -  |
 | **404** | Resource not found |  -  |
-| **409** | Resource already exists |  -  |
+| **409** | Incorrect state |  -  |
 
 ## attachAclV2UserWithHttpInfo
 
@@ -306,7 +306,7 @@ null (empty response body)
 
 
 
-Attach an ACL V2 role to a user.  Required privilege: - resource: acl-role, action: update:users
+Attach an ACL V2 role to a user.  An admin cannot be given a role: the RBAC does not apply to them.  Required privilege: - resource: acl-role, action: update:users
 
 ### Example
 
@@ -384,7 +384,7 @@ ApiResponse<Void>
 | **401** | Authentication required |  -  |
 | **403** | Forbidden |  -  |
 | **404** | Resource not found |  -  |
-| **409** | Resource already exists |  -  |
+| **409** | Incorrect state |  -  |
 
 
 ## copyAclV2Role
@@ -737,7 +737,7 @@ ApiResponse<[**CreateAclV2Privilege201Response**](CreateAclV2Privilege201Respons
 
 
 
-Required privilege: - resource: acl-role, action: create
+Required privilege: - resource: acl-role, action: create - resource: acl-privilege, action: create (if privileges is passed)
 
 ### Example
 
@@ -818,7 +818,7 @@ public class Example {
 
 
 
-Required privilege: - resource: acl-role, action: create
+Required privilege: - resource: acl-role, action: create - resource: acl-privilege, action: create (if privileges is passed)
 
 ### Example
 
@@ -2979,7 +2979,7 @@ ApiResponse<[**SendObjectsPartialUnbrandExcludeXoAclRoleIsTemplateTrue**](SendOb
 
 
 
-Returns all ACL privileges that match the following privilege: - resource: acl-privilege, action: read (if not self)
+An admin has no privileges listed as RBAC does not apply to them  Returns all ACL privileges that match the following privilege: - resource: acl-privilege, action: read (if not self)
 
 ### Example
 
@@ -3067,7 +3067,7 @@ public class Example {
 
 
 
-Returns all ACL privileges that match the following privilege: - resource: acl-privilege, action: read (if not self)
+An admin has no privileges listed as RBAC does not apply to them  Returns all ACL privileges that match the following privilege: - resource: acl-privilege, action: read (if not self)
 
 ### Example
 

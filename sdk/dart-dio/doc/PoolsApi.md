@@ -16,6 +16,7 @@ Method | HTTP request | Description
 [**createVm**](PoolsApi.md#createvm) | **POST** /pools/{id}/actions/create_vm | 
 [**deletePoolTag**](PoolsApi.md#deletepooltag) | **DELETE** /pools/{id}/tags/{tag} | 
 [**emergencyShutdown**](PoolsApi.md#emergencyshutdown) | **POST** /pools/{id}/actions/emergency_shutdown | 
+[**finalizeRollingUpdate**](PoolsApi.md#finalizerollingupdate) | **POST** /pools/{id}/actions/finalize_rolling_update | 
 [**getPool**](PoolsApi.md#getpool) | **GET** /pools/{id} | 
 [**getPoolAlarms**](PoolsApi.md#getpoolalarms) | **GET** /pools/{id}/alarms | 
 [**getPoolDashboard**](PoolsApi.md#getpooldashboard) | **GET** /pools/{id}/dashboard | 
@@ -23,10 +24,13 @@ Method | HTTP request | Description
 [**getPoolMissingPatches**](PoolsApi.md#getpoolmissingpatches) | **GET** /pools/{id}/missing_patches | 
 [**getPoolTasks**](PoolsApi.md#getpooltasks) | **GET** /pools/{id}/tasks | 
 [**getPools**](PoolsApi.md#getpools) | **GET** /pools | 
+[**getRollingUpdateRecovery**](PoolsApi.md#getrollingupdaterecovery) | **GET** /pools/{id}/rolling_update_recovery | 
 [**getStats**](PoolsApi.md#getstats) | **GET** /pools/{id}/stats | 
 [**importVm**](PoolsApi.md#importvm) | **POST** /pools/{id}/vms | 
+[**importVmsFromVmware**](PoolsApi.md#importvmsfromvmware) | **POST** /pools/{id}/actions/import_vms_from_vmware | 
 [**managementReconfigure**](PoolsApi.md#managementreconfigure) | **POST** /pools/{id}/actions/management_reconfigure | 
 [**putPoolTag**](PoolsApi.md#putpooltag) | **PUT** /pools/{id}/tags/{tag} | 
+[**resumeRollingUpdate**](PoolsApi.md#resumerollingupdate) | **POST** /pools/{id}/actions/resume_rolling_update | 
 [**rollingReboot**](PoolsApi.md#rollingreboot) | **POST** /pools/{id}/actions/rolling_reboot | 
 [**rollingUpdate**](PoolsApi.md#rollingupdate) | **POST** /pools/{id}/actions/rolling_update | 
 
@@ -400,6 +404,60 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **finalizeRollingUpdate**
+> CreateActionReturnTypeVoid finalizeRollingUpdate(id, sync_, finalizeRollingUpdateBody)
+
+
+
+Close the record of an incomplete rolling pool update.  What the update changed and did not restore is restored first, best effort: disabled hosts are enabled, halted pinned VMs are started, displaced VMs are migrated back to their host, and HA, auto power-on, WLB, the load balancer and the backup schedules are enabled again. The record is closed once nothing is left but VMs which could not be migrated back: they do not keep the call refused.  A host which was updated and not rebooted is left disabled, without its VMs: it keeps the call refused, resuming the update is what finishes it.  Refused with an `incorrect state` error listing what could not be restored while any other item remains, or when the record cannot be read: the record is kept. Refused with a `forbidden operation` error while a backup runs or may run on the pool and VMs are left to migrate back. Set `force` to `true` to close it anyway: the items are abandoned and listed in the task, nothing is restored nor changed in the pool. 404 when the pool has no record.  Required privilege: - resource: pool, action: rolling-update
+
+### Example
+```dart
+import 'package:xenorchestra_dart_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraDartSdk().getPoolsApi();
+final String id = 355ee47d-ff4c-4924-3db2-fd86ae629676; // String | 
+final bool sync_ = true; // bool | 
+final FinalizeRollingUpdateBody finalizeRollingUpdateBody = {"force":false}; // FinalizeRollingUpdateBody | 
+
+try {
+    final response = api.finalizeRollingUpdate(id, sync_, finalizeRollingUpdateBody);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling PoolsApi->finalizeRollingUpdate: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **sync_** | **bool**|  | [optional] 
+ **finalizeRollingUpdateBody** | [**FinalizeRollingUpdateBody**](FinalizeRollingUpdateBody.md)|  | [optional] 
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -794,6 +852,56 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getRollingUpdateRecovery**
+> PoolRollingUpdateRecovery getRollingUpdateRecovery(id)
+
+
+
+Recovery status of an incomplete rolling pool update: run and per-host step statuses, last error, pinned VMs still halted, VMs the update could not migrate back to their original host (`vmConflicts`), hosts a resume added to the plan because of patches released since the run started or because they joined the pool since (`planChange`), what an operator changed since: settings the update left changed, hosts, VMs or backup schedules of the update removed, which block its resume until accepted (`operatorChanges`). 404 when the last rolling pool update completed successfully (no recovery needed), or when the pool's master does not run XCP-ng or XenServer 8.4+ (no recovery record is kept for those pools).  Required privilege: - resource: pool, action: rolling-update
+
+### Example
+```dart
+import 'package:xenorchestra_dart_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraDartSdk().getPoolsApi();
+final String id = 355ee47d-ff4c-4924-3db2-fd86ae629676; // String | 
+
+try {
+    final response = api.getRollingUpdateRecovery(id);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling PoolsApi->getRollingUpdateRecovery: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+[**PoolRollingUpdateRecovery**](PoolRollingUpdateRecovery.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getStats**
 > BuiltMap<String, RecordXoHostAtIdXapiHostStatsOrErrorRecordStringUnknownValue> getStats(id, granularity)
 
@@ -896,6 +1004,59 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/octet-stream
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **importVmsFromVmware**
+> importVmsFromVmware(id, v2vStartBody, sync_)
+
+
+
+Imports a list of VMs from VMware (vCenter or ESXi) into this pool. A VM already partially imported on this pool is resumed with a delta, otherwise it is imported entirely. With `stopSource`, the source VM is stopped before the last delta, which completes the import.  Each disk goes to the SR given for its key in `disks` (e.g. `scsi0:0`, as listed by `POST /v2v/inventory`), each network card to the network given for its key in `nics` (e.g. `4000`), the others to the defaults. A resumed import keeps the SRs and networks of its first run. An unknown key fails the import of the VM before anything is done on either side.  With `docking`, the guest is prepared to boot on XCP-ng by the docking ISO of the pool once the import is complete, and with `startVm` the VM is started, its first boot followed when it was docked.  For now, the MAC addresses are kept, and `tags` are refused.  The request is checked before the import starts: 422 with the list of the problems.  As in XO5, the XCP-ng side is not checked: that the SRs, networks and templates belong to this pool, that no import of the same VM is already running, and that the VM has not already been imported. Launching a VM twice at the same time leads to two imports competing for the same partial import: wait for the end of a task before launching its VMs again. A VM already fully imported is imported again, as a second VM.  The task result is the UUID of the XCP-ng VM, by VMware VM id.  No ACL privilege covers this route: it is restricted to administrators.
+
+### Example
+```dart
+import 'package:xenorchestra_dart_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraDartSdk().getPoolsApi();
+final String id = 355ee47d-ff4c-4924-3db2-fd86ae629677; // String | 
+final V2vStartBody v2vStartBody = {"concurrency":2,"connection":{"host":"vcenter.example.org","password":"secret","username":"administrator@vsphere.local"},"defaults":{"network":"6b6ca0f5-6611-0636-4b0a-1fb1c815e898","sr":"c4284e12-37c9-7967-b9e8-83ef229c3e03","stopSource":true,"template":"0f3b3b5d-ef02-4fb5-9b7a-d4a2e5eb8e14"},"vms":[{"id":"vm-1042"}]}; // V2vStartBody | 
+final bool sync_ = true; // bool | 
+
+try {
+    api.importVmsFromVmware(id, v2vStartBody, sync_);
+} on DioException catch (e) {
+    print('Exception when calling PoolsApi->importVmsFromVmware: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **v2vStartBody** | [**V2vStartBody**](V2vStartBody.md)|  | 
+ **sync_** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -1005,8 +1166,62 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **resumeRollingUpdate**
+> CreateActionReturnTypeVoid resumeRollingUpdate(id, sync_, resumeRollingUpdateBody)
+
+
+
+Resume a failed or interrupted rolling pool update: the same run continues, the hosts with remaining work are evacuated, updated and rebooted, and a host a previous attempt finished is updated and rebooted again if patches were released since. Then the VMs are migrated back to the host they were on before the first attempt. The settings the previous attempts left disabled (HA, auto power on, backup schedules, WLB, load balancer) stay disabled until the end of the run, then are restored.  The backup check is not taken from the previous attempts: set `bypassBackupCheck` again if needed.  404 when the pool has no record. Refused with an `incorrect state` error when the update is neither failed, interrupted nor awaiting acceptance.  When an operator changed a setting the update left changed (HA, auto power on, WLB or a backup schedule enabled again, a heartbeat SR of HA deleted) or removed a host, a VM or a backup schedule of the update, the update goes to `awaiting-acceptance` and the resume is refused with an `incorrect state` error on `operatorChanges` listing them. Set `acceptOperatorChanges` to keep them: the update starts from the current state, as a new one would. A setting enabled again is disabled while the update runs and enabled again at its end, HA whose heartbeat SR was deleted stays disabled, and the removed hosts and VMs are left out.  Required privilege: - resource: pool, action: rolling-update
+
+### Example
+```dart
+import 'package:xenorchestra_dart_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraDartSdk().getPoolsApi();
+final String id = 355ee47d-ff4c-4924-3db2-fd86ae629676; // String | 
+final bool sync_ = true; // bool | 
+final ResumeRollingUpdateBody resumeRollingUpdateBody = {"bypassBackupCheck":false}; // ResumeRollingUpdateBody | 
+
+try {
+    final response = api.resumeRollingUpdate(id, sync_, resumeRollingUpdateBody);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling PoolsApi->resumeRollingUpdate: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **sync_** | **bool**|  | [optional] 
+ **resumeRollingUpdateBody** | [**ResumeRollingUpdateBody**](ResumeRollingUpdateBody.md)|  | [optional] 
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **rollingReboot**
-> CreateActionReturnTypeVoid rollingReboot(id, sync_, rollingRebootRequest)
+> CreateActionReturnTypeVoid rollingReboot(id, sync_, rollingPoolActionBody)
 
 
 
@@ -1026,10 +1241,10 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 final api = XenorchestraDartSdk().getPoolsApi();
 final String id = 355ee47d-ff4c-4924-3db2-fd86ae629677; // String | 
 final bool sync_ = true; // bool | 
-final RollingRebootRequest rollingRebootRequest = {"shutdownPinnedVms":true}; // RollingRebootRequest | 
+final RollingPoolActionBody rollingPoolActionBody = {"bypassBackupCheck":false,"shutdownPinnedVms":true}; // RollingPoolActionBody | 
 
 try {
-    final response = api.rollingReboot(id, sync_, rollingRebootRequest);
+    final response = api.rollingReboot(id, sync_, rollingPoolActionBody);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling PoolsApi->rollingReboot: $e\n');
@@ -1042,7 +1257,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **sync_** | **bool**|  | [optional] 
- **rollingRebootRequest** | [**RollingRebootRequest**](RollingRebootRequest.md)|  | [optional] 
+ **rollingPoolActionBody** | [**RollingPoolActionBody**](RollingPoolActionBody.md)|  | [optional] 
 
 ### Return type
 
@@ -1060,11 +1275,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rollingUpdate**
-> CreateActionReturnTypeVoid rollingUpdate(id, sync_, rollingRebootRequest)
+> CreateActionReturnTypeVoid rollingUpdate(id, sync_, rollingPoolUpdateBody)
 
 
 
-Required privilege: - resource: pool, action: rolling-update  Set `shutdownPinnedVms` to `true` to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an `incorrect state` error listing their UUIDs.
+Required privilege: - resource: pool, action: rolling-update  Set `shutdownPinnedVms` to `true` to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an `incorrect state` error listing their UUIDs.  A pool whose previous rolling pool update is still running is refused with an `incorrect state` error.  On a pool whose master runs XCP-ng or XenServer 8.4+, a master already up to date while another host is not means the pool was left partially updated, for example by an interrupted rolling pool update: set `acceptCurrentStateAsBaseline` to `true` to start from that state, otherwise the action fails with an `incorrect state` error listing the outdated hosts. Such a pool whose previous rolling pool update was left incomplete is refused with an `incorrect state` error as well. Older XenServer and Citrix Hypervisor pools are refused in neither case.
 
 ### Example
 ```dart
@@ -1080,10 +1295,10 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 final api = XenorchestraDartSdk().getPoolsApi();
 final String id = 355ee47d-ff4c-4924-3db2-fd86ae629677; // String | 
 final bool sync_ = true; // bool | 
-final RollingRebootRequest rollingRebootRequest = {"shutdownPinnedVms":true}; // RollingRebootRequest | 
+final RollingPoolUpdateBody rollingPoolUpdateBody = {"bypassBackupCheck":false,"shutdownPinnedVms":true}; // RollingPoolUpdateBody | 
 
 try {
-    final response = api.rollingUpdate(id, sync_, rollingRebootRequest);
+    final response = api.rollingUpdate(id, sync_, rollingPoolUpdateBody);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling PoolsApi->rollingUpdate: $e\n');
@@ -1096,7 +1311,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **sync_** | **bool**|  | [optional] 
- **rollingRebootRequest** | [**RollingRebootRequest**](RollingRebootRequest.md)|  | [optional] 
+ **rollingPoolUpdateBody** | [**RollingPoolUpdateBody**](RollingPoolUpdateBody.md)|  | [optional] 
 
 ### Return type
 

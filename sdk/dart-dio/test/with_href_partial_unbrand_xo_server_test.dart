@@ -58,6 +58,11 @@ void main() {
       // TODO
     });
 
+    // BuiltList<String> poolMembersAddresses
+    test('to test the property `poolMembersAddresses`', () async {
+      // TODO
+    });
+
     // String poolNameDescription
     test('to test the property `poolNameDescription`', () async {
       // TODO

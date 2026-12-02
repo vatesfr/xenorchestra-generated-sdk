@@ -30,6 +30,7 @@ public class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId extends AbstractOpenAp
  if(getActualInstance() instanceof UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPci)return ((UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPci)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu)return ((UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif)return ((UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif)getActualInstance()).toUrlQueryString(prefix);
+ if(getActualInstance() instanceof UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin)return ((UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool)return ((UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy)return ((UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLog)return ((UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLog)getActualInstance()).toUrlQueryString(prefix);
@@ -71,6 +72,7 @@ public class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId extends AbstractOpenAp
  schemas.put("UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPci",UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPci.class);
  schemas.put("UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu",UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu.class);
  schemas.put("UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif",UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif.class);
+ schemas.put("UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin",UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin.class);
  schemas.put("UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool",UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool.class);
  schemas.put("UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy",UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy.class);
  schemas.put("UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLog",UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLog.class);
@@ -126,6 +128,8 @@ public class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId extends AbstractOpenAp
  public UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu getUnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu(){return (UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu)getActualInstance();}
  public UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif value){this();setActualInstance(value);}
  public UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif getUnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif(){return (UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif)getActualInstance();}
+ public UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin value){this();setActualInstance(value);}
+ public UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin getUnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin(){return (UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin)getActualInstance();}
  public UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool value){this();setActualInstance(value);}
  public UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool getUnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool(){return (UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool)getActualInstance();}
  public UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy value){this();setActualInstance(value);}
@@ -274,6 +278,12 @@ public class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId extends AbstractOpenAp
   if(tree.hasNonNull("resource") && !tree.get("resource").isTextual())throw new JsonMappingException(parser, "Invalid string field resource");
   if(tree.hasNonNull("selector") && !tree.get("selector").isTextual())throw new JsonMappingException(parser, "Invalid string field selector");
   result.setActualInstance(parser.getCodec().treeToValue(tree,UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif.class));return result;
+ case "plugin":
+  if(tree.hasNonNull("action") && !tree.get("action").isTextual())throw new JsonMappingException(parser, "Invalid string field action");
+  if(tree.hasNonNull("effect") && !tree.get("effect").isTextual())throw new JsonMappingException(parser, "Invalid string field effect");
+  if(tree.hasNonNull("resource") && !tree.get("resource").isTextual())throw new JsonMappingException(parser, "Invalid string field resource");
+  if(tree.hasNonNull("selector") && !tree.get("selector").isTextual())throw new JsonMappingException(parser, "Invalid string field selector");
+  result.setActualInstance(parser.getCodec().treeToValue(tree,UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin.class));return result;
  case "pool":
   if(tree.hasNonNull("action") && !tree.get("action").isTextual())throw new JsonMappingException(parser, "Invalid string field action");
   if(tree.hasNonNull("effect") && !tree.get("effect").isTextual())throw new JsonMappingException(parser, "Invalid string field effect");

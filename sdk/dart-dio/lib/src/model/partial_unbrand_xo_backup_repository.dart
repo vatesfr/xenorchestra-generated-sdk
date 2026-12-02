@@ -3,8 +3,8 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_backup_repository_benchmarks_inner.dart';
 import 'package:built_collection/built_collection.dart';
+import 'package:xenorchestra_dart_sdk/src/model/xo_backup_repository_benchmark.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -14,6 +14,7 @@ part 'partial_unbrand_xo_backup_repository.g.dart';
 /// Make all properties in T optional
 ///
 /// Properties:
+/// * [available]
 /// * [benchmarks]
 /// * [enabled]
 /// * [error] - Construct a type with a set of properties K of type T
@@ -21,14 +22,19 @@ part 'partial_unbrand_xo_backup_repository.g.dart';
 /// * [name]
 /// * [options]
 /// * [proxy]
+/// * [size]
 /// * [url]
+/// * [used]
 @BuiltValue()
 abstract class PartialUnbrandXoBackupRepository
     implements
         Built<PartialUnbrandXoBackupRepository,
             PartialUnbrandXoBackupRepositoryBuilder> {
+  @BuiltValueField(wireName: r'available')
+  double? get available;
+
   @BuiltValueField(wireName: r'benchmarks')
-  BuiltList<PartialUnbrandXoBackupRepositoryBenchmarksInner>? get benchmarks;
+  BuiltList<XoBackupRepositoryBenchmark>? get benchmarks;
 
   @BuiltValueField(wireName: r'enabled')
   bool? get enabled;
@@ -49,8 +55,14 @@ abstract class PartialUnbrandXoBackupRepository
   @BuiltValueField(wireName: r'proxy')
   String? get proxy;
 
+  @BuiltValueField(wireName: r'size')
+  double? get size;
+
   @BuiltValueField(wireName: r'url')
   String? get url;
+
+  @BuiltValueField(wireName: r'used')
+  double? get used;
 
   PartialUnbrandXoBackupRepository._();
 
@@ -82,12 +94,19 @@ class _$PartialUnbrandXoBackupRepositorySerializer
     PartialUnbrandXoBackupRepository object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.available != null) {
+      yield r'available';
+      yield serializers.serialize(
+        object.available,
+        specifiedType: const FullType(double),
+      );
+    }
     if (object.benchmarks != null) {
       yield r'benchmarks';
       yield serializers.serialize(
         object.benchmarks,
-        specifiedType: const FullType(BuiltList,
-            [FullType(PartialUnbrandXoBackupRepositoryBenchmarksInner)]),
+        specifiedType:
+            const FullType(BuiltList, [FullType(XoBackupRepositoryBenchmark)]),
       );
     }
     if (object.enabled != null) {
@@ -133,11 +152,25 @@ class _$PartialUnbrandXoBackupRepositorySerializer
         specifiedType: const FullType(String),
       );
     }
+    if (object.size != null) {
+      yield r'size';
+      yield serializers.serialize(
+        object.size,
+        specifiedType: const FullType(double),
+      );
+    }
     if (object.url != null) {
       yield r'url';
       yield serializers.serialize(
         object.url,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.used != null) {
+      yield r'used';
+      yield serializers.serialize(
+        object.used,
+        specifiedType: const FullType(double),
       );
     }
   }
@@ -165,12 +198,20 @@ class _$PartialUnbrandXoBackupRepositorySerializer
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'available':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
+          if (valueDes == null) continue;
+          result.available = valueDes;
+          break;
         case r'benchmarks':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(BuiltList,
-                [FullType(PartialUnbrandXoBackupRepositoryBenchmarksInner)]),
-          ) as BuiltList<PartialUnbrandXoBackupRepositoryBenchmarksInner>?;
+            specifiedType: const FullType.nullable(
+                BuiltList, [FullType(XoBackupRepositoryBenchmark)]),
+          ) as BuiltList<XoBackupRepositoryBenchmark>?;
           if (valueDes == null) continue;
           result.benchmarks.replace(valueDes);
           break;
@@ -223,6 +264,14 @@ class _$PartialUnbrandXoBackupRepositorySerializer
           if (valueDes == null) continue;
           result.proxy = valueDes;
           break;
+        case r'size':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
+          if (valueDes == null) continue;
+          result.size = valueDes;
+          break;
         case r'url':
           final valueDes = serializers.deserialize(
             value,
@@ -230,6 +279,14 @@ class _$PartialUnbrandXoBackupRepositorySerializer
           ) as String?;
           if (valueDes == null) continue;
           result.url = valueDes;
+          break;
+        case r'used':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
+          if (valueDes == null) continue;
+          result.used = valueDes;
           break;
         default:
           unhandled.add(key);

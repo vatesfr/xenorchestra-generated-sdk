@@ -94,6 +94,8 @@ All URIs are relative to */rest/v0*
 | [**hardShutdownVmWithHttpInfo**](VmsApi.md#hardShutdownVmWithHttpInfo) | **POST** /vms/{id}/actions/hard_shutdown |  |
 | [**importVm**](VmsApi.md#importVm) | **POST** /pools/{id}/vms |  |
 | [**importVmWithHttpInfo**](VmsApi.md#importVmWithHttpInfo) | **POST** /pools/{id}/vms |  |
+| [**insertBrowserIso**](VmsApi.md#insertBrowserIso) | **POST** /vms/{id}/actions/insert_browser_iso |  |
+| [**insertBrowserIsoWithHttpInfo**](VmsApi.md#insertBrowserIsoWithHttpInfo) | **POST** /vms/{id}/actions/insert_browser_iso |  |
 | [**migrateVm**](VmsApi.md#migrateVm) | **POST** /vms/{id}/actions/migrate |  |
 | [**migrateVmWithHttpInfo**](VmsApi.md#migrateVmWithHttpInfo) | **POST** /vms/{id}/actions/migrate |  |
 | [**pauseVm**](VmsApi.md#pauseVm) | **POST** /vms/{id}/actions/pause |  |
@@ -8049,13 +8051,189 @@ ApiResponse<[**CreateAclV2Privilege201Response**](CreateAclV2Privilege201Respons
 | **500** | Internal server error, XenServer/XCP-ng error |  -  |
 
 
+## insertBrowserIso
+
+> void insertBrowserIso(id, insertBrowserIsoRequest, sync)
+
+
+
+Experimental, restricted to administrators.  Insert an ISO streamed from a browser in the CD drive of the VM: nothing is uploaded, and nothing is installed on the hosts. The ISO stays inserted for as long as the browser serving it stays connected, and is read: then it is ejected, see &#x60;POST /browser-media/{id}/actions/eject&#x60;. Meanwhile, the VM cannot migrate nor be suspended.  The VM must be halted, or running with an empty CD drive. A halted VM without CD drive gets a bootable one, which is removed with the ISO if the VM is halted by then, and is otherwise left empty. A VM protected by HA is refused, since the ISO is attached to a single host.  The browser serves the ISO over a WebSocket to &#x60;/api/browser-media&#x60;, authenticated by the &#x60;token&#x60; cookie of an administrator: 1. it sends &#x60;{\&quot;name\&quot;: string, \&quot;size\&quot;: number}&#x60;, the size being a multiple of 512 bytes between 32 KiB and 128 GiB; 2. it receives &#x60;{\&quot;session\&quot;: string}&#x60;, the id of the browser media session, to pass as &#x60;browserMediaId&#x60;; 3. then it receives read requests &#x60;{\&quot;id\&quot;: number, \&quot;offset\&quot;: number, \&quot;length\&quot;: number}&#x60; (at most 1 MiB), each    answered by a binary message: &#x60;id&#x60; as a big-endian uint32, followed by exactly &#x60;length&#x60; bytes of the ISO.  Closing the WebSocket ejects the ISO. The server closes it with code &#x60;4400&#x60; on a protocol error, &#x60;4408&#x60; once the ISO is not read anymore, &#x60;4410&#x60; once it is ejected, and &#x60;4503&#x60; when the feature is unavailable.
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.VmsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        VmsApi apiInstance = new VmsApi(defaultClient);
+        String id = "f07ab729-c0e8-721c-45ec-f11276377030"; // String | 
+        InsertBrowserIsoRequest insertBrowserIsoRequest = new InsertBrowserIsoRequest(); // InsertBrowserIsoRequest | 
+        Boolean sync = true; // Boolean | 
+        try {
+            apiInstance.insertBrowserIso(id, insertBrowserIsoRequest, sync);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling VmsApi#insertBrowserIso");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **insertBrowserIsoRequest** | [**InsertBrowserIsoRequest**](InsertBrowserIsoRequest.md)|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | ISO inserted |  -  |
+| **202** | Action executed asynchronously |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **409** | The session or the VM is in the wrong state, or the VM already has an ISO streamed from a browser |  -  |
+
+## insertBrowserIsoWithHttpInfo
+
+> ApiResponse<Void> insertBrowserIsoWithHttpInfo(id, insertBrowserIsoRequest, sync)
+
+
+
+Experimental, restricted to administrators.  Insert an ISO streamed from a browser in the CD drive of the VM: nothing is uploaded, and nothing is installed on the hosts. The ISO stays inserted for as long as the browser serving it stays connected, and is read: then it is ejected, see &#x60;POST /browser-media/{id}/actions/eject&#x60;. Meanwhile, the VM cannot migrate nor be suspended.  The VM must be halted, or running with an empty CD drive. A halted VM without CD drive gets a bootable one, which is removed with the ISO if the VM is halted by then, and is otherwise left empty. A VM protected by HA is refused, since the ISO is attached to a single host.  The browser serves the ISO over a WebSocket to &#x60;/api/browser-media&#x60;, authenticated by the &#x60;token&#x60; cookie of an administrator: 1. it sends &#x60;{\&quot;name\&quot;: string, \&quot;size\&quot;: number}&#x60;, the size being a multiple of 512 bytes between 32 KiB and 128 GiB; 2. it receives &#x60;{\&quot;session\&quot;: string}&#x60;, the id of the browser media session, to pass as &#x60;browserMediaId&#x60;; 3. then it receives read requests &#x60;{\&quot;id\&quot;: number, \&quot;offset\&quot;: number, \&quot;length\&quot;: number}&#x60; (at most 1 MiB), each    answered by a binary message: &#x60;id&#x60; as a big-endian uint32, followed by exactly &#x60;length&#x60; bytes of the ISO.  Closing the WebSocket ejects the ISO. The server closes it with code &#x60;4400&#x60; on a protocol error, &#x60;4408&#x60; once the ISO is not read anymore, &#x60;4410&#x60; once it is ejected, and &#x60;4503&#x60; when the feature is unavailable.
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.VmsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        VmsApi apiInstance = new VmsApi(defaultClient);
+        String id = "f07ab729-c0e8-721c-45ec-f11276377030"; // String | 
+        InsertBrowserIsoRequest insertBrowserIsoRequest = new InsertBrowserIsoRequest(); // InsertBrowserIsoRequest | 
+        Boolean sync = true; // Boolean | 
+        try {
+            ApiResponse<Void> response = apiInstance.insertBrowserIsoWithHttpInfo(id, insertBrowserIsoRequest, sync);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling VmsApi#insertBrowserIso");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **insertBrowserIsoRequest** | [**InsertBrowserIsoRequest**](InsertBrowserIsoRequest.md)|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | ISO inserted |  -  |
+| **202** | Action executed asynchronously |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **409** | The session or the VM is in the wrong state, or the VM already has an ISO streamed from a browser |  -  |
+
+
 ## migrateVm
 
 > CreateActionReturnTypeVoid migrateVm(id, migrateVmRequest, sync)
 
 
 
-Required privileges: - resource: vm, action: migrate-send - resource: host, action: migrate-receive (on the destination host)  VIF mapping is not allowed for intra-pool migration  Networks and SRs must belong to the same pool as the destination host
+Required privileges: - resource: vm, action: migrate-send - resource: host, action: migrate-receive (on the destination host)  VIF mapping is not allowed for intra-pool migration  Networks and SRs must belong to the same pool as the destination host  Set &#x60;bypassCpuCheck&#x60; to &#x60;true&#x60; to retry a migration refused with &#x60;VM_INCOMPATIBLE_WITH_THIS_HOST&#x60; (e.g. CPU features mismatch between the source and the destination host)  **Warning**: when &#x60;bypassCpuCheck&#x60; is used, the VM may crash after the migration
 
 ### Example
 
@@ -8143,7 +8321,7 @@ public class Example {
 
 
 
-Required privileges: - resource: vm, action: migrate-send - resource: host, action: migrate-receive (on the destination host)  VIF mapping is not allowed for intra-pool migration  Networks and SRs must belong to the same pool as the destination host
+Required privileges: - resource: vm, action: migrate-send - resource: host, action: migrate-receive (on the destination host)  VIF mapping is not allowed for intra-pool migration  Networks and SRs must belong to the same pool as the destination host  Set &#x60;bypassCpuCheck&#x60; to &#x60;true&#x60; to retry a migration refused with &#x60;VM_INCOMPATIBLE_WITH_THIS_HOST&#x60; (e.g. CPU features mismatch between the source and the destination host)  **Warning**: when &#x60;bypassCpuCheck&#x60; is used, the VM may crash after the migration
 
 ### Example
 
@@ -10137,7 +10315,7 @@ ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
 
 
 
-Partial update of a VM. Only the fields present in the body are modified; everything else is left untouched.  Operations are applied sequentially: if one fails, previously applied changes are not rolled back.  Required privilege per field provided in the body: - resource: vm, action: update:&amp;lt;field&amp;gt; (e.g. update:nameLabel, update:cpus, ...)  Special fields: - &#x60;xenStoreData&#x60; keys are automatically prefixed with &#x60;vm-data/&#x60; when missing
+Partial update of a VM. Only the fields present in the body are modified; everything else is left untouched.  Operations are applied sequentially: if one fails, previously applied changes are not rolled back.  Required privilege per field provided in the body: - resource: vm, action: update:&amp;lt;field&amp;gt; (e.g. update:nameLabel, update:cpus, ...)  Special fields: - &#x60;xenStoreData&#x60; keys are automatically prefixed with &#x60;vm-data/&#x60; when missing - &#x60;cpus&#x60; automatically set &#x60;cpusStaticMax&#x60; to the &#x60;cpus&#x60; value if &#x60;cpus&#x60; is higher than &#x60;vm.CPUs.max&#x60; - If &#x60;cpusStaticMax&#x60; is updated to a value that is incompatible with the VM topology, &#x60;vm.platform[&#39;cores-per-socket&#39;]&#x60; will be set to 1, unless &#x60;coresPerSocket&#x60; is explicitly specified
 
 ### Example
 
@@ -10221,7 +10399,7 @@ null (empty response body)
 
 
 
-Partial update of a VM. Only the fields present in the body are modified; everything else is left untouched.  Operations are applied sequentially: if one fails, previously applied changes are not rolled back.  Required privilege per field provided in the body: - resource: vm, action: update:&amp;lt;field&amp;gt; (e.g. update:nameLabel, update:cpus, ...)  Special fields: - &#x60;xenStoreData&#x60; keys are automatically prefixed with &#x60;vm-data/&#x60; when missing
+Partial update of a VM. Only the fields present in the body are modified; everything else is left untouched.  Operations are applied sequentially: if one fails, previously applied changes are not rolled back.  Required privilege per field provided in the body: - resource: vm, action: update:&amp;lt;field&amp;gt; (e.g. update:nameLabel, update:cpus, ...)  Special fields: - &#x60;xenStoreData&#x60; keys are automatically prefixed with &#x60;vm-data/&#x60; when missing - &#x60;cpus&#x60; automatically set &#x60;cpusStaticMax&#x60; to the &#x60;cpus&#x60; value if &#x60;cpus&#x60; is higher than &#x60;vm.CPUs.max&#x60; - If &#x60;cpusStaticMax&#x60; is updated to a value that is incompatible with the VM topology, &#x60;vm.platform[&#39;cores-per-socket&#39;]&#x60; will be set to 1, unless &#x60;coresPerSocket&#x60; is explicitly specified
 
 ### Example
 

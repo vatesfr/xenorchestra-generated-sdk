@@ -20,6 +20,7 @@ pub enum UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId {
     Pci(Box<super::UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPci>),
     Pgpu(Box<super::UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu>),
     Pif(Box<super::UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif>),
+    Plugin(Box<super::UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin>),
     Pool(Box<super::UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool>),
     Proxy(Box<super::UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy>),
     RestoreLog(Box<super::UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLog>),
@@ -67,6 +68,7 @@ impl Serialize for UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId {
             Self::Pci(value) => value.serialize(serializer),
             Self::Pgpu(value) => value.serialize(serializer),
             Self::Pif(value) => value.serialize(serializer),
+            Self::Plugin(value) => value.serialize(serializer),
             Self::Pool(value) => value.serialize(serializer),
             Self::Proxy(value) => value.serialize(serializer),
             Self::RestoreLog(value) => value.serialize(serializer),
@@ -183,6 +185,11 @@ impl<'de> Deserialize<'de> for UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId {
                 super::UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif,
             >(value)
             .map(|v| Self::Pif(Box::new(v)))
+            .map_err(serde::de::Error::custom),
+            Some("plugin") => serde_json::from_value::<
+                super::UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin,
+            >(value)
+            .map(|v| Self::Plugin(Box::new(v)))
             .map_err(serde::de::Error::custom),
             Some("pool") => serde_json::from_value::<
                 super::UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool,

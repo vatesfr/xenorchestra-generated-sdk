@@ -1261,7 +1261,7 @@ ApiResponse<[**SendObjectsPartialUnbrandXoGroup**](SendObjectsPartialUnbrandXoGr
 
 
 
-Returns all ACL privileges that match the following privilege: - resource: acl-privilege, action: read (if not self)
+An admin has no privileges listed as RBAC does not apply to them  Returns all ACL privileges that match the following privilege: - resource: acl-privilege, action: read (if not self)
 
 ### Example
 
@@ -1349,7 +1349,7 @@ public class Example {
 
 
 
-Returns all ACL privileges that match the following privilege: - resource: acl-privilege, action: read (if not self)
+An admin has no privileges listed as RBAC does not apply to them  Returns all ACL privileges that match the following privilege: - resource: acl-privilege, action: read (if not self)
 
 ### Example
 
@@ -2133,7 +2133,7 @@ ApiResponse<[**PostDeprecatedAuthenticationTokens201Response**](PostDeprecatedAu
 
 
 
-You cannot change your own &#x60;permission&#x60; (even with the right privilege)  Required privileges: - resource: user, action: update (grants all fields) - resource: user, action: update:name (if name is passed) - resource: user, action: update:password (if password is passed) - resource: user, action: update:permission (if permission is passed) - resource: user, action: update:preferences (if preferences is passed)
+You cannot change your own &#x60;permission&#x60; (even with the right privilege)  Required privileges: - resource: user, action: update (grants all fields) - resource: user, action: update:firstname (if firstname is passed) - resource: user, action: update:lastname (if lastname is passed) - resource: user, action: update:name (if name is passed) - resource: user, action: update:password (if password is passed) - resource: user, action: update:permission (if permission is passed) - resource: user, action: update:preferences (if preferences is passed) - resource: user, action: update:username (if username is passed)
 
 ### Example
 
@@ -2216,7 +2216,7 @@ null (empty response body)
 
 
 
-You cannot change your own &#x60;permission&#x60; (even with the right privilege)  Required privileges: - resource: user, action: update (grants all fields) - resource: user, action: update:name (if name is passed) - resource: user, action: update:password (if password is passed) - resource: user, action: update:permission (if permission is passed) - resource: user, action: update:preferences (if preferences is passed)
+You cannot change your own &#x60;permission&#x60; (even with the right privilege)  Required privileges: - resource: user, action: update (grants all fields) - resource: user, action: update:firstname (if firstname is passed) - resource: user, action: update:lastname (if lastname is passed) - resource: user, action: update:name (if name is passed) - resource: user, action: update:password (if password is passed) - resource: user, action: update:permission (if permission is passed) - resource: user, action: update:preferences (if preferences is passed) - resource: user, action: update:username (if username is passed)
 
 ### Example
 

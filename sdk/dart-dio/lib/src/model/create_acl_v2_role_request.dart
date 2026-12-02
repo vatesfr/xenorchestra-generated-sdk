@@ -3,6 +3,8 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:built_collection/built_collection.dart';
+import 'package:xenorchestra_dart_sdk/src/model/simplify_safe_omit_any_privilege_id_or_role_id.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -13,6 +15,7 @@ part 'create_acl_v2_role_request.g.dart';
 /// Properties:
 /// * [description]
 /// * [name]
+/// * [privileges]
 @BuiltValue()
 abstract class CreateAclV2RoleRequest
     implements Built<CreateAclV2RoleRequest, CreateAclV2RoleRequestBuilder> {
@@ -21,6 +24,9 @@ abstract class CreateAclV2RoleRequest
 
   @BuiltValueField(wireName: r'name')
   String get name;
+
+  @BuiltValueField(wireName: r'privileges')
+  BuiltList<SimplifySafeOmitAnyPrivilegeIdOrRoleId>? get privileges;
 
   CreateAclV2RoleRequest._();
 
@@ -64,6 +70,14 @@ class _$CreateAclV2RoleRequestSerializer
       object.name,
       specifiedType: const FullType(String),
     );
+    if (object.privileges != null) {
+      yield r'privileges';
+      yield serializers.serialize(
+        object.privileges,
+        specifiedType: const FullType(
+            BuiltList, [FullType(SimplifySafeOmitAnyPrivilegeIdOrRoleId)]),
+      );
+    }
   }
 
   @override
@@ -103,6 +117,15 @@ class _$CreateAclV2RoleRequestSerializer
             specifiedType: const FullType(String),
           ) as String;
           result.name = valueDes;
+          break;
+        case r'privileges':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(
+                BuiltList, [FullType(SimplifySafeOmitAnyPrivilegeIdOrRoleId)]),
+          ) as BuiltList<SimplifySafeOmitAnyPrivilegeIdOrRoleId>?;
+          if (valueDes == null) continue;
+          result.privileges.replace(valueDes);
           break;
         default:
           unhandled.add(key);

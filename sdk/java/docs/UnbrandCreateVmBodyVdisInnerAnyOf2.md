@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**destroy** | **Boolean** |  |  |
-|**userdervice** | **String** |  |  |
+|**userdevice** | **String** |  |  |
 
 
 

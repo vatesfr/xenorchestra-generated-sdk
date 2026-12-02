@@ -192,6 +192,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Resource not found |  -  |
 **409** | The server is already connected |  -  |
+**500** | Internal server error, XenServer/XCP-ng error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

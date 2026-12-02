@@ -18,6 +18,7 @@ pub enum WithHrefPartialUnbrandAnyPrivilege {
     Pci(Box<super::WithHrefPartialUnbrandAnyPrivilegeVariantPci>),
     Pgpu(Box<super::WithHrefPartialUnbrandAnyPrivilegeVariantPgpu>),
     Pif(Box<super::WithHrefPartialUnbrandAnyPrivilegeVariantPif>),
+    Plugin(Box<super::WithHrefPartialUnbrandAnyPrivilegeVariantPlugin>),
     Pool(Box<super::WithHrefPartialUnbrandAnyPrivilegeVariantPool>),
     Proxy(Box<super::WithHrefPartialUnbrandAnyPrivilegeVariantProxy>),
     RestoreLog(Box<super::WithHrefPartialUnbrandAnyPrivilegeVariantRestoreLog>),
@@ -65,6 +66,7 @@ impl Serialize for WithHrefPartialUnbrandAnyPrivilege {
             Self::Pci(value) => value.serialize(serializer),
             Self::Pgpu(value) => value.serialize(serializer),
             Self::Pif(value) => value.serialize(serializer),
+            Self::Plugin(value) => value.serialize(serializer),
             Self::Pool(value) => value.serialize(serializer),
             Self::Proxy(value) => value.serialize(serializer),
             Self::RestoreLog(value) => value.serialize(serializer),
@@ -257,6 +259,16 @@ impl<'de> Deserialize<'de> for WithHrefPartialUnbrandAnyPrivilege {
                 serde_json::from_value::<super::WithHrefPartialUnbrandAnyPrivilegeVariantPif>(value)
                     .map(|v| Self::Pif(Box::new(v)))
                     .map_err(serde::de::Error::custom)
+            }
+            Some("plugin") => {
+                if !object.contains_key("href") {
+                    return Err(serde::de::Error::custom("missing required field href"));
+                }
+                serde_json::from_value::<super::WithHrefPartialUnbrandAnyPrivilegeVariantPlugin>(
+                    value,
+                )
+                .map(|v| Self::Plugin(Box::new(v)))
+                .map_err(serde::de::Error::custom)
             }
             Some("pool") => {
                 if !object.contains_key("href") {

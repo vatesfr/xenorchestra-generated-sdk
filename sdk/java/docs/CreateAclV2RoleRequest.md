@@ -9,6 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**description** | **String** |  |  [optional] |
 |**name** | **String** |  |  |
+|**privileges** | [**List&lt;SimplifySafeOmitAnyPrivilegeIdOrRoleId&gt;**](SimplifySafeOmitAnyPrivilegeIdOrRoleId.md) |  |  [optional] |
 
 
 

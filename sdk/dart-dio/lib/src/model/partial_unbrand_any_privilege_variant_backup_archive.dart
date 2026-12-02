@@ -25,7 +25,7 @@ abstract class PartialUnbrandAnyPrivilegeVariantBackupArchive
             PartialUnbrandAnyPrivilegeVariantBackupArchiveBuilder> {
   @BuiltValueField(wireName: r'action')
   PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum? get action;
-  // enum actionEnum {  *,  read,  };
+  // enum actionEnum {  export,  *,  read,  mount,  };
 
   @BuiltValueField(wireName: r'effect')
   PartialUnbrandAnyPrivilegeVariantBackupArchiveEffectEnum? get effect;
@@ -231,12 +231,19 @@ class _$PartialUnbrandAnyPrivilegeVariantBackupArchiveSerializer
 
 class PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     extends EnumClass {
+  @BuiltValueEnumConst(wireName: r'export')
+  static const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
+      export_ =
+      _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_export_;
   @BuiltValueEnumConst(wireName: r'*')
   static const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum star =
       _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_star;
   @BuiltValueEnumConst(wireName: r'read')
   static const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum read =
       _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_read;
+  @BuiltValueEnumConst(wireName: r'mount')
+  static const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum mount =
+      _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_mount;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
       unknownDefaultOpenApi =
@@ -260,10 +267,14 @@ class PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
   static PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum fromValue(
       String value) {
     switch (value) {
+      case r'export':
+        return export_;
       case r'*':
         return star;
       case r'read':
         return read;
+      case r'mount':
+        return mount;
       default:
         return PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._(
             value);
@@ -271,8 +282,10 @@ class PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
   }
 
   String get value {
+    if (identical(this, export_)) return r'export';
     if (identical(this, star)) return r'*';
     if (identical(this, read)) return r'read';
+    if (identical(this, mount)) return r'mount';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

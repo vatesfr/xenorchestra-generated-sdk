@@ -25,7 +25,7 @@ abstract class UnbrandAnyPrivilegeVariantUser
             UnbrandAnyPrivilegeVariantUserBuilder> {
   @BuiltValueField(wireName: r'action')
   UnbrandAnyPrivilegeVariantUserActionEnum get action;
-  // enum actionEnum {  update,  *,  create,  delete,  read,  update:name,  update:password,  update:permission,  update:preferences,  };
+  // enum actionEnum {  update,  *,  create,  delete,  read,  update:name,  update:firstname,  update:lastname,  update:password,  update:permission,  update:preferences,  update:username,  };
 
   @BuiltValueField(wireName: r'effect')
   UnbrandAnyPrivilegeVariantUserEffectEnum get effect;
@@ -225,6 +225,12 @@ class UnbrandAnyPrivilegeVariantUserActionEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'update:name')
   static const UnbrandAnyPrivilegeVariantUserActionEnum updateColonName =
       _$unbrandAnyPrivilegeVariantUserActionEnum_updateColonName;
+  @BuiltValueEnumConst(wireName: r'update:firstname')
+  static const UnbrandAnyPrivilegeVariantUserActionEnum updateColonFirstname =
+      _$unbrandAnyPrivilegeVariantUserActionEnum_updateColonFirstname;
+  @BuiltValueEnumConst(wireName: r'update:lastname')
+  static const UnbrandAnyPrivilegeVariantUserActionEnum updateColonLastname =
+      _$unbrandAnyPrivilegeVariantUserActionEnum_updateColonLastname;
   @BuiltValueEnumConst(wireName: r'update:password')
   static const UnbrandAnyPrivilegeVariantUserActionEnum updateColonPassword =
       _$unbrandAnyPrivilegeVariantUserActionEnum_updateColonPassword;
@@ -234,6 +240,9 @@ class UnbrandAnyPrivilegeVariantUserActionEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'update:preferences')
   static const UnbrandAnyPrivilegeVariantUserActionEnum updateColonPreferences =
       _$unbrandAnyPrivilegeVariantUserActionEnum_updateColonPreferences;
+  @BuiltValueEnumConst(wireName: r'update:username')
+  static const UnbrandAnyPrivilegeVariantUserActionEnum updateColonUsername =
+      _$unbrandAnyPrivilegeVariantUserActionEnum_updateColonUsername;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const UnbrandAnyPrivilegeVariantUserActionEnum unknownDefaultOpenApi =
       _$unbrandAnyPrivilegeVariantUserActionEnum_unknownDefaultOpenApi;
@@ -263,12 +272,18 @@ class UnbrandAnyPrivilegeVariantUserActionEnum extends EnumClass {
         return read;
       case r'update:name':
         return updateColonName;
+      case r'update:firstname':
+        return updateColonFirstname;
+      case r'update:lastname':
+        return updateColonLastname;
       case r'update:password':
         return updateColonPassword;
       case r'update:permission':
         return updateColonPermission;
       case r'update:preferences':
         return updateColonPreferences;
+      case r'update:username':
+        return updateColonUsername;
       default:
         return UnbrandAnyPrivilegeVariantUserActionEnum._(value);
     }
@@ -281,9 +296,12 @@ class UnbrandAnyPrivilegeVariantUserActionEnum extends EnumClass {
     if (identical(this, delete)) return r'delete';
     if (identical(this, read)) return r'read';
     if (identical(this, updateColonName)) return r'update:name';
+    if (identical(this, updateColonFirstname)) return r'update:firstname';
+    if (identical(this, updateColonLastname)) return r'update:lastname';
     if (identical(this, updateColonPassword)) return r'update:password';
     if (identical(this, updateColonPermission)) return r'update:permission';
     if (identical(this, updateColonPreferences)) return r'update:preferences';
+    if (identical(this, updateColonUsername)) return r'update:username';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

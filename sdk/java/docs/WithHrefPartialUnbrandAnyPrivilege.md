@@ -19,6 +19,7 @@
 * [WithHrefPartialUnbrandAnyPrivilegeVariantPci](WithHrefPartialUnbrandAnyPrivilegeVariantPci.md)
 * [WithHrefPartialUnbrandAnyPrivilegeVariantPgpu](WithHrefPartialUnbrandAnyPrivilegeVariantPgpu.md)
 * [WithHrefPartialUnbrandAnyPrivilegeVariantPif](WithHrefPartialUnbrandAnyPrivilegeVariantPif.md)
+* [WithHrefPartialUnbrandAnyPrivilegeVariantPlugin](WithHrefPartialUnbrandAnyPrivilegeVariantPlugin.md)
 * [WithHrefPartialUnbrandAnyPrivilegeVariantPool](WithHrefPartialUnbrandAnyPrivilegeVariantPool.md)
 * [WithHrefPartialUnbrandAnyPrivilegeVariantProxy](WithHrefPartialUnbrandAnyPrivilegeVariantProxy.md)
 * [WithHrefPartialUnbrandAnyPrivilegeVariantRestoreLog](WithHrefPartialUnbrandAnyPrivilegeVariantRestoreLog.md)
@@ -61,6 +62,7 @@ import tech.vates.xenorchestra.client.model.WithHrefPartialUnbrandAnyPrivilegeVa
 import tech.vates.xenorchestra.client.model.WithHrefPartialUnbrandAnyPrivilegeVariantPci;
 import tech.vates.xenorchestra.client.model.WithHrefPartialUnbrandAnyPrivilegeVariantPgpu;
 import tech.vates.xenorchestra.client.model.WithHrefPartialUnbrandAnyPrivilegeVariantPif;
+import tech.vates.xenorchestra.client.model.WithHrefPartialUnbrandAnyPrivilegeVariantPlugin;
 import tech.vates.xenorchestra.client.model.WithHrefPartialUnbrandAnyPrivilegeVariantPool;
 import tech.vates.xenorchestra.client.model.WithHrefPartialUnbrandAnyPrivilegeVariantProxy;
 import tech.vates.xenorchestra.client.model.WithHrefPartialUnbrandAnyPrivilegeVariantRestoreLog;
@@ -198,6 +200,13 @@ public class Example {
         exampleWithHrefPartialUnbrandAnyPrivilege.setActualInstance(exampleWithHrefPartialUnbrandAnyPrivilegeVariantPif);
         // to get back the WithHrefPartialUnbrandAnyPrivilegeVariantPif set earlier
         WithHrefPartialUnbrandAnyPrivilegeVariantPif testWithHrefPartialUnbrandAnyPrivilegeVariantPif = (WithHrefPartialUnbrandAnyPrivilegeVariantPif) exampleWithHrefPartialUnbrandAnyPrivilege.getActualInstance();
+
+        // create a new WithHrefPartialUnbrandAnyPrivilegeVariantPlugin
+        WithHrefPartialUnbrandAnyPrivilegeVariantPlugin exampleWithHrefPartialUnbrandAnyPrivilegeVariantPlugin = new WithHrefPartialUnbrandAnyPrivilegeVariantPlugin();
+        // set WithHrefPartialUnbrandAnyPrivilege to WithHrefPartialUnbrandAnyPrivilegeVariantPlugin
+        exampleWithHrefPartialUnbrandAnyPrivilege.setActualInstance(exampleWithHrefPartialUnbrandAnyPrivilegeVariantPlugin);
+        // to get back the WithHrefPartialUnbrandAnyPrivilegeVariantPlugin set earlier
+        WithHrefPartialUnbrandAnyPrivilegeVariantPlugin testWithHrefPartialUnbrandAnyPrivilegeVariantPlugin = (WithHrefPartialUnbrandAnyPrivilegeVariantPlugin) exampleWithHrefPartialUnbrandAnyPrivilege.getActualInstance();
 
         // create a new WithHrefPartialUnbrandAnyPrivilegeVariantPool
         WithHrefPartialUnbrandAnyPrivilegeVariantPool exampleWithHrefPartialUnbrandAnyPrivilegeVariantPool = new WithHrefPartialUnbrandAnyPrivilegeVariantPool();

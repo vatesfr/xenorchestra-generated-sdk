@@ -14,7 +14,7 @@
 |**cbtDestroySnapshotData** | **Boolean** |  |  [optional] |
 |**checkpointSnapshot** | **Boolean** |  |  [optional] |
 |**concurrency** | **Double** |  |  [optional] |
-|**longTermRetention** | [**XoVmBackupJobGeneralSettingsAllOfLongTermRetention**](XoVmBackupJobGeneralSettingsAllOfLongTermRetention.md) |  |  [optional] |
+|**longTermRetention** | [**XoBackupJobLongTermRetention**](XoBackupJobLongTermRetention.md) |  |  [optional] |
 |**maxExportRate** | **Double** |  |  [optional] |
 |**mergeBackupsSynchronously** | **Boolean** |  |  [optional] |
 |**nRetriesVmBackupFailures** | **Double** |  |  [optional] |

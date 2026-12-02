@@ -70,7 +70,7 @@ Make all properties in T optional
 |**virtualizationMode** | **DOMAINTYPE** |  |  [optional] |
 |**vulnerabilities** | [**PartialUnbrandXoVmVulnerabilities**](PartialUnbrandXoVmVulnerabilities.md) |  |  [optional] |
 |**xenStoreData** | **Object** | Construct a type with a set of properties K of type T |  [optional] |
-|**xentools** | [**PartialUnbrandXoVmControllerXentools**](PartialUnbrandXoVmControllerXentools.md) |  |  [optional] |
+|**xenTools** | [**PartialUnbrandXoVmControllerXenTools**](PartialUnbrandXoVmControllerXenTools.md) |  |  [optional] |
 
 
 

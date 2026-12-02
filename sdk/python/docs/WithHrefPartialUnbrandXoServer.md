@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **label** | **str** |  | [optional] 
 **master** | **str** |  | [optional] 
 **pool_id** | **str** |  | [optional] 
+**pool_members_addresses** | **List[str]** |  | [optional] 
 **pool_name_description** | **str** |  | [optional] 
 **pool_name_label** | **str** |  | [optional] 
 **read_only** | **bool** |  | [optional] 

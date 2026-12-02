@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:xenorchestra_dart_sdk/src/model/xo_backup_job_long_term_retention.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -15,12 +16,14 @@ part 'partial_unbrand_any_xo_backup_job_variant_mirror_backup_settings.g.dart';
 /// * [backupReportTpl]
 /// * [concurrency]
 /// * [hideSuccessfulItems]
+/// * [longTermRetention]
 /// * [maxExportRate]
 /// * [mergeBackupsSynchronously]
 /// * [nRetriesVmBackupFailures]
 /// * [reportRecipients]
 /// * [reportWhen]
 /// * [timeout]
+/// * [timezone]
 @BuiltValue()
 abstract class PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettings
     implements
@@ -29,13 +32,16 @@ abstract class PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettings
   @BuiltValueField(wireName: r'backupReportTpl')
   PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum?
       get backupReportTpl;
-  // enum backupReportTplEnum {  compactMjml,  };
+  // enum backupReportTplEnum {  compactMjml,  mjml,  };
 
   @BuiltValueField(wireName: r'concurrency')
   double? get concurrency;
 
   @BuiltValueField(wireName: r'hideSuccessfulItems')
   bool? get hideSuccessfulItems;
+
+  @BuiltValueField(wireName: r'longTermRetention')
+  XoBackupJobLongTermRetention? get longTermRetention;
 
   @BuiltValueField(wireName: r'maxExportRate')
   double? get maxExportRate;
@@ -50,12 +56,15 @@ abstract class PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettings
   BuiltList<String>? get reportRecipients;
 
   @BuiltValueField(wireName: r'reportWhen')
-  PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
+  PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum?
       get reportWhen;
-  // enum reportWhenEnum {  failure,  };
+  // enum reportWhenEnum {  always,  error,  failure,  never,  };
 
   @BuiltValueField(wireName: r'timeout')
   double? get timeout;
+
+  @BuiltValueField(wireName: r'timezone')
+  String? get timezone;
 
   PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettings._();
 
@@ -116,6 +125,13 @@ class _$PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsSerializer
         specifiedType: const FullType(bool),
       );
     }
+    if (object.longTermRetention != null) {
+      yield r'longTermRetention';
+      yield serializers.serialize(
+        object.longTermRetention,
+        specifiedType: const FullType(XoBackupJobLongTermRetention),
+      );
+    }
     if (object.maxExportRate != null) {
       yield r'maxExportRate';
       yield serializers.serialize(
@@ -144,17 +160,26 @@ class _$PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsSerializer
         specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
-    yield r'reportWhen';
-    yield serializers.serialize(
-      object.reportWhen,
-      specifiedType: const FullType(
-          PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum),
-    );
+    if (object.reportWhen != null) {
+      yield r'reportWhen';
+      yield serializers.serialize(
+        object.reportWhen,
+        specifiedType: const FullType(
+            PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum),
+      );
+    }
     if (object.timeout != null) {
       yield r'timeout';
       yield serializers.serialize(
         object.timeout,
         specifiedType: const FullType(double),
+      );
+    }
+    if (object.timezone != null) {
+      yield r'timezone';
+      yield serializers.serialize(
+        object.timezone,
+        specifiedType: const FullType(String),
       );
     }
   }
@@ -208,6 +233,15 @@ class _$PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsSerializer
           if (valueDes == null) continue;
           result.hideSuccessfulItems = valueDes;
           break;
+        case r'longTermRetention':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType:
+                const FullType.nullable(XoBackupJobLongTermRetention),
+          ) as XoBackupJobLongTermRetention?;
+          if (valueDes == null) continue;
+          result.longTermRetention.replace(valueDes);
+          break;
         case r'maxExportRate':
           final valueDes = serializers.deserialize(
             value,
@@ -244,9 +278,10 @@ class _$PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsSerializer
         case r'reportWhen':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(
+            specifiedType: const FullType.nullable(
                 PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum),
-          ) as PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum;
+          ) as PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum?;
+          if (valueDes == null) continue;
           result.reportWhen = valueDes;
           break;
         case r'timeout':
@@ -256,6 +291,14 @@ class _$PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsSerializer
           ) as double?;
           if (valueDes == null) continue;
           result.timeout = valueDes;
+          break;
+        case r'timezone':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.timezone = valueDes;
           break;
         default:
           unhandled.add(key);
@@ -293,6 +336,10 @@ class PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum
   static const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum
       compactMjml =
       _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum_compactMjml;
+  @BuiltValueEnumConst(wireName: r'mjml')
+  static const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum
+      mjml =
+      _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum_mjml;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum
       unknownDefaultOpenApi =
@@ -322,6 +369,8 @@ class PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum
     switch (value) {
       case r'compactMjml':
         return compactMjml;
+      case r'mjml':
+        return mjml;
       default:
         return PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum
             ._(value);
@@ -330,6 +379,7 @@ class PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum
 
   String get value {
     if (identical(this, compactMjml)) return r'compactMjml';
+    if (identical(this, mjml)) return r'mjml';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;
@@ -376,10 +426,22 @@ class _OpenPartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTp
 
 class PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
     extends EnumClass {
+  @BuiltValueEnumConst(wireName: r'always')
+  static const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
+      always =
+      _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_always;
+  @BuiltValueEnumConst(wireName: r'error')
+  static const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
+      error =
+      _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_error;
   @BuiltValueEnumConst(wireName: r'failure')
   static const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
       failure =
       _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_failure;
+  @BuiltValueEnumConst(wireName: r'never')
+  static const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
+      never =
+      _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_never;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
       unknownDefaultOpenApi =
@@ -407,8 +469,14 @@ class PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
   static PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
       fromValue(String value) {
     switch (value) {
+      case r'always':
+        return always;
+      case r'error':
+        return error;
       case r'failure':
         return failure;
+      case r'never':
+        return never;
       default:
         return PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
             ._(value);
@@ -416,7 +484,10 @@ class PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
   }
 
   String get value {
+    if (identical(this, always)) return r'always';
+    if (identical(this, error)) return r'error';
     if (identical(this, failure)) return r'failure';
+    if (identical(this, never)) return r'never';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

@@ -23,6 +23,7 @@ part 'with_href_partial_unbrand_xo_server.g.dart';
 /// * [label]
 /// * [master]
 /// * [poolId]
+/// * [poolMembersAddresses]
 /// * [poolNameDescription]
 /// * [poolNameLabel]
 /// * [readOnly]
@@ -64,6 +65,9 @@ abstract class WithHrefPartialUnbrandXoServer
   @BuiltValueField(wireName: r'poolId')
   String? get poolId;
 
+  @BuiltValueField(wireName: r'poolMembersAddresses')
+  BuiltList<String>? get poolMembersAddresses;
+
   @BuiltValueField(wireName: r'poolNameDescription')
   String? get poolNameDescription;
 
@@ -75,7 +79,7 @@ abstract class WithHrefPartialUnbrandXoServer
 
   @BuiltValueField(wireName: r'status')
   WithHrefPartialUnbrandXoServerStatusEnum? get status;
-  // enum statusEnum {  connected,  disconnected,  connecting,  };
+  // enum statusEnum {  connected,  disconnecting,  disconnected,  connecting,  };
 
   @BuiltValueField(wireName: r'username')
   String? get username;
@@ -177,6 +181,13 @@ class _$WithHrefPartialUnbrandXoServerSerializer
       yield serializers.serialize(
         object.poolId,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.poolMembersAddresses != null) {
+      yield r'poolMembersAddresses';
+      yield serializers.serialize(
+        object.poolMembersAddresses,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
     if (object.poolNameDescription != null) {
@@ -319,6 +330,15 @@ class _$WithHrefPartialUnbrandXoServerSerializer
           if (valueDes == null) continue;
           result.poolId = valueDes;
           break;
+        case r'poolMembersAddresses':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType:
+                const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.poolMembersAddresses.replace(valueDes);
+          break;
         case r'poolNameDescription':
           final valueDes = serializers.deserialize(
             value,
@@ -393,6 +413,9 @@ class WithHrefPartialUnbrandXoServerStatusEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'connected')
   static const WithHrefPartialUnbrandXoServerStatusEnum connected =
       _$withHrefPartialUnbrandXoServerStatusEnum_connected;
+  @BuiltValueEnumConst(wireName: r'disconnecting')
+  static const WithHrefPartialUnbrandXoServerStatusEnum disconnecting =
+      _$withHrefPartialUnbrandXoServerStatusEnum_disconnecting;
   @BuiltValueEnumConst(wireName: r'disconnected')
   static const WithHrefPartialUnbrandXoServerStatusEnum disconnected =
       _$withHrefPartialUnbrandXoServerStatusEnum_disconnected;
@@ -418,6 +441,8 @@ class WithHrefPartialUnbrandXoServerStatusEnum extends EnumClass {
     switch (value) {
       case r'connected':
         return connected;
+      case r'disconnecting':
+        return disconnecting;
       case r'disconnected':
         return disconnected;
       case r'connecting':
@@ -429,6 +454,7 @@ class WithHrefPartialUnbrandXoServerStatusEnum extends EnumClass {
 
   String get value {
     if (identical(this, connected)) return r'connected';
+    if (identical(this, disconnecting)) return r'disconnecting';
     if (identical(this, disconnected)) return r'disconnected';
     if (identical(this, connecting)) return r'connecting';
     if (identical(this, unknownDefaultOpenApi))

@@ -94,7 +94,7 @@ class RbacsApi {
   }
 
   /// attachAclV2User
-  /// Attach an ACL V2 role to a user.  Required privilege: - resource: acl-role, action: update:users
+  /// Attach an ACL V2 role to a user.  An admin cannot be given a role: the RBAC does not apply to them.  Required privilege: - resource: acl-role, action: update:users
   ///
   /// Parameters:
   /// * [id]
@@ -389,7 +389,7 @@ class RbacsApi {
   }
 
   /// createAclV2Role
-  /// Required privilege: - resource: acl-role, action: create
+  /// Required privilege: - resource: acl-role, action: create - resource: acl-privilege, action: create (if privileges is passed)
   ///
   /// Parameters:
   /// * [createAclV2RoleRequest]
@@ -1612,7 +1612,7 @@ class RbacsApi {
   }
 
   /// getUserPrivileges
-  /// Returns all ACL privileges that match the following privilege: - resource: acl-privilege, action: read (if not self)
+  /// An admin has no privileges listed as RBAC does not apply to them  Returns all ACL privileges that match the following privilege: - resource: acl-privilege, action: read (if not self)
   ///
   /// Parameters:
   /// * [id]

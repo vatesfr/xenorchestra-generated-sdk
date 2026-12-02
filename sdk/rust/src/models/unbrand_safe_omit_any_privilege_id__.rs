@@ -18,6 +18,7 @@ pub enum UnbrandSafeOmitAnyPrivilegeId {
     Pci(Box<super::UnbrandSafeOmitAnyPrivilegeIdVariantPci>),
     Pgpu(Box<super::UnbrandSafeOmitAnyPrivilegeIdVariantPgpu>),
     Pif(Box<super::UnbrandSafeOmitAnyPrivilegeIdVariantPif>),
+    Plugin(Box<super::UnbrandSafeOmitAnyPrivilegeIdVariantPlugin>),
     Pool(Box<super::UnbrandSafeOmitAnyPrivilegeIdVariantPool>),
     Proxy(Box<super::UnbrandSafeOmitAnyPrivilegeIdVariantProxy>),
     RestoreLog(Box<super::UnbrandSafeOmitAnyPrivilegeIdVariantRestoreLog>),
@@ -65,6 +66,7 @@ impl Serialize for UnbrandSafeOmitAnyPrivilegeId {
             Self::Pci(value) => value.serialize(serializer),
             Self::Pgpu(value) => value.serialize(serializer),
             Self::Pif(value) => value.serialize(serializer),
+            Self::Plugin(value) => value.serialize(serializer),
             Self::Pool(value) => value.serialize(serializer),
             Self::Proxy(value) => value.serialize(serializer),
             Self::RestoreLog(value) => value.serialize(serializer),
@@ -378,6 +380,23 @@ impl<'de> Deserialize<'de> for UnbrandSafeOmitAnyPrivilegeId {
                 }
                 serde_json::from_value::<super::UnbrandSafeOmitAnyPrivilegeIdVariantPif>(value)
                     .map(|v| Self::Pif(Box::new(v)))
+                    .map_err(serde::de::Error::custom)
+            }
+            Some("plugin") => {
+                if !object.contains_key("resource") {
+                    return Err(serde::de::Error::custom("missing required field resource"));
+                }
+                if !object.contains_key("action") {
+                    return Err(serde::de::Error::custom("missing required field action"));
+                }
+                if !object.contains_key("effect") {
+                    return Err(serde::de::Error::custom("missing required field effect"));
+                }
+                if !object.contains_key("roleId") {
+                    return Err(serde::de::Error::custom("missing required field roleId"));
+                }
+                serde_json::from_value::<super::UnbrandSafeOmitAnyPrivilegeIdVariantPlugin>(value)
+                    .map(|v| Self::Plugin(Box::new(v)))
                     .map_err(serde::de::Error::custom)
             }
             Some("pool") => {

@@ -7,7 +7,12 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(UnbrandXoBackupRepository, () {
-    // BuiltList<PartialUnbrandXoBackupRepositoryBenchmarksInner> benchmarks
+    // double available
+    test('to test the property `available`', () async {
+      // TODO
+    });
+
+    // BuiltList<XoBackupRepositoryBenchmark> benchmarks
     test('to test the property `benchmarks`', () async {
       // TODO
     });
@@ -43,8 +48,18 @@ void main() {
       // TODO
     });
 
+    // double size
+    test('to test the property `size`', () async {
+      // TODO
+    });
+
     // String url
     test('to test the property `url`', () async {
+      // TODO
+    });
+
+    // double used
+    test('to test the property `used`', () async {
       // TODO
     });
 

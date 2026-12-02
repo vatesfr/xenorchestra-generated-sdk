@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **description** | **str** |  | [optional] 
+**insecure_nbd** | **bool** | NBD in clear, only on a network dedicated to backups. Mutually exclusive with &#x60;nbd&#x60; | [optional] 
 **mtu** | **float** |  | [optional] [default to 1500]
 **name** | **str** |  | 
 **nbd** | **bool** |  | [optional] 

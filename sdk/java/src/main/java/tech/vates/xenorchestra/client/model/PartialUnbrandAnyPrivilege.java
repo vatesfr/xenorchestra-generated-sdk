@@ -30,6 +30,7 @@ public class PartialUnbrandAnyPrivilege extends AbstractOpenApiSchema {
  if(getActualInstance() instanceof PartialUnbrandAnyPrivilegeVariantPci)return ((PartialUnbrandAnyPrivilegeVariantPci)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof PartialUnbrandAnyPrivilegeVariantPgpu)return ((PartialUnbrandAnyPrivilegeVariantPgpu)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof PartialUnbrandAnyPrivilegeVariantPif)return ((PartialUnbrandAnyPrivilegeVariantPif)getActualInstance()).toUrlQueryString(prefix);
+ if(getActualInstance() instanceof PartialUnbrandAnyPrivilegeVariantPlugin)return ((PartialUnbrandAnyPrivilegeVariantPlugin)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof PartialUnbrandAnyPrivilegeVariantPool)return ((PartialUnbrandAnyPrivilegeVariantPool)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof PartialUnbrandAnyPrivilegeVariantProxy)return ((PartialUnbrandAnyPrivilegeVariantProxy)getActualInstance()).toUrlQueryString(prefix);
  if(getActualInstance() instanceof PartialUnbrandAnyPrivilegeVariantRestoreLog)return ((PartialUnbrandAnyPrivilegeVariantRestoreLog)getActualInstance()).toUrlQueryString(prefix);
@@ -71,6 +72,7 @@ public class PartialUnbrandAnyPrivilege extends AbstractOpenApiSchema {
  schemas.put("PartialUnbrandAnyPrivilegeVariantPci",PartialUnbrandAnyPrivilegeVariantPci.class);
  schemas.put("PartialUnbrandAnyPrivilegeVariantPgpu",PartialUnbrandAnyPrivilegeVariantPgpu.class);
  schemas.put("PartialUnbrandAnyPrivilegeVariantPif",PartialUnbrandAnyPrivilegeVariantPif.class);
+ schemas.put("PartialUnbrandAnyPrivilegeVariantPlugin",PartialUnbrandAnyPrivilegeVariantPlugin.class);
  schemas.put("PartialUnbrandAnyPrivilegeVariantPool",PartialUnbrandAnyPrivilegeVariantPool.class);
  schemas.put("PartialUnbrandAnyPrivilegeVariantProxy",PartialUnbrandAnyPrivilegeVariantProxy.class);
  schemas.put("PartialUnbrandAnyPrivilegeVariantRestoreLog",PartialUnbrandAnyPrivilegeVariantRestoreLog.class);
@@ -126,6 +128,8 @@ public class PartialUnbrandAnyPrivilege extends AbstractOpenApiSchema {
  public PartialUnbrandAnyPrivilegeVariantPgpu getPartialUnbrandAnyPrivilegeVariantPgpu(){return (PartialUnbrandAnyPrivilegeVariantPgpu)getActualInstance();}
  public PartialUnbrandAnyPrivilege(PartialUnbrandAnyPrivilegeVariantPif value){this();setActualInstance(value);}
  public PartialUnbrandAnyPrivilegeVariantPif getPartialUnbrandAnyPrivilegeVariantPif(){return (PartialUnbrandAnyPrivilegeVariantPif)getActualInstance();}
+ public PartialUnbrandAnyPrivilege(PartialUnbrandAnyPrivilegeVariantPlugin value){this();setActualInstance(value);}
+ public PartialUnbrandAnyPrivilegeVariantPlugin getPartialUnbrandAnyPrivilegeVariantPlugin(){return (PartialUnbrandAnyPrivilegeVariantPlugin)getActualInstance();}
  public PartialUnbrandAnyPrivilege(PartialUnbrandAnyPrivilegeVariantPool value){this();setActualInstance(value);}
  public PartialUnbrandAnyPrivilegeVariantPool getPartialUnbrandAnyPrivilegeVariantPool(){return (PartialUnbrandAnyPrivilegeVariantPool)getActualInstance();}
  public PartialUnbrandAnyPrivilege(PartialUnbrandAnyPrivilegeVariantProxy value){this();setActualInstance(value);}
@@ -306,6 +310,14 @@ public class PartialUnbrandAnyPrivilege extends AbstractOpenApiSchema {
   if(tree.hasNonNull("roleId") && !tree.get("roleId").isTextual())throw new JsonMappingException(parser, "Invalid string field roleId");
   if(tree.hasNonNull("selector") && !tree.get("selector").isTextual())throw new JsonMappingException(parser, "Invalid string field selector");
   result.setActualInstance(parser.getCodec().treeToValue(tree,PartialUnbrandAnyPrivilegeVariantPif.class));return result;
+ case "plugin":
+  if(tree.hasNonNull("action") && !tree.get("action").isTextual())throw new JsonMappingException(parser, "Invalid string field action");
+  if(tree.hasNonNull("effect") && !tree.get("effect").isTextual())throw new JsonMappingException(parser, "Invalid string field effect");
+  if(tree.hasNonNull("id") && !tree.get("id").isTextual())throw new JsonMappingException(parser, "Invalid string field id");
+  if(tree.hasNonNull("resource") && !tree.get("resource").isTextual())throw new JsonMappingException(parser, "Invalid string field resource");
+  if(tree.hasNonNull("roleId") && !tree.get("roleId").isTextual())throw new JsonMappingException(parser, "Invalid string field roleId");
+  if(tree.hasNonNull("selector") && !tree.get("selector").isTextual())throw new JsonMappingException(parser, "Invalid string field selector");
+  result.setActualInstance(parser.getCodec().treeToValue(tree,PartialUnbrandAnyPrivilegeVariantPlugin.class));return result;
  case "pool":
   if(tree.hasNonNull("action") && !tree.get("action").isTextual())throw new JsonMappingException(parser, "Invalid string field action");
   if(tree.hasNonNull("effect") && !tree.get("effect").isTextual())throw new JsonMappingException(parser, "Invalid string field effect");

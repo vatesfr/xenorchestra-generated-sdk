@@ -22,6 +22,11 @@ void main() {
       // TODO
     });
 
+    // XoBackupJobLongTermRetention longTermRetention
+    test('to test the property `longTermRetention`', () async {
+      // TODO
+    });
+
     // double maxExportRate
     test('to test the property `maxExportRate`', () async {
       // TODO
@@ -49,6 +54,11 @@ void main() {
 
     // double timeout
     test('to test the property `timeout`', () async {
+      // TODO
+    });
+
+    // String timezone
+    test('to test the property `timezone`', () async {
       // TODO
     });
 

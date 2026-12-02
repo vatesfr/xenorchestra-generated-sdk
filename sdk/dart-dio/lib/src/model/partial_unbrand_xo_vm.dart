@@ -4,13 +4,13 @@
 
 // ignore_for_file: unused_element
 import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_vm_controller_memory.dart';
+import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_vm_controller_xen_tools.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:xenorchestra_dart_sdk/src/model/domaintype.dart';
 import 'package:xenorchestra_dart_sdk/src/model/vmpowerstate.dart';
 import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_vm_controller_docker.dart';
 import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_vm_controller_cpus.dart';
 import 'package:built_value/json_object.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_vm_controller_xentools.dart';
 import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_vm_vulnerabilities.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -82,7 +82,7 @@ part 'partial_unbrand_xo_vm.g.dart';
 /// * [virtualizationMode]
 /// * [vulnerabilities]
 /// * [xenStoreData] - Construct a type with a set of properties K of type T
-/// * [xentools]
+/// * [xenTools]
 @BuiltValue()
 abstract class PartialUnbrandXoVm
     implements Built<PartialUnbrandXoVm, PartialUnbrandXoVmBuilder> {
@@ -288,9 +288,9 @@ abstract class PartialUnbrandXoVm
   @BuiltValueField(wireName: r'xenStoreData')
   JsonObject? get xenStoreData;
 
-  @Deprecated('xentools has been deprecated')
-  @BuiltValueField(wireName: r'xentools')
-  PartialUnbrandXoVmControllerXentools? get xentools;
+  @Deprecated('xenTools has been deprecated')
+  @BuiltValueField(wireName: r'xenTools')
+  PartialUnbrandXoVmControllerXenTools? get xenTools;
 
   PartialUnbrandXoVm._();
 
@@ -752,11 +752,11 @@ class _$PartialUnbrandXoVmSerializer
         specifiedType: const FullType(JsonObject),
       );
     }
-    if (object.xentools != null) {
-      yield r'xentools';
+    if (object.xenTools != null) {
+      yield r'xenTools';
       yield serializers.serialize(
-        object.xentools,
-        specifiedType: const FullType(PartialUnbrandXoVmControllerXentools),
+        object.xenTools,
+        specifiedType: const FullType(PartialUnbrandXoVmControllerXenTools),
       );
     }
   }
@@ -1294,14 +1294,14 @@ class _$PartialUnbrandXoVmSerializer
           if (valueDes == null) continue;
           result.xenStoreData = valueDes;
           break;
-        case r'xentools':
+        case r'xenTools':
           final valueDes = serializers.deserialize(
             value,
             specifiedType:
-                const FullType.nullable(PartialUnbrandXoVmControllerXentools),
-          ) as PartialUnbrandXoVmControllerXentools?;
+                const FullType.nullable(PartialUnbrandXoVmControllerXenTools),
+          ) as PartialUnbrandXoVmControllerXenTools?;
           if (valueDes == null) continue;
-          result.xentools.replace(valueDes);
+          result.xenTools.replace(valueDes);
           break;
         default:
           unhandled.add(key);

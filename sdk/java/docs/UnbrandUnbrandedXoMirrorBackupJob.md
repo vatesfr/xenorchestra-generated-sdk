@@ -7,6 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**filter** | [**PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter**](PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter.md) |  |  [optional] |
 |**id** | **String** |  |  |
 |**mode** | [**ModeEnum**](#ModeEnum) |  |  |
 |**name** | **String** |  |  [optional] |

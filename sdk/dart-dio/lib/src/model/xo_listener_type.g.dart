@@ -15,6 +15,7 @@ const XoListenerType _$vMSnapshot = const XoListenerType._('vMSnapshot');
 const XoListenerType _$SR = const XoListenerType._('SR');
 const XoListenerType _$VM = const XoListenerType._('VM');
 const XoListenerType _$vMTemplate = const XoListenerType._('vMTemplate');
+const XoListenerType _$VDI = const XoListenerType._('VDI');
 const XoListenerType _$message = const XoListenerType._('message');
 const XoListenerType _$vgpu = const XoListenerType._('vgpu');
 const XoListenerType _$gpuGroup = const XoListenerType._('gpuGroup');
@@ -23,7 +24,6 @@ const XoListenerType _$PBD = const XoListenerType._('PBD');
 const XoListenerType _$PCI = const XoListenerType._('PCI');
 const XoListenerType _$PGPU = const XoListenerType._('PGPU');
 const XoListenerType _$PIF = const XoListenerType._('PIF');
-const XoListenerType _$VDI = const XoListenerType._('VDI');
 const XoListenerType _$vDISnapshot = const XoListenerType._('vDISnapshot');
 const XoListenerType _$vDIUnmanaged = const XoListenerType._('vDIUnmanaged');
 const XoListenerType _$vgpuType = const XoListenerType._('vgpuType');
@@ -31,6 +31,21 @@ const XoListenerType _$vMController = const XoListenerType._('vMController');
 const XoListenerType _$SM = const XoListenerType._('SM');
 const XoListenerType _$alarm = const XoListenerType._('alarm');
 const XoListenerType _$task = const XoListenerType._('task');
+const XoListenerType _$user = const XoListenerType._('user');
+const XoListenerType _$group = const XoListenerType._('group');
+const XoListenerType _$aclPrivilege = const XoListenerType._('aclPrivilege');
+const XoListenerType _$aclRole = const XoListenerType._('aclRole');
+const XoListenerType _$plugin = const XoListenerType._('plugin');
+const XoListenerType _$proxy = const XoListenerType._('proxy');
+const XoListenerType _$server = const XoListenerType._('server');
+const XoListenerType _$backupRepository =
+    const XoListenerType._('backupRepository');
+const XoListenerType _$backupJob = const XoListenerType._('backupJob');
+const XoListenerType _$backupArchive = const XoListenerType._('backupArchive');
+const XoListenerType _$schedule = const XoListenerType._('schedule');
+const XoListenerType _$authenticationToken =
+    const XoListenerType._('authenticationToken');
+const XoListenerType _$backupLog = const XoListenerType._('backupLog');
 const XoListenerType _$unknownDefaultOpenApi =
     const XoListenerType._('unknownDefaultOpenApi');
 
@@ -54,6 +69,8 @@ XoListenerType _$valueOf(String name) {
       return _$VM;
     case 'vMTemplate':
       return _$vMTemplate;
+    case 'VDI':
+      return _$VDI;
     case 'message':
       return _$message;
     case 'vgpu':
@@ -70,8 +87,6 @@ XoListenerType _$valueOf(String name) {
       return _$PGPU;
     case 'PIF':
       return _$PIF;
-    case 'VDI':
-      return _$VDI;
     case 'vDISnapshot':
       return _$vDISnapshot;
     case 'vDIUnmanaged':
@@ -86,6 +101,32 @@ XoListenerType _$valueOf(String name) {
       return _$alarm;
     case 'task':
       return _$task;
+    case 'user':
+      return _$user;
+    case 'group':
+      return _$group;
+    case 'aclPrivilege':
+      return _$aclPrivilege;
+    case 'aclRole':
+      return _$aclRole;
+    case 'plugin':
+      return _$plugin;
+    case 'proxy':
+      return _$proxy;
+    case 'server':
+      return _$server;
+    case 'backupRepository':
+      return _$backupRepository;
+    case 'backupJob':
+      return _$backupJob;
+    case 'backupArchive':
+      return _$backupArchive;
+    case 'schedule':
+      return _$schedule;
+    case 'authenticationToken':
+      return _$authenticationToken;
+    case 'backupLog':
+      return _$backupLog;
     case 'unknownDefaultOpenApi':
       return _$unknownDefaultOpenApi;
     default:
@@ -104,6 +145,7 @@ final BuiltSet<XoListenerType> _$values =
   _$SR,
   _$VM,
   _$vMTemplate,
+  _$VDI,
   _$message,
   _$vgpu,
   _$gpuGroup,
@@ -112,7 +154,6 @@ final BuiltSet<XoListenerType> _$values =
   _$PCI,
   _$PGPU,
   _$PIF,
-  _$VDI,
   _$vDISnapshot,
   _$vDIUnmanaged,
   _$vgpuType,
@@ -120,6 +161,19 @@ final BuiltSet<XoListenerType> _$values =
   _$SM,
   _$alarm,
   _$task,
+  _$user,
+  _$group,
+  _$aclPrivilege,
+  _$aclRole,
+  _$plugin,
+  _$proxy,
+  _$server,
+  _$backupRepository,
+  _$backupJob,
+  _$backupArchive,
+  _$schedule,
+  _$authenticationToken,
+  _$backupLog,
   _$unknownDefaultOpenApi,
 ]);
 
@@ -134,6 +188,7 @@ class _$XoListenerTypeMeta {
   XoListenerType get SR => _$SR;
   XoListenerType get VM => _$VM;
   XoListenerType get vMTemplate => _$vMTemplate;
+  XoListenerType get VDI => _$VDI;
   XoListenerType get message => _$message;
   XoListenerType get vgpu => _$vgpu;
   XoListenerType get gpuGroup => _$gpuGroup;
@@ -142,7 +197,6 @@ class _$XoListenerTypeMeta {
   XoListenerType get PCI => _$PCI;
   XoListenerType get PGPU => _$PGPU;
   XoListenerType get PIF => _$PIF;
-  XoListenerType get VDI => _$VDI;
   XoListenerType get vDISnapshot => _$vDISnapshot;
   XoListenerType get vDIUnmanaged => _$vDIUnmanaged;
   XoListenerType get vgpuType => _$vgpuType;
@@ -150,6 +204,19 @@ class _$XoListenerTypeMeta {
   XoListenerType get SM => _$SM;
   XoListenerType get alarm => _$alarm;
   XoListenerType get task => _$task;
+  XoListenerType get user => _$user;
+  XoListenerType get group => _$group;
+  XoListenerType get aclPrivilege => _$aclPrivilege;
+  XoListenerType get aclRole => _$aclRole;
+  XoListenerType get plugin => _$plugin;
+  XoListenerType get proxy => _$proxy;
+  XoListenerType get server => _$server;
+  XoListenerType get backupRepository => _$backupRepository;
+  XoListenerType get backupJob => _$backupJob;
+  XoListenerType get backupArchive => _$backupArchive;
+  XoListenerType get schedule => _$schedule;
+  XoListenerType get authenticationToken => _$authenticationToken;
+  XoListenerType get backupLog => _$backupLog;
   XoListenerType get unknownDefaultOpenApi => _$unknownDefaultOpenApi;
   XoListenerType valueOf(String name) => _$valueOf(name);
   BuiltSet<XoListenerType> get values => _$values;

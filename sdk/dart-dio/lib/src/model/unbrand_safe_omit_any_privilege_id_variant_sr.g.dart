@@ -28,6 +28,9 @@ const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_read =
     const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum._('read');
 const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_reclaimSpace =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum._('reclaimSpace');
+const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_migrateReceive =
     const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum._('migrateReceive');
 const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum
@@ -37,11 +40,16 @@ const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_importColonVdi =
     const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum._('importColonVdi');
 const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_importColonVdiColonUpload =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum._(
+        'importColonVdiColonUpload');
+const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_importColonVdiColonUrl =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum._(
+        'importColonVdiColonUrl');
+const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_importColonVm =
     const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum._('importColonVm');
-const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum
-    _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_reclaimSpace =
-    const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum._('reclaimSpace');
 const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_scan =
     const UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum._('scan');
@@ -67,16 +75,20 @@ UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum
       return _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_delete;
     case 'read':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_read;
+    case 'reclaimSpace':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_reclaimSpace;
     case 'migrateReceive':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_migrateReceive;
     case 'updateColonTags':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_updateColonTags;
     case 'importColonVdi':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_importColonVdi;
+    case 'importColonVdiColonUpload':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_importColonVdiColonUpload;
+    case 'importColonVdiColonUrl':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_importColonVdiColonUrl;
     case 'importColonVm':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_importColonVm;
-    case 'reclaimSpace':
-      return _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_reclaimSpace;
     case 'scan':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_scan;
     case 'unknownDefaultOpenApi':
@@ -96,11 +108,13 @@ final BuiltSet<UnbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum>
   _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_create,
   _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_delete,
   _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_read,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_reclaimSpace,
   _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_migrateReceive,
   _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_updateColonTags,
   _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_importColonVdi,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_importColonVdiColonUpload,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_importColonVdiColonUrl,
   _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_importColonVm,
-  _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_reclaimSpace,
   _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_scan,
   _$unbrandSafeOmitAnyPrivilegeIdVariantSrActionEnum_unknownDefaultOpenApi,
 ]);

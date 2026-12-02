@@ -201,7 +201,7 @@ class _$PartialUnbrandXoVmSnapshot extends PartialUnbrandXoVmSnapshot {
   @override
   final JsonObject? xenStoreData;
   @override
-  final PartialUnbrandXoVmControllerXentools? xentools;
+  final PartialUnbrandXoVmControllerXenTools? xenTools;
 
   factory _$PartialUnbrandXoVmSnapshot(
           [void Function(PartialUnbrandXoVmSnapshotBuilder)? updates]) =>
@@ -272,7 +272,7 @@ class _$PartialUnbrandXoVmSnapshot extends PartialUnbrandXoVmSnapshot {
       this.viridian,
       this.virtualizationMode,
       this.xenStoreData,
-      this.xentools})
+      this.xenTools})
       : super._();
   @override
   PartialUnbrandXoVmSnapshot rebuild(
@@ -351,7 +351,7 @@ class _$PartialUnbrandXoVmSnapshot extends PartialUnbrandXoVmSnapshot {
         viridian == other.viridian &&
         virtualizationMode == other.virtualizationMode &&
         xenStoreData == other.xenStoreData &&
-        xentools == other.xentools;
+        xenTools == other.xenTools;
   }
 
   @override
@@ -421,7 +421,7 @@ class _$PartialUnbrandXoVmSnapshot extends PartialUnbrandXoVmSnapshot {
     _$hash = $jc(_$hash, viridian.hashCode);
     _$hash = $jc(_$hash, virtualizationMode.hashCode);
     _$hash = $jc(_$hash, xenStoreData.hashCode);
-    _$hash = $jc(_$hash, xentools.hashCode);
+    _$hash = $jc(_$hash, xenTools.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -493,7 +493,7 @@ class _$PartialUnbrandXoVmSnapshot extends PartialUnbrandXoVmSnapshot {
           ..add('viridian', viridian)
           ..add('virtualizationMode', virtualizationMode)
           ..add('xenStoreData', xenStoreData)
-          ..add('xentools', xentools))
+          ..add('xenTools', xenTools))
         .toString();
   }
 }
@@ -792,11 +792,11 @@ class PartialUnbrandXoVmSnapshotBuilder
   set xenStoreData(JsonObject? xenStoreData) =>
       _$this._xenStoreData = xenStoreData;
 
-  PartialUnbrandXoVmControllerXentoolsBuilder? _xentools;
-  PartialUnbrandXoVmControllerXentoolsBuilder get xentools =>
-      _$this._xentools ??= PartialUnbrandXoVmControllerXentoolsBuilder();
-  set xentools(PartialUnbrandXoVmControllerXentoolsBuilder? xentools) =>
-      _$this._xentools = xentools;
+  PartialUnbrandXoVmControllerXenToolsBuilder? _xenTools;
+  PartialUnbrandXoVmControllerXenToolsBuilder get xenTools =>
+      _$this._xenTools ??= PartialUnbrandXoVmControllerXenToolsBuilder();
+  set xenTools(PartialUnbrandXoVmControllerXenToolsBuilder? xenTools) =>
+      _$this._xenTools = xenTools;
 
   PartialUnbrandXoVmSnapshotBuilder() {
     PartialUnbrandXoVmSnapshot._defaults(this);
@@ -869,7 +869,7 @@ class PartialUnbrandXoVmSnapshotBuilder
       _viridian = $v.viridian;
       _virtualizationMode = $v.virtualizationMode;
       _xenStoreData = $v.xenStoreData;
-      _xentools = $v.xentools?.toBuilder();
+      _xenTools = $v.xenTools?.toBuilder();
       _$v = null;
     }
     return this;
@@ -957,7 +957,7 @@ class PartialUnbrandXoVmSnapshotBuilder
             viridian: viridian,
             virtualizationMode: virtualizationMode,
             xenStoreData: xenStoreData,
-            xentools: _xentools?.build(),
+            xenTools: _xenTools?.build(),
           );
     } catch (_) {
       late String _$failedField;
@@ -995,8 +995,8 @@ class PartialUnbrandXoVmSnapshotBuilder
         _$failedField = 'tags';
         _tags?.build();
 
-        _$failedField = 'xentools';
-        _xentools?.build();
+        _$failedField = 'xenTools';
+        _xenTools?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'PartialUnbrandXoVmSnapshot', _$failedField, e.toString());

@@ -10,6 +10,8 @@ class _$UnbrandCreateNetworkBody extends UnbrandCreateNetworkBody {
   @override
   final String? description;
   @override
+  final bool? insecureNbd;
+  @override
   final double? mtu;
   @override
   final String name;
@@ -26,6 +28,7 @@ class _$UnbrandCreateNetworkBody extends UnbrandCreateNetworkBody {
 
   _$UnbrandCreateNetworkBody._(
       {this.description,
+      this.insecureNbd,
       this.mtu,
       required this.name,
       this.nbd,
@@ -46,6 +49,7 @@ class _$UnbrandCreateNetworkBody extends UnbrandCreateNetworkBody {
     if (identical(other, this)) return true;
     return other is UnbrandCreateNetworkBody &&
         description == other.description &&
+        insecureNbd == other.insecureNbd &&
         mtu == other.mtu &&
         name == other.name &&
         nbd == other.nbd &&
@@ -57,6 +61,7 @@ class _$UnbrandCreateNetworkBody extends UnbrandCreateNetworkBody {
   int get hashCode {
     var _$hash = 0;
     _$hash = $jc(_$hash, description.hashCode);
+    _$hash = $jc(_$hash, insecureNbd.hashCode);
     _$hash = $jc(_$hash, mtu.hashCode);
     _$hash = $jc(_$hash, name.hashCode);
     _$hash = $jc(_$hash, nbd.hashCode);
@@ -70,6 +75,7 @@ class _$UnbrandCreateNetworkBody extends UnbrandCreateNetworkBody {
   String toString() {
     return (newBuiltValueToStringHelper(r'UnbrandCreateNetworkBody')
           ..add('description', description)
+          ..add('insecureNbd', insecureNbd)
           ..add('mtu', mtu)
           ..add('name', name)
           ..add('nbd', nbd)
@@ -87,6 +93,10 @@ class UnbrandCreateNetworkBodyBuilder
   String? _description;
   String? get description => _$this._description;
   set description(String? description) => _$this._description = description;
+
+  bool? _insecureNbd;
+  bool? get insecureNbd => _$this._insecureNbd;
+  set insecureNbd(bool? insecureNbd) => _$this._insecureNbd = insecureNbd;
 
   double? _mtu;
   double? get mtu => _$this._mtu;
@@ -116,6 +126,7 @@ class UnbrandCreateNetworkBodyBuilder
     final $v = _$v;
     if ($v != null) {
       _description = $v.description;
+      _insecureNbd = $v.insecureNbd;
       _mtu = $v.mtu;
       _name = $v.name;
       _nbd = $v.nbd;
@@ -143,6 +154,7 @@ class UnbrandCreateNetworkBodyBuilder
     final _$result = _$v ??
         _$UnbrandCreateNetworkBody._(
           description: description,
+          insecureNbd: insecureNbd,
           mtu: mtu,
           name: BuiltValueNullFieldError.checkNotNull(
               name, r'UnbrandCreateNetworkBody', 'name'),

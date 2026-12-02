@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**get_backup_repository_health**](BackupRepositoriesApi.md#get_backup_repository_health) | **GET** /backup-repositories/{id}/health | 
 [**get_repositories**](BackupRepositoriesApi.md#get_repositories) | **GET** /backup-repositories | 
 [**get_repository**](BackupRepositoriesApi.md#get_repository) | **GET** /backup-repositories/{id} | 
+[**reclaim_space_backup_repository**](BackupRepositoriesApi.md#reclaim_space_backup_repository) | **POST** /backup-repositories/{id}/actions/reclaim-space | 
 [**update_backup_repository**](BackupRepositoriesApi.md#update_backup_repository) | **PATCH** /backup-repositories/{id} | 
 
 
@@ -195,6 +196,38 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## reclaim_space_backup_repository
+
+> reclaim_space_backup_repository(id, sync, reclaim_space_backup_repository_request)
+
+
+Reclaim space from disk when a backup doesnt have its metadata  Required privilege: - resource: backup-repository, action: reclaim-space
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**sync** | Option<**bool**> |  |  |
+**reclaim_space_backup_repository_request** | Option<[**ReclaimSpaceBackupRepositoryRequest**](ReclaimSpaceBackupRepositoryRequest.md)> |  |  |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

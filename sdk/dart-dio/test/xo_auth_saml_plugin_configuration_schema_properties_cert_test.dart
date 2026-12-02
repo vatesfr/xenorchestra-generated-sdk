@@ -1,0 +1,31 @@
+import 'package:test/test.dart';
+import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+
+// tests for XoAuthSamlPluginConfigurationSchemaPropertiesCert
+void main() {
+  final instance = XoAuthSamlPluginConfigurationSchemaPropertiesCertBuilder();
+  // TODO add properties to the builder and call build()
+
+  group(XoAuthSamlPluginConfigurationSchemaPropertiesCert, () {
+    // bool dollarMultiline
+    test('to test the property `dollarMultiline`', () async {
+      // TODO
+    });
+
+    // String description
+    test('to test the property `description`', () async {
+      // TODO
+    });
+
+    // String title
+    test('to test the property `title`', () async {
+      // TODO
+    });
+
+    // String type
+    test('to test the property `type`', () async {
+      // TODO
+    });
+
+  });
+}

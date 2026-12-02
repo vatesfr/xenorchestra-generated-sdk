@@ -1,0 +1,429 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+
+// ignore_for_file: unused_element
+import 'package:xenorchestra_dart_sdk/src/model/xo_web_hooks_plugin_configuration.dart';
+import 'package:built_collection/built_collection.dart';
+import 'package:xenorchestra_dart_sdk/src/model/xo_web_hooks_plugin_configuration_schema.dart';
+import 'package:built_value/built_value.dart';
+import 'package:built_value/serializer.dart';
+
+part 'partial_unbrand_xo_plugin_variant_web_hooks.g.dart';
+
+/// PartialUnbrandXoPluginVariantWebHooks
+///
+/// Properties:
+/// * [autoload]
+/// * [configuration]
+/// * [configurationSchema]
+/// * [configured] - whether the plugin can be loaded: not configurable, configured, or accepting an empty configuration (in which case it has no saved `configuration`)
+/// * [description]
+/// * [id]
+/// * [keywords]
+/// * [loaded]
+/// * [loading]
+/// * [name]
+/// * [testable]
+/// * [unloadable]
+/// * [version]
+@BuiltValue()
+abstract class PartialUnbrandXoPluginVariantWebHooks
+    implements
+        Built<PartialUnbrandXoPluginVariantWebHooks,
+            PartialUnbrandXoPluginVariantWebHooksBuilder> {
+  @BuiltValueField(wireName: r'autoload')
+  bool? get autoload;
+
+  @BuiltValueField(wireName: r'configuration')
+  XoWebHooksPluginConfiguration? get configuration;
+
+  @BuiltValueField(wireName: r'configurationSchema')
+  XoWebHooksPluginConfigurationSchema? get configurationSchema;
+
+  /// whether the plugin can be loaded: not configurable, configured, or accepting an empty configuration (in which case it has no saved `configuration`)
+  @BuiltValueField(wireName: r'configured')
+  bool? get configured;
+
+  @BuiltValueField(wireName: r'description')
+  String? get description;
+
+  @BuiltValueField(wireName: r'id')
+  String? get id;
+
+  @BuiltValueField(wireName: r'keywords')
+  BuiltList<String>? get keywords;
+
+  @BuiltValueField(wireName: r'loaded')
+  bool? get loaded;
+
+  @BuiltValueField(wireName: r'loading')
+  bool? get loading;
+
+  @BuiltValueField(wireName: r'name')
+  PartialUnbrandXoPluginVariantWebHooksNameEnum? get name;
+  // enum nameEnum {  web-hooks,  };
+
+  @BuiltValueField(wireName: r'testable')
+  bool? get testable;
+
+  @BuiltValueField(wireName: r'unloadable')
+  bool? get unloadable;
+
+  @BuiltValueField(wireName: r'version')
+  String? get version;
+
+  PartialUnbrandXoPluginVariantWebHooks._();
+
+  factory PartialUnbrandXoPluginVariantWebHooks(
+          [void updates(PartialUnbrandXoPluginVariantWebHooksBuilder b)]) =
+      _$PartialUnbrandXoPluginVariantWebHooks;
+
+  @BuiltValueHook(initializeBuilder: true)
+  static void _defaults(PartialUnbrandXoPluginVariantWebHooksBuilder b) => b;
+
+  @BuiltValueSerializer(custom: true)
+  static Serializer<PartialUnbrandXoPluginVariantWebHooks> get serializer =>
+      _$PartialUnbrandXoPluginVariantWebHooksSerializer();
+}
+
+class _$PartialUnbrandXoPluginVariantWebHooksSerializer
+    implements PrimitiveSerializer<PartialUnbrandXoPluginVariantWebHooks> {
+  @override
+  final Iterable<Type> types = const [
+    PartialUnbrandXoPluginVariantWebHooks,
+    _$PartialUnbrandXoPluginVariantWebHooks
+  ];
+
+  @override
+  final String wireName = r'PartialUnbrandXoPluginVariantWebHooks';
+
+  Iterable<Object?> _serializeProperties(
+    Serializers serializers,
+    PartialUnbrandXoPluginVariantWebHooks object, {
+    FullType specifiedType = FullType.unspecified,
+  }) sync* {
+    if (object.autoload != null) {
+      yield r'autoload';
+      yield serializers.serialize(
+        object.autoload,
+        specifiedType: const FullType(bool),
+      );
+    }
+    if (object.configuration != null) {
+      yield r'configuration';
+      yield serializers.serialize(
+        object.configuration,
+        specifiedType: const FullType(XoWebHooksPluginConfiguration),
+      );
+    }
+    if (object.configurationSchema != null) {
+      yield r'configurationSchema';
+      yield serializers.serialize(
+        object.configurationSchema,
+        specifiedType: const FullType(XoWebHooksPluginConfigurationSchema),
+      );
+    }
+    if (object.configured != null) {
+      yield r'configured';
+      yield serializers.serialize(
+        object.configured,
+        specifiedType: const FullType(bool),
+      );
+    }
+    if (object.description != null) {
+      yield r'description';
+      yield serializers.serialize(
+        object.description,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.id != null) {
+      yield r'id';
+      yield serializers.serialize(
+        object.id,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.keywords != null) {
+      yield r'keywords';
+      yield serializers.serialize(
+        object.keywords,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.loaded != null) {
+      yield r'loaded';
+      yield serializers.serialize(
+        object.loaded,
+        specifiedType: const FullType(bool),
+      );
+    }
+    if (object.loading != null) {
+      yield r'loading';
+      yield serializers.serialize(
+        object.loading,
+        specifiedType: const FullType(bool),
+      );
+    }
+    if (object.name != null) {
+      yield r'name';
+      yield serializers.serialize(
+        object.name,
+        specifiedType:
+            const FullType(PartialUnbrandXoPluginVariantWebHooksNameEnum),
+      );
+    }
+    if (object.testable != null) {
+      yield r'testable';
+      yield serializers.serialize(
+        object.testable,
+        specifiedType: const FullType(bool),
+      );
+    }
+    if (object.unloadable != null) {
+      yield r'unloadable';
+      yield serializers.serialize(
+        object.unloadable,
+        specifiedType: const FullType(bool),
+      );
+    }
+    if (object.version != null) {
+      yield r'version';
+      yield serializers.serialize(
+        object.version,
+        specifiedType: const FullType(String),
+      );
+    }
+  }
+
+  @override
+  Object serialize(
+    Serializers serializers,
+    PartialUnbrandXoPluginVariantWebHooks object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    return _serializeProperties(serializers, object,
+            specifiedType: specifiedType)
+        .toList();
+  }
+
+  void _deserializeProperties(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+    required List<Object?> serializedList,
+    required PartialUnbrandXoPluginVariantWebHooksBuilder result,
+    required List<Object?> unhandled,
+  }) {
+    for (var i = 0; i < serializedList.length; i += 2) {
+      final key = serializedList[i] as String;
+      final value = serializedList[i + 1];
+      switch (key) {
+        case r'autoload':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.autoload = valueDes;
+          break;
+        case r'configuration':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType:
+                const FullType.nullable(XoWebHooksPluginConfiguration),
+          ) as XoWebHooksPluginConfiguration?;
+          if (valueDes == null) continue;
+          result.configuration.replace(valueDes);
+          break;
+        case r'configurationSchema':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType:
+                const FullType.nullable(XoWebHooksPluginConfigurationSchema),
+          ) as XoWebHooksPluginConfigurationSchema?;
+          if (valueDes == null) continue;
+          result.configurationSchema.replace(valueDes);
+          break;
+        case r'configured':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.configured = valueDes;
+          break;
+        case r'description':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.description = valueDes;
+          break;
+        case r'id':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.id = valueDes;
+          break;
+        case r'keywords':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType:
+                const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.keywords.replace(valueDes);
+          break;
+        case r'loaded':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.loaded = valueDes;
+          break;
+        case r'loading':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.loading = valueDes;
+          break;
+        case r'name':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(
+                PartialUnbrandXoPluginVariantWebHooksNameEnum),
+          ) as PartialUnbrandXoPluginVariantWebHooksNameEnum?;
+          if (valueDes == null) continue;
+          result.name = valueDes;
+          break;
+        case r'testable':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.testable = valueDes;
+          break;
+        case r'unloadable':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.unloadable = valueDes;
+          break;
+        case r'version':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.version = valueDes;
+          break;
+        default:
+          unhandled.add(key);
+          unhandled.add(value);
+          break;
+      }
+    }
+  }
+
+  @override
+  PartialUnbrandXoPluginVariantWebHooks deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = PartialUnbrandXoPluginVariantWebHooksBuilder();
+    final serializedList = (serialized as Iterable<Object?>).toList();
+    final unhandled = <Object?>[];
+    _deserializeProperties(
+      serializers,
+      serialized,
+      specifiedType: specifiedType,
+      serializedList: serializedList,
+      unhandled: unhandled,
+      result: result,
+    );
+    return result.build();
+  }
+}
+
+class PartialUnbrandXoPluginVariantWebHooksNameEnum extends EnumClass {
+  @BuiltValueEnumConst(wireName: r'web-hooks')
+  static const PartialUnbrandXoPluginVariantWebHooksNameEnum webHooks =
+      _$partialUnbrandXoPluginVariantWebHooksNameEnum_webHooks;
+  @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
+  static const PartialUnbrandXoPluginVariantWebHooksNameEnum
+      unknownDefaultOpenApi =
+      _$partialUnbrandXoPluginVariantWebHooksNameEnum_unknownDefaultOpenApi;
+
+  @BuiltValueSerializer(custom: true)
+  static Serializer<PartialUnbrandXoPluginVariantWebHooksNameEnum>
+      get serializer =>
+          _OpenPartialUnbrandXoPluginVariantWebHooksNameEnumSerializer();
+
+  const PartialUnbrandXoPluginVariantWebHooksNameEnum._(String name)
+      : super(name);
+
+  static BuiltSet<PartialUnbrandXoPluginVariantWebHooksNameEnum> get values =>
+      _$partialUnbrandXoPluginVariantWebHooksNameEnumValues;
+  static PartialUnbrandXoPluginVariantWebHooksNameEnum valueOf(String name) =>
+      _$partialUnbrandXoPluginVariantWebHooksNameEnumValueOf(name);
+
+  static PartialUnbrandXoPluginVariantWebHooksNameEnum fromValue(String value) {
+    switch (value) {
+      case r'web-hooks':
+        return webHooks;
+      default:
+        return PartialUnbrandXoPluginVariantWebHooksNameEnum._(value);
+    }
+  }
+
+  String get value {
+    if (identical(this, webHooks)) return r'web-hooks';
+    if (identical(this, unknownDefaultOpenApi))
+      return r'unknown_default_open_api';
+    return name;
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is PartialUnbrandXoPluginVariantWebHooksNameEnum &&
+      value == other.value;
+  @override
+  int get hashCode => value.hashCode;
+}
+
+class _OpenPartialUnbrandXoPluginVariantWebHooksNameEnumSerializer
+    implements
+        PrimitiveSerializer<PartialUnbrandXoPluginVariantWebHooksNameEnum> {
+  @override
+  final Iterable<Type> types = const [
+    PartialUnbrandXoPluginVariantWebHooksNameEnum
+  ];
+  @override
+  final String wireName = 'PartialUnbrandXoPluginVariantWebHooksNameEnum';
+  @override
+  Object serialize(Serializers serializers,
+          PartialUnbrandXoPluginVariantWebHooksNameEnum object,
+          {FullType specifiedType = FullType.unspecified}) =>
+      object.value;
+  @override
+  PartialUnbrandXoPluginVariantWebHooksNameEnum deserialize(
+      Serializers serializers, Object serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    if (serialized is! String)
+      throw ArgumentError(
+          'Expected a string for PartialUnbrandXoPluginVariantWebHooksNameEnum');
+    return PartialUnbrandXoPluginVariantWebHooksNameEnum.fromValue(serialized);
+  }
+}

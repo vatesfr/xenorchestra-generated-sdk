@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**action** | **Action** |  (enum: import, forget, update, *, create, delete, read, migrate-receive, update:tags, import:vdi, import:vm, reclaim-space, scan) | 
+**action** | **Action** |  (enum: import, forget, update, *, create, delete, read, reclaim-space, migrate-receive, update:tags, import:vdi, import:vdi:upload, import:vdi:url, import:vm, scan) | 
 **effect** | **Effect** |  (enum: allow, deny) | 
 **id** | **String** |  | 
 **resource** | **Resource** |  (enum: sr) | 

@@ -114,15 +114,18 @@ impl From<&str> for ContentType {
 }
 
 pub mod alarms_api;
+pub mod audit_api;
 pub mod backup_archives_api;
 pub mod backup_jobs_api;
 pub mod backup_logs_api;
 pub mod backup_repositories_api;
+pub mod browser_media_api;
 pub mod docs_api;
 pub mod events_api;
 pub mod external_api;
 pub mod groups_api;
 pub mod hosts_api;
+pub mod ipmi_sensors_api;
 pub mod mcp_api;
 pub mod messages_api;
 pub mod networks_api;
@@ -130,6 +133,7 @@ pub mod pbds_api;
 pub mod pcis_api;
 pub mod pgpus_api;
 pub mod pifs_api;
+pub mod plugins_api;
 pub mod pools_api;
 pub mod proxies_api;
 pub mod rbacs_api;
@@ -141,6 +145,7 @@ pub mod sms_api;
 pub mod srs_api;
 pub mod tasks_api;
 pub mod users_api;
+pub mod v2v_api;
 pub mod vbds_api;
 pub mod vdis_api;
 pub mod vifs_api;

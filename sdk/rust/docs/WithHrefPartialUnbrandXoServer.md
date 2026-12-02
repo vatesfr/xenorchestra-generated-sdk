@@ -13,10 +13,11 @@ Name | Type | Description | Notes
 **label** | Option<**String**> |  | [optional]
 **master** | Option<**String**> |  | [optional]
 **pool_id** | Option<**String**> |  | [optional]
+**pool_members_addresses** | Option<**Vec<String>**> |  | [optional]
 **pool_name_description** | Option<**String**> |  | [optional]
 **pool_name_label** | Option<**String**> |  | [optional]
 **read_only** | Option<**bool**> |  | [optional]
-**status** | Option<**Status**> |  (enum: connected, disconnected, connecting) | [optional]
+**status** | Option<**Status**> |  (enum: connected, disconnecting, disconnected, connecting) | [optional]
 **username** | Option<**String**> |  | [optional]
 **href** | **String** |  | 
 

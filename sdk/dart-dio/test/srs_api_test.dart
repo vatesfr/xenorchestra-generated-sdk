@@ -91,10 +91,17 @@ void main() {
       // TODO
     });
 
-    // Import an exported VDI  Required privilege: - resource: sr, action: import:vdi
+    // Import an exported VDI  Required privilege: - resource: sr, action: import:vdi:upload
     //
     //Future<CreateAclV2Privilege201Response> srImportVdi(String id, MultipartFile body, { String nameLabel, String nameDescription, bool raw }) async
     test('test srImportVdi', () async {
+      // TODO
+    });
+
+    // Import a VDI from a URL  The XO server fetches the URL and streams its content straight to the SR, without storing it on the XO server.  Requirements:  - The URL must be reachable by the XO server.  - The URL must use `http` or `https`.  - The URL must not contain a username/password (`https://user:password@...`).  - The remote server must send a `Content-Length` header.  Only ISO SRs are supported for now.  Warning: The XO server sends a GET request to the given URL, whatever its address. It can reach internal services, and the response can then be read by exporting the imported VDI.  Required privilege: - resource: sr, action: import:vdi:url
+    //
+    //Future srImportVdiFromUrl(String id, ImportVdiFromUrlBody importVdiFromUrlBody, { bool sync_ }) async
+    test('test srImportVdiFromUrl', () async {
       // TODO
     });
 

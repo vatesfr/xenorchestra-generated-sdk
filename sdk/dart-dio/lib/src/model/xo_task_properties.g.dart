@@ -26,6 +26,8 @@ const XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnum_VM =
 const XoTaskPropertiesObjectTypeEnum
     _$xoTaskPropertiesObjectTypeEnum_vMTemplate =
     const XoTaskPropertiesObjectTypeEnum._('vMTemplate');
+const XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnum_VDI =
+    const XoTaskPropertiesObjectTypeEnum._('VDI');
 const XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnum_message =
     const XoTaskPropertiesObjectTypeEnum._('message');
 const XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnum_vgpu =
@@ -42,8 +44,6 @@ const XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnum_PGPU =
     const XoTaskPropertiesObjectTypeEnum._('PGPU');
 const XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnum_PIF =
     const XoTaskPropertiesObjectTypeEnum._('PIF');
-const XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnum_VDI =
-    const XoTaskPropertiesObjectTypeEnum._('VDI');
 const XoTaskPropertiesObjectTypeEnum
     _$xoTaskPropertiesObjectTypeEnum_vDISnapshot =
     const XoTaskPropertiesObjectTypeEnum._('vDISnapshot');
@@ -71,8 +71,13 @@ const XoTaskPropertiesObjectTypeEnum
 const XoTaskPropertiesObjectTypeEnum
     _$xoTaskPropertiesObjectTypeEnum_backupRepository =
     const XoTaskPropertiesObjectTypeEnum._('backupRepository');
+const XoTaskPropertiesObjectTypeEnum
+    _$xoTaskPropertiesObjectTypeEnum_browserMedia =
+    const XoTaskPropertiesObjectTypeEnum._('browserMedia');
 const XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnum_group =
     const XoTaskPropertiesObjectTypeEnum._('group');
+const XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnum_plugin =
+    const XoTaskPropertiesObjectTypeEnum._('plugin');
 const XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnum_proxy =
     const XoTaskPropertiesObjectTypeEnum._('proxy');
 const XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnum_restore =
@@ -118,6 +123,8 @@ XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnumValueOf(
       return _$xoTaskPropertiesObjectTypeEnum_VM;
     case 'vMTemplate':
       return _$xoTaskPropertiesObjectTypeEnum_vMTemplate;
+    case 'VDI':
+      return _$xoTaskPropertiesObjectTypeEnum_VDI;
     case 'message':
       return _$xoTaskPropertiesObjectTypeEnum_message;
     case 'vgpu':
@@ -134,8 +141,6 @@ XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnumValueOf(
       return _$xoTaskPropertiesObjectTypeEnum_PGPU;
     case 'PIF':
       return _$xoTaskPropertiesObjectTypeEnum_PIF;
-    case 'VDI':
-      return _$xoTaskPropertiesObjectTypeEnum_VDI;
     case 'vDISnapshot':
       return _$xoTaskPropertiesObjectTypeEnum_vDISnapshot;
     case 'vDIUnmanaged':
@@ -156,8 +161,12 @@ XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnumValueOf(
       return _$xoTaskPropertiesObjectTypeEnum_backupLog;
     case 'backupRepository':
       return _$xoTaskPropertiesObjectTypeEnum_backupRepository;
+    case 'browserMedia':
+      return _$xoTaskPropertiesObjectTypeEnum_browserMedia;
     case 'group':
       return _$xoTaskPropertiesObjectTypeEnum_group;
+    case 'plugin':
+      return _$xoTaskPropertiesObjectTypeEnum_plugin;
     case 'proxy':
       return _$xoTaskPropertiesObjectTypeEnum_proxy;
     case 'restore':
@@ -195,6 +204,7 @@ final BuiltSet<XoTaskPropertiesObjectTypeEnum>
   _$xoTaskPropertiesObjectTypeEnum_SR,
   _$xoTaskPropertiesObjectTypeEnum_VM,
   _$xoTaskPropertiesObjectTypeEnum_vMTemplate,
+  _$xoTaskPropertiesObjectTypeEnum_VDI,
   _$xoTaskPropertiesObjectTypeEnum_message,
   _$xoTaskPropertiesObjectTypeEnum_vgpu,
   _$xoTaskPropertiesObjectTypeEnum_gpuGroup,
@@ -203,7 +213,6 @@ final BuiltSet<XoTaskPropertiesObjectTypeEnum>
   _$xoTaskPropertiesObjectTypeEnum_PCI,
   _$xoTaskPropertiesObjectTypeEnum_PGPU,
   _$xoTaskPropertiesObjectTypeEnum_PIF,
-  _$xoTaskPropertiesObjectTypeEnum_VDI,
   _$xoTaskPropertiesObjectTypeEnum_vDISnapshot,
   _$xoTaskPropertiesObjectTypeEnum_vDIUnmanaged,
   _$xoTaskPropertiesObjectTypeEnum_vgpuType,
@@ -214,7 +223,9 @@ final BuiltSet<XoTaskPropertiesObjectTypeEnum>
   _$xoTaskPropertiesObjectTypeEnum_backupJob,
   _$xoTaskPropertiesObjectTypeEnum_backupLog,
   _$xoTaskPropertiesObjectTypeEnum_backupRepository,
+  _$xoTaskPropertiesObjectTypeEnum_browserMedia,
   _$xoTaskPropertiesObjectTypeEnum_group,
+  _$xoTaskPropertiesObjectTypeEnum_plugin,
   _$xoTaskPropertiesObjectTypeEnum_proxy,
   _$xoTaskPropertiesObjectTypeEnum_restore,
   _$xoTaskPropertiesObjectTypeEnum_restoreLog,

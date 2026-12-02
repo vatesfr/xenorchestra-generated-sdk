@@ -35,7 +35,7 @@ abstract class XoTaskProperties
 
   @BuiltValueField(wireName: r'objectType')
   XoTaskPropertiesObjectTypeEnum? get objectType;
-  // enum objectTypeEnum {  pool,  VBD,  host,  VIF,  VTPM,  VM-snapshot,  SR,  VM,  VM-template,  message,  vgpu,  gpuGroup,  network,  PBD,  PCI,  PGPU,  PIF,  VDI,  VDI-snapshot,  VDI-unmanaged,  vgpuType,  VM-controller,  SM,  backup,  backup-archive,  backup-job,  backup-log,  backup-repository,  group,  proxy,  restore,  restore-log,  schedule,  server,  task,  user,  acl-privilege,  acl-role,  };
+  // enum objectTypeEnum {  pool,  VBD,  host,  VIF,  VTPM,  VM-snapshot,  SR,  VM,  VM-template,  VDI,  message,  vgpu,  gpuGroup,  network,  PBD,  PCI,  PGPU,  PIF,  VDI-snapshot,  VDI-unmanaged,  vgpuType,  VM-controller,  SM,  backup,  backup-archive,  backup-job,  backup-log,  backup-repository,  browser-media,  group,  plugin,  proxy,  restore,  restore-log,  schedule,  server,  task,  user,  acl-privilege,  acl-role,  };
 
   /// Construct a type with a set of properties K of type T
   @BuiltValueField(wireName: r'params')
@@ -281,6 +281,9 @@ class XoTaskPropertiesObjectTypeEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'VM-template')
   static const XoTaskPropertiesObjectTypeEnum vMTemplate =
       _$xoTaskPropertiesObjectTypeEnum_vMTemplate;
+  @BuiltValueEnumConst(wireName: r'VDI')
+  static const XoTaskPropertiesObjectTypeEnum VDI =
+      _$xoTaskPropertiesObjectTypeEnum_VDI;
   @BuiltValueEnumConst(wireName: r'message')
   static const XoTaskPropertiesObjectTypeEnum message =
       _$xoTaskPropertiesObjectTypeEnum_message;
@@ -305,9 +308,6 @@ class XoTaskPropertiesObjectTypeEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'PIF')
   static const XoTaskPropertiesObjectTypeEnum PIF =
       _$xoTaskPropertiesObjectTypeEnum_PIF;
-  @BuiltValueEnumConst(wireName: r'VDI')
-  static const XoTaskPropertiesObjectTypeEnum VDI =
-      _$xoTaskPropertiesObjectTypeEnum_VDI;
   @BuiltValueEnumConst(wireName: r'VDI-snapshot')
   static const XoTaskPropertiesObjectTypeEnum vDISnapshot =
       _$xoTaskPropertiesObjectTypeEnum_vDISnapshot;
@@ -338,9 +338,15 @@ class XoTaskPropertiesObjectTypeEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'backup-repository')
   static const XoTaskPropertiesObjectTypeEnum backupRepository =
       _$xoTaskPropertiesObjectTypeEnum_backupRepository;
+  @BuiltValueEnumConst(wireName: r'browser-media')
+  static const XoTaskPropertiesObjectTypeEnum browserMedia =
+      _$xoTaskPropertiesObjectTypeEnum_browserMedia;
   @BuiltValueEnumConst(wireName: r'group')
   static const XoTaskPropertiesObjectTypeEnum group =
       _$xoTaskPropertiesObjectTypeEnum_group;
+  @BuiltValueEnumConst(wireName: r'plugin')
+  static const XoTaskPropertiesObjectTypeEnum plugin =
+      _$xoTaskPropertiesObjectTypeEnum_plugin;
   @BuiltValueEnumConst(wireName: r'proxy')
   static const XoTaskPropertiesObjectTypeEnum proxy =
       _$xoTaskPropertiesObjectTypeEnum_proxy;
@@ -403,6 +409,8 @@ class XoTaskPropertiesObjectTypeEnum extends EnumClass {
         return VM;
       case r'VM-template':
         return vMTemplate;
+      case r'VDI':
+        return VDI;
       case r'message':
         return message;
       case r'vgpu':
@@ -419,8 +427,6 @@ class XoTaskPropertiesObjectTypeEnum extends EnumClass {
         return PGPU;
       case r'PIF':
         return PIF;
-      case r'VDI':
-        return VDI;
       case r'VDI-snapshot':
         return vDISnapshot;
       case r'VDI-unmanaged':
@@ -441,8 +447,12 @@ class XoTaskPropertiesObjectTypeEnum extends EnumClass {
         return backupLog;
       case r'backup-repository':
         return backupRepository;
+      case r'browser-media':
+        return browserMedia;
       case r'group':
         return group;
+      case r'plugin':
+        return plugin;
       case r'proxy':
         return proxy;
       case r'restore':
@@ -476,6 +486,7 @@ class XoTaskPropertiesObjectTypeEnum extends EnumClass {
     if (identical(this, SR)) return r'SR';
     if (identical(this, VM)) return r'VM';
     if (identical(this, vMTemplate)) return r'VM-template';
+    if (identical(this, VDI)) return r'VDI';
     if (identical(this, message)) return r'message';
     if (identical(this, vgpu)) return r'vgpu';
     if (identical(this, gpuGroup)) return r'gpuGroup';
@@ -484,7 +495,6 @@ class XoTaskPropertiesObjectTypeEnum extends EnumClass {
     if (identical(this, PCI)) return r'PCI';
     if (identical(this, PGPU)) return r'PGPU';
     if (identical(this, PIF)) return r'PIF';
-    if (identical(this, VDI)) return r'VDI';
     if (identical(this, vDISnapshot)) return r'VDI-snapshot';
     if (identical(this, vDIUnmanaged)) return r'VDI-unmanaged';
     if (identical(this, vgpuType)) return r'vgpuType';
@@ -495,7 +505,9 @@ class XoTaskPropertiesObjectTypeEnum extends EnumClass {
     if (identical(this, backupJob)) return r'backup-job';
     if (identical(this, backupLog)) return r'backup-log';
     if (identical(this, backupRepository)) return r'backup-repository';
+    if (identical(this, browserMedia)) return r'browser-media';
     if (identical(this, group)) return r'group';
+    if (identical(this, plugin)) return r'plugin';
     if (identical(this, proxy)) return r'proxy';
     if (identical(this, restore)) return r'restore';
     if (identical(this, restoreLog)) return r'restore-log';

@@ -242,6 +242,8 @@ class _$UnbrandXoSr extends UnbrandXoSr {
   @override
   final bool inMaintenanceMode;
   @override
+  final bool isToolsSr;
+  @override
   final String nameDescription;
   @override
   final String nameLabel;
@@ -280,6 +282,7 @@ class _$UnbrandXoSr extends UnbrandXoSr {
       required this.currentOperations,
       required this.id,
       required this.inMaintenanceMode,
+      required this.isToolsSr,
       required this.nameDescription,
       required this.nameLabel,
       required this.otherConfig,
@@ -315,6 +318,7 @@ class _$UnbrandXoSr extends UnbrandXoSr {
         currentOperations == other.currentOperations &&
         id == other.id &&
         inMaintenanceMode == other.inMaintenanceMode &&
+        isToolsSr == other.isToolsSr &&
         nameDescription == other.nameDescription &&
         nameLabel == other.nameLabel &&
         otherConfig == other.otherConfig &&
@@ -343,6 +347,7 @@ class _$UnbrandXoSr extends UnbrandXoSr {
     _$hash = $jc(_$hash, currentOperations.hashCode);
     _$hash = $jc(_$hash, id.hashCode);
     _$hash = $jc(_$hash, inMaintenanceMode.hashCode);
+    _$hash = $jc(_$hash, isToolsSr.hashCode);
     _$hash = $jc(_$hash, nameDescription.hashCode);
     _$hash = $jc(_$hash, nameLabel.hashCode);
     _$hash = $jc(_$hash, otherConfig.hashCode);
@@ -373,6 +378,7 @@ class _$UnbrandXoSr extends UnbrandXoSr {
           ..add('currentOperations', currentOperations)
           ..add('id', id)
           ..add('inMaintenanceMode', inMaintenanceMode)
+          ..add('isToolsSr', isToolsSr)
           ..add('nameDescription', nameDescription)
           ..add('nameLabel', nameLabel)
           ..add('otherConfig', otherConfig)
@@ -448,6 +454,10 @@ class UnbrandXoSrBuilder implements Builder<UnbrandXoSr, UnbrandXoSrBuilder> {
   set inMaintenanceMode(bool? inMaintenanceMode) =>
       _$this._inMaintenanceMode = inMaintenanceMode;
 
+  bool? _isToolsSr;
+  bool? get isToolsSr => _$this._isToolsSr;
+  set isToolsSr(bool? isToolsSr) => _$this._isToolsSr = isToolsSr;
+
   String? _nameDescription;
   String? get nameDescription => _$this._nameDescription;
   set nameDescription(String? nameDescription) =>
@@ -513,6 +523,7 @@ class UnbrandXoSrBuilder implements Builder<UnbrandXoSr, UnbrandXoSrBuilder> {
       _currentOperations = $v.currentOperations;
       _id = $v.id;
       _inMaintenanceMode = $v.inMaintenanceMode;
+      _isToolsSr = $v.isToolsSr;
       _nameDescription = $v.nameDescription;
       _nameLabel = $v.nameLabel;
       _otherConfig = $v.otherConfig;
@@ -567,6 +578,8 @@ class UnbrandXoSrBuilder implements Builder<UnbrandXoSr, UnbrandXoSrBuilder> {
             id: BuiltValueNullFieldError.checkNotNull(id, r'UnbrandXoSr', 'id'),
             inMaintenanceMode: BuiltValueNullFieldError.checkNotNull(
                 inMaintenanceMode, r'UnbrandXoSr', 'inMaintenanceMode'),
+            isToolsSr: BuiltValueNullFieldError.checkNotNull(
+                isToolsSr, r'UnbrandXoSr', 'isToolsSr'),
             nameDescription: BuiltValueNullFieldError.checkNotNull(
                 nameDescription, r'UnbrandXoSr', 'nameDescription'),
             nameLabel: BuiltValueNullFieldError.checkNotNull(

@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**bypass_cpu_check** | Option<**bool**> |  | [optional]
 **host_id** | **String** |  | 
 **migration_network_id** | Option<**String**> |  | [optional]
 

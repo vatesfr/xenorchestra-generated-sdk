@@ -9,10 +9,112 @@ All URIs are relative to */rest/v0*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createSchedule**](SchedulesApi.md#createschedule) | **POST** /schedules | 
+[**deleteSchedule**](SchedulesApi.md#deleteschedule) | **DELETE** /schedules/{id} | 
 [**getSchedule**](SchedulesApi.md#getschedule) | **GET** /schedules/{id} | 
 [**getSchedules**](SchedulesApi.md#getschedules) | **GET** /schedules | 
 [**runSchedule**](SchedulesApi.md#runschedule) | **POST** /schedules/{id}/actions/run | 
+[**updateSchedule**](SchedulesApi.md#updateschedule) | **PATCH** /schedules/{id} | 
 
+
+# **createSchedule**
+> CreateAclV2Privilege201Response createSchedule(createScheduleBody)
+
+
+
+Create a schedule for an existing job.  Only usable by administrators.
+
+### Example
+```dart
+import 'package:xenorchestra_dart_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraDartSdk().getSchedulesApi();
+final CreateScheduleBody createScheduleBody = {"cron":"0 0 * * *","enabled":true,"jobId":"a87827cf-57fc-48a6-aa77-a0a14771f8f3","name":"daily","timezone":"Europe/Paris"}; // CreateScheduleBody | 
+
+try {
+    final response = api.createSchedule(createScheduleBody);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling SchedulesApi->createSchedule: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createScheduleBody** | [**CreateScheduleBody**](CreateScheduleBody.md)|  | 
+
+### Return type
+
+[**CreateAclV2Privilege201Response**](CreateAclV2Privilege201Response.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **deleteSchedule**
+> deleteSchedule(id)
+
+
+
+Delete a schedule, and its settings from the related job.  The job settings are read then rewritten: concurrent changes to the settings of the same job may be lost.  Only usable by administrators.
+
+### Example
+```dart
+import 'package:xenorchestra_dart_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraDartSdk().getSchedulesApi();
+final String id = cf7249f8-d20b-494f-97f4-b1f32f94e780; // String | 
+
+try {
+    api.deleteSchedule(id);
+} on DioException catch (e) {
+    print('Exception when calling SchedulesApi->deleteSchedule: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getSchedule**
 > UnbrandXoSchedule getSchedule(id)
@@ -171,6 +273,57 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **updateSchedule**
+> updateSchedule(id, updateScheduleBody)
+
+
+
+Only usable by administrators.
+
+### Example
+```dart
+import 'package:xenorchestra_dart_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraDartSdk().getSchedulesApi();
+final String id = cf7249f8-d20b-494f-97f4-b1f32f94e780; // String | 
+final UpdateScheduleBody updateScheduleBody = {"enabled":false}; // UpdateScheduleBody | 
+
+try {
+    api.updateSchedule(id, updateScheduleBody);
+} on DioException catch (e) {
+    print('Exception when calling SchedulesApi->updateSchedule: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **updateScheduleBody** | [**UpdateScheduleBody**](UpdateScheduleBody.md)|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

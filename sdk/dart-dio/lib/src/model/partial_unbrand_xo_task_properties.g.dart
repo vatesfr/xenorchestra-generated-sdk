@@ -37,6 +37,9 @@ const PartialUnbrandXoTaskPropertiesObjectTypeEnum
     _$partialUnbrandXoTaskPropertiesObjectTypeEnum_vMTemplate =
     const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('vMTemplate');
 const PartialUnbrandXoTaskPropertiesObjectTypeEnum
+    _$partialUnbrandXoTaskPropertiesObjectTypeEnum_VDI =
+    const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('VDI');
+const PartialUnbrandXoTaskPropertiesObjectTypeEnum
     _$partialUnbrandXoTaskPropertiesObjectTypeEnum_message =
     const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('message');
 const PartialUnbrandXoTaskPropertiesObjectTypeEnum
@@ -60,9 +63,6 @@ const PartialUnbrandXoTaskPropertiesObjectTypeEnum
 const PartialUnbrandXoTaskPropertiesObjectTypeEnum
     _$partialUnbrandXoTaskPropertiesObjectTypeEnum_PIF =
     const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('PIF');
-const PartialUnbrandXoTaskPropertiesObjectTypeEnum
-    _$partialUnbrandXoTaskPropertiesObjectTypeEnum_VDI =
-    const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('VDI');
 const PartialUnbrandXoTaskPropertiesObjectTypeEnum
     _$partialUnbrandXoTaskPropertiesObjectTypeEnum_vDISnapshot =
     const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('vDISnapshot');
@@ -100,8 +100,14 @@ const PartialUnbrandXoTaskPropertiesObjectTypeEnum
     _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupRepository =
     const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('backupRepository');
 const PartialUnbrandXoTaskPropertiesObjectTypeEnum
+    _$partialUnbrandXoTaskPropertiesObjectTypeEnum_browserMedia =
+    const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('browserMedia');
+const PartialUnbrandXoTaskPropertiesObjectTypeEnum
     _$partialUnbrandXoTaskPropertiesObjectTypeEnum_group =
     const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('group');
+const PartialUnbrandXoTaskPropertiesObjectTypeEnum
+    _$partialUnbrandXoTaskPropertiesObjectTypeEnum_plugin =
+    const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('plugin');
 const PartialUnbrandXoTaskPropertiesObjectTypeEnum
     _$partialUnbrandXoTaskPropertiesObjectTypeEnum_restore =
     const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('restore');
@@ -148,6 +154,8 @@ PartialUnbrandXoTaskPropertiesObjectTypeEnum
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_VM;
     case 'vMTemplate':
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_vMTemplate;
+    case 'VDI':
+      return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_VDI;
     case 'message':
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_message;
     case 'vgpu':
@@ -164,8 +172,6 @@ PartialUnbrandXoTaskPropertiesObjectTypeEnum
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_PGPU;
     case 'PIF':
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_PIF;
-    case 'VDI':
-      return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_VDI;
     case 'vDISnapshot':
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_vDISnapshot;
     case 'vDIUnmanaged':
@@ -190,8 +196,12 @@ PartialUnbrandXoTaskPropertiesObjectTypeEnum
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupLog;
     case 'backupRepository':
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupRepository;
+    case 'browserMedia':
+      return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_browserMedia;
     case 'group':
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_group;
+    case 'plugin':
+      return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_plugin;
     case 'restore':
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_restore;
     case 'restoreLog':
@@ -224,6 +234,7 @@ final BuiltSet<PartialUnbrandXoTaskPropertiesObjectTypeEnum>
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_SR,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_VM,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_vMTemplate,
+  _$partialUnbrandXoTaskPropertiesObjectTypeEnum_VDI,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_message,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_vgpu,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_gpuGroup,
@@ -232,7 +243,6 @@ final BuiltSet<PartialUnbrandXoTaskPropertiesObjectTypeEnum>
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_PCI,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_PGPU,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_PIF,
-  _$partialUnbrandXoTaskPropertiesObjectTypeEnum_VDI,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_vDISnapshot,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_vDIUnmanaged,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_vgpuType,
@@ -245,7 +255,9 @@ final BuiltSet<PartialUnbrandXoTaskPropertiesObjectTypeEnum>
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupJob,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupLog,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupRepository,
+  _$partialUnbrandXoTaskPropertiesObjectTypeEnum_browserMedia,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_group,
+  _$partialUnbrandXoTaskPropertiesObjectTypeEnum_plugin,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_restore,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_restoreLog,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_schedule,

@@ -68,6 +68,7 @@ public class WithHrefPartialUnbrandAnyXoBackupJob extends AbstractOpenApiSchema 
   result.setActualInstance(parser.getCodec().treeToValue(tree,WithHrefPartialUnbrandAnyXoBackupJobVariantMetadataBackup.class));return result;
  case "mirrorBackup":
   if (!tree.has("href")) throw new JsonMappingException(parser, "Missing required field href");
+  if(tree.hasNonNull("filter") && !tree.get("filter").isObject())throw new JsonMappingException(parser, "Invalid object field filter");
   if(tree.hasNonNull("href") && !tree.get("href").isTextual())throw new JsonMappingException(parser, "Invalid string field href");
   if(tree.get("href").isNull())throw new JsonMappingException(parser, "Null required field href");
   if(tree.hasNonNull("id") && !tree.get("id").isTextual())throw new JsonMappingException(parser, "Invalid string field id");

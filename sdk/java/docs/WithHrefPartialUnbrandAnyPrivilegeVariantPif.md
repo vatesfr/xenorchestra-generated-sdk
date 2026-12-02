@@ -24,7 +24,12 @@
 | UPDATE | &quot;update&quot; |
 | STAR | &quot;*&quot; |
 | READ | &quot;read&quot; |
+| UPDATE_DNS | &quot;update:dns&quot; |
+| UPDATE_GATEWAY | &quot;update:gateway&quot; |
+| UPDATE_IP | &quot;update:ip&quot; |
 | UPDATE_MANAGEMENT | &quot;update:management&quot; |
+| UPDATE_MODE | &quot;update:mode&quot; |
+| UPDATE_NETMASK | &quot;update:netmask&quot; |
 | UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 

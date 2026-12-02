@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**collection** | **XoListenerType** |  |  |
+|**collection** | [**XoListenerType**](XoListenerType.md) |  |  |
 |**fields** | [**AddSubscriptionRequestFields**](AddSubscriptionRequestFields.md) |  |  [optional] |
 
 

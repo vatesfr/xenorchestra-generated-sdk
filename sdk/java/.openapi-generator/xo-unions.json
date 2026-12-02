@@ -1,5 +1,68 @@
 [
   {
+    "type": "CreateBackupJobBody",
+    "field": "type",
+    "required": true,
+    "commonRequired": [],
+    "commonFields": {},
+    "variants": [
+      {
+        "name": "Backup",
+        "value": "backup",
+        "type": "CreateVmBackupJobBody",
+        "required": [
+          "mode",
+          "settings",
+          "type",
+          "vms"
+        ],
+        "fields": {
+          "compression": "string",
+          "mode": "string",
+          "name": "string",
+          "proxy": "string",
+          "type": "string"
+        }
+      },
+      {
+        "name": "MetadataBackup",
+        "value": "metadataBackup",
+        "type": "CreateMetadataBackupJobBody",
+        "required": [
+          "remotes",
+          "settings",
+          "type"
+        ],
+        "fields": {
+          "name": "string",
+          "proxy": "string",
+          "type": "string",
+          "xoMetadata": "boolean"
+        }
+      },
+      {
+        "name": "MirrorBackup",
+        "value": "mirrorBackup",
+        "type": "CreateMirrorBackupJobBody",
+        "required": [
+          "mode",
+          "remotes",
+          "settings",
+          "sourceRemote",
+          "type"
+        ],
+        "fields": {
+          "filter": "object",
+          "mode": "string",
+          "name": "string",
+          "proxy": "string",
+          "sourceRemote": "string",
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
     "type": "PartialUnbrandAnyXoBackupJob",
     "field": "type",
     "required": false,
@@ -40,6 +103,7 @@
         "type": "PartialUnbrandAnyXoBackupJobVariantMirrorBackup",
         "required": null,
         "fields": {
+          "filter": "object",
           "id": "string",
           "mode": "string",
           "name": "string",
@@ -271,6 +335,20 @@
         "name": "Pif",
         "value": "pif",
         "type": "PartialUnbrandAnyPrivilegeVariantPif",
+        "required": null,
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "id": "string",
+          "resource": "string",
+          "roleId": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Plugin",
+        "value": "plugin",
+        "type": "PartialUnbrandAnyPrivilegeVariantPlugin",
         "required": null,
         "fields": {
           "action": "string",
@@ -578,6 +656,1121 @@
     ]
   },
   {
+    "type": "PartialUnbrandXoBrowserMediaSession",
+    "field": "status",
+    "required": false,
+    "commonRequired": [],
+    "commonFields": {},
+    "variants": [
+      {
+        "name": "Connected",
+        "value": "connected",
+        "type": "PartialUnbrandXoBrowserMediaSessionVariantConnected",
+        "required": null,
+        "fields": {
+          "bytesRead": "number",
+          "createdAt": "number",
+          "error": "string",
+          "id": "string",
+          "insertedAt": "string",
+          "lastReadAt": "number",
+          "name": "string",
+          "size": "number",
+          "status": "string",
+          "userId": "string",
+          "vdiId": "string",
+          "vmId": "string"
+        }
+      },
+      {
+        "name": "Inserting",
+        "value": "inserting",
+        "type": "PartialUnbrandXoBrowserMediaSessionVariantInserting",
+        "required": null,
+        "fields": {
+          "bytesRead": "number",
+          "createdAt": "number",
+          "error": "string",
+          "id": "string",
+          "insertedAt": "string",
+          "lastReadAt": "number",
+          "name": "string",
+          "size": "number",
+          "status": "string",
+          "userId": "string",
+          "vdiId": "string",
+          "vmId": "string"
+        }
+      },
+      {
+        "name": "Inserted",
+        "value": "inserted",
+        "type": "PartialUnbrandXoBrowserMediaSessionVariantInserted",
+        "required": null,
+        "fields": {
+          "bytesRead": "number",
+          "createdAt": "number",
+          "error": "string",
+          "id": "string",
+          "insertedAt": "number",
+          "lastReadAt": "number",
+          "name": "string",
+          "size": "number",
+          "status": "string",
+          "userId": "string",
+          "vdiId": "string",
+          "vmId": "string"
+        }
+      },
+      {
+        "name": "Ejecting",
+        "value": "ejecting",
+        "type": "PartialUnbrandXoBrowserMediaSessionVariantEjecting",
+        "required": null,
+        "fields": {
+          "bytesRead": "number",
+          "createdAt": "number",
+          "error": "string",
+          "id": "string",
+          "insertedAt": "number",
+          "lastReadAt": "number",
+          "name": "string",
+          "size": "number",
+          "status": "string",
+          "userId": "string",
+          "vdiId": "string",
+          "vmId": "string"
+        }
+      }
+    ]
+  },
+  {
+    "type": "PartialUnbrandXoPlugin",
+    "field": "name",
+    "required": false,
+    "commonRequired": [],
+    "commonFields": {},
+    "variants": [
+      {
+        "name": "Audit",
+        "value": "audit",
+        "type": "PartialUnbrandXoPluginVariantAudit",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "AuthGithub",
+        "value": "auth-github",
+        "type": "PartialUnbrandXoPluginVariantAuthGithub",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "AuthGoogle",
+        "value": "auth-google",
+        "type": "PartialUnbrandXoPluginVariantAuthGoogle",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "AuthLdap",
+        "value": "auth-ldap",
+        "type": "PartialUnbrandXoPluginVariantAuthLdap",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "AuthOidc",
+        "value": "auth-oidc",
+        "type": "PartialUnbrandXoPluginVariantAuthOidc",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "AuthSaml",
+        "value": "auth-saml",
+        "type": "PartialUnbrandXoPluginVariantAuthSaml",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "BackupReports",
+        "value": "backup-reports",
+        "type": "PartialUnbrandXoPluginVariantBackupReports",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "IpmiSensors",
+        "value": "ipmi-sensors",
+        "type": "PartialUnbrandXoPluginVariantIpmiSensors",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configurationPresets": "object",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "LoadBalancer",
+        "value": "load-balancer",
+        "type": "PartialUnbrandXoPluginVariantLoadBalancer",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "Netbox",
+        "value": "netbox",
+        "type": "PartialUnbrandXoPluginVariantNetbox",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "Openmetrics",
+        "value": "openmetrics",
+        "type": "PartialUnbrandXoPluginVariantOpenmetrics",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "PerfAlert",
+        "value": "perf-alert",
+        "type": "PartialUnbrandXoPluginVariantPerfAlert",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "SdnController",
+        "value": "sdn-controller",
+        "type": "PartialUnbrandXoPluginVariantSdnController",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TestPlugin",
+        "value": "test-plugin",
+        "type": "PartialUnbrandXoPluginVariantTestPlugin",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TransportEmail",
+        "value": "transport-email",
+        "type": "PartialUnbrandXoPluginVariantTransportEmail",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TransportIcinga2",
+        "value": "transport-icinga2",
+        "type": "PartialUnbrandXoPluginVariantTransportIcinga2",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TransportNagios",
+        "value": "transport-nagios",
+        "type": "PartialUnbrandXoPluginVariantTransportNagios",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TransportSlack",
+        "value": "transport-slack",
+        "type": "PartialUnbrandXoPluginVariantTransportSlack",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TransportXmpp",
+        "value": "transport-xmpp",
+        "type": "PartialUnbrandXoPluginVariantTransportXmpp",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "UsageReport",
+        "value": "usage-report",
+        "type": "PartialUnbrandXoPluginVariantUsageReport",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "WebHooks",
+        "value": "web-hooks",
+        "type": "PartialUnbrandXoPluginVariantWebHooks",
+        "required": null,
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      }
+    ]
+  },
+  {
+    "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleId",
+    "field": "resource",
+    "required": true,
+    "commonRequired": [],
+    "commonFields": {},
+    "variants": [
+      {
+        "name": "AclPrivilege",
+        "value": "acl-privilege",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAclPrivilege",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "AclRole",
+        "value": "acl-role",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAclRole",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Alarm",
+        "value": "alarm",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAlarm",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "BackupArchive",
+        "value": "backup-archive",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchive",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "BackupJob",
+        "value": "backup-job",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupJob",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "BackupLog",
+        "value": "backup-log",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupLog",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "BackupRepository",
+        "value": "backup-repository",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupRepository",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Group",
+        "value": "group",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantGroup",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "GpuGroup",
+        "value": "gpuGroup",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantGpuGroup",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Host",
+        "value": "host",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantHost",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Message",
+        "value": "message",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantMessage",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Network",
+        "value": "network",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetwork",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Pbd",
+        "value": "pbd",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPbd",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Pci",
+        "value": "pci",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPci",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Pgpu",
+        "value": "pgpu",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPgpu",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Pif",
+        "value": "pif",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPif",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Plugin",
+        "value": "plugin",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPlugin",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Pool",
+        "value": "pool",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPool",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Proxy",
+        "value": "proxy",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxy",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "RestoreLog",
+        "value": "restore-log",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantRestoreLog",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Schedule",
+        "value": "schedule",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantSchedule",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Server",
+        "value": "server",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantServer",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Sm",
+        "value": "sm",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantSm",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Sr",
+        "value": "sr",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantSr",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Task",
+        "value": "task",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantTask",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "User",
+        "value": "user",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUser",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Vbd",
+        "value": "vbd",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVbd",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "VdiSnapshot",
+        "value": "vdi-snapshot",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVdiSnapshot",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "VdiUnmanaged",
+        "value": "vdi-unmanaged",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVdiUnmanaged",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Vdi",
+        "value": "vdi",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVdi",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Vgpu",
+        "value": "vgpu",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVgpu",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "VgpuType",
+        "value": "vgpuType",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVgpuType",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Vif",
+        "value": "vif",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVif",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "VmController",
+        "value": "vm-controller",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmController",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "VmSnapshot",
+        "value": "vm-snapshot",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmSnapshot",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "VmTemplate",
+        "value": "vm-template",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmTemplate",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Vm",
+        "value": "vm",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVm",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Vtpm",
+        "value": "vtpm",
+        "type": "SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVtpm",
+        "required": [
+          "resource",
+          "action",
+          "effect"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      }
+    ]
+  },
+  {
     "type": "UnbrandAnyXoBackupJob",
     "field": "type",
     "required": true,
@@ -637,6 +1830,7 @@
           "settings"
         ],
         "fields": {
+          "filter": "object",
           "id": "string",
           "mode": "string",
           "name": "string",
@@ -993,6 +2187,26 @@
         "name": "Pif",
         "value": "pif",
         "type": "UnbrandAnyPrivilegeVariantPif",
+        "required": [
+          "id",
+          "resource",
+          "action",
+          "effect",
+          "roleId"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "id": "string",
+          "resource": "string",
+          "roleId": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Plugin",
+        "value": "plugin",
+        "type": "UnbrandAnyPrivilegeVariantPlugin",
         "required": [
           "id",
           "resource",
@@ -1727,6 +2941,24 @@
         }
       },
       {
+        "name": "Plugin",
+        "value": "plugin",
+        "type": "UnbrandSafeOmitAnyPrivilegeIdVariantPlugin",
+        "required": [
+          "resource",
+          "action",
+          "effect",
+          "roleId"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "roleId": "string",
+          "selector": "string"
+        }
+      },
+      {
         "name": "Pool",
         "value": "pool",
         "type": "UnbrandSafeOmitAnyPrivilegeIdVariantPool",
@@ -2306,6 +3538,18 @@
         }
       },
       {
+        "name": "Plugin",
+        "value": "plugin",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin",
+        "required": null,
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "resource": "string",
+          "selector": "string"
+        }
+      },
+      {
         "name": "Pool",
         "value": "pool",
         "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool",
@@ -2560,6 +3804,715 @@
     ]
   },
   {
+    "type": "UnbrandXoBrowserMediaSession",
+    "field": "status",
+    "required": true,
+    "commonRequired": [],
+    "commonFields": {},
+    "variants": [
+      {
+        "name": "Connected",
+        "value": "connected",
+        "type": "UnbrandXoBrowserMediaSessionVariantConnected",
+        "required": [
+          "id",
+          "name",
+          "size",
+          "userId",
+          "createdAt",
+          "bytesRead",
+          "status"
+        ],
+        "fields": {
+          "bytesRead": "number",
+          "createdAt": "number",
+          "error": "string",
+          "id": "string",
+          "insertedAt": "string",
+          "lastReadAt": "number",
+          "name": "string",
+          "size": "number",
+          "status": "string",
+          "userId": "string",
+          "vdiId": "string",
+          "vmId": "string"
+        }
+      },
+      {
+        "name": "Inserting",
+        "value": "inserting",
+        "type": "UnbrandXoBrowserMediaSessionVariantInserting",
+        "required": [
+          "id",
+          "name",
+          "size",
+          "userId",
+          "createdAt",
+          "bytesRead",
+          "status",
+          "vmId"
+        ],
+        "fields": {
+          "bytesRead": "number",
+          "createdAt": "number",
+          "error": "string",
+          "id": "string",
+          "insertedAt": "string",
+          "lastReadAt": "number",
+          "name": "string",
+          "size": "number",
+          "status": "string",
+          "userId": "string",
+          "vdiId": "string",
+          "vmId": "string"
+        }
+      },
+      {
+        "name": "Inserted",
+        "value": "inserted",
+        "type": "UnbrandXoBrowserMediaSessionVariantInserted",
+        "required": [
+          "id",
+          "name",
+          "size",
+          "userId",
+          "createdAt",
+          "bytesRead",
+          "status",
+          "vmId",
+          "vdiId",
+          "insertedAt"
+        ],
+        "fields": {
+          "bytesRead": "number",
+          "createdAt": "number",
+          "error": "string",
+          "id": "string",
+          "insertedAt": "number",
+          "lastReadAt": "number",
+          "name": "string",
+          "size": "number",
+          "status": "string",
+          "userId": "string",
+          "vdiId": "string",
+          "vmId": "string"
+        }
+      },
+      {
+        "name": "Ejecting",
+        "value": "ejecting",
+        "type": "UnbrandXoBrowserMediaSessionVariantEjecting",
+        "required": [
+          "id",
+          "name",
+          "size",
+          "userId",
+          "createdAt",
+          "bytesRead",
+          "status",
+          "vmId"
+        ],
+        "fields": {
+          "bytesRead": "number",
+          "createdAt": "number",
+          "error": "string",
+          "id": "string",
+          "insertedAt": "number",
+          "lastReadAt": "number",
+          "name": "string",
+          "size": "number",
+          "status": "string",
+          "userId": "string",
+          "vdiId": "string",
+          "vmId": "string"
+        }
+      }
+    ]
+  },
+  {
+    "type": "UnbrandXoPlugin",
+    "field": "name",
+    "required": true,
+    "commonRequired": [],
+    "commonFields": {},
+    "variants": [
+      {
+        "name": "Audit",
+        "value": "audit",
+        "type": "UnbrandXoPluginVariantAudit",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "AuthGithub",
+        "value": "auth-github",
+        "type": "UnbrandXoPluginVariantAuthGithub",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "AuthGoogle",
+        "value": "auth-google",
+        "type": "UnbrandXoPluginVariantAuthGoogle",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "AuthLdap",
+        "value": "auth-ldap",
+        "type": "UnbrandXoPluginVariantAuthLdap",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable",
+          "testSchema"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "AuthOidc",
+        "value": "auth-oidc",
+        "type": "UnbrandXoPluginVariantAuthOidc",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "AuthSaml",
+        "value": "auth-saml",
+        "type": "UnbrandXoPluginVariantAuthSaml",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "BackupReports",
+        "value": "backup-reports",
+        "type": "UnbrandXoPluginVariantBackupReports",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable",
+          "testSchema"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "IpmiSensors",
+        "value": "ipmi-sensors",
+        "type": "UnbrandXoPluginVariantIpmiSensors",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable",
+          "configurationPresets"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configurationPresets": "object",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "LoadBalancer",
+        "value": "load-balancer",
+        "type": "UnbrandXoPluginVariantLoadBalancer",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "Netbox",
+        "value": "netbox",
+        "type": "UnbrandXoPluginVariantNetbox",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "Openmetrics",
+        "value": "openmetrics",
+        "type": "UnbrandXoPluginVariantOpenmetrics",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "PerfAlert",
+        "value": "perf-alert",
+        "type": "UnbrandXoPluginVariantPerfAlert",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "SdnController",
+        "value": "sdn-controller",
+        "type": "UnbrandXoPluginVariantSdnController",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TestPlugin",
+        "value": "test-plugin",
+        "type": "UnbrandXoPluginVariantTestPlugin",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable",
+          "testSchema"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TransportEmail",
+        "value": "transport-email",
+        "type": "UnbrandXoPluginVariantTransportEmail",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable",
+          "testSchema"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TransportIcinga2",
+        "value": "transport-icinga2",
+        "type": "UnbrandXoPluginVariantTransportIcinga2",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TransportNagios",
+        "value": "transport-nagios",
+        "type": "UnbrandXoPluginVariantTransportNagios",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable",
+          "testSchema"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TransportSlack",
+        "value": "transport-slack",
+        "type": "UnbrandXoPluginVariantTransportSlack",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TransportXmpp",
+        "value": "transport-xmpp",
+        "type": "UnbrandXoPluginVariantTransportXmpp",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "UsageReport",
+        "value": "usage-report",
+        "type": "UnbrandXoPluginVariantUsageReport",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "WebHooks",
+        "value": "web-hooks",
+        "type": "UnbrandXoPluginVariantWebHooks",
+        "required": [
+          "autoload",
+          "configurationSchema",
+          "configured",
+          "id",
+          "name",
+          "testable",
+          "unloadable"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      }
+    ]
+  },
+  {
     "type": "WithHrefPartialUnbrandAnyXoBackupJob",
     "field": "type",
     "required": false,
@@ -2612,6 +4565,7 @@
           "href"
         ],
         "fields": {
+          "filter": "object",
           "href": "string",
           "id": "string",
           "mode": "string",
@@ -2893,6 +4847,23 @@
         "name": "Pif",
         "value": "pif",
         "type": "WithHrefPartialUnbrandAnyPrivilegeVariantPif",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "action": "string",
+          "effect": "string",
+          "href": "string",
+          "id": "string",
+          "resource": "string",
+          "roleId": "string",
+          "selector": "string"
+        }
+      },
+      {
+        "name": "Plugin",
+        "value": "plugin",
+        "type": "WithHrefPartialUnbrandAnyPrivilegeVariantPlugin",
         "required": [
           "href"
         ],
@@ -3261,6 +5232,620 @@
           "resource": "string",
           "roleId": "string",
           "selector": "string"
+        }
+      }
+    ]
+  },
+  {
+    "type": "WithHrefPartialUnbrandXoBrowserMediaSession",
+    "field": "status",
+    "required": false,
+    "commonRequired": [
+      "href"
+    ],
+    "commonFields": {
+      "href": "string"
+    },
+    "variants": [
+      {
+        "name": "Connected",
+        "value": "connected",
+        "type": "WithHrefPartialUnbrandXoBrowserMediaSessionVariantConnected",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "bytesRead": "number",
+          "createdAt": "number",
+          "error": "string",
+          "href": "string",
+          "id": "string",
+          "insertedAt": "string",
+          "lastReadAt": "number",
+          "name": "string",
+          "size": "number",
+          "status": "string",
+          "userId": "string",
+          "vdiId": "string",
+          "vmId": "string"
+        }
+      },
+      {
+        "name": "Inserting",
+        "value": "inserting",
+        "type": "WithHrefPartialUnbrandXoBrowserMediaSessionVariantInserting",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "bytesRead": "number",
+          "createdAt": "number",
+          "error": "string",
+          "href": "string",
+          "id": "string",
+          "insertedAt": "string",
+          "lastReadAt": "number",
+          "name": "string",
+          "size": "number",
+          "status": "string",
+          "userId": "string",
+          "vdiId": "string",
+          "vmId": "string"
+        }
+      },
+      {
+        "name": "Inserted",
+        "value": "inserted",
+        "type": "WithHrefPartialUnbrandXoBrowserMediaSessionVariantInserted",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "bytesRead": "number",
+          "createdAt": "number",
+          "error": "string",
+          "href": "string",
+          "id": "string",
+          "insertedAt": "number",
+          "lastReadAt": "number",
+          "name": "string",
+          "size": "number",
+          "status": "string",
+          "userId": "string",
+          "vdiId": "string",
+          "vmId": "string"
+        }
+      },
+      {
+        "name": "Ejecting",
+        "value": "ejecting",
+        "type": "WithHrefPartialUnbrandXoBrowserMediaSessionVariantEjecting",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "bytesRead": "number",
+          "createdAt": "number",
+          "error": "string",
+          "href": "string",
+          "id": "string",
+          "insertedAt": "number",
+          "lastReadAt": "number",
+          "name": "string",
+          "size": "number",
+          "status": "string",
+          "userId": "string",
+          "vdiId": "string",
+          "vmId": "string"
+        }
+      }
+    ]
+  },
+  {
+    "type": "WithHrefPartialUnbrandXoPlugin",
+    "field": "name",
+    "required": false,
+    "commonRequired": [
+      "href"
+    ],
+    "commonFields": {
+      "href": "string"
+    },
+    "variants": [
+      {
+        "name": "Audit",
+        "value": "audit",
+        "type": "WithHrefPartialUnbrandXoPluginVariantAudit",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "AuthGithub",
+        "value": "auth-github",
+        "type": "WithHrefPartialUnbrandXoPluginVariantAuthGithub",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "AuthGoogle",
+        "value": "auth-google",
+        "type": "WithHrefPartialUnbrandXoPluginVariantAuthGoogle",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "AuthLdap",
+        "value": "auth-ldap",
+        "type": "WithHrefPartialUnbrandXoPluginVariantAuthLdap",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "AuthOidc",
+        "value": "auth-oidc",
+        "type": "WithHrefPartialUnbrandXoPluginVariantAuthOidc",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "AuthSaml",
+        "value": "auth-saml",
+        "type": "WithHrefPartialUnbrandXoPluginVariantAuthSaml",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "BackupReports",
+        "value": "backup-reports",
+        "type": "WithHrefPartialUnbrandXoPluginVariantBackupReports",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "IpmiSensors",
+        "value": "ipmi-sensors",
+        "type": "WithHrefPartialUnbrandXoPluginVariantIpmiSensors",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configurationPresets": "object",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "LoadBalancer",
+        "value": "load-balancer",
+        "type": "WithHrefPartialUnbrandXoPluginVariantLoadBalancer",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "Netbox",
+        "value": "netbox",
+        "type": "WithHrefPartialUnbrandXoPluginVariantNetbox",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "Openmetrics",
+        "value": "openmetrics",
+        "type": "WithHrefPartialUnbrandXoPluginVariantOpenmetrics",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "PerfAlert",
+        "value": "perf-alert",
+        "type": "WithHrefPartialUnbrandXoPluginVariantPerfAlert",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "SdnController",
+        "value": "sdn-controller",
+        "type": "WithHrefPartialUnbrandXoPluginVariantSdnController",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TestPlugin",
+        "value": "test-plugin",
+        "type": "WithHrefPartialUnbrandXoPluginVariantTestPlugin",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TransportEmail",
+        "value": "transport-email",
+        "type": "WithHrefPartialUnbrandXoPluginVariantTransportEmail",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TransportIcinga2",
+        "value": "transport-icinga2",
+        "type": "WithHrefPartialUnbrandXoPluginVariantTransportIcinga2",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TransportNagios",
+        "value": "transport-nagios",
+        "type": "WithHrefPartialUnbrandXoPluginVariantTransportNagios",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TransportSlack",
+        "value": "transport-slack",
+        "type": "WithHrefPartialUnbrandXoPluginVariantTransportSlack",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "TransportXmpp",
+        "value": "transport-xmpp",
+        "type": "WithHrefPartialUnbrandXoPluginVariantTransportXmpp",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "UsageReport",
+        "value": "usage-report",
+        "type": "WithHrefPartialUnbrandXoPluginVariantUsageReport",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      },
+      {
+        "name": "WebHooks",
+        "value": "web-hooks",
+        "type": "WithHrefPartialUnbrandXoPluginVariantWebHooks",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "autoload": "boolean",
+          "configured": "boolean",
+          "description": "string",
+          "href": "string",
+          "id": "string",
+          "keywords": "array",
+          "loaded": "boolean",
+          "loading": "boolean",
+          "name": "string",
+          "testable": "boolean",
+          "unloadable": "boolean",
+          "version": "string"
+        }
+      }
+    ]
+  },
+  {
+    "type": "XoV2vStatusVectura",
+    "field": "status",
+    "required": true,
+    "commonRequired": [],
+    "commonFields": {},
+    "variants": [
+      {
+        "name": "Success",
+        "value": "success",
+        "type": "XoV2vStatusVecturaVariantSuccess",
+        "required": [
+          "status"
+        ],
+        "fields": {
+          "status": "string"
+        }
+      },
+      {
+        "name": "Error",
+        "value": "error",
+        "type": "XoV2vStatusVecturaVariantError",
+        "required": [
+          "error",
+          "status"
+        ],
+        "fields": {
+          "error": "string",
+          "status": "string"
         }
       }
     ]

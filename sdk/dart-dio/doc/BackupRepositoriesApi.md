@@ -15,6 +15,7 @@ Method | HTTP request | Description
 [**getBackupRepositoryHealth**](BackupRepositoriesApi.md#getbackuprepositoryhealth) | **GET** /backup-repositories/{id}/health | 
 [**getRepositories**](BackupRepositoriesApi.md#getrepositories) | **GET** /backup-repositories | 
 [**getRepository**](BackupRepositoriesApi.md#getrepository) | **GET** /backup-repositories/{id} | 
+[**reclaimSpaceBackupRepository**](BackupRepositoriesApi.md#reclaimspacebackuprepository) | **POST** /backup-repositories/{id}/actions/reclaim-space | 
 [**updateBackupRepository**](BackupRepositoriesApi.md#updatebackuprepository) | **PATCH** /backup-repositories/{id} | 
 
 
@@ -325,6 +326,59 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **reclaimSpaceBackupRepository**
+> reclaimSpaceBackupRepository(id, sync_, reclaimSpaceBackupRepositoryRequest)
+
+
+
+Reclaim space from disk when a backup doesnt have its metadata  Required privilege: - resource: backup-repository, action: reclaim-space
+
+### Example
+```dart
+import 'package:xenorchestra_dart_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraDartSdk().getBackupRepositoriesApi();
+final String id = c4284e12-37c9-7967-b9e8-83ef229c3e03; // String | 
+final bool sync_ = true; // bool | 
+final ReclaimSpaceBackupRepositoryRequest reclaimSpaceBackupRepositoryRequest = {"merge":true,"remove":true,"vmUuid":"9d0d04f7-bb1f-8292-3294-17c6371827c5"}; // ReclaimSpaceBackupRepositoryRequest | 
+
+try {
+    api.reclaimSpaceBackupRepository(id, sync_, reclaimSpaceBackupRepositoryRequest);
+} on DioException catch (e) {
+    print('Exception when calling BackupRepositoriesApi->reclaimSpaceBackupRepository: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **sync_** | **bool**|  | [optional] 
+ **reclaimSpaceBackupRepositoryRequest** | [**ReclaimSpaceBackupRepositoryRequest**](ReclaimSpaceBackupRepositoryRequest.md)|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

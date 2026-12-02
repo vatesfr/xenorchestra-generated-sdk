@@ -12,6 +12,8 @@ class _$UnbrandCreateBondedNetworkBody extends UnbrandCreateBondedNetworkBody {
   @override
   final String? description;
   @override
+  final bool? insecureNbd;
+  @override
   final double? mtu;
   @override
   final String name;
@@ -27,6 +29,7 @@ class _$UnbrandCreateBondedNetworkBody extends UnbrandCreateBondedNetworkBody {
   _$UnbrandCreateBondedNetworkBody._(
       {required this.bondMode,
       this.description,
+      this.insecureNbd,
       this.mtu,
       required this.name,
       this.nbd,
@@ -47,6 +50,7 @@ class _$UnbrandCreateBondedNetworkBody extends UnbrandCreateBondedNetworkBody {
     return other is UnbrandCreateBondedNetworkBody &&
         bondMode == other.bondMode &&
         description == other.description &&
+        insecureNbd == other.insecureNbd &&
         mtu == other.mtu &&
         name == other.name &&
         nbd == other.nbd &&
@@ -58,6 +62,7 @@ class _$UnbrandCreateBondedNetworkBody extends UnbrandCreateBondedNetworkBody {
     var _$hash = 0;
     _$hash = $jc(_$hash, bondMode.hashCode);
     _$hash = $jc(_$hash, description.hashCode);
+    _$hash = $jc(_$hash, insecureNbd.hashCode);
     _$hash = $jc(_$hash, mtu.hashCode);
     _$hash = $jc(_$hash, name.hashCode);
     _$hash = $jc(_$hash, nbd.hashCode);
@@ -71,6 +76,7 @@ class _$UnbrandCreateBondedNetworkBody extends UnbrandCreateBondedNetworkBody {
     return (newBuiltValueToStringHelper(r'UnbrandCreateBondedNetworkBody')
           ..add('bondMode', bondMode)
           ..add('description', description)
+          ..add('insecureNbd', insecureNbd)
           ..add('mtu', mtu)
           ..add('name', name)
           ..add('nbd', nbd)
@@ -92,6 +98,10 @@ class UnbrandCreateBondedNetworkBodyBuilder
   String? _description;
   String? get description => _$this._description;
   set description(String? description) => _$this._description = description;
+
+  bool? _insecureNbd;
+  bool? get insecureNbd => _$this._insecureNbd;
+  set insecureNbd(bool? insecureNbd) => _$this._insecureNbd = insecureNbd;
 
   double? _mtu;
   double? get mtu => _$this._mtu;
@@ -118,6 +128,7 @@ class UnbrandCreateBondedNetworkBodyBuilder
     if ($v != null) {
       _bondMode = $v.bondMode;
       _description = $v.description;
+      _insecureNbd = $v.insecureNbd;
       _mtu = $v.mtu;
       _name = $v.name;
       _nbd = $v.nbd;
@@ -148,6 +159,7 @@ class UnbrandCreateBondedNetworkBodyBuilder
             bondMode: BuiltValueNullFieldError.checkNotNull(
                 bondMode, r'UnbrandCreateBondedNetworkBody', 'bondMode'),
             description: description,
+            insecureNbd: insecureNbd,
             mtu: mtu,
             name: BuiltValueNullFieldError.checkNotNull(
                 name, r'UnbrandCreateBondedNetworkBody', 'name'),

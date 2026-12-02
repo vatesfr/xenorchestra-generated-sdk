@@ -12,6 +12,7 @@ part 'base_create_network_body.g.dart';
 ///
 /// Properties:
 /// * [description]
+/// * [insecureNbd] - NBD in clear, only on a network dedicated to backups. Mutually exclusive with `nbd`
 /// * [mtu]
 /// * [name]
 /// * [nbd]
@@ -20,6 +21,10 @@ abstract class BaseCreateNetworkBody
     implements Built<BaseCreateNetworkBody, BaseCreateNetworkBodyBuilder> {
   @BuiltValueField(wireName: r'description')
   String? get description;
+
+  /// NBD in clear, only on a network dedicated to backups. Mutually exclusive with `nbd`
+  @BuiltValueField(wireName: r'insecureNbd')
+  bool? get insecureNbd;
 
   @BuiltValueField(wireName: r'mtu')
   double? get mtu;
@@ -64,6 +69,13 @@ class _$BaseCreateNetworkBodySerializer
       yield serializers.serialize(
         object.description,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.insecureNbd != null) {
+      yield r'insecureNbd';
+      yield serializers.serialize(
+        object.insecureNbd,
+        specifiedType: const FullType(bool),
       );
     }
     if (object.mtu != null) {
@@ -117,6 +129,14 @@ class _$BaseCreateNetworkBodySerializer
           ) as String?;
           if (valueDes == null) continue;
           result.description = valueDes;
+          break;
+        case r'insecureNbd':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.insecureNbd = valueDes;
           break;
         case r'mtu':
           final valueDes = serializers.deserialize(

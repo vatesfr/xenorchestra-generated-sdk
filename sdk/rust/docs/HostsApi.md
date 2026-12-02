@@ -22,7 +22,18 @@ Method | HTTP request | Description
 [**get_hosts**](HostsApi.md#get_hosts) | **GET** /hosts | 
 [**get_missing_patches**](HostsApi.md#get_missing_patches) | **GET** /hosts/{id}/missing_patches | 
 [**gethost_smt**](HostsApi.md#gethost_smt) | **GET** /hosts/{id}/smt | 
+[**host_scan_pifs**](HostsApi.md#host_scan_pifs) | **POST** /hosts/{id}/actions/scan_pifs | 
 [**management_reconfigure**](HostsApi.md#management_reconfigure) | **POST** /hosts/{id}/actions/management_reconfigure | 
+[**move_management_ip**](HostsApi.md#move_management_ip) | **POST** /hosts/{id}/actions/move_management_ip | 
+[**plugins_ipmi_sensors_hosts_id_ipmi_get**](HostsApi.md#plugins_ipmi_sensors_hosts_id_ipmi_get) | **GET** /plugins/ipmi-sensors/hosts/{id}/ipmi | 
+[**probe_hba**](HostsApi.md#probe_hba) | **POST** /hosts/{id}/actions/probe_hba | 
+[**probe_hba_exists**](HostsApi.md#probe_hba_exists) | **POST** /hosts/{id}/actions/probe_hba_exists | 
+[**probe_iscsi_exists**](HostsApi.md#probe_iscsi_exists) | **POST** /hosts/{id}/actions/probe_iscsi_exists | 
+[**probe_iscsi_iqns**](HostsApi.md#probe_iscsi_iqns) | **POST** /hosts/{id}/actions/probe_iscsi_iqns | 
+[**probe_iscsi_luns**](HostsApi.md#probe_iscsi_luns) | **POST** /hosts/{id}/actions/probe_iscsi_luns | 
+[**probe_nfs**](HostsApi.md#probe_nfs) | **POST** /hosts/{id}/actions/probe_nfs | 
+[**probe_nfs_exists**](HostsApi.md#probe_nfs_exists) | **POST** /hosts/{id}/actions/probe_nfs_exists | 
+[**probe_zfs**](HostsApi.md#probe_zfs) | **POST** /hosts/{id}/actions/probe_zfs | 
 [**put_host_tag**](HostsApi.md#put_host_tag) | **PUT** /hosts/{id}/tags/{tag} | 
 [**restart_host_toolstack**](HostsApi.md#restart_host_toolstack) | **POST** /hosts/{id}/actions/restart_toolstack | 
 [**smart_reboot_host**](HostsApi.md#smart_reboot_host) | **POST** /hosts/{id}/actions/smart_reboot | 
@@ -601,6 +612,37 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## host_scan_pifs
+
+> models::CreateActionReturnTypeVoid host_scan_pifs(id, sync)
+
+
+Required privilege: - resource: host, action: scan-pifs  Scan for physical interfaces on a host and create PIF objects to represent them. Host must be running.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**sync** | Option<**bool**> |  |  |
+
+### Return type
+
+[**models::CreateActionReturnTypeVoid**](CreateActionReturnType_void_.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## management_reconfigure
 
 > models::CreateActionReturnTypeVoid management_reconfigure(id, management_reconfigure_request, sync)
@@ -628,6 +670,322 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## move_management_ip
+
+> models::CreateActionReturnTypeVoid move_management_ip(id, move_management_ip_request, sync)
+
+
+Required privilege: - resource: pif, actions: update:dns, update:gateway, update:ip, update:management,   update:mode, update:netmask (on the target PIF and on the previous management PIF)  Move the management IP configuration (IP, netmask, gateway, DNS) of the host to the given PIF, then remove it from the previous management PIF.  The target PIF must be attached and must not have an IP address configured. The current management PIF must use a static IP configuration.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**move_management_ip_request** | [**MoveManagementIpRequest**](MoveManagementIpRequest.md) |  | [required] |
+**sync** | Option<**bool**> |  |  |
+
+### Return type
+
+[**models::CreateActionReturnTypeVoid**](CreateActionReturnType_void_.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## plugins_ipmi_sensors_hosts_id_ipmi_get
+
+> models::PluginsIpmiSensorsHostsIdIpmiGet200Response plugins_ipmi_sensors_hosts_id_ipmi_get(id)
+
+
+Get the IPMI inventory of a host: product context and the raw sensor list.  Required privilege: - resource: host, action: read
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+[**models::PluginsIpmiSensorsHostsIdIpmiGet200Response**](_plugins_ipmi_sensors_hosts__id__ipmi_get_200_response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## probe_hba
+
+> probe_hba(id, sync)
+
+
+Detects all HBA devices on the host  Required privilege: - resource: host, action: probe:hba
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**sync** | Option<**bool**> |  |  |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## probe_hba_exists
+
+> probe_hba_exists(id, probe_hba_exists_request, sync)
+
+
+Detect if this HBA already exists in XAPI returns a table of SR UUID, empty if no existing connections  Required privilege: - resource: host, action: probe:hba-exists
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**probe_hba_exists_request** | [**ProbeHbaExistsRequest**](ProbeHbaExistsRequest.md) |  | [required] |
+**sync** | Option<**bool**> |  |  |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## probe_iscsi_exists
+
+> probe_iscsi_exists(id, probe_iscsi_exists_request, sync)
+
+
+Detects if this target already exists in XAPI returns a table of SR UUID, empty if no existing connections  Required privilege: - resource: host, action: probe:iscsi-exists
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**probe_iscsi_exists_request** | [**ProbeIscsiExistsRequest**](ProbeIscsiExistsRequest.md) |  | [required] |
+**sync** | Option<**bool**> |  |  |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## probe_iscsi_iqns
+
+> probe_iscsi_iqns(id, probe_iscsi_iqns_request, sync)
+
+
+Detects all iSCSI IQN on a Target (iSCSI \"server\") returns a table of IQN or empty table if no iSCSI connection to the target  Required privilege: - resource: host, action: probe:iscsiiqn
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**probe_iscsi_iqns_request** | [**ProbeIscsiIqnsRequest**](ProbeIscsiIqnsRequest.md) |  | [required] |
+**sync** | Option<**bool**> |  |  |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## probe_iscsi_luns
+
+> probe_iscsi_luns(id, probe_iscsi_luns_request, sync)
+
+
+Detects all iSCSI ID and LUNs on a Target and return a LUN table  Required privilege: - resource: host, action: probe:iscsilun
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**probe_iscsi_luns_request** | [**ProbeIscsiLunsRequest**](ProbeIscsiLunsRequest.md) |  | [required] |
+**sync** | Option<**bool**> |  |  |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## probe_nfs
+
+> probe_nfs(id, probe_nfs_request, sync)
+
+
+Detects all NFS shares (exports) on a NFS server and returns a table of exports with their paths and ACLs  Required privilege: - resource: host, action: probe:nfs
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**probe_nfs_request** | [**ProbeNfsRequest**](ProbeNfsRequest.md) |  | [required] |
+**sync** | Option<**bool**> |  |  |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## probe_nfs_exists
+
+> probe_nfs_exists(id, probe_nfs_exists_request, sync)
+
+
+Detects if this NFS SR already exists in XAPI returns a table of SR UUID, empty if no existing connections  Required privilege: - resource: host, action: probe:nfs-exists
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**probe_nfs_exists_request** | [**ProbeNfsExistsRequest**](ProbeNfsExistsRequest.md) |  | [required] |
+**sync** | Option<**bool**> |  |  |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## probe_zfs
+
+> probe_zfs(id, sync)
+
+
+Detects all ZFS pools and returns a dict of pools with their parameters { <poolname>: {<paramdict>}}  Required privilege: - resource: host, action: probe:zfs
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**sync** | Option<**bool**> |  |  |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -669,7 +1027,7 @@ Name | Type | Description  | Required | Notes
 > models::CreateActionReturnTypeVoid restart_host_toolstack(id, sync, restart_host_toolstack_request)
 
 
-Required privilege: - resource: host, action: restart-toolstack  Restart a host's toolstack.
+Required privilege: - resource: host, action: restart-toolstack  Restart a host's toolstack. (requires the pool's HA to be disabled)
 
 ### Parameters
 

@@ -22,6 +22,7 @@ Method | HTTP request | Description
 [**reclaimSpaceSr**](SrsApi.md#reclaimspacesr) | **POST** /srs/{id}/actions/reclaim_space | 
 [**scanSr**](SrsApi.md#scansr) | **POST** /srs/{id}/actions/scan | 
 [**srImportVdi**](SrsApi.md#srimportvdi) | **POST** /srs/{id}/vdis | 
+[**srImportVdiFromUrl**](SrsApi.md#srimportvdifromurl) | **POST** /srs/{id}/actions/import_vdi_from_url | 
 
 
 # **createSr**
@@ -674,7 +675,7 @@ Name | Type | Description  | Notes
 
 
 
-Import an exported VDI  Required privilege: - resource: sr, action: import:vdi
+Import an exported VDI  Required privilege: - resource: sr, action: import:vdi:upload
 
 ### Example
 ```dart
@@ -723,6 +724,59 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/octet-stream
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **srImportVdiFromUrl**
+> srImportVdiFromUrl(id, importVdiFromUrlBody, sync_)
+
+
+
+Import a VDI from a URL  The XO server fetches the URL and streams its content straight to the SR, without storing it on the XO server.  Requirements:  - The URL must be reachable by the XO server.  - The URL must use `http` or `https`.  - The URL must not contain a username/password (`https://user:password@...`).  - The remote server must send a `Content-Length` header.  Only ISO SRs are supported for now.  Warning: The XO server sends a GET request to the given URL, whatever its address. It can reach internal services, and the response can then be read by exporting the imported VDI.  Required privilege: - resource: sr, action: import:vdi:url
+
+### Example
+```dart
+import 'package:xenorchestra_dart_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraDartSdk().getSrsApi();
+final String id = c4284e12-37c9-7967-b9e8-83ef229c3e03; // String | 
+final ImportVdiFromUrlBody importVdiFromUrlBody = {"name_description":"Debian 13 installer","name_label":"debian-13.iso","url":"https://example.com/debian-13.iso"}; // ImportVdiFromUrlBody | 
+final bool sync_ = true; // bool | 
+
+try {
+    api.srImportVdiFromUrl(id, importVdiFromUrlBody, sync_);
+} on DioException catch (e) {
+    print('Exception when calling SrsApi->srImportVdiFromUrl: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **importVdiFromUrlBody** | [**ImportVdiFromUrlBody**](ImportVdiFromUrlBody.md)|  | 
+ **sync_** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

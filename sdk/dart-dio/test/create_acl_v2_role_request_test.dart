@@ -17,5 +17,10 @@ void main() {
       // TODO
     });
 
+    // BuiltList<SimplifySafeOmitAnyPrivilegeIdOrRoleId> privileges
+    test('to test the property `privileges`', () async {
+      // TODO
+    });
+
   });
 }

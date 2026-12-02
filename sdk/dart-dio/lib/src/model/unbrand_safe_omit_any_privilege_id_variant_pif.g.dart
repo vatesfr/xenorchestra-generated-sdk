@@ -16,9 +16,27 @@ const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_read =
     const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum._('read');
 const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonDns =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum._('updateColonDns');
+const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonGateway =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum._(
+        'updateColonGateway');
+const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonIp =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum._('updateColonIp');
+const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonManagement =
     const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum._(
         'updateColonManagement');
+const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonMode =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum._(
+        'updateColonMode');
+const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonNetmask =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum._(
+        'updateColonNetmask');
 const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_unknownDefaultOpenApi =
     const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum._(
@@ -33,8 +51,18 @@ UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum
       return _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_star;
     case 'read':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_read;
+    case 'updateColonDns':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonDns;
+    case 'updateColonGateway':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonGateway;
+    case 'updateColonIp':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonIp;
     case 'updateColonManagement':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonManagement;
+    case 'updateColonMode':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonMode;
+    case 'updateColonNetmask':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonNetmask;
     case 'unknownDefaultOpenApi':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_unknownDefaultOpenApi;
     default:
@@ -48,7 +76,12 @@ final BuiltSet<UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum>
   _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_update,
   _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_star,
   _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_read,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonDns,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonGateway,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonIp,
   _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonManagement,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonMode,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonNetmask,
   _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_unknownDefaultOpenApi,
 ]);
 

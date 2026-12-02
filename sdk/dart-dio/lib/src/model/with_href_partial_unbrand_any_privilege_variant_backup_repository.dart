@@ -27,7 +27,7 @@ abstract class WithHrefPartialUnbrandAnyPrivilegeVariantBackupRepository
   @BuiltValueField(wireName: r'action')
   WithHrefPartialUnbrandAnyPrivilegeVariantBackupRepositoryActionEnum?
       get action;
-  // enum actionEnum {  forget,  update,  *,  create,  read,  update:name,  benchmark,  update:enabled,  update:options,  update:proxy,  update:url,  };
+  // enum actionEnum {  forget,  update,  *,  create,  read,  update:name,  benchmark,  update:enabled,  update:options,  update:proxy,  update:url,  reclaim-space,  };
 
   @BuiltValueField(wireName: r'effect')
   WithHrefPartialUnbrandAnyPrivilegeVariantBackupRepositoryEffectEnum?
@@ -299,6 +299,10 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantBackupRepositoryActionEnum
   static const WithHrefPartialUnbrandAnyPrivilegeVariantBackupRepositoryActionEnum
       updateColonUrl =
       _$withHrefPartialUnbrandAnyPrivilegeVariantBackupRepositoryActionEnum_updateColonUrl;
+  @BuiltValueEnumConst(wireName: r'reclaim-space')
+  static const WithHrefPartialUnbrandAnyPrivilegeVariantBackupRepositoryActionEnum
+      reclaimSpace =
+      _$withHrefPartialUnbrandAnyPrivilegeVariantBackupRepositoryActionEnum_reclaimSpace;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const WithHrefPartialUnbrandAnyPrivilegeVariantBackupRepositoryActionEnum
       unknownDefaultOpenApi =
@@ -348,6 +352,8 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantBackupRepositoryActionEnum
         return updateColonProxy;
       case r'update:url':
         return updateColonUrl;
+      case r'reclaim-space':
+        return reclaimSpace;
       default:
         return WithHrefPartialUnbrandAnyPrivilegeVariantBackupRepositoryActionEnum
             ._(value);
@@ -366,6 +372,7 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantBackupRepositoryActionEnum
     if (identical(this, updateColonOptions)) return r'update:options';
     if (identical(this, updateColonProxy)) return r'update:proxy';
     if (identical(this, updateColonUrl)) return r'update:url';
+    if (identical(this, reclaimSpace)) return r'reclaim-space';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

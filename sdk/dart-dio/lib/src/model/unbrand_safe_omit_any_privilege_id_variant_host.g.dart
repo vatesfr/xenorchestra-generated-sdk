@@ -69,6 +69,9 @@ const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum
     const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum._(
         'restartToolstack');
 const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_scanPifs =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum._('scanPifs');
+const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_shutdownColonClean =
     const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum._(
         'shutdownColonClean');
@@ -80,6 +83,38 @@ const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_updateColonTags =
     const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum._(
         'updateColonTags');
+const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probe =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum._('probe');
+const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonNfs =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum._('probeColonNfs');
+const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonZfs =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum._('probeColonZfs');
+const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonHba =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum._('probeColonHba');
+const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonIscsiiqn =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum._(
+        'probeColonIscsiiqn');
+const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonIscsilun =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum._(
+        'probeColonIscsilun');
+const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonIscsiExists =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum._(
+        'probeColonIscsiExists');
+const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonHbaExists =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum._(
+        'probeColonHbaExists');
+const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonNfsExists =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum._(
+        'probeColonNfsExists');
 const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_unknownDefaultOpenApi =
     const UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum._(
@@ -126,12 +161,32 @@ UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum
       return _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_rebootColonSmart;
     case 'restartToolstack':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_restartToolstack;
+    case 'scanPifs':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_scanPifs;
     case 'shutdownColonClean':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_shutdownColonClean;
     case 'shutdownColonEmergency':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_shutdownColonEmergency;
     case 'updateColonTags':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_updateColonTags;
+    case 'probe':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probe;
+    case 'probeColonNfs':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonNfs;
+    case 'probeColonZfs':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonZfs;
+    case 'probeColonHba':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonHba;
+    case 'probeColonIscsiiqn':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonIscsiiqn;
+    case 'probeColonIscsilun':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonIscsilun;
+    case 'probeColonIscsiExists':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonIscsiExists;
+    case 'probeColonHbaExists':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonHbaExists;
+    case 'probeColonNfsExists':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonNfsExists;
     case 'unknownDefaultOpenApi':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_unknownDefaultOpenApi;
     default:
@@ -161,9 +216,19 @@ final BuiltSet<UnbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum>
   _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_rebootColonClean,
   _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_rebootColonSmart,
   _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_restartToolstack,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_scanPifs,
   _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_shutdownColonClean,
   _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_shutdownColonEmergency,
   _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_updateColonTags,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probe,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonNfs,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonZfs,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonHba,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonIscsiiqn,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonIscsilun,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonIscsiExists,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonHbaExists,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_probeColonNfsExists,
   _$unbrandSafeOmitAnyPrivilegeIdVariantHostActionEnum_unknownDefaultOpenApi,
 ]);
 

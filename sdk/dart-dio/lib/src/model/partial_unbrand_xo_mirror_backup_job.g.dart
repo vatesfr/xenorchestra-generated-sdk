@@ -67,6 +67,8 @@ final BuiltSet<PartialUnbrandXoMirrorBackupJobTypeEnum>
 class _$PartialUnbrandXoMirrorBackupJob
     extends PartialUnbrandXoMirrorBackupJob {
   @override
+  final PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter? filter;
+  @override
   final String? id;
   @override
   final PartialUnbrandXoMirrorBackupJobModeEnum? mode;
@@ -88,7 +90,8 @@ class _$PartialUnbrandXoMirrorBackupJob
       (PartialUnbrandXoMirrorBackupJobBuilder()..update(updates))._build();
 
   _$PartialUnbrandXoMirrorBackupJob._(
-      {this.id,
+      {this.filter,
+      this.id,
       this.mode,
       this.name,
       this.proxy,
@@ -110,6 +113,7 @@ class _$PartialUnbrandXoMirrorBackupJob
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is PartialUnbrandXoMirrorBackupJob &&
+        filter == other.filter &&
         id == other.id &&
         mode == other.mode &&
         name == other.name &&
@@ -123,6 +127,7 @@ class _$PartialUnbrandXoMirrorBackupJob
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, filter.hashCode);
     _$hash = $jc(_$hash, id.hashCode);
     _$hash = $jc(_$hash, mode.hashCode);
     _$hash = $jc(_$hash, name.hashCode);
@@ -138,6 +143,7 @@ class _$PartialUnbrandXoMirrorBackupJob
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'PartialUnbrandXoMirrorBackupJob')
+          ..add('filter', filter)
           ..add('id', id)
           ..add('mode', mode)
           ..add('name', name)
@@ -155,6 +161,15 @@ class PartialUnbrandXoMirrorBackupJobBuilder
         Builder<PartialUnbrandXoMirrorBackupJob,
             PartialUnbrandXoMirrorBackupJobBuilder> {
   _$PartialUnbrandXoMirrorBackupJob? _$v;
+
+  PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilterBuilder? _filter;
+  PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilterBuilder get filter =>
+      _$this._filter ??=
+          PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilterBuilder();
+  set filter(
+          PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilterBuilder?
+              filter) =>
+      _$this._filter = filter;
 
   String? _id;
   String? get id => _$this._id;
@@ -202,6 +217,7 @@ class PartialUnbrandXoMirrorBackupJobBuilder
   PartialUnbrandXoMirrorBackupJobBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _filter = $v.filter?.toBuilder();
       _id = $v.id;
       _mode = $v.mode;
       _name = $v.name;
@@ -233,6 +249,7 @@ class PartialUnbrandXoMirrorBackupJobBuilder
     try {
       _$result = _$v ??
           _$PartialUnbrandXoMirrorBackupJob._(
+            filter: _filter?.build(),
             id: id,
             mode: mode,
             name: name,
@@ -245,6 +262,9 @@ class PartialUnbrandXoMirrorBackupJobBuilder
     } catch (_) {
       late String _$failedField;
       try {
+        _$failedField = 'filter';
+        _filter?.build();
+
         _$failedField = 'settings';
         _settings?.build();
       } catch (e) {

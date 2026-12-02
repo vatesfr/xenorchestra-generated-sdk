@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**action** | Option<**Action**> |  (enum: update, *, create, delete, read, update:name, update:password, update:permission, update:preferences) | [optional]
+**action** | Option<**Action**> |  (enum: update, *, create, delete, read, update:name, update:firstname, update:lastname, update:password, update:permission, update:preferences, update:username) | [optional]
 **effect** | Option<**Effect**> |  (enum: allow, deny) | [optional]
 **href** | **String** |  | 
 **id** | Option<**String**> |  | [optional]

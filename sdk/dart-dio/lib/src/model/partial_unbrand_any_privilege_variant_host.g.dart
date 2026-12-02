@@ -64,6 +64,9 @@ const PartialUnbrandAnyPrivilegeVariantHostActionEnum
     _$partialUnbrandAnyPrivilegeVariantHostActionEnum_restartToolstack =
     const PartialUnbrandAnyPrivilegeVariantHostActionEnum._('restartToolstack');
 const PartialUnbrandAnyPrivilegeVariantHostActionEnum
+    _$partialUnbrandAnyPrivilegeVariantHostActionEnum_scanPifs =
+    const PartialUnbrandAnyPrivilegeVariantHostActionEnum._('scanPifs');
+const PartialUnbrandAnyPrivilegeVariantHostActionEnum
     _$partialUnbrandAnyPrivilegeVariantHostActionEnum_shutdownColonClean =
     const PartialUnbrandAnyPrivilegeVariantHostActionEnum._(
         'shutdownColonClean');
@@ -74,6 +77,38 @@ const PartialUnbrandAnyPrivilegeVariantHostActionEnum
 const PartialUnbrandAnyPrivilegeVariantHostActionEnum
     _$partialUnbrandAnyPrivilegeVariantHostActionEnum_updateColonTags =
     const PartialUnbrandAnyPrivilegeVariantHostActionEnum._('updateColonTags');
+const PartialUnbrandAnyPrivilegeVariantHostActionEnum
+    _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probe =
+    const PartialUnbrandAnyPrivilegeVariantHostActionEnum._('probe');
+const PartialUnbrandAnyPrivilegeVariantHostActionEnum
+    _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonNfs =
+    const PartialUnbrandAnyPrivilegeVariantHostActionEnum._('probeColonNfs');
+const PartialUnbrandAnyPrivilegeVariantHostActionEnum
+    _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonZfs =
+    const PartialUnbrandAnyPrivilegeVariantHostActionEnum._('probeColonZfs');
+const PartialUnbrandAnyPrivilegeVariantHostActionEnum
+    _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonHba =
+    const PartialUnbrandAnyPrivilegeVariantHostActionEnum._('probeColonHba');
+const PartialUnbrandAnyPrivilegeVariantHostActionEnum
+    _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonIscsiiqn =
+    const PartialUnbrandAnyPrivilegeVariantHostActionEnum._(
+        'probeColonIscsiiqn');
+const PartialUnbrandAnyPrivilegeVariantHostActionEnum
+    _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonIscsilun =
+    const PartialUnbrandAnyPrivilegeVariantHostActionEnum._(
+        'probeColonIscsilun');
+const PartialUnbrandAnyPrivilegeVariantHostActionEnum
+    _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonIscsiExists =
+    const PartialUnbrandAnyPrivilegeVariantHostActionEnum._(
+        'probeColonIscsiExists');
+const PartialUnbrandAnyPrivilegeVariantHostActionEnum
+    _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonHbaExists =
+    const PartialUnbrandAnyPrivilegeVariantHostActionEnum._(
+        'probeColonHbaExists');
+const PartialUnbrandAnyPrivilegeVariantHostActionEnum
+    _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonNfsExists =
+    const PartialUnbrandAnyPrivilegeVariantHostActionEnum._(
+        'probeColonNfsExists');
 const PartialUnbrandAnyPrivilegeVariantHostActionEnum
     _$partialUnbrandAnyPrivilegeVariantHostActionEnum_unknownDefaultOpenApi =
     const PartialUnbrandAnyPrivilegeVariantHostActionEnum._(
@@ -120,12 +155,32 @@ PartialUnbrandAnyPrivilegeVariantHostActionEnum
       return _$partialUnbrandAnyPrivilegeVariantHostActionEnum_rebootColonSmart;
     case 'restartToolstack':
       return _$partialUnbrandAnyPrivilegeVariantHostActionEnum_restartToolstack;
+    case 'scanPifs':
+      return _$partialUnbrandAnyPrivilegeVariantHostActionEnum_scanPifs;
     case 'shutdownColonClean':
       return _$partialUnbrandAnyPrivilegeVariantHostActionEnum_shutdownColonClean;
     case 'shutdownColonEmergency':
       return _$partialUnbrandAnyPrivilegeVariantHostActionEnum_shutdownColonEmergency;
     case 'updateColonTags':
       return _$partialUnbrandAnyPrivilegeVariantHostActionEnum_updateColonTags;
+    case 'probe':
+      return _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probe;
+    case 'probeColonNfs':
+      return _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonNfs;
+    case 'probeColonZfs':
+      return _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonZfs;
+    case 'probeColonHba':
+      return _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonHba;
+    case 'probeColonIscsiiqn':
+      return _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonIscsiiqn;
+    case 'probeColonIscsilun':
+      return _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonIscsilun;
+    case 'probeColonIscsiExists':
+      return _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonIscsiExists;
+    case 'probeColonHbaExists':
+      return _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonHbaExists;
+    case 'probeColonNfsExists':
+      return _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonNfsExists;
     case 'unknownDefaultOpenApi':
       return _$partialUnbrandAnyPrivilegeVariantHostActionEnum_unknownDefaultOpenApi;
     default:
@@ -155,9 +210,19 @@ final BuiltSet<PartialUnbrandAnyPrivilegeVariantHostActionEnum>
   _$partialUnbrandAnyPrivilegeVariantHostActionEnum_rebootColonClean,
   _$partialUnbrandAnyPrivilegeVariantHostActionEnum_rebootColonSmart,
   _$partialUnbrandAnyPrivilegeVariantHostActionEnum_restartToolstack,
+  _$partialUnbrandAnyPrivilegeVariantHostActionEnum_scanPifs,
   _$partialUnbrandAnyPrivilegeVariantHostActionEnum_shutdownColonClean,
   _$partialUnbrandAnyPrivilegeVariantHostActionEnum_shutdownColonEmergency,
   _$partialUnbrandAnyPrivilegeVariantHostActionEnum_updateColonTags,
+  _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probe,
+  _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonNfs,
+  _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonZfs,
+  _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonHba,
+  _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonIscsiiqn,
+  _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonIscsilun,
+  _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonIscsiExists,
+  _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonHbaExists,
+  _$partialUnbrandAnyPrivilegeVariantHostActionEnum_probeColonNfsExists,
   _$partialUnbrandAnyPrivilegeVariantHostActionEnum_unknownDefaultOpenApi,
 ]);
 

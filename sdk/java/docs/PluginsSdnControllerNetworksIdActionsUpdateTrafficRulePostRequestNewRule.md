@@ -11,6 +11,7 @@
 |**direction** | **String** |  |  [optional] |
 |**ipRange** | **String** |  |  [optional] |
 |**port** | **BigDecimal** |  |  [optional] |
+|**priority** | **BigDecimal** |  |  [optional] |
 |**protocol** | **String** |  |  [optional] |
 
 

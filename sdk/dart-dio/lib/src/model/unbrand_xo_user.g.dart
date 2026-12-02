@@ -41,9 +41,13 @@ class _$UnbrandXoUser extends UnbrandXoUser {
   @override
   final String email;
   @override
+  final String? firstname;
+  @override
   final BuiltList<String> groups;
   @override
   final String id;
+  @override
+  final String? lastname;
   @override
   final String? name;
   @override
@@ -52,6 +56,8 @@ class _$UnbrandXoUser extends UnbrandXoUser {
   final JsonObject preferences;
   @override
   final String? pwHash;
+  @override
+  final String? username;
 
   factory _$UnbrandXoUser([void Function(UnbrandXoUserBuilder)? updates]) =>
       (UnbrandXoUserBuilder()..update(updates))._build();
@@ -59,12 +65,15 @@ class _$UnbrandXoUser extends UnbrandXoUser {
   _$UnbrandXoUser._(
       {this.authProviders,
       required this.email,
+      this.firstname,
       required this.groups,
       required this.id,
+      this.lastname,
       this.name,
       required this.permission,
       required this.preferences,
-      this.pwHash})
+      this.pwHash,
+      this.username})
       : super._();
   @override
   UnbrandXoUser rebuild(void Function(UnbrandXoUserBuilder) updates) =>
@@ -79,12 +88,15 @@ class _$UnbrandXoUser extends UnbrandXoUser {
     return other is UnbrandXoUser &&
         authProviders == other.authProviders &&
         email == other.email &&
+        firstname == other.firstname &&
         groups == other.groups &&
         id == other.id &&
+        lastname == other.lastname &&
         name == other.name &&
         permission == other.permission &&
         preferences == other.preferences &&
-        pwHash == other.pwHash;
+        pwHash == other.pwHash &&
+        username == other.username;
   }
 
   @override
@@ -92,12 +104,15 @@ class _$UnbrandXoUser extends UnbrandXoUser {
     var _$hash = 0;
     _$hash = $jc(_$hash, authProviders.hashCode);
     _$hash = $jc(_$hash, email.hashCode);
+    _$hash = $jc(_$hash, firstname.hashCode);
     _$hash = $jc(_$hash, groups.hashCode);
     _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, lastname.hashCode);
     _$hash = $jc(_$hash, name.hashCode);
     _$hash = $jc(_$hash, permission.hashCode);
     _$hash = $jc(_$hash, preferences.hashCode);
     _$hash = $jc(_$hash, pwHash.hashCode);
+    _$hash = $jc(_$hash, username.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -107,12 +122,15 @@ class _$UnbrandXoUser extends UnbrandXoUser {
     return (newBuiltValueToStringHelper(r'UnbrandXoUser')
           ..add('authProviders', authProviders)
           ..add('email', email)
+          ..add('firstname', firstname)
           ..add('groups', groups)
           ..add('id', id)
+          ..add('lastname', lastname)
           ..add('name', name)
           ..add('permission', permission)
           ..add('preferences', preferences)
-          ..add('pwHash', pwHash))
+          ..add('pwHash', pwHash)
+          ..add('username', username))
         .toString();
   }
 }
@@ -130,6 +148,10 @@ class UnbrandXoUserBuilder
   String? get email => _$this._email;
   set email(String? email) => _$this._email = email;
 
+  String? _firstname;
+  String? get firstname => _$this._firstname;
+  set firstname(String? firstname) => _$this._firstname = firstname;
+
   ListBuilder<String>? _groups;
   ListBuilder<String> get groups => _$this._groups ??= ListBuilder<String>();
   set groups(ListBuilder<String>? groups) => _$this._groups = groups;
@@ -137,6 +159,10 @@ class UnbrandXoUserBuilder
   String? _id;
   String? get id => _$this._id;
   set id(String? id) => _$this._id = id;
+
+  String? _lastname;
+  String? get lastname => _$this._lastname;
+  set lastname(String? lastname) => _$this._lastname = lastname;
 
   String? _name;
   String? get name => _$this._name;
@@ -155,6 +181,10 @@ class UnbrandXoUserBuilder
   String? get pwHash => _$this._pwHash;
   set pwHash(String? pwHash) => _$this._pwHash = pwHash;
 
+  String? _username;
+  String? get username => _$this._username;
+  set username(String? username) => _$this._username = username;
+
   UnbrandXoUserBuilder() {
     UnbrandXoUser._defaults(this);
   }
@@ -164,12 +194,15 @@ class UnbrandXoUserBuilder
     if ($v != null) {
       _authProviders = $v.authProviders;
       _email = $v.email;
+      _firstname = $v.firstname;
       _groups = $v.groups.toBuilder();
       _id = $v.id;
+      _lastname = $v.lastname;
       _name = $v.name;
       _permission = $v.permission;
       _preferences = $v.preferences;
       _pwHash = $v.pwHash;
+      _username = $v.username;
       _$v = null;
     }
     return this;
@@ -196,15 +229,18 @@ class UnbrandXoUserBuilder
             authProviders: authProviders,
             email: BuiltValueNullFieldError.checkNotNull(
                 email, r'UnbrandXoUser', 'email'),
+            firstname: firstname,
             groups: groups.build(),
             id: BuiltValueNullFieldError.checkNotNull(
                 id, r'UnbrandXoUser', 'id'),
+            lastname: lastname,
             name: name,
             permission: BuiltValueNullFieldError.checkNotNull(
                 permission, r'UnbrandXoUser', 'permission'),
             preferences: BuiltValueNullFieldError.checkNotNull(
                 preferences, r'UnbrandXoUser', 'preferences'),
             pwHash: pwHash,
+            username: username,
           );
     } catch (_) {
       late String _$failedField;

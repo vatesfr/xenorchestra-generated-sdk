@@ -121,6 +121,8 @@ void (empty response body)
 
 Attach an ACL V2 role to a user.
 
+An admin cannot be given a role: the RBAC does not apply to them.
+
 Required privilege:
 - resource: acl-role, action: update:users
 
@@ -202,7 +204,7 @@ void (empty response body)
 **401** | Authentication required |  -  |
 **403** | Forbidden |  -  |
 **404** | Resource not found |  -  |
-**409** | Resource already exists |  -  |
+**409** | Incorrect state |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -398,6 +400,7 @@ Name | Type | Description  | Notes
 
 Required privilege:
 - resource: acl-role, action: create
+- resource: acl-privilege, action: create (if privileges is passed)
 
 ### Example
 
@@ -438,7 +441,7 @@ configuration.api_key['token'] = os.environ["API_KEY"]
 with xenorchestra_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = xenorchestra_client.RbacsApi(api_client)
-    create_acl_v2_role_request = {"description":"Allow to create VMs","name":"VMs creator"} # CreateAclV2RoleRequest | 
+    create_acl_v2_role_request = {"description":"Allow to create VMs","name":"VMs creator","privileges":[{"action":"instantiate","resource":"vm-template"},{"action":"create:vm","resource":"pool"}]} # CreateAclV2RoleRequest | 
 
     try:
         api_response = api_instance.create_acl_v2_role(create_acl_v2_role_request)
@@ -1578,6 +1581,8 @@ Name | Type | Description  | Notes
 
 # **get_user_privileges**
 > SendObjectsPartialUnbrandAnyPrivilege get_user_privileges(id, fields=fields, ndjson=ndjson, filter=filter, limit=limit)
+
+An admin has no privileges listed as RBAC does not apply to them
 
 Returns all ACL privileges that match the following privilege:
 - resource: acl-privilege, action: read (if not self)

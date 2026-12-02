@@ -12,8 +12,8 @@ void main() {
       // TODO
     });
 
-    // String userdervice
-    test('to test the property `userdervice`', () async {
+    // String userdevice
+    test('to test the property `userdevice`', () async {
       // TODO
     });
 

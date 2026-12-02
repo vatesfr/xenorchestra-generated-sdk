@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **cbt_destroy_snapshot_data** | **bool** |  | [optional] 
 **checkpoint_snapshot** | **bool** |  | [optional] 
 **concurrency** | **float** |  | [optional] 
-**long_term_retention** | [**XoVmBackupJobGeneralSettingsAllOfLongTermRetention**](XoVmBackupJobGeneralSettingsAllOfLongTermRetention.md) |  | [optional] 
+**long_term_retention** | [**XoBackupJobLongTermRetention**](XoBackupJobLongTermRetention.md) |  | [optional] 
 **max_export_rate** | **float** |  | [optional] 
 **merge_backups_synchronously** | **bool** |  | [optional] 
 **n_retries_vm_backup_failures** | **float** |  | [optional] 

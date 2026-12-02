@@ -18,6 +18,11 @@ void main() {
       // TODO
     });
 
+    // String firstname
+    test('to test the property `firstname`', () async {
+      // TODO
+    });
+
     // BuiltList<String> groups
     test('to test the property `groups`', () async {
       // TODO
@@ -30,6 +35,11 @@ void main() {
 
     // String id
     test('to test the property `id`', () async {
+      // TODO
+    });
+
+    // String lastname
+    test('to test the property `lastname`', () async {
       // TODO
     });
 
@@ -51,6 +61,11 @@ void main() {
 
     // String pwHash
     test('to test the property `pwHash`', () async {
+      // TODO
+    });
+
+    // String username
+    test('to test the property `username`', () async {
       // TODO
     });
 

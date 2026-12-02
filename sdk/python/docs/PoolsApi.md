@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**create_vm**](PoolsApi.md#create_vm) | **POST** /pools/{id}/actions/create_vm | 
 [**delete_pool_tag**](PoolsApi.md#delete_pool_tag) | **DELETE** /pools/{id}/tags/{tag} | 
 [**emergency_shutdown**](PoolsApi.md#emergency_shutdown) | **POST** /pools/{id}/actions/emergency_shutdown | 
+[**finalize_rolling_update**](PoolsApi.md#finalize_rolling_update) | **POST** /pools/{id}/actions/finalize_rolling_update | 
 [**get_pool**](PoolsApi.md#get_pool) | **GET** /pools/{id} | 
 [**get_pool_alarms**](PoolsApi.md#get_pool_alarms) | **GET** /pools/{id}/alarms | 
 [**get_pool_dashboard**](PoolsApi.md#get_pool_dashboard) | **GET** /pools/{id}/dashboard | 
@@ -18,10 +19,13 @@ Method | HTTP request | Description
 [**get_pool_missing_patches**](PoolsApi.md#get_pool_missing_patches) | **GET** /pools/{id}/missing_patches | 
 [**get_pool_tasks**](PoolsApi.md#get_pool_tasks) | **GET** /pools/{id}/tasks | 
 [**get_pools**](PoolsApi.md#get_pools) | **GET** /pools | 
+[**get_rolling_update_recovery**](PoolsApi.md#get_rolling_update_recovery) | **GET** /pools/{id}/rolling_update_recovery | 
 [**get_stats**](PoolsApi.md#get_stats) | **GET** /pools/{id}/stats | 
 [**import_vm**](PoolsApi.md#import_vm) | **POST** /pools/{id}/vms | 
+[**import_vms_from_vmware**](PoolsApi.md#import_vms_from_vmware) | **POST** /pools/{id}/actions/import_vms_from_vmware | 
 [**management_reconfigure**](PoolsApi.md#management_reconfigure) | **POST** /pools/{id}/actions/management_reconfigure | 
 [**put_pool_tag**](PoolsApi.md#put_pool_tag) | **PUT** /pools/{id}/tags/{tag} | 
+[**resume_rolling_update**](PoolsApi.md#resume_rolling_update) | **POST** /pools/{id}/actions/resume_rolling_update | 
 [**rolling_reboot**](PoolsApi.md#rolling_reboot) | **POST** /pools/{id}/actions/rolling_reboot | 
 [**rolling_update**](PoolsApi.md#rolling_update) | **POST** /pools/{id}/actions/rolling_update | 
 
@@ -694,6 +698,116 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **finalize_rolling_update**
+> CreateActionReturnTypeVoid finalize_rolling_update(id, sync=sync, finalize_rolling_update_body=finalize_rolling_update_body)
+
+Close the record of an incomplete rolling pool update.
+
+What the update changed and did not restore is restored first, best effort: disabled hosts are enabled, halted
+pinned VMs are started, displaced VMs are migrated back to their host, and HA, auto power-on, WLB, the load
+balancer and the backup schedules are enabled again. The record is closed once nothing is left but VMs which could
+not be migrated back: they do not keep the call refused.
+
+A host which was updated and not rebooted is left disabled, without its VMs: it keeps the call refused, resuming
+the update is what finishes it.
+
+Refused with an `incorrect state` error listing what could not be restored while any other item remains, or when
+the record cannot be read: the record is kept. Refused with a `forbidden operation` error while a backup runs or
+may run on the pool and VMs are left to migrate back. Set `force` to `true` to close it anyway: the items are
+abandoned and listed in the task, nothing is restored nor changed in the pool. 404 when the pool has no record.
+
+Required privilege:
+- resource: pool, action: rolling-update
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.create_action_return_type_void import CreateActionReturnTypeVoid
+from xenorchestra_client.models.finalize_rolling_update_body import FinalizeRollingUpdateBody
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.PoolsApi(api_client)
+    id = '355ee47d-ff4c-4924-3db2-fd86ae629676' # str | 
+    sync = True # bool |  (optional)
+    finalize_rolling_update_body = {"force":false} # FinalizeRollingUpdateBody |  (optional)
+
+    try:
+        api_response = api_instance.finalize_rolling_update(id, sync=sync, finalize_rolling_update_body=finalize_rolling_update_body)
+        print("The response of PoolsApi->finalize_rolling_update:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PoolsApi->finalize_rolling_update: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **sync** | **bool**|  | [optional] 
+ **finalize_rolling_update_body** | [**FinalizeRollingUpdateBody**](FinalizeRollingUpdateBody.md)|  | [optional] 
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Action executed asynchronously |  -  |
+**204** | No content |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+**409** | Incorrect state |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_pool**
 > UnbrandXoPool get_pool(id)
 
@@ -1345,6 +1459,106 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **get_rolling_update_recovery**
+> PoolRollingUpdateRecovery get_rolling_update_recovery(id)
+
+Recovery status of an incomplete rolling pool update: run and per-host
+step statuses, last error, pinned VMs still halted, VMs the update could
+not migrate back to their original host (`vmConflicts`), hosts a resume
+added to the plan because of patches released since the run started or
+because they joined the pool since (`planChange`), what an operator
+changed since: settings the update left changed, hosts, VMs or backup
+schedules of the update removed, which block its resume until accepted
+(`operatorChanges`). 404 when the last
+rolling pool update completed successfully (no recovery needed), or when
+the pool's master does not run XCP-ng or XenServer 8.4+ (no recovery
+record is kept for those pools).
+
+Required privilege:
+- resource: pool, action: rolling-update
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.pool_rolling_update_recovery import PoolRollingUpdateRecovery
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.PoolsApi(api_client)
+    id = '355ee47d-ff4c-4924-3db2-fd86ae629676' # str | 
+
+    try:
+        api_response = api_instance.get_rolling_update_recovery(id)
+        print("The response of PoolsApi->get_rolling_update_recovery:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PoolsApi->get_rolling_update_recovery: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+
+### Return type
+
+[**PoolRollingUpdateRecovery**](PoolRollingUpdateRecovery.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_stats**
 > Dict[str, RecordXoHostAtIdXapiHostStatsOrErrorRecordStringUnknownValue] get_stats(id, granularity=granularity)
 
@@ -1528,6 +1742,122 @@ Name | Type | Description  | Notes
 **401** | Authentication required |  -  |
 **403** | Forbidden |  -  |
 **404** | Resource not found |  -  |
+**500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **import_vms_from_vmware**
+> import_vms_from_vmware(id, v2v_start_body, sync=sync)
+
+Imports a list of VMs from VMware (vCenter or ESXi) into this pool. A VM already partially imported
+on this pool is resumed with a delta, otherwise it is imported entirely. With `stopSource`, the
+source VM is stopped before the last delta, which completes the import.
+
+Each disk goes to the SR given for its key in `disks` (e.g. `scsi0:0`, as listed by
+`POST /v2v/inventory`), each network card to the network given for its key in `nics` (e.g. `4000`),
+the others to the defaults. A resumed import keeps the SRs and networks of its first run. An unknown
+key fails the import of the VM before anything is done on either side.
+
+With `docking`, the guest is prepared to boot on XCP-ng by the docking ISO of the pool once the import is
+complete, and with `startVm` the VM is started, its first boot followed when it was docked.
+
+For now, the MAC addresses are kept, and `tags` are refused.
+
+The request is checked before the import starts: 422 with the list of the problems.
+
+As in XO5, the XCP-ng side is not checked: that the SRs, networks and templates belong to this pool,
+that no import of the same VM is already running, and that the VM has not already been imported.
+Launching a VM twice at the same time leads to two imports competing for the same partial import:
+wait for the end of a task before launching its VMs again. A VM already fully imported is imported
+again, as a second VM.
+
+The task result is the UUID of the XCP-ng VM, by VMware VM id.
+
+No ACL privilege covers this route: it is restricted to administrators.
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.v2v_start_body import V2vStartBody
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.PoolsApi(api_client)
+    id = '355ee47d-ff4c-4924-3db2-fd86ae629677' # str | 
+    v2v_start_body = {"concurrency":2,"connection":{"host":"vcenter.example.org","password":"secret","username":"administrator@vsphere.local"},"defaults":{"network":"6b6ca0f5-6611-0636-4b0a-1fb1c815e898","sr":"c4284e12-37c9-7967-b9e8-83ef229c3e03","stopSource":true,"template":"0f3b3b5d-ef02-4fb5-9b7a-d4a2e5eb8e14"},"vms":[{"id":"vm-1042"}]} # V2vStartBody | 
+    sync = True # bool |  (optional)
+
+    try:
+        api_instance.import_vms_from_vmware(id, v2v_start_body, sync=sync)
+    except Exception as e:
+        print("Exception when calling PoolsApi->import_vms_from_vmware: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **v2v_start_body** | [**V2vStartBody**](V2vStartBody.md)|  | 
+ **sync** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**202** | Action executed asynchronously |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+**422** | Invalid parameters |  -  |
 **500** | Internal server error, XenServer/XCP-ng error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -1720,8 +2050,121 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **resume_rolling_update**
+> CreateActionReturnTypeVoid resume_rolling_update(id, sync=sync, resume_rolling_update_body=resume_rolling_update_body)
+
+Resume a failed or interrupted rolling pool update: the same run continues, the hosts with remaining work are
+evacuated, updated and rebooted, and a host a previous attempt finished is updated and rebooted again if patches
+were released since. Then the VMs are migrated back to the host they were on before the first attempt. The settings the previous attempts left disabled (HA, auto power on, backup schedules, WLB, load
+balancer) stay disabled until the end of the run, then are restored.
+
+The backup check is not taken from the previous attempts: set `bypassBackupCheck` again if needed.
+
+404 when the pool has no record. Refused with an `incorrect state` error when the update is neither failed,
+interrupted nor awaiting acceptance.
+
+When an operator changed a setting the update left changed (HA, auto power on, WLB or a backup schedule enabled
+again, a heartbeat SR of HA deleted) or removed a host, a VM or a backup schedule of the update, the update goes
+to `awaiting-acceptance` and the resume is refused with an `incorrect state` error on `operatorChanges` listing
+them. Set
+`acceptOperatorChanges` to keep them: the update starts from the current state, as a new one would. A setting
+enabled again is disabled while the update runs and enabled again at its end, HA whose heartbeat SR was deleted
+stays disabled, and the removed hosts and VMs are left out.
+
+Required privilege:
+- resource: pool, action: rolling-update
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.create_action_return_type_void import CreateActionReturnTypeVoid
+from xenorchestra_client.models.resume_rolling_update_body import ResumeRollingUpdateBody
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.PoolsApi(api_client)
+    id = '355ee47d-ff4c-4924-3db2-fd86ae629676' # str | 
+    sync = True # bool |  (optional)
+    resume_rolling_update_body = {"bypassBackupCheck":false} # ResumeRollingUpdateBody |  (optional)
+
+    try:
+        api_response = api_instance.resume_rolling_update(id, sync=sync, resume_rolling_update_body=resume_rolling_update_body)
+        print("The response of PoolsApi->resume_rolling_update:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PoolsApi->resume_rolling_update: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **sync** | **bool**|  | [optional] 
+ **resume_rolling_update_body** | [**ResumeRollingUpdateBody**](ResumeRollingUpdateBody.md)|  | [optional] 
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Action executed asynchronously |  -  |
+**204** | No content |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Feature unauthorized |  -  |
+**404** | Resource not found |  -  |
+**409** | Incorrect state |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **rolling_reboot**
-> CreateActionReturnTypeVoid rolling_reboot(id, sync=sync, rolling_reboot_request=rolling_reboot_request)
+> CreateActionReturnTypeVoid rolling_reboot(id, sync=sync, rolling_pool_action_body=rolling_pool_action_body)
 
 Required privilege:
 - resource: pool, action: rolling-reboot
@@ -1738,7 +2181,7 @@ with an `incorrect state` error listing their UUIDs.
 ```python
 import xenorchestra_client
 from xenorchestra_client.models.create_action_return_type_void import CreateActionReturnTypeVoid
-from xenorchestra_client.models.rolling_reboot_request import RollingRebootRequest
+from xenorchestra_client.models.rolling_pool_action_body import RollingPoolActionBody
 from xenorchestra_client.rest import ApiException
 from pprint import pprint
 
@@ -1771,10 +2214,10 @@ with xenorchestra_client.ApiClient(configuration) as api_client:
     api_instance = xenorchestra_client.PoolsApi(api_client)
     id = '355ee47d-ff4c-4924-3db2-fd86ae629677' # str | 
     sync = True # bool |  (optional)
-    rolling_reboot_request = {"shutdownPinnedVms":true} # RollingRebootRequest |  (optional)
+    rolling_pool_action_body = {"bypassBackupCheck":false,"shutdownPinnedVms":true} # RollingPoolActionBody |  (optional)
 
     try:
-        api_response = api_instance.rolling_reboot(id, sync=sync, rolling_reboot_request=rolling_reboot_request)
+        api_response = api_instance.rolling_reboot(id, sync=sync, rolling_pool_action_body=rolling_pool_action_body)
         print("The response of PoolsApi->rolling_reboot:\n")
         pprint(api_response)
     except Exception as e:
@@ -1790,7 +2233,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  | 
  **sync** | **bool**|  | [optional] 
- **rolling_reboot_request** | [**RollingRebootRequest**](RollingRebootRequest.md)|  | [optional] 
+ **rolling_pool_action_body** | [**RollingPoolActionBody**](RollingPoolActionBody.md)|  | [optional] 
 
 ### Return type
 
@@ -1820,7 +2263,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rolling_update**
-> CreateActionReturnTypeVoid rolling_update(id, sync=sync, rolling_reboot_request=rolling_reboot_request)
+> CreateActionReturnTypeVoid rolling_update(id, sync=sync, rolling_pool_update_body=rolling_pool_update_body)
 
 Required privilege:
 - resource: pool, action: rolling-update
@@ -1828,6 +2271,15 @@ Required privilege:
 Set `shutdownPinnedVms` to `true` to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF)
 before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail
 with an `incorrect state` error listing their UUIDs.
+
+A pool whose previous rolling pool update is still running is refused with an `incorrect state` error.
+
+On a pool whose master runs XCP-ng or XenServer 8.4+, a master already up to date while another host is not
+means the pool was left partially updated, for example by an interrupted rolling pool update: set
+`acceptCurrentStateAsBaseline` to `true` to start from that state, otherwise the action fails with an
+`incorrect state` error listing the outdated hosts. Such a pool whose previous rolling pool update was left
+incomplete is refused with an `incorrect state` error as well. Older XenServer and Citrix Hypervisor pools are
+refused in neither case.
 
 ### Example
 
@@ -1837,7 +2289,7 @@ with an `incorrect state` error listing their UUIDs.
 ```python
 import xenorchestra_client
 from xenorchestra_client.models.create_action_return_type_void import CreateActionReturnTypeVoid
-from xenorchestra_client.models.rolling_reboot_request import RollingRebootRequest
+from xenorchestra_client.models.rolling_pool_update_body import RollingPoolUpdateBody
 from xenorchestra_client.rest import ApiException
 from pprint import pprint
 
@@ -1870,10 +2322,10 @@ with xenorchestra_client.ApiClient(configuration) as api_client:
     api_instance = xenorchestra_client.PoolsApi(api_client)
     id = '355ee47d-ff4c-4924-3db2-fd86ae629677' # str | 
     sync = True # bool |  (optional)
-    rolling_reboot_request = {"shutdownPinnedVms":true} # RollingRebootRequest |  (optional)
+    rolling_pool_update_body = {"bypassBackupCheck":false,"shutdownPinnedVms":true} # RollingPoolUpdateBody |  (optional)
 
     try:
-        api_response = api_instance.rolling_update(id, sync=sync, rolling_reboot_request=rolling_reboot_request)
+        api_response = api_instance.rolling_update(id, sync=sync, rolling_pool_update_body=rolling_pool_update_body)
         print("The response of PoolsApi->rolling_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -1889,7 +2341,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  | 
  **sync** | **bool**|  | [optional] 
- **rolling_reboot_request** | [**RollingRebootRequest**](RollingRebootRequest.md)|  | [optional] 
+ **rolling_pool_update_body** | [**RollingPoolUpdateBody**](RollingPoolUpdateBody.md)|  | [optional] 
 
 ### Return type
 

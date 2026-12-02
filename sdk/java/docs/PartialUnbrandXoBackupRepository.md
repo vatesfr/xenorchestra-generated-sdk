@@ -8,14 +8,17 @@ Make all properties in T optional
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**benchmarks** | [**List&lt;PartialUnbrandXoBackupRepositoryBenchmarksInner&gt;**](PartialUnbrandXoBackupRepositoryBenchmarksInner.md) |  |  [optional] |
+|**available** | **Double** |  |  [optional] |
+|**benchmarks** | [**List&lt;XoBackupRepositoryBenchmark&gt;**](XoBackupRepositoryBenchmark.md) |  |  [optional] |
 |**enabled** | **Boolean** |  |  [optional] |
 |**error** | **Map&lt;String, Object&gt;** | Construct a type with a set of properties K of type T |  [optional] |
 |**id** | **String** |  |  [optional] |
 |**name** | **String** |  |  [optional] |
 |**options** | **String** |  |  [optional] |
 |**proxy** | **String** |  |  [optional] |
+|**size** | **Double** |  |  [optional] |
 |**url** | **String** |  |  [optional] |
+|**used** | **Double** |  |  [optional] |
 
 
 

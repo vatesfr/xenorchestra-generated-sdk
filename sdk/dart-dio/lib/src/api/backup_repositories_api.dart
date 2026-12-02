@@ -13,7 +13,9 @@ import 'package:built_value/json_object.dart';
 import 'package:xenorchestra_dart_sdk/src/api_util.dart';
 import 'package:xenorchestra_dart_sdk/src/model/create_acl_v2_privilege201_response.dart';
 import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_benchmark_repository_result.dart';
+import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_reclaim_space_result.dart';
 import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_void.dart';
+import 'package:xenorchestra_dart_sdk/src/model/reclaim_space_backup_repository_request.dart';
 import 'package:xenorchestra_dart_sdk/src/model/return_type_xo_app_at_ping_remote.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_parameters_xo_app_at_create_remote91093.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_parameters_xo_app_at_update_remote91193.dart';
@@ -596,6 +598,101 @@ class BackupRepositoriesApi {
       statusMessage: _response.statusMessage,
       extra: _response.extra,
     );
+  }
+
+  /// reclaimSpaceBackupRepository
+  /// Reclaim space from disk when a backup doesnt have its metadata  Required privilege: - resource: backup-repository, action: reclaim-space
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [sync_]
+  /// * [reclaimSpaceBackupRepositoryRequest]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future]
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<void>> reclaimSpaceBackupRepository({
+    required String id,
+    bool? sync_,
+    ReclaimSpaceBackupRepositoryRequest? reclaimSpaceBackupRepositoryRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/backup-repositories/{id}/actions/reclaim-space'.replaceAll(
+        '{' r'id' '}',
+        encodePathParameter(_serializers, id, const FullType(String)));
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'basic',
+            'name': 'basic',
+          },
+          {
+            'type': 'apiKey',
+            'name': 'token',
+            'keyName': 'authenticationToken',
+            'where': 'cookie',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (sync_ != null)
+        r'sync':
+            encodeQueryParameter(_serializers, sync_, const FullType(bool)),
+    };
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(ReclaimSpaceBackupRepositoryRequest);
+      _bodyData = reclaimSpaceBackupRepositoryRequest == null
+          ? null
+          : _serializers.serialize(reclaimSpaceBackupRepositoryRequest,
+              specifiedType: _type);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    return _response;
   }
 
   /// updateBackupRepository

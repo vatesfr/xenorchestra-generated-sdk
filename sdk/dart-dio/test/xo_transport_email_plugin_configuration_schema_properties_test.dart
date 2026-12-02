@@ -1,0 +1,21 @@
+import 'package:test/test.dart';
+import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+
+// tests for XoTransportEmailPluginConfigurationSchemaProperties
+void main() {
+  final instance = XoTransportEmailPluginConfigurationSchemaPropertiesBuilder();
+  // TODO add properties to the builder and call build()
+
+  group(XoTransportEmailPluginConfigurationSchemaProperties, () {
+    // XoTransportEmailPluginConfigurationSchemaPropertiesFrom from
+    test('to test the property `from`', () async {
+      // TODO
+    });
+
+    // XoTransportEmailPluginConfigurationSchemaPropertiesTransport transport
+    test('to test the property `transport`', () async {
+      // TODO
+    });
+
+  });
+}

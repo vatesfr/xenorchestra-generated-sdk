@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**get_backup_repository_health**](BackupRepositoriesApi.md#get_backup_repository_health) | **GET** /backup-repositories/{id}/health | 
 [**get_repositories**](BackupRepositoriesApi.md#get_repositories) | **GET** /backup-repositories | 
 [**get_repository**](BackupRepositoriesApi.md#get_repository) | **GET** /backup-repositories/{id} | 
+[**reclaim_space_backup_repository**](BackupRepositoriesApi.md#reclaim_space_backup_repository) | **POST** /backup-repositories/{id}/actions/reclaim-space | 
 [**update_backup_repository**](BackupRepositoriesApi.md#update_backup_repository) | **PATCH** /backup-repositories/{id} | 
 
 
@@ -559,6 +560,100 @@ Name | Type | Description  | Notes
 **401** | Authentication required |  -  |
 **403** | Forbidden |  -  |
 **404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **reclaim_space_backup_repository**
+> reclaim_space_backup_repository(id, sync=sync, reclaim_space_backup_repository_request=reclaim_space_backup_repository_request)
+
+Reclaim space from disk when a backup doesnt have its metadata
+
+Required privilege:
+- resource: backup-repository, action: reclaim-space
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.reclaim_space_backup_repository_request import ReclaimSpaceBackupRepositoryRequest
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.BackupRepositoriesApi(api_client)
+    id = 'c4284e12-37c9-7967-b9e8-83ef229c3e03' # str | 
+    sync = True # bool |  (optional)
+    reclaim_space_backup_repository_request = {"merge":true,"remove":true,"vmUuid":"9d0d04f7-bb1f-8292-3294-17c6371827c5"} # ReclaimSpaceBackupRepositoryRequest |  (optional)
+
+    try:
+        api_instance.reclaim_space_backup_repository(id, sync=sync, reclaim_space_backup_repository_request=reclaim_space_backup_repository_request)
+    except Exception as e:
+        print("Exception when calling BackupRepositoriesApi->reclaim_space_backup_repository: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **sync** | **bool**|  | [optional] 
+ **reclaim_space_backup_repository_request** | [**ReclaimSpaceBackupRepositoryRequest**](ReclaimSpaceBackupRepositoryRequest.md)|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**202** | Action executed asynchronously |  -  |
+**400** | Reclaim space failed |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**500** | Internal server error, XenServer/XCP-ng error |  -  |
+**502** | Backup repository unreachable |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

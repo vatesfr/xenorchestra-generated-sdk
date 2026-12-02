@@ -66,7 +66,7 @@ Name | Type | Description | Notes
 **virtualization_mode** | [**models::DomainType**](DOMAINTYPE.md) |  | 
 **vulnerabilities** | [**models::PartialUnbrandXoVmVulnerabilities**](PartialUnbrandXoVmVulnerabilities.md) |  | 
 **xen_store_data** | **serde_json::Value** | Construct a type with a set of properties K of type T | 
-**xentools** | Option<[**models::PartialUnbrandXoVmControllerXentools**](PartialUnbrandXoVmControllerXentools.md)> |  | [optional]
+**xen_tools** | Option<[**models::PartialUnbrandXoVmControllerXenTools**](PartialUnbrandXoVmControllerXenTools.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

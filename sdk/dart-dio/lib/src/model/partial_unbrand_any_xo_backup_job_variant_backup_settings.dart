@@ -3,8 +3,8 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:xenorchestra_dart_sdk/src/model/xo_backup_job_long_term_retention.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_any_xo_backup_job_variant_backup_settings_long_term_retention.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -53,8 +53,7 @@ abstract class PartialUnbrandAnyXoBackupJobVariantBackupSettings
   bool? get hideSuccessfulItems;
 
   @BuiltValueField(wireName: r'longTermRetention')
-  PartialUnbrandAnyXoBackupJobVariantBackupSettingsLongTermRetention?
-      get longTermRetention;
+  XoBackupJobLongTermRetention? get longTermRetention;
 
   @BuiltValueField(wireName: r'maxExportRate')
   double? get maxExportRate;
@@ -166,8 +165,7 @@ class _$PartialUnbrandAnyXoBackupJobVariantBackupSettingsSerializer
       yield r'longTermRetention';
       yield serializers.serialize(
         object.longTermRetention,
-        specifiedType: const FullType(
-            PartialUnbrandAnyXoBackupJobVariantBackupSettingsLongTermRetention),
+        specifiedType: const FullType(XoBackupJobLongTermRetention),
       );
     }
     if (object.maxExportRate != null) {
@@ -317,9 +315,9 @@ class _$PartialUnbrandAnyXoBackupJobVariantBackupSettingsSerializer
         case r'longTermRetention':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(
-                PartialUnbrandAnyXoBackupJobVariantBackupSettingsLongTermRetention),
-          ) as PartialUnbrandAnyXoBackupJobVariantBackupSettingsLongTermRetention?;
+            specifiedType:
+                const FullType.nullable(XoBackupJobLongTermRetention),
+          ) as XoBackupJobLongTermRetention?;
           if (valueDes == null) continue;
           result.longTermRetention.replace(valueDes);
           break;

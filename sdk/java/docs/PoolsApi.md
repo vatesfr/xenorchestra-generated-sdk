@@ -18,6 +18,8 @@ All URIs are relative to */rest/v0*
 | [**deletePoolTagWithHttpInfo**](PoolsApi.md#deletePoolTagWithHttpInfo) | **DELETE** /pools/{id}/tags/{tag} |  |
 | [**emergencyShutdown**](PoolsApi.md#emergencyShutdown) | **POST** /pools/{id}/actions/emergency_shutdown |  |
 | [**emergencyShutdownWithHttpInfo**](PoolsApi.md#emergencyShutdownWithHttpInfo) | **POST** /pools/{id}/actions/emergency_shutdown |  |
+| [**finalizeRollingUpdate**](PoolsApi.md#finalizeRollingUpdate) | **POST** /pools/{id}/actions/finalize_rolling_update |  |
+| [**finalizeRollingUpdateWithHttpInfo**](PoolsApi.md#finalizeRollingUpdateWithHttpInfo) | **POST** /pools/{id}/actions/finalize_rolling_update |  |
 | [**getPool**](PoolsApi.md#getPool) | **GET** /pools/{id} |  |
 | [**getPoolWithHttpInfo**](PoolsApi.md#getPoolWithHttpInfo) | **GET** /pools/{id} |  |
 | [**getPoolAlarms**](PoolsApi.md#getPoolAlarms) | **GET** /pools/{id}/alarms |  |
@@ -32,14 +34,20 @@ All URIs are relative to */rest/v0*
 | [**getPoolTasksWithHttpInfo**](PoolsApi.md#getPoolTasksWithHttpInfo) | **GET** /pools/{id}/tasks |  |
 | [**getPools**](PoolsApi.md#getPools) | **GET** /pools |  |
 | [**getPoolsWithHttpInfo**](PoolsApi.md#getPoolsWithHttpInfo) | **GET** /pools |  |
+| [**getRollingUpdateRecovery**](PoolsApi.md#getRollingUpdateRecovery) | **GET** /pools/{id}/rolling_update_recovery |  |
+| [**getRollingUpdateRecoveryWithHttpInfo**](PoolsApi.md#getRollingUpdateRecoveryWithHttpInfo) | **GET** /pools/{id}/rolling_update_recovery |  |
 | [**getStats**](PoolsApi.md#getStats) | **GET** /pools/{id}/stats |  |
 | [**getStatsWithHttpInfo**](PoolsApi.md#getStatsWithHttpInfo) | **GET** /pools/{id}/stats |  |
 | [**importVm**](PoolsApi.md#importVm) | **POST** /pools/{id}/vms |  |
 | [**importVmWithHttpInfo**](PoolsApi.md#importVmWithHttpInfo) | **POST** /pools/{id}/vms |  |
+| [**importVmsFromVmware**](PoolsApi.md#importVmsFromVmware) | **POST** /pools/{id}/actions/import_vms_from_vmware |  |
+| [**importVmsFromVmwareWithHttpInfo**](PoolsApi.md#importVmsFromVmwareWithHttpInfo) | **POST** /pools/{id}/actions/import_vms_from_vmware |  |
 | [**managementReconfigure**](PoolsApi.md#managementReconfigure) | **POST** /pools/{id}/actions/management_reconfigure |  |
 | [**managementReconfigureWithHttpInfo**](PoolsApi.md#managementReconfigureWithHttpInfo) | **POST** /pools/{id}/actions/management_reconfigure |  |
 | [**putPoolTag**](PoolsApi.md#putPoolTag) | **PUT** /pools/{id}/tags/{tag} |  |
 | [**putPoolTagWithHttpInfo**](PoolsApi.md#putPoolTagWithHttpInfo) | **PUT** /pools/{id}/tags/{tag} |  |
+| [**resumeRollingUpdate**](PoolsApi.md#resumeRollingUpdate) | **POST** /pools/{id}/actions/resume_rolling_update |  |
+| [**resumeRollingUpdateWithHttpInfo**](PoolsApi.md#resumeRollingUpdateWithHttpInfo) | **POST** /pools/{id}/actions/resume_rolling_update |  |
 | [**rollingReboot**](PoolsApi.md#rollingReboot) | **POST** /pools/{id}/actions/rolling_reboot |  |
 | [**rollingRebootWithHttpInfo**](PoolsApi.md#rollingRebootWithHttpInfo) | **POST** /pools/{id}/actions/rolling_reboot |  |
 | [**rollingUpdate**](PoolsApi.md#rollingUpdate) | **POST** /pools/{id}/actions/rolling_update |  |
@@ -1285,6 +1293,184 @@ ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
 | **404** | Resource not found |  -  |
 
 
+## finalizeRollingUpdate
+
+> CreateActionReturnTypeVoid finalizeRollingUpdate(id, sync, finalizeRollingUpdateBody)
+
+
+
+Close the record of an incomplete rolling pool update.  What the update changed and did not restore is restored first, best effort: disabled hosts are enabled, halted pinned VMs are started, displaced VMs are migrated back to their host, and HA, auto power-on, WLB, the load balancer and the backup schedules are enabled again. The record is closed once nothing is left but VMs which could not be migrated back: they do not keep the call refused.  A host which was updated and not rebooted is left disabled, without its VMs: it keeps the call refused, resuming the update is what finishes it.  Refused with an &#x60;incorrect state&#x60; error listing what could not be restored while any other item remains, or when the record cannot be read: the record is kept. Refused with a &#x60;forbidden operation&#x60; error while a backup runs or may run on the pool and VMs are left to migrate back. Set &#x60;force&#x60; to &#x60;true&#x60; to close it anyway: the items are abandoned and listed in the task, nothing is restored nor changed in the pool. 404 when the pool has no record.  Required privilege: - resource: pool, action: rolling-update
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.PoolsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        PoolsApi apiInstance = new PoolsApi(defaultClient);
+        String id = "355ee47d-ff4c-4924-3db2-fd86ae629676"; // String | 
+        Boolean sync = true; // Boolean | 
+        FinalizeRollingUpdateBody finalizeRollingUpdateBody = new FinalizeRollingUpdateBody(); // FinalizeRollingUpdateBody | 
+        try {
+            CreateActionReturnTypeVoid result = apiInstance.finalizeRollingUpdate(id, sync, finalizeRollingUpdateBody);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PoolsApi#finalizeRollingUpdate");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **sync** | **Boolean**|  | [optional] |
+| **finalizeRollingUpdateBody** | [**FinalizeRollingUpdateBody**](FinalizeRollingUpdateBody.md)|  | [optional] |
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Incorrect state |  -  |
+
+## finalizeRollingUpdateWithHttpInfo
+
+> ApiResponse<CreateActionReturnTypeVoid> finalizeRollingUpdateWithHttpInfo(id, sync, finalizeRollingUpdateBody)
+
+
+
+Close the record of an incomplete rolling pool update.  What the update changed and did not restore is restored first, best effort: disabled hosts are enabled, halted pinned VMs are started, displaced VMs are migrated back to their host, and HA, auto power-on, WLB, the load balancer and the backup schedules are enabled again. The record is closed once nothing is left but VMs which could not be migrated back: they do not keep the call refused.  A host which was updated and not rebooted is left disabled, without its VMs: it keeps the call refused, resuming the update is what finishes it.  Refused with an &#x60;incorrect state&#x60; error listing what could not be restored while any other item remains, or when the record cannot be read: the record is kept. Refused with a &#x60;forbidden operation&#x60; error while a backup runs or may run on the pool and VMs are left to migrate back. Set &#x60;force&#x60; to &#x60;true&#x60; to close it anyway: the items are abandoned and listed in the task, nothing is restored nor changed in the pool. 404 when the pool has no record.  Required privilege: - resource: pool, action: rolling-update
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.PoolsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        PoolsApi apiInstance = new PoolsApi(defaultClient);
+        String id = "355ee47d-ff4c-4924-3db2-fd86ae629676"; // String | 
+        Boolean sync = true; // Boolean | 
+        FinalizeRollingUpdateBody finalizeRollingUpdateBody = new FinalizeRollingUpdateBody(); // FinalizeRollingUpdateBody | 
+        try {
+            ApiResponse<CreateActionReturnTypeVoid> response = apiInstance.finalizeRollingUpdateWithHttpInfo(id, sync, finalizeRollingUpdateBody);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PoolsApi#finalizeRollingUpdate");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **sync** | **Boolean**|  | [optional] |
+| **finalizeRollingUpdateBody** | [**FinalizeRollingUpdateBody**](FinalizeRollingUpdateBody.md)|  | [optional] |
+
+### Return type
+
+ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Incorrect state |  -  |
+
+
 ## getPool
 
 > UnbrandXoPool getPool(id)
@@ -2517,6 +2703,172 @@ ApiResponse<[**SendObjectsPartialUnbrandXoPool**](SendObjectsPartialUnbrandXoPoo
 | **401** | Authentication required |  -  |
 
 
+## getRollingUpdateRecovery
+
+> PoolRollingUpdateRecovery getRollingUpdateRecovery(id)
+
+
+
+Recovery status of an incomplete rolling pool update: run and per-host step statuses, last error, pinned VMs still halted, VMs the update could not migrate back to their original host (&#x60;vmConflicts&#x60;), hosts a resume added to the plan because of patches released since the run started or because they joined the pool since (&#x60;planChange&#x60;), what an operator changed since: settings the update left changed, hosts, VMs or backup schedules of the update removed, which block its resume until accepted (&#x60;operatorChanges&#x60;). 404 when the last rolling pool update completed successfully (no recovery needed), or when the pool&#39;s master does not run XCP-ng or XenServer 8.4+ (no recovery record is kept for those pools).  Required privilege: - resource: pool, action: rolling-update
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.PoolsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        PoolsApi apiInstance = new PoolsApi(defaultClient);
+        String id = "355ee47d-ff4c-4924-3db2-fd86ae629676"; // String | 
+        try {
+            PoolRollingUpdateRecovery result = apiInstance.getRollingUpdateRecovery(id);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PoolsApi#getRollingUpdateRecovery");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+
+### Return type
+
+[**PoolRollingUpdateRecovery**](PoolRollingUpdateRecovery.md)
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Ok |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+
+## getRollingUpdateRecoveryWithHttpInfo
+
+> ApiResponse<PoolRollingUpdateRecovery> getRollingUpdateRecoveryWithHttpInfo(id)
+
+
+
+Recovery status of an incomplete rolling pool update: run and per-host step statuses, last error, pinned VMs still halted, VMs the update could not migrate back to their original host (&#x60;vmConflicts&#x60;), hosts a resume added to the plan because of patches released since the run started or because they joined the pool since (&#x60;planChange&#x60;), what an operator changed since: settings the update left changed, hosts, VMs or backup schedules of the update removed, which block its resume until accepted (&#x60;operatorChanges&#x60;). 404 when the last rolling pool update completed successfully (no recovery needed), or when the pool&#39;s master does not run XCP-ng or XenServer 8.4+ (no recovery record is kept for those pools).  Required privilege: - resource: pool, action: rolling-update
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.PoolsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        PoolsApi apiInstance = new PoolsApi(defaultClient);
+        String id = "355ee47d-ff4c-4924-3db2-fd86ae629676"; // String | 
+        try {
+            ApiResponse<PoolRollingUpdateRecovery> response = apiInstance.getRollingUpdateRecoveryWithHttpInfo(id);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PoolsApi#getRollingUpdateRecovery");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+
+### Return type
+
+ApiResponse<[**PoolRollingUpdateRecovery**](PoolRollingUpdateRecovery.md)>
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Ok |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+
+
 ## getStats
 
 > Map<String, RecordXoHostAtIdXapiHostStatsOrErrorRecordStringUnknownValue> getStats(id, granularity)
@@ -2862,6 +3214,184 @@ ApiResponse<[**CreateAclV2Privilege201Response**](CreateAclV2Privilege201Respons
 | **401** | Authentication required |  -  |
 | **403** | Forbidden |  -  |
 | **404** | Resource not found |  -  |
+| **500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+
+## importVmsFromVmware
+
+> void importVmsFromVmware(id, v2vStartBody, sync)
+
+
+
+Imports a list of VMs from VMware (vCenter or ESXi) into this pool. A VM already partially imported on this pool is resumed with a delta, otherwise it is imported entirely. With &#x60;stopSource&#x60;, the source VM is stopped before the last delta, which completes the import.  Each disk goes to the SR given for its key in &#x60;disks&#x60; (e.g. &#x60;scsi0:0&#x60;, as listed by &#x60;POST /v2v/inventory&#x60;), each network card to the network given for its key in &#x60;nics&#x60; (e.g. &#x60;4000&#x60;), the others to the defaults. A resumed import keeps the SRs and networks of its first run. An unknown key fails the import of the VM before anything is done on either side.  With &#x60;docking&#x60;, the guest is prepared to boot on XCP-ng by the docking ISO of the pool once the import is complete, and with &#x60;startVm&#x60; the VM is started, its first boot followed when it was docked.  For now, the MAC addresses are kept, and &#x60;tags&#x60; are refused.  The request is checked before the import starts: 422 with the list of the problems.  As in XO5, the XCP-ng side is not checked: that the SRs, networks and templates belong to this pool, that no import of the same VM is already running, and that the VM has not already been imported. Launching a VM twice at the same time leads to two imports competing for the same partial import: wait for the end of a task before launching its VMs again. A VM already fully imported is imported again, as a second VM.  The task result is the UUID of the XCP-ng VM, by VMware VM id.  No ACL privilege covers this route: it is restricted to administrators.
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.PoolsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        PoolsApi apiInstance = new PoolsApi(defaultClient);
+        String id = "355ee47d-ff4c-4924-3db2-fd86ae629677"; // String | 
+        V2vStartBody v2vStartBody = new V2vStartBody(); // V2vStartBody | 
+        Boolean sync = true; // Boolean | 
+        try {
+            apiInstance.importVmsFromVmware(id, v2vStartBody, sync);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PoolsApi#importVmsFromVmware");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **v2vStartBody** | [**V2vStartBody**](V2vStartBody.md)|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **202** | Action executed asynchronously |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
+| **500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+## importVmsFromVmwareWithHttpInfo
+
+> ApiResponse<Void> importVmsFromVmwareWithHttpInfo(id, v2vStartBody, sync)
+
+
+
+Imports a list of VMs from VMware (vCenter or ESXi) into this pool. A VM already partially imported on this pool is resumed with a delta, otherwise it is imported entirely. With &#x60;stopSource&#x60;, the source VM is stopped before the last delta, which completes the import.  Each disk goes to the SR given for its key in &#x60;disks&#x60; (e.g. &#x60;scsi0:0&#x60;, as listed by &#x60;POST /v2v/inventory&#x60;), each network card to the network given for its key in &#x60;nics&#x60; (e.g. &#x60;4000&#x60;), the others to the defaults. A resumed import keeps the SRs and networks of its first run. An unknown key fails the import of the VM before anything is done on either side.  With &#x60;docking&#x60;, the guest is prepared to boot on XCP-ng by the docking ISO of the pool once the import is complete, and with &#x60;startVm&#x60; the VM is started, its first boot followed when it was docked.  For now, the MAC addresses are kept, and &#x60;tags&#x60; are refused.  The request is checked before the import starts: 422 with the list of the problems.  As in XO5, the XCP-ng side is not checked: that the SRs, networks and templates belong to this pool, that no import of the same VM is already running, and that the VM has not already been imported. Launching a VM twice at the same time leads to two imports competing for the same partial import: wait for the end of a task before launching its VMs again. A VM already fully imported is imported again, as a second VM.  The task result is the UUID of the XCP-ng VM, by VMware VM id.  No ACL privilege covers this route: it is restricted to administrators.
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.PoolsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        PoolsApi apiInstance = new PoolsApi(defaultClient);
+        String id = "355ee47d-ff4c-4924-3db2-fd86ae629677"; // String | 
+        V2vStartBody v2vStartBody = new V2vStartBody(); // V2vStartBody | 
+        Boolean sync = true; // Boolean | 
+        try {
+            ApiResponse<Void> response = apiInstance.importVmsFromVmwareWithHttpInfo(id, v2vStartBody, sync);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PoolsApi#importVmsFromVmware");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **v2vStartBody** | [**V2vStartBody**](V2vStartBody.md)|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **202** | Action executed asynchronously |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
 | **500** | Internal server error, XenServer/XCP-ng error |  -  |
 
 
@@ -3213,9 +3743,187 @@ ApiResponse<Void>
 | **404** | Resource not found |  -  |
 
 
+## resumeRollingUpdate
+
+> CreateActionReturnTypeVoid resumeRollingUpdate(id, sync, resumeRollingUpdateBody)
+
+
+
+Resume a failed or interrupted rolling pool update: the same run continues, the hosts with remaining work are evacuated, updated and rebooted, and a host a previous attempt finished is updated and rebooted again if patches were released since. Then the VMs are migrated back to the host they were on before the first attempt. The settings the previous attempts left disabled (HA, auto power on, backup schedules, WLB, load balancer) stay disabled until the end of the run, then are restored.  The backup check is not taken from the previous attempts: set &#x60;bypassBackupCheck&#x60; again if needed.  404 when the pool has no record. Refused with an &#x60;incorrect state&#x60; error when the update is neither failed, interrupted nor awaiting acceptance.  When an operator changed a setting the update left changed (HA, auto power on, WLB or a backup schedule enabled again, a heartbeat SR of HA deleted) or removed a host, a VM or a backup schedule of the update, the update goes to &#x60;awaiting-acceptance&#x60; and the resume is refused with an &#x60;incorrect state&#x60; error on &#x60;operatorChanges&#x60; listing them. Set &#x60;acceptOperatorChanges&#x60; to keep them: the update starts from the current state, as a new one would. A setting enabled again is disabled while the update runs and enabled again at its end, HA whose heartbeat SR was deleted stays disabled, and the removed hosts and VMs are left out.  Required privilege: - resource: pool, action: rolling-update
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.PoolsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        PoolsApi apiInstance = new PoolsApi(defaultClient);
+        String id = "355ee47d-ff4c-4924-3db2-fd86ae629676"; // String | 
+        Boolean sync = true; // Boolean | 
+        ResumeRollingUpdateBody resumeRollingUpdateBody = new ResumeRollingUpdateBody(); // ResumeRollingUpdateBody | 
+        try {
+            CreateActionReturnTypeVoid result = apiInstance.resumeRollingUpdate(id, sync, resumeRollingUpdateBody);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PoolsApi#resumeRollingUpdate");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **sync** | **Boolean**|  | [optional] |
+| **resumeRollingUpdateBody** | [**ResumeRollingUpdateBody**](ResumeRollingUpdateBody.md)|  | [optional] |
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Feature unauthorized |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Incorrect state |  -  |
+
+## resumeRollingUpdateWithHttpInfo
+
+> ApiResponse<CreateActionReturnTypeVoid> resumeRollingUpdateWithHttpInfo(id, sync, resumeRollingUpdateBody)
+
+
+
+Resume a failed or interrupted rolling pool update: the same run continues, the hosts with remaining work are evacuated, updated and rebooted, and a host a previous attempt finished is updated and rebooted again if patches were released since. Then the VMs are migrated back to the host they were on before the first attempt. The settings the previous attempts left disabled (HA, auto power on, backup schedules, WLB, load balancer) stay disabled until the end of the run, then are restored.  The backup check is not taken from the previous attempts: set &#x60;bypassBackupCheck&#x60; again if needed.  404 when the pool has no record. Refused with an &#x60;incorrect state&#x60; error when the update is neither failed, interrupted nor awaiting acceptance.  When an operator changed a setting the update left changed (HA, auto power on, WLB or a backup schedule enabled again, a heartbeat SR of HA deleted) or removed a host, a VM or a backup schedule of the update, the update goes to &#x60;awaiting-acceptance&#x60; and the resume is refused with an &#x60;incorrect state&#x60; error on &#x60;operatorChanges&#x60; listing them. Set &#x60;acceptOperatorChanges&#x60; to keep them: the update starts from the current state, as a new one would. A setting enabled again is disabled while the update runs and enabled again at its end, HA whose heartbeat SR was deleted stays disabled, and the removed hosts and VMs are left out.  Required privilege: - resource: pool, action: rolling-update
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.PoolsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        PoolsApi apiInstance = new PoolsApi(defaultClient);
+        String id = "355ee47d-ff4c-4924-3db2-fd86ae629676"; // String | 
+        Boolean sync = true; // Boolean | 
+        ResumeRollingUpdateBody resumeRollingUpdateBody = new ResumeRollingUpdateBody(); // ResumeRollingUpdateBody | 
+        try {
+            ApiResponse<CreateActionReturnTypeVoid> response = apiInstance.resumeRollingUpdateWithHttpInfo(id, sync, resumeRollingUpdateBody);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PoolsApi#resumeRollingUpdate");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **sync** | **Boolean**|  | [optional] |
+| **resumeRollingUpdateBody** | [**ResumeRollingUpdateBody**](ResumeRollingUpdateBody.md)|  | [optional] |
+
+### Return type
+
+ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Feature unauthorized |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Incorrect state |  -  |
+
+
 ## rollingReboot
 
-> CreateActionReturnTypeVoid rollingReboot(id, sync, rollingRebootRequest)
+> CreateActionReturnTypeVoid rollingReboot(id, sync, rollingPoolActionBody)
 
 
 
@@ -3251,9 +3959,9 @@ public class Example {
         PoolsApi apiInstance = new PoolsApi(defaultClient);
         String id = "355ee47d-ff4c-4924-3db2-fd86ae629677"; // String | 
         Boolean sync = true; // Boolean | 
-        RollingRebootRequest rollingRebootRequest = new RollingRebootRequest(); // RollingRebootRequest | 
+        RollingPoolActionBody rollingPoolActionBody = new RollingPoolActionBody(); // RollingPoolActionBody | 
         try {
-            CreateActionReturnTypeVoid result = apiInstance.rollingReboot(id, sync, rollingRebootRequest);
+            CreateActionReturnTypeVoid result = apiInstance.rollingReboot(id, sync, rollingPoolActionBody);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling PoolsApi#rollingReboot");
@@ -3273,7 +3981,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**|  | |
 | **sync** | **Boolean**|  | [optional] |
-| **rollingRebootRequest** | [**RollingRebootRequest**](RollingRebootRequest.md)|  | [optional] |
+| **rollingPoolActionBody** | [**RollingPoolActionBody**](RollingPoolActionBody.md)|  | [optional] |
 
 ### Return type
 
@@ -3302,7 +4010,7 @@ public class Example {
 
 ## rollingRebootWithHttpInfo
 
-> ApiResponse<CreateActionReturnTypeVoid> rollingRebootWithHttpInfo(id, sync, rollingRebootRequest)
+> ApiResponse<CreateActionReturnTypeVoid> rollingRebootWithHttpInfo(id, sync, rollingPoolActionBody)
 
 
 
@@ -3339,9 +4047,9 @@ public class Example {
         PoolsApi apiInstance = new PoolsApi(defaultClient);
         String id = "355ee47d-ff4c-4924-3db2-fd86ae629677"; // String | 
         Boolean sync = true; // Boolean | 
-        RollingRebootRequest rollingRebootRequest = new RollingRebootRequest(); // RollingRebootRequest | 
+        RollingPoolActionBody rollingPoolActionBody = new RollingPoolActionBody(); // RollingPoolActionBody | 
         try {
-            ApiResponse<CreateActionReturnTypeVoid> response = apiInstance.rollingRebootWithHttpInfo(id, sync, rollingRebootRequest);
+            ApiResponse<CreateActionReturnTypeVoid> response = apiInstance.rollingRebootWithHttpInfo(id, sync, rollingPoolActionBody);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -3363,7 +4071,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**|  | |
 | **sync** | **Boolean**|  | [optional] |
-| **rollingRebootRequest** | [**RollingRebootRequest**](RollingRebootRequest.md)|  | [optional] |
+| **rollingPoolActionBody** | [**RollingPoolActionBody**](RollingPoolActionBody.md)|  | [optional] |
 
 ### Return type
 
@@ -3393,11 +4101,11 @@ ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
 
 ## rollingUpdate
 
-> CreateActionReturnTypeVoid rollingUpdate(id, sync, rollingRebootRequest)
+> CreateActionReturnTypeVoid rollingUpdate(id, sync, rollingPoolUpdateBody)
 
 
 
-Required privilege: - resource: pool, action: rolling-update  Set &#x60;shutdownPinnedVms&#x60; to &#x60;true&#x60; to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an &#x60;incorrect state&#x60; error listing their UUIDs.
+Required privilege: - resource: pool, action: rolling-update  Set &#x60;shutdownPinnedVms&#x60; to &#x60;true&#x60; to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an &#x60;incorrect state&#x60; error listing their UUIDs.  A pool whose previous rolling pool update is still running is refused with an &#x60;incorrect state&#x60; error.  On a pool whose master runs XCP-ng or XenServer 8.4+, a master already up to date while another host is not means the pool was left partially updated, for example by an interrupted rolling pool update: set &#x60;acceptCurrentStateAsBaseline&#x60; to &#x60;true&#x60; to start from that state, otherwise the action fails with an &#x60;incorrect state&#x60; error listing the outdated hosts. Such a pool whose previous rolling pool update was left incomplete is refused with an &#x60;incorrect state&#x60; error as well. Older XenServer and Citrix Hypervisor pools are refused in neither case.
 
 ### Example
 
@@ -3429,9 +4137,9 @@ public class Example {
         PoolsApi apiInstance = new PoolsApi(defaultClient);
         String id = "355ee47d-ff4c-4924-3db2-fd86ae629677"; // String | 
         Boolean sync = true; // Boolean | 
-        RollingRebootRequest rollingRebootRequest = new RollingRebootRequest(); // RollingRebootRequest | 
+        RollingPoolUpdateBody rollingPoolUpdateBody = new RollingPoolUpdateBody(); // RollingPoolUpdateBody | 
         try {
-            CreateActionReturnTypeVoid result = apiInstance.rollingUpdate(id, sync, rollingRebootRequest);
+            CreateActionReturnTypeVoid result = apiInstance.rollingUpdate(id, sync, rollingPoolUpdateBody);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling PoolsApi#rollingUpdate");
@@ -3451,7 +4159,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**|  | |
 | **sync** | **Boolean**|  | [optional] |
-| **rollingRebootRequest** | [**RollingRebootRequest**](RollingRebootRequest.md)|  | [optional] |
+| **rollingPoolUpdateBody** | [**RollingPoolUpdateBody**](RollingPoolUpdateBody.md)|  | [optional] |
 
 ### Return type
 
@@ -3480,11 +4188,11 @@ public class Example {
 
 ## rollingUpdateWithHttpInfo
 
-> ApiResponse<CreateActionReturnTypeVoid> rollingUpdateWithHttpInfo(id, sync, rollingRebootRequest)
+> ApiResponse<CreateActionReturnTypeVoid> rollingUpdateWithHttpInfo(id, sync, rollingPoolUpdateBody)
 
 
 
-Required privilege: - resource: pool, action: rolling-update  Set &#x60;shutdownPinnedVms&#x60; to &#x60;true&#x60; to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an &#x60;incorrect state&#x60; error listing their UUIDs.
+Required privilege: - resource: pool, action: rolling-update  Set &#x60;shutdownPinnedVms&#x60; to &#x60;true&#x60; to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an &#x60;incorrect state&#x60; error listing their UUIDs.  A pool whose previous rolling pool update is still running is refused with an &#x60;incorrect state&#x60; error.  On a pool whose master runs XCP-ng or XenServer 8.4+, a master already up to date while another host is not means the pool was left partially updated, for example by an interrupted rolling pool update: set &#x60;acceptCurrentStateAsBaseline&#x60; to &#x60;true&#x60; to start from that state, otherwise the action fails with an &#x60;incorrect state&#x60; error listing the outdated hosts. Such a pool whose previous rolling pool update was left incomplete is refused with an &#x60;incorrect state&#x60; error as well. Older XenServer and Citrix Hypervisor pools are refused in neither case.
 
 ### Example
 
@@ -3517,9 +4225,9 @@ public class Example {
         PoolsApi apiInstance = new PoolsApi(defaultClient);
         String id = "355ee47d-ff4c-4924-3db2-fd86ae629677"; // String | 
         Boolean sync = true; // Boolean | 
-        RollingRebootRequest rollingRebootRequest = new RollingRebootRequest(); // RollingRebootRequest | 
+        RollingPoolUpdateBody rollingPoolUpdateBody = new RollingPoolUpdateBody(); // RollingPoolUpdateBody | 
         try {
-            ApiResponse<CreateActionReturnTypeVoid> response = apiInstance.rollingUpdateWithHttpInfo(id, sync, rollingRebootRequest);
+            ApiResponse<CreateActionReturnTypeVoid> response = apiInstance.rollingUpdateWithHttpInfo(id, sync, rollingPoolUpdateBody);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -3541,7 +4249,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**|  | |
 | **sync** | **Boolean**|  | [optional] |
-| **rollingRebootRequest** | [**RollingRebootRequest**](RollingRebootRequest.md)|  | [optional] |
+| **rollingPoolUpdateBody** | [**RollingPoolUpdateBody**](RollingPoolUpdateBody.md)|  | [optional] |
 
 ### Return type
 

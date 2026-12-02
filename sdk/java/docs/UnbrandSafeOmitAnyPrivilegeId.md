@@ -19,6 +19,7 @@
 * [UnbrandSafeOmitAnyPrivilegeIdVariantPci](UnbrandSafeOmitAnyPrivilegeIdVariantPci.md)
 * [UnbrandSafeOmitAnyPrivilegeIdVariantPgpu](UnbrandSafeOmitAnyPrivilegeIdVariantPgpu.md)
 * [UnbrandSafeOmitAnyPrivilegeIdVariantPif](UnbrandSafeOmitAnyPrivilegeIdVariantPif.md)
+* [UnbrandSafeOmitAnyPrivilegeIdVariantPlugin](UnbrandSafeOmitAnyPrivilegeIdVariantPlugin.md)
 * [UnbrandSafeOmitAnyPrivilegeIdVariantPool](UnbrandSafeOmitAnyPrivilegeIdVariantPool.md)
 * [UnbrandSafeOmitAnyPrivilegeIdVariantProxy](UnbrandSafeOmitAnyPrivilegeIdVariantProxy.md)
 * [UnbrandSafeOmitAnyPrivilegeIdVariantRestoreLog](UnbrandSafeOmitAnyPrivilegeIdVariantRestoreLog.md)
@@ -61,6 +62,7 @@ import tech.vates.xenorchestra.client.model.UnbrandSafeOmitAnyPrivilegeIdVariant
 import tech.vates.xenorchestra.client.model.UnbrandSafeOmitAnyPrivilegeIdVariantPci;
 import tech.vates.xenorchestra.client.model.UnbrandSafeOmitAnyPrivilegeIdVariantPgpu;
 import tech.vates.xenorchestra.client.model.UnbrandSafeOmitAnyPrivilegeIdVariantPif;
+import tech.vates.xenorchestra.client.model.UnbrandSafeOmitAnyPrivilegeIdVariantPlugin;
 import tech.vates.xenorchestra.client.model.UnbrandSafeOmitAnyPrivilegeIdVariantPool;
 import tech.vates.xenorchestra.client.model.UnbrandSafeOmitAnyPrivilegeIdVariantProxy;
 import tech.vates.xenorchestra.client.model.UnbrandSafeOmitAnyPrivilegeIdVariantRestoreLog;
@@ -198,6 +200,13 @@ public class Example {
         exampleUnbrandSafeOmitAnyPrivilegeId.setActualInstance(exampleUnbrandSafeOmitAnyPrivilegeIdVariantPif);
         // to get back the UnbrandSafeOmitAnyPrivilegeIdVariantPif set earlier
         UnbrandSafeOmitAnyPrivilegeIdVariantPif testUnbrandSafeOmitAnyPrivilegeIdVariantPif = (UnbrandSafeOmitAnyPrivilegeIdVariantPif) exampleUnbrandSafeOmitAnyPrivilegeId.getActualInstance();
+
+        // create a new UnbrandSafeOmitAnyPrivilegeIdVariantPlugin
+        UnbrandSafeOmitAnyPrivilegeIdVariantPlugin exampleUnbrandSafeOmitAnyPrivilegeIdVariantPlugin = new UnbrandSafeOmitAnyPrivilegeIdVariantPlugin();
+        // set UnbrandSafeOmitAnyPrivilegeId to UnbrandSafeOmitAnyPrivilegeIdVariantPlugin
+        exampleUnbrandSafeOmitAnyPrivilegeId.setActualInstance(exampleUnbrandSafeOmitAnyPrivilegeIdVariantPlugin);
+        // to get back the UnbrandSafeOmitAnyPrivilegeIdVariantPlugin set earlier
+        UnbrandSafeOmitAnyPrivilegeIdVariantPlugin testUnbrandSafeOmitAnyPrivilegeIdVariantPlugin = (UnbrandSafeOmitAnyPrivilegeIdVariantPlugin) exampleUnbrandSafeOmitAnyPrivilegeId.getActualInstance();
 
         // create a new UnbrandSafeOmitAnyPrivilegeIdVariantPool
         UnbrandSafeOmitAnyPrivilegeIdVariantPool exampleUnbrandSafeOmitAnyPrivilegeIdVariantPool = new UnbrandSafeOmitAnyPrivilegeIdVariantPool();

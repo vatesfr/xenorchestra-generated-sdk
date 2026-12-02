@@ -25,7 +25,7 @@ abstract class UnbrandAnyPrivilegeVariantBackupArchive
             UnbrandAnyPrivilegeVariantBackupArchiveBuilder> {
   @BuiltValueField(wireName: r'action')
   UnbrandAnyPrivilegeVariantBackupArchiveActionEnum get action;
-  // enum actionEnum {  *,  read,  };
+  // enum actionEnum {  export,  *,  read,  mount,  };
 
   @BuiltValueField(wireName: r'effect')
   UnbrandAnyPrivilegeVariantBackupArchiveEffectEnum get effect;
@@ -210,12 +210,18 @@ class _$UnbrandAnyPrivilegeVariantBackupArchiveSerializer
 }
 
 class UnbrandAnyPrivilegeVariantBackupArchiveActionEnum extends EnumClass {
+  @BuiltValueEnumConst(wireName: r'export')
+  static const UnbrandAnyPrivilegeVariantBackupArchiveActionEnum export_ =
+      _$unbrandAnyPrivilegeVariantBackupArchiveActionEnum_export_;
   @BuiltValueEnumConst(wireName: r'*')
   static const UnbrandAnyPrivilegeVariantBackupArchiveActionEnum star =
       _$unbrandAnyPrivilegeVariantBackupArchiveActionEnum_star;
   @BuiltValueEnumConst(wireName: r'read')
   static const UnbrandAnyPrivilegeVariantBackupArchiveActionEnum read =
       _$unbrandAnyPrivilegeVariantBackupArchiveActionEnum_read;
+  @BuiltValueEnumConst(wireName: r'mount')
+  static const UnbrandAnyPrivilegeVariantBackupArchiveActionEnum mount =
+      _$unbrandAnyPrivilegeVariantBackupArchiveActionEnum_mount;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const UnbrandAnyPrivilegeVariantBackupArchiveActionEnum
       unknownDefaultOpenApi =
@@ -238,18 +244,24 @@ class UnbrandAnyPrivilegeVariantBackupArchiveActionEnum extends EnumClass {
   static UnbrandAnyPrivilegeVariantBackupArchiveActionEnum fromValue(
       String value) {
     switch (value) {
+      case r'export':
+        return export_;
       case r'*':
         return star;
       case r'read':
         return read;
+      case r'mount':
+        return mount;
       default:
         return UnbrandAnyPrivilegeVariantBackupArchiveActionEnum._(value);
     }
   }
 
   String get value {
+    if (identical(this, export_)) return r'export';
     if (identical(this, star)) return r'*';
     if (identical(this, read)) return r'read';
+    if (identical(this, mount)) return r'mount';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

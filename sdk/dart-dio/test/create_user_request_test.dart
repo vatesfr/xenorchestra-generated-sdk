@@ -7,6 +7,16 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(CreateUserRequest, () {
+    // String firstname
+    test('to test the property `firstname`', () async {
+      // TODO
+    });
+
+    // String lastname
+    test('to test the property `lastname`', () async {
+      // TODO
+    });
+
     // String name
     test('to test the property `name`', () async {
       // TODO
@@ -19,6 +29,11 @@ void main() {
 
     // String permission
     test('to test the property `permission`', () async {
+      // TODO
+    });
+
+    // String username
+    test('to test the property `username`', () async {
       // TODO
     });
 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**action** | Option<**Action**> |  (enum: export, shutdown, start, forget, update, *, read, allow-vm, detach, disable, enable, evacuate, export:logs, join-pool, migrate-receive, reboot, reboot:clean, reboot:smart, restart-toolstack, shutdown:clean, shutdown:emergency, update:tags) | [optional]
+**action** | Option<**Action**> |  (enum: export, shutdown, start, forget, update, *, read, allow-vm, detach, disable, enable, evacuate, export:logs, join-pool, migrate-receive, reboot, reboot:clean, reboot:smart, restart-toolstack, scan-pifs, shutdown:clean, shutdown:emergency, update:tags, probe, probe:nfs, probe:zfs, probe:hba, probe:iscsiiqn, probe:iscsilun, probe:iscsi-exists, probe:hba-exists, probe:nfs-exists) | [optional]
 **effect** | Option<**Effect**> |  (enum: allow, deny) | [optional]
 **resource** | Option<**Resource**> |  (enum: host) | [optional]
 **selector** | Option<**String**> |  | [optional]

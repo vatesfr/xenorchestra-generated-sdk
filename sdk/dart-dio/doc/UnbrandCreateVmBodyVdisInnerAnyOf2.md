@@ -9,7 +9,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **destroy** | **bool** |  | 
-**userdervice** | **String** |  | 
+**userdevice** | **String** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

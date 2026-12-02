@@ -69,6 +69,8 @@ final BuiltSet<WithHrefPartialUnbrandXoMirrorBackupJobTypeEnum>
 class _$WithHrefPartialUnbrandXoMirrorBackupJob
     extends WithHrefPartialUnbrandXoMirrorBackupJob {
   @override
+  final PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter? filter;
+  @override
   final String href;
   @override
   final String? id;
@@ -94,7 +96,8 @@ class _$WithHrefPartialUnbrandXoMirrorBackupJob
           ._build();
 
   _$WithHrefPartialUnbrandXoMirrorBackupJob._(
-      {required this.href,
+      {this.filter,
+      required this.href,
       this.id,
       this.mode,
       this.name,
@@ -118,6 +121,7 @@ class _$WithHrefPartialUnbrandXoMirrorBackupJob
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is WithHrefPartialUnbrandXoMirrorBackupJob &&
+        filter == other.filter &&
         href == other.href &&
         id == other.id &&
         mode == other.mode &&
@@ -132,6 +136,7 @@ class _$WithHrefPartialUnbrandXoMirrorBackupJob
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, filter.hashCode);
     _$hash = $jc(_$hash, href.hashCode);
     _$hash = $jc(_$hash, id.hashCode);
     _$hash = $jc(_$hash, mode.hashCode);
@@ -149,6 +154,7 @@ class _$WithHrefPartialUnbrandXoMirrorBackupJob
   String toString() {
     return (newBuiltValueToStringHelper(
             r'WithHrefPartialUnbrandXoMirrorBackupJob')
+          ..add('filter', filter)
           ..add('href', href)
           ..add('id', id)
           ..add('mode', mode)
@@ -167,6 +173,15 @@ class WithHrefPartialUnbrandXoMirrorBackupJobBuilder
         Builder<WithHrefPartialUnbrandXoMirrorBackupJob,
             WithHrefPartialUnbrandXoMirrorBackupJobBuilder> {
   _$WithHrefPartialUnbrandXoMirrorBackupJob? _$v;
+
+  PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilterBuilder? _filter;
+  PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilterBuilder get filter =>
+      _$this._filter ??=
+          PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilterBuilder();
+  set filter(
+          PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilterBuilder?
+              filter) =>
+      _$this._filter = filter;
 
   String? _href;
   String? get href => _$this._href;
@@ -218,6 +233,7 @@ class WithHrefPartialUnbrandXoMirrorBackupJobBuilder
   WithHrefPartialUnbrandXoMirrorBackupJobBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _filter = $v.filter?.toBuilder();
       _href = $v.href;
       _id = $v.id;
       _mode = $v.mode;
@@ -251,6 +267,7 @@ class WithHrefPartialUnbrandXoMirrorBackupJobBuilder
     try {
       _$result = _$v ??
           _$WithHrefPartialUnbrandXoMirrorBackupJob._(
+            filter: _filter?.build(),
             href: BuiltValueNullFieldError.checkNotNull(
                 href, r'WithHrefPartialUnbrandXoMirrorBackupJob', 'href'),
             id: id,
@@ -265,6 +282,9 @@ class WithHrefPartialUnbrandXoMirrorBackupJobBuilder
     } catch (_) {
       late String _$failedField;
       try {
+        _$failedField = 'filter';
+        _filter?.build();
+
         _$failedField = 'settings';
         _settings?.build();
       } catch (e) {

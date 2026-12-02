@@ -27,9 +27,12 @@
 | DELETE | &quot;delete&quot; |
 | READ | &quot;read&quot; |
 | UPDATE_NAME | &quot;update:name&quot; |
+| UPDATE_FIRSTNAME | &quot;update:firstname&quot; |
+| UPDATE_LASTNAME | &quot;update:lastname&quot; |
 | UPDATE_PASSWORD | &quot;update:password&quot; |
 | UPDATE_PERMISSION | &quot;update:permission&quot; |
 | UPDATE_PREFERENCES | &quot;update:preferences&quot; |
+| UPDATE_USERNAME | &quot;update:username&quot; |
 | UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 

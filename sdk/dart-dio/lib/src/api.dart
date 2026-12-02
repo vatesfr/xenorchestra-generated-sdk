@@ -10,15 +10,18 @@ import 'package:xenorchestra_dart_sdk/src/auth/basic_auth.dart';
 import 'package:xenorchestra_dart_sdk/src/auth/bearer_auth.dart';
 import 'package:xenorchestra_dart_sdk/src/auth/oauth.dart';
 import 'package:xenorchestra_dart_sdk/src/api/alarms_api.dart';
+import 'package:xenorchestra_dart_sdk/src/api/audit_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/backup_archives_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/backup_jobs_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/backup_logs_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/backup_repositories_api.dart';
+import 'package:xenorchestra_dart_sdk/src/api/browser_media_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/docs_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/events_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/external_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/groups_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/hosts_api.dart';
+import 'package:xenorchestra_dart_sdk/src/api/ipmi_sensors_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/mcp_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/messages_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/networks_api.dart';
@@ -26,6 +29,7 @@ import 'package:xenorchestra_dart_sdk/src/api/pbds_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/pcis_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/pgpus_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/pifs_api.dart';
+import 'package:xenorchestra_dart_sdk/src/api/plugins_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/pools_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/proxies_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/rbacs_api.dart';
@@ -37,6 +41,7 @@ import 'package:xenorchestra_dart_sdk/src/api/sms_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/srs_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/tasks_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/users_api.dart';
+import 'package:xenorchestra_dart_sdk/src/api/v2v_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/vbds_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/vdis_api.dart';
 import 'package:xenorchestra_dart_sdk/src/api/vifs_api.dart';
@@ -169,6 +174,12 @@ class XenorchestraDartSdk {
     return AlarmsApi(dio, serializers);
   }
 
+  /// Get AuditApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  AuditApi getAuditApi() {
+    return AuditApi(dio, serializers);
+  }
+
   /// Get BackupArchivesApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
   BackupArchivesApi getBackupArchivesApi() {
@@ -191,6 +202,12 @@ class XenorchestraDartSdk {
   /// by doing that all interceptors will not be executed
   BackupRepositoriesApi getBackupRepositoriesApi() {
     return BackupRepositoriesApi(dio, serializers);
+  }
+
+  /// Get BrowserMediaApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  BrowserMediaApi getBrowserMediaApi() {
+    return BrowserMediaApi(dio, serializers);
   }
 
   /// Get DocsApi instance, base route and serializer can be overridden by a given but be careful,
@@ -221,6 +238,12 @@ class XenorchestraDartSdk {
   /// by doing that all interceptors will not be executed
   HostsApi getHostsApi() {
     return HostsApi(dio, serializers);
+  }
+
+  /// Get IpmiSensorsApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  IpmiSensorsApi getIpmiSensorsApi() {
+    return IpmiSensorsApi(dio, serializers);
   }
 
   /// Get McpApi instance, base route and serializer can be overridden by a given but be careful,
@@ -263,6 +286,12 @@ class XenorchestraDartSdk {
   /// by doing that all interceptors will not be executed
   PifsApi getPifsApi() {
     return PifsApi(dio, serializers);
+  }
+
+  /// Get PluginsApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  PluginsApi getPluginsApi() {
+    return PluginsApi(dio, serializers);
   }
 
   /// Get PoolsApi instance, base route and serializer can be overridden by a given but be careful,
@@ -329,6 +358,12 @@ class XenorchestraDartSdk {
   /// by doing that all interceptors will not be executed
   UsersApi getUsersApi() {
     return UsersApi(dio, serializers);
+  }
+
+  /// Get V2vApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  V2vApi getV2vApi() {
+    return V2vApi(dio, serializers);
   }
 
   /// Get VbdsApi instance, base route and serializer can be overridden by a given but be careful,

@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **destroy** | **bool** |  | 
-**userdervice** | **str** |  | 
+**userdevice** | **str** |  | 
 
 ## Example
 

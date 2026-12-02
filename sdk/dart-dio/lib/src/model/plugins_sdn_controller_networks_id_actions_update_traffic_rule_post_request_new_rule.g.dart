@@ -17,6 +17,8 @@ class _$PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule
   @override
   final num? port;
   @override
+  final num? priority;
+  @override
   final String? protocol;
 
   factory _$PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule(
@@ -28,7 +30,12 @@ class _$PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule
           ._build();
 
   _$PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule._(
-      {this.allow, this.direction, this.ipRange, this.port, this.protocol})
+      {this.allow,
+      this.direction,
+      this.ipRange,
+      this.port,
+      this.priority,
+      this.protocol})
       : super._();
   @override
   PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule rebuild(
@@ -52,6 +59,7 @@ class _$PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule
         direction == other.direction &&
         ipRange == other.ipRange &&
         port == other.port &&
+        priority == other.priority &&
         protocol == other.protocol;
   }
 
@@ -62,6 +70,7 @@ class _$PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule
     _$hash = $jc(_$hash, direction.hashCode);
     _$hash = $jc(_$hash, ipRange.hashCode);
     _$hash = $jc(_$hash, port.hashCode);
+    _$hash = $jc(_$hash, priority.hashCode);
     _$hash = $jc(_$hash, protocol.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
@@ -75,6 +84,7 @@ class _$PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule
           ..add('direction', direction)
           ..add('ipRange', ipRange)
           ..add('port', port)
+          ..add('priority', priority)
           ..add('protocol', protocol))
         .toString();
   }
@@ -104,6 +114,10 @@ class PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRuleBu
   num? get port => _$this._port;
   set port(num? port) => _$this._port = port;
 
+  num? _priority;
+  num? get priority => _$this._priority;
+  set priority(num? priority) => _$this._priority = priority;
+
   String? _protocol;
   String? get protocol => _$this._protocol;
   set protocol(String? protocol) => _$this._protocol = protocol;
@@ -121,6 +135,7 @@ class PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRuleBu
       _direction = $v.direction;
       _ipRange = $v.ipRange;
       _port = $v.port;
+      _priority = $v.priority;
       _protocol = $v.protocol;
       _$v = null;
     }
@@ -156,6 +171,7 @@ class PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRuleBu
           direction: direction,
           ipRange: ipRange,
           port: port,
+          priority: priority,
           protocol: protocol,
         );
     replace(_$result);

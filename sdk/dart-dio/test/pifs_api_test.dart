@@ -42,5 +42,12 @@ void main() {
       // TODO
     });
 
+    // Required privilege: - resource: host, action: scan-pifs  Scan for physical interfaces on a host and create PIF objects to represent them. Host must be running.
+    //
+    //Future<CreateActionReturnTypeVoid> hostScanPifs(String id, { bool sync_ }) async
+    test('test hostScanPifs', () async {
+      // TODO
+    });
+
   });
 }

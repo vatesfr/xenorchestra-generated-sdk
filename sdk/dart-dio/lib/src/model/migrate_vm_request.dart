@@ -15,6 +15,7 @@ part 'migrate_vm_request.g.dart';
 /// MigrateVmRequest
 ///
 /// Properties:
+/// * [bypassCpuCheck]
 /// * [hostId]
 /// * [migrationNetworkId]
 /// * [networkIdByVifId]

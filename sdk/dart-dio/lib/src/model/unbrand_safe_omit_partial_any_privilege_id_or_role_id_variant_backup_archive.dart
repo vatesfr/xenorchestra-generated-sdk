@@ -24,7 +24,7 @@ abstract class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchive
   @BuiltValueField(wireName: r'action')
   UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum?
       get action;
-  // enum actionEnum {  *,  read,  };
+  // enum actionEnum {  export,  *,  read,  mount,  };
 
   @BuiltValueField(wireName: r'effect')
   UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveEffectEnum?
@@ -203,6 +203,10 @@ class _$UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveSerializ
 
 class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
     extends EnumClass {
+  @BuiltValueEnumConst(wireName: r'export')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
+      export_ =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_export_;
   @BuiltValueEnumConst(wireName: r'*')
   static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
       star =
@@ -211,6 +215,10 @@ class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
   static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
       read =
       _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_read;
+  @BuiltValueEnumConst(wireName: r'mount')
+  static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
+      mount =
+      _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_mount;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
       unknownDefaultOpenApi =
@@ -238,10 +246,14 @@ class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
   static UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
       fromValue(String value) {
     switch (value) {
+      case r'export':
+        return export_;
       case r'*':
         return star;
       case r'read':
         return read;
+      case r'mount':
+        return mount;
       default:
         return UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
             ._(value);
@@ -249,8 +261,10 @@ class UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
   }
 
   String get value {
+    if (identical(this, export_)) return r'export';
     if (identical(this, star)) return r'*';
     if (identical(this, read)) return r'read';
+    if (identical(this, mount)) return r'mount';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

@@ -9,6 +9,7 @@ import 'unbrand_unbranded_xo_mirror_backup_job.dart';
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
+import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_any_xo_backup_job_variant_mirror_backup_filter.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_unbranded_xo_vm_backup_job.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_unbranded_xo_metadata_backup_job.dart';
 import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_any_xo_backup_job_variant_mirror_backup_settings.dart';
@@ -36,6 +37,7 @@ part 'unbrand_any_xo_backup_job.g.dart';
 /// * [pools]
 /// * [userId]
 /// * [xoMetadata]
+/// * [filter]
 /// * [sourceRemote]
 @BuiltValue()
 abstract class UnbrandAnyXoBackupJob

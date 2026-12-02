@@ -21,7 +21,6 @@ part 'unbrand_create_vm_body_vdis_inner.g.dart';
 /// * [sr]
 /// * [userdevice]
 /// * [destroy]
-/// * [userdervice]
 @BuiltValue()
 abstract class UnbrandCreateVmBodyVdisInner
     implements

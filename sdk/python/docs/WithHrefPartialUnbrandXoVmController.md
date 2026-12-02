@@ -66,7 +66,7 @@ Name | Type | Description | Notes
 **viridian** | **bool** |  | [optional] 
 **virtualization_mode** | [**DOMAINTYPE**](DOMAINTYPE.md) |  | [optional] 
 **xen_store_data** | **object** | Construct a type with a set of properties K of type T | [optional] 
-**xentools** | [**PartialUnbrandXoVmControllerXentools**](PartialUnbrandXoVmControllerXentools.md) |  | [optional] 
+**xen_tools** | [**PartialUnbrandXoVmControllerXenTools**](PartialUnbrandXoVmControllerXenTools.md) |  | [optional] 
 **href** | **str** |  | 
 
 ## Example

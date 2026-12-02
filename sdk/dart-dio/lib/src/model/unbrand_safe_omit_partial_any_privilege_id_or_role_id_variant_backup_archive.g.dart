@@ -7,6 +7,10 @@ part of 'unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_backup_ar
 // **************************************************************************
 
 const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
+    _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_export_ =
+    const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
+        ._('export_');
+const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
     _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_star =
     const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
         ._('star');
@@ -14,6 +18,10 @@ const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
     _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_read =
     const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
         ._('read');
+const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
+    _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_mount =
+    const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
+        ._('mount');
 const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
     _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_unknownDefaultOpenApi =
     const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
@@ -23,10 +31,14 @@ UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
     _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnumValueOf(
         String name) {
   switch (name) {
+    case 'export_':
+      return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_export_;
     case 'star':
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_star;
     case 'read':
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_read;
+    case 'mount':
+      return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_mount;
     case 'unknownDefaultOpenApi':
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_unknownDefaultOpenApi;
     default:
@@ -39,8 +51,10 @@ final BuiltSet<
     _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnumValues =
     BuiltSet<
         UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum>(const <UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum>[
+  _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_export_,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_star,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_read,
+  _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_mount,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_unknownDefaultOpenApi,
 ]);
 

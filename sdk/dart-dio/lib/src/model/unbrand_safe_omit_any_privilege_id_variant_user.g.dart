@@ -26,6 +26,14 @@ const UnbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum
     const UnbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum._(
         'updateColonName');
 const UnbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonFirstname =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum._(
+        'updateColonFirstname');
+const UnbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonLastname =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum._(
+        'updateColonLastname');
+const UnbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonPassword =
     const UnbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum._(
         'updateColonPassword');
@@ -37,6 +45,10 @@ const UnbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonPreferences =
     const UnbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum._(
         'updateColonPreferences');
+const UnbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonUsername =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum._(
+        'updateColonUsername');
 const UnbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_unknownDefaultOpenApi =
     const UnbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum._(
@@ -57,12 +69,18 @@ UnbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum
       return _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_read;
     case 'updateColonName':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonName;
+    case 'updateColonFirstname':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonFirstname;
+    case 'updateColonLastname':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonLastname;
     case 'updateColonPassword':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonPassword;
     case 'updateColonPermission':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonPermission;
     case 'updateColonPreferences':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonPreferences;
+    case 'updateColonUsername':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonUsername;
     case 'unknownDefaultOpenApi':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_unknownDefaultOpenApi;
     default:
@@ -79,9 +97,12 @@ final BuiltSet<UnbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum>
   _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_delete,
   _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_read,
   _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonName,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonFirstname,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonLastname,
   _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonPassword,
   _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonPermission,
   _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonPreferences,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_updateColonUsername,
   _$unbrandSafeOmitAnyPrivilegeIdVariantUserActionEnum_unknownDefaultOpenApi,
 ]);
 

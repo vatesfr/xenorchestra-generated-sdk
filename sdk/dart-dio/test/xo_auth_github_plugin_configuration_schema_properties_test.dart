@@ -1,0 +1,21 @@
+import 'package:test/test.dart';
+import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+
+// tests for XoAuthGithubPluginConfigurationSchemaProperties
+void main() {
+  final instance = XoAuthGithubPluginConfigurationSchemaPropertiesBuilder();
+  // TODO add properties to the builder and call build()
+
+  group(XoAuthGithubPluginConfigurationSchemaProperties, () {
+    // XoAuthGithubPluginConfigurationSchemaPropertiesClientID clientID
+    test('to test the property `clientID`', () async {
+      // TODO
+    });
+
+    // XoAuthGithubPluginConfigurationSchemaPropertiesClientID clientSecret
+    test('to test the property `clientSecret`', () async {
+      // TODO
+    });
+
+  });
+}

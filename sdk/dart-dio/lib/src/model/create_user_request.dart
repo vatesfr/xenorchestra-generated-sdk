@@ -12,12 +12,21 @@ part 'create_user_request.g.dart';
 /// CreateUserRequest
 ///
 /// Properties:
+/// * [firstname]
+/// * [lastname]
 /// * [name]
 /// * [password]
 /// * [permission]
+/// * [username]
 @BuiltValue()
 abstract class CreateUserRequest
     implements Built<CreateUserRequest, CreateUserRequestBuilder> {
+  @BuiltValueField(wireName: r'firstname')
+  String? get firstname;
+
+  @BuiltValueField(wireName: r'lastname')
+  String? get lastname;
+
   @BuiltValueField(wireName: r'name')
   String get name;
 
@@ -27,6 +36,9 @@ abstract class CreateUserRequest
   @BuiltValueField(wireName: r'permission')
   CreateUserRequestPermissionEnum? get permission;
   // enum permissionEnum {  none,  admin,  };
+
+  @BuiltValueField(wireName: r'username')
+  String? get username;
 
   CreateUserRequest._();
 
@@ -54,6 +66,20 @@ class _$CreateUserRequestSerializer
     CreateUserRequest object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.firstname != null) {
+      yield r'firstname';
+      yield serializers.serialize(
+        object.firstname,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.lastname != null) {
+      yield r'lastname';
+      yield serializers.serialize(
+        object.lastname,
+        specifiedType: const FullType(String),
+      );
+    }
     yield r'name';
     yield serializers.serialize(
       object.name,
@@ -69,6 +95,13 @@ class _$CreateUserRequestSerializer
       yield serializers.serialize(
         object.permission,
         specifiedType: const FullType(CreateUserRequestPermissionEnum),
+      );
+    }
+    if (object.username != null) {
+      yield r'username';
+      yield serializers.serialize(
+        object.username,
+        specifiedType: const FullType(String),
       );
     }
   }
@@ -96,6 +129,22 @@ class _$CreateUserRequestSerializer
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'firstname':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.firstname = valueDes;
+          break;
+        case r'lastname':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.lastname = valueDes;
+          break;
         case r'name':
           final valueDes = serializers.deserialize(
             value,
@@ -118,6 +167,14 @@ class _$CreateUserRequestSerializer
           ) as CreateUserRequestPermissionEnum?;
           if (valueDes == null) continue;
           result.permission = valueDes;
+          break;
+        case r'username':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.username = valueDes;
           break;
         default:
           unhandled.add(key);

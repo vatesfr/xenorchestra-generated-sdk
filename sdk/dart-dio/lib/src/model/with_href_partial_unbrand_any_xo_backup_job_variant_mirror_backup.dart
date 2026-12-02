@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
+import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_any_xo_backup_job_variant_mirror_backup_filter.dart';
 import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_any_xo_backup_job_variant_mirror_backup_settings.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
@@ -14,6 +15,7 @@ part 'with_href_partial_unbrand_any_xo_backup_job_variant_mirror_backup.g.dart';
 /// WithHrefPartialUnbrandAnyXoBackupJobVariantMirrorBackup
 ///
 /// Properties:
+/// * [filter]
 /// * [href]
 /// * [id]
 /// * [mode]
@@ -28,6 +30,9 @@ abstract class WithHrefPartialUnbrandAnyXoBackupJobVariantMirrorBackup
     implements
         Built<WithHrefPartialUnbrandAnyXoBackupJobVariantMirrorBackup,
             WithHrefPartialUnbrandAnyXoBackupJobVariantMirrorBackupBuilder> {
+  @BuiltValueField(wireName: r'filter')
+  PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter? get filter;
+
   @BuiltValueField(wireName: r'href')
   String get href;
 
@@ -94,6 +99,14 @@ class _$WithHrefPartialUnbrandAnyXoBackupJobVariantMirrorBackupSerializer
     WithHrefPartialUnbrandAnyXoBackupJobVariantMirrorBackup object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.filter != null) {
+      yield r'filter';
+      yield serializers.serialize(
+        object.filter,
+        specifiedType: const FullType.nullable(
+            PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter),
+      );
+    }
     yield r'href';
     yield serializers.serialize(
       object.href,
@@ -184,6 +197,15 @@ class _$WithHrefPartialUnbrandAnyXoBackupJobVariantMirrorBackupSerializer
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'filter':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(
+                PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter),
+          ) as PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter?;
+          if (valueDes == null) continue;
+          result.filter.replace(valueDes);
+          break;
         case r'href':
           final valueDes = serializers.deserialize(
             value,

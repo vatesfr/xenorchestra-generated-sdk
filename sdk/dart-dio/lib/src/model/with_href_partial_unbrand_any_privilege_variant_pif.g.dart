@@ -16,9 +16,29 @@ const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_read =
     const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum._('read');
 const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum
+    _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonDns =
+    const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum._(
+        'updateColonDns');
+const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum
+    _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonGateway =
+    const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum._(
+        'updateColonGateway');
+const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum
+    _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonIp =
+    const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum._(
+        'updateColonIp');
+const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonManagement =
     const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum._(
         'updateColonManagement');
+const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum
+    _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonMode =
+    const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum._(
+        'updateColonMode');
+const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum
+    _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonNetmask =
+    const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum._(
+        'updateColonNetmask');
 const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_unknownDefaultOpenApi =
     const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum._(
@@ -34,8 +54,18 @@ WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum
       return _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_star;
     case 'read':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_read;
+    case 'updateColonDns':
+      return _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonDns;
+    case 'updateColonGateway':
+      return _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonGateway;
+    case 'updateColonIp':
+      return _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonIp;
     case 'updateColonManagement':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonManagement;
+    case 'updateColonMode':
+      return _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonMode;
+    case 'updateColonNetmask':
+      return _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonNetmask;
     case 'unknownDefaultOpenApi':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_unknownDefaultOpenApi;
     default:
@@ -49,7 +79,12 @@ final BuiltSet<WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum>
   _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_update,
   _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_star,
   _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_read,
+  _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonDns,
+  _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonGateway,
+  _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonIp,
   _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonManagement,
+  _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonMode,
+  _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonNetmask,
   _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_unknownDefaultOpenApi,
 ]);
 

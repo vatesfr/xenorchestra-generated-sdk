@@ -32,7 +32,7 @@ void main() {
       // TODO
     });
 
-    // PartialUnbrandAnyXoBackupJobVariantBackupSettingsLongTermRetention longTermRetention
+    // XoBackupJobLongTermRetention longTermRetention
     test('to test the property `longTermRetention`', () async {
       // TODO
     });

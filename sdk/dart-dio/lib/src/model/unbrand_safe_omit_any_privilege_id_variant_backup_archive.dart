@@ -24,7 +24,7 @@ abstract class UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchive
             UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveBuilder> {
   @BuiltValueField(wireName: r'action')
   UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum get action;
-  // enum actionEnum {  *,  read,  };
+  // enum actionEnum {  export,  *,  read,  mount,  };
 
   @BuiltValueField(wireName: r'effect')
   UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveEffectEnum get effect;
@@ -200,12 +200,20 @@ class _$UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveSerializer
 
 class UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum
     extends EnumClass {
+  @BuiltValueEnumConst(wireName: r'export')
+  static const UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum
+      export_ =
+      _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_export_;
   @BuiltValueEnumConst(wireName: r'*')
   static const UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum
       star = _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_star;
   @BuiltValueEnumConst(wireName: r'read')
   static const UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum
       read = _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_read;
+  @BuiltValueEnumConst(wireName: r'mount')
+  static const UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum
+      mount =
+      _$unbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum_mount;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum
       unknownDefaultOpenApi =
@@ -231,10 +239,14 @@ class UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum
   static UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum fromValue(
       String value) {
     switch (value) {
+      case r'export':
+        return export_;
       case r'*':
         return star;
       case r'read':
         return read;
+      case r'mount':
+        return mount;
       default:
         return UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum._(
             value);
@@ -242,8 +254,10 @@ class UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchiveActionEnum
   }
 
   String get value {
+    if (identical(this, export_)) return r'export';
     if (identical(this, star)) return r'*';
     if (identical(this, read)) return r'read';
+    if (identical(this, mount)) return r'mount';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

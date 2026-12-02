@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **current_operations** | **object** | Construct a type with a set of properties K of type T | 
 **id** | **str** |  | 
 **in_maintenance_mode** | **bool** |  | 
+**is_tools_sr** | **bool** |  | 
 **name_description** | **str** |  | 
 **name_label** | **str** |  | 
 **other_config** | **object** | Construct a type with a set of properties K of type T | 

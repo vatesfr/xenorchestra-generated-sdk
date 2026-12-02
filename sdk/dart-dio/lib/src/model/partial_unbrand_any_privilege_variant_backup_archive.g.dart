@@ -7,11 +7,17 @@ part of 'partial_unbrand_any_privilege_variant_backup_archive.dart';
 // **************************************************************************
 
 const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
+    _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_export_ =
+    const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._('export_');
+const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_star =
     const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._('star');
 const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_read =
     const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._('read');
+const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
+    _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_mount =
+    const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._('mount');
 const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_unknownDefaultOpenApi =
     const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._(
@@ -21,10 +27,14 @@ PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnumValueOf(
         String name) {
   switch (name) {
+    case 'export_':
+      return _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_export_;
     case 'star':
       return _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_star;
     case 'read':
       return _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_read;
+    case 'mount':
+      return _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_mount;
     case 'unknownDefaultOpenApi':
       return _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_unknownDefaultOpenApi;
     default:
@@ -35,8 +45,10 @@ PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
 final BuiltSet<PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum>
     _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnumValues = BuiltSet<
         PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum>(const <PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum>[
+  _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_export_,
   _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_star,
   _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_read,
+  _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_mount,
   _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_unknownDefaultOpenApi,
 ]);
 

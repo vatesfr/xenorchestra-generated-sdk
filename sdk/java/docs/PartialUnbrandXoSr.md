@@ -20,6 +20,7 @@ Make all properties in T optional
 |**currentOperations** | **Object** | Construct a type with a set of properties K of type T |  [optional] |
 |**id** | **String** |  |  [optional] |
 |**inMaintenanceMode** | **Boolean** |  |  [optional] |
+|**isToolsSr** | **Boolean** |  |  [optional] |
 |**nameDescription** | **String** |  |  [optional] |
 |**nameLabel** | **String** |  |  [optional] |
 |**otherConfig** | **Object** | Construct a type with a set of properties K of type T |  [optional] |

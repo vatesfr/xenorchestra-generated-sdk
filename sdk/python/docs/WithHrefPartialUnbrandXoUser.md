@@ -7,12 +7,15 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **auth_providers** | **object** | Construct a type with a set of properties K of type T | [optional] 
 **email** | **str** |  | [optional] 
+**firstname** | **str** |  | [optional] 
 **groups** | **List[str]** |  | [optional] 
 **id** | **str** |  | [optional] 
+**lastname** | **str** |  | [optional] 
 **name** | **str** |  | [optional] 
 **permission** | **str** |  | [optional] 
 **preferences** | **object** | Construct a type with a set of properties K of type T | [optional] 
 **pw_hash** | **str** |  | [optional] 
+**username** | **str** |  | [optional] 
 **href** | **str** |  | 
 
 ## Example

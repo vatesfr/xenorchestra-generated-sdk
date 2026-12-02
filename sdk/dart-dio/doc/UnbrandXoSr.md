@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **currentOperations** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | 
 **id** | **String** |  | 
 **inMaintenanceMode** | **bool** |  | 
+**isToolsSr** | **bool** |  | 
 **nameDescription** | **String** |  | 
 **nameLabel** | **String** |  | 
 **otherConfig** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | 

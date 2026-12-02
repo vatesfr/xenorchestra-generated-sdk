@@ -8,12 +8,14 @@ Name | Type | Description | Notes
 **backup_report_tpl** | **str** |  | [optional] 
 **hide_successful_items** | **bool** |  | [optional] 
 **report_recipients** | **List[str]** |  | [optional] 
-**report_when** | **str** |  | 
+**report_when** | **str** |  | [optional] 
 **concurrency** | **float** |  | [optional] 
+**long_term_retention** | [**XoBackupJobLongTermRetention**](XoBackupJobLongTermRetention.md) |  | [optional] 
 **max_export_rate** | **float** |  | [optional] 
 **merge_backups_synchronously** | **bool** |  | [optional] 
 **n_retries_vm_backup_failures** | **float** |  | [optional] 
 **timeout** | **float** |  | [optional] 
+**timezone** | **str** |  | [optional] 
 
 ## Example
 

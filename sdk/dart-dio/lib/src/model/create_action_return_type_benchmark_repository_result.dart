@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_benchmark_repository_result_any_of.dart';
+import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_backup_archive_disk_mount_any_of.dart';
 import 'package:xenorchestra_dart_sdk/src/model/awaited_return_type_xo_app_at_test_remote.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
@@ -27,7 +27,7 @@ abstract class CreateActionReturnTypeBenchmarkRepositoryResult
     implements
         Built<CreateActionReturnTypeBenchmarkRepositoryResult,
             CreateActionReturnTypeBenchmarkRepositoryResultBuilder> {
-  /// Any Of [AwaitedReturnTypeXoAppAtTestRemote], [CreateActionReturnTypeBenchmarkRepositoryResultAnyOf]
+  /// Any Of [AwaitedReturnTypeXoAppAtTestRemote], [CreateActionReturnTypeBackupArchiveDiskMountAnyOf]
   AnyOf get anyOf;
 
   CreateActionReturnTypeBenchmarkRepositoryResult._();
@@ -87,7 +87,7 @@ class _$CreateActionReturnTypeBenchmarkRepositoryResultSerializer
     final result = CreateActionReturnTypeBenchmarkRepositoryResultBuilder();
     Object? anyOfDataSrc;
     final targetType = const FullType(AnyOf, [
-      FullType(CreateActionReturnTypeBenchmarkRepositoryResultAnyOf),
+      FullType(CreateActionReturnTypeBackupArchiveDiskMountAnyOf),
       FullType(AwaitedReturnTypeXoAppAtTestRemote),
     ]);
     anyOfDataSrc = serialized;

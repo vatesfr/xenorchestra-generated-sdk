@@ -15,7 +15,9 @@ import 'package:xenorchestra_dart_sdk/src/model/clone_vm_request.dart';
 import 'package:xenorchestra_dart_sdk/src/model/create_acl_v2_privilege201_response.dart';
 import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_id_unbrand_xo_vm91_id93.dart';
 import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_id_xen_api_vm_at_uuid.dart';
+import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_vdi_id_xo_vdi_at_id.dart';
 import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_void.dart';
+import 'package:xenorchestra_dart_sdk/src/model/insert_browser_iso_request.dart';
 import 'package:xenorchestra_dart_sdk/src/model/migrate_vm_request.dart';
 import 'package:xenorchestra_dart_sdk/src/model/revert_snapshot_vm_request.dart';
 import 'package:xenorchestra_dart_sdk/src/model/snapshot_vm_request.dart';
@@ -4530,8 +4532,101 @@ class VmsApi {
     );
   }
 
+  /// insertBrowserIso
+  /// Experimental, restricted to administrators.  Insert an ISO streamed from a browser in the CD drive of the VM: nothing is uploaded, and nothing is installed on the hosts. The ISO stays inserted for as long as the browser serving it stays connected, and is read: then it is ejected, see &#x60;POST /browser-media/{id}/actions/eject&#x60;. Meanwhile, the VM cannot migrate nor be suspended.  The VM must be halted, or running with an empty CD drive. A halted VM without CD drive gets a bootable one, which is removed with the ISO if the VM is halted by then, and is otherwise left empty. A VM protected by HA is refused, since the ISO is attached to a single host.  The browser serves the ISO over a WebSocket to &#x60;/api/browser-media&#x60;, authenticated by the &#x60;token&#x60; cookie of an administrator: 1. it sends &#x60;{\&quot;name\&quot;: string, \&quot;size\&quot;: number}&#x60;, the size being a multiple of 512 bytes between 32 KiB and 128 GiB; 2. it receives &#x60;{\&quot;session\&quot;: string}&#x60;, the id of the browser media session, to pass as &#x60;browserMediaId&#x60;; 3. then it receives read requests &#x60;{\&quot;id\&quot;: number, \&quot;offset\&quot;: number, \&quot;length\&quot;: number}&#x60; (at most 1 MiB), each    answered by a binary message: &#x60;id&#x60; as a big-endian uint32, followed by exactly &#x60;length&#x60; bytes of the ISO.  Closing the WebSocket ejects the ISO. The server closes it with code &#x60;4400&#x60; on a protocol error, &#x60;4408&#x60; once the ISO is not read anymore, &#x60;4410&#x60; once it is ejected, and &#x60;4503&#x60; when the feature is unavailable.
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [insertBrowserIsoRequest]
+  /// * [sync_]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future]
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<void>> insertBrowserIso({
+    required String id,
+    required InsertBrowserIsoRequest insertBrowserIsoRequest,
+    bool? sync_,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/vms/{id}/actions/insert_browser_iso'.replaceAll(
+        '{' r'id' '}',
+        encodePathParameter(_serializers, id, const FullType(String)));
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'basic',
+            'name': 'basic',
+          },
+          {
+            'type': 'apiKey',
+            'name': 'token',
+            'keyName': 'authenticationToken',
+            'where': 'cookie',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (sync_ != null)
+        r'sync':
+            encodeQueryParameter(_serializers, sync_, const FullType(bool)),
+    };
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(InsertBrowserIsoRequest);
+      _bodyData =
+          _serializers.serialize(insertBrowserIsoRequest, specifiedType: _type);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    return _response;
+  }
+
   /// migrateVm
-  /// Required privileges: - resource: vm, action: migrate-send - resource: host, action: migrate-receive (on the destination host)  VIF mapping is not allowed for intra-pool migration  Networks and SRs must belong to the same pool as the destination host
+  /// Required privileges: - resource: vm, action: migrate-send - resource: host, action: migrate-receive (on the destination host)  VIF mapping is not allowed for intra-pool migration  Networks and SRs must belong to the same pool as the destination host  Set &#x60;bypassCpuCheck&#x60; to &#x60;true&#x60; to retry a migration refused with &#x60;VM_INCOMPATIBLE_WITH_THIS_HOST&#x60; (e.g. CPU features mismatch between the source and the destination host)  **Warning**: when &#x60;bypassCpuCheck&#x60; is used, the VM may crash after the migration
   ///
   /// Parameters:
   /// * [id]
@@ -5640,7 +5735,7 @@ class VmsApi {
   }
 
   /// updateVm
-  /// Partial update of a VM. Only the fields present in the body are modified; everything else is left untouched.  Operations are applied sequentially: if one fails, previously applied changes are not rolled back.  Required privilege per field provided in the body: - resource: vm, action: update:&amp;lt;field&amp;gt; (e.g. update:nameLabel, update:cpus, ...)  Special fields: - &#x60;xenStoreData&#x60; keys are automatically prefixed with &#x60;vm-data/&#x60; when missing
+  /// Partial update of a VM. Only the fields present in the body are modified; everything else is left untouched.  Operations are applied sequentially: if one fails, previously applied changes are not rolled back.  Required privilege per field provided in the body: - resource: vm, action: update:&amp;lt;field&amp;gt; (e.g. update:nameLabel, update:cpus, ...)  Special fields: - &#x60;xenStoreData&#x60; keys are automatically prefixed with &#x60;vm-data/&#x60; when missing - &#x60;cpus&#x60; automatically set &#x60;cpusStaticMax&#x60; to the &#x60;cpus&#x60; value if &#x60;cpus&#x60; is higher than &#x60;vm.CPUs.max&#x60; - If &#x60;cpusStaticMax&#x60; is updated to a value that is incompatible with the VM topology, &#x60;vm.platform[&#39;cores-per-socket&#39;]&#x60; will be set to 1, unless &#x60;coresPerSocket&#x60; is explicitly specified
   ///
   /// Parameters:
   /// * [id]

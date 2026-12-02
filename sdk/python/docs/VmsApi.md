@@ -49,6 +49,7 @@ Method | HTTP request | Description
 [**hard_reboot_vm**](VmsApi.md#hard_reboot_vm) | **POST** /vms/{id}/actions/hard_reboot | 
 [**hard_shutdown_vm**](VmsApi.md#hard_shutdown_vm) | **POST** /vms/{id}/actions/hard_shutdown | 
 [**import_vm**](VmsApi.md#import_vm) | **POST** /pools/{id}/vms | 
+[**insert_browser_iso**](VmsApi.md#insert_browser_iso) | **POST** /vms/{id}/actions/insert_browser_iso | 
 [**migrate_vm**](VmsApi.md#migrate_vm) | **POST** /vms/{id}/actions/migrate | 
 [**pause_vm**](VmsApi.md#pause_vm) | **POST** /vms/{id}/actions/pause | 
 [**put_vm_controller_tag**](VmsApi.md#put_vm_controller_tag) | **PUT** /vm-controllers/{id}/tags/{tag} | 
@@ -4292,6 +4293,115 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **insert_browser_iso**
+> insert_browser_iso(id, insert_browser_iso_request, sync=sync)
+
+Experimental, restricted to administrators.
+
+Insert an ISO streamed from a browser in the CD drive of the VM: nothing is uploaded, and nothing is installed on
+the hosts. The ISO stays inserted for as long as the browser serving it stays connected, and is read: then it is
+ejected, see `POST /browser-media/{id}/actions/eject`. Meanwhile, the VM cannot migrate nor be suspended.
+
+The VM must be halted, or running with an empty CD drive. A halted VM without CD drive gets a bootable one, which
+is removed with the ISO if the VM is halted by then, and is otherwise left empty. A VM protected by HA is refused,
+since the ISO is attached to a single host.
+
+The browser serves the ISO over a WebSocket to `/api/browser-media`, authenticated by the `token` cookie of an
+administrator:
+1. it sends `{"name": string, "size": number}`, the size being a multiple of 512 bytes between 32 KiB and 128 GiB;
+2. it receives `{"session": string}`, the id of the browser media session, to pass as `browserMediaId`;
+3. then it receives read requests `{"id": number, "offset": number, "length": number}` (at most 1 MiB), each
+   answered by a binary message: `id` as a big-endian uint32, followed by exactly `length` bytes of the ISO.
+
+Closing the WebSocket ejects the ISO. The server closes it with code `4400` on a protocol error, `4408` once the
+ISO is not read anymore, `4410` once it is ejected, and `4503` when the feature is unavailable.
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.insert_browser_iso_request import InsertBrowserIsoRequest
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.VmsApi(api_client)
+    id = 'f07ab729-c0e8-721c-45ec-f11276377030' # str | 
+    insert_browser_iso_request = {"browserMediaId":"3f1d0c9e8b7a6f5e4d3c2b1a09f8e7d6"} # InsertBrowserIsoRequest | 
+    sync = True # bool |  (optional)
+
+    try:
+        api_instance.insert_browser_iso(id, insert_browser_iso_request, sync=sync)
+    except Exception as e:
+        print("Exception when calling VmsApi->insert_browser_iso: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **insert_browser_iso_request** | [**InsertBrowserIsoRequest**](InsertBrowserIsoRequest.md)|  | 
+ **sync** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | ISO inserted |  -  |
+**202** | Action executed asynchronously |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+**409** | The session or the VM is in the wrong state, or the VM already has an ISO streamed from a browser |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **migrate_vm**
 > CreateActionReturnTypeVoid migrate_vm(id, migrate_vm_request, sync=sync)
 
@@ -4302,6 +4412,11 @@ Required privileges:
 VIF mapping is not allowed for intra-pool migration
 
 Networks and SRs must belong to the same pool as the destination host
+
+Set `bypassCpuCheck` to `true` to retry a migration refused with `VM_INCOMPATIBLE_WITH_THIS_HOST`
+(e.g. CPU features mismatch between the source and the destination host)
+
+**Warning**: when `bypassCpuCheck` is used, the VM may crash after the migration
 
 ### Example
 
@@ -5418,6 +5533,8 @@ Required privilege per field provided in the body:
 
 Special fields:
 - `xenStoreData` keys are automatically prefixed with `vm-data/` when missing
+- `cpus` automatically set `cpusStaticMax` to the `cpus` value if `cpus` is higher than `vm.CPUs.max`
+- If `cpusStaticMax` is updated to a value that is incompatible with the VM topology, `vm.platform['cores-per-socket']` will be set to 1, unless `coresPerSocket` is explicitly specified
 
 ### Example
 

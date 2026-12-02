@@ -7,6 +7,20 @@ void main() {
   final instance = XenorchestraDartSdk().getBackupJobsApi();
 
   group(BackupJobsApi, () {
+    // Create a backup job, and optionally its schedules.  `schedules` are keyed by temporary IDs that can be used as keys in `settings`, they are replaced by the IDs of the created schedules.  Only usable by administrators.
+    //
+    //Future<CreateAclV2Privilege201Response> createBackupJob(CreateBackupJobBody createBackupJobBody) async
+    test('test createBackupJob', () async {
+      // TODO
+    });
+
+    // Delete a backup job and its schedules.  Only usable by administrators.
+    //
+    //Future deleteBackupJob(String id) async
+    test('test deleteBackupJob', () async {
+      // TODO
+    });
+
     //  Required privilege: - resource: backup-job, action: read
     //
     //Future<UnbrandAnyXoBackupJob> getBackupJob(String id) async
@@ -54,6 +68,13 @@ void main() {
     //
     //Future<BuiltList<JsonObject>> getVmBackupJobs({ String fields, bool ndjson, bool markdown, String filter, double limit }) async
     test('test getVmBackupJobs', () async {
+      // TODO
+    });
+
+    // Update a backup job.  Root properties are replaced (`settings` must be passed entirely). The type of a job cannot be changed.  Only usable by administrators.
+    //
+    //Future updateBackupJob(String id, UpdateBackupJobBody updateBackupJobBody) async
+    test('test updateBackupJob', () async {
       // TODO
     });
 

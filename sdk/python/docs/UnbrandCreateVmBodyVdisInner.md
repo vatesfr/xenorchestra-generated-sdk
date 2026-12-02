@@ -11,7 +11,6 @@ Name | Type | Description | Notes
 **sr** | **str** |  | [optional] 
 **userdevice** | **str** |  | 
 **destroy** | **bool** |  | 
-**userdervice** | **str** |  | 
 
 ## Example
 

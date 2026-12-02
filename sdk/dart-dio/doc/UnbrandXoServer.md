@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **label** | **String** |  | [optional] 
 **master** | **String** |  | [optional] 
 **poolId** | **String** |  | [optional] 
+**poolMembersAddresses** | **BuiltList&lt;String&gt;** |  | [optional] 
 **poolNameDescription** | **String** |  | [optional] 
 **poolNameLabel** | **String** |  | [optional] 
 **readOnly** | **bool** |  | 

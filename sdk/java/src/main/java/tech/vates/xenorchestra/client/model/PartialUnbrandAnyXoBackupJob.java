@@ -59,6 +59,7 @@ public class PartialUnbrandAnyXoBackupJob extends AbstractOpenApiSchema {
   if(tree.hasNonNull("xoMetadata") && !tree.get("xoMetadata").isBoolean())throw new JsonMappingException(parser, "Invalid boolean field xoMetadata");
   result.setActualInstance(parser.getCodec().treeToValue(tree,PartialUnbrandAnyXoBackupJobVariantMetadataBackup.class));return result;
  case "mirrorBackup":
+  if(tree.hasNonNull("filter") && !tree.get("filter").isObject())throw new JsonMappingException(parser, "Invalid object field filter");
   if(tree.hasNonNull("id") && !tree.get("id").isTextual())throw new JsonMappingException(parser, "Invalid string field id");
   if(tree.hasNonNull("mode") && !tree.get("mode").isTextual())throw new JsonMappingException(parser, "Invalid string field mode");
   if(tree.hasNonNull("name") && !tree.get("name").isTextual())throw new JsonMappingException(parser, "Invalid string field name");

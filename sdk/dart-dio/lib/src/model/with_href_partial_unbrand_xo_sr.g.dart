@@ -277,6 +277,8 @@ class _$WithHrefPartialUnbrandXoSr extends WithHrefPartialUnbrandXoSr {
   @override
   final bool? inMaintenanceMode;
   @override
+  final bool? isToolsSr;
+  @override
   final String? nameDescription;
   @override
   final String? nameLabel;
@@ -317,6 +319,7 @@ class _$WithHrefPartialUnbrandXoSr extends WithHrefPartialUnbrandXoSr {
       required this.href,
       this.id,
       this.inMaintenanceMode,
+      this.isToolsSr,
       this.nameDescription,
       this.nameLabel,
       this.otherConfig,
@@ -355,6 +358,7 @@ class _$WithHrefPartialUnbrandXoSr extends WithHrefPartialUnbrandXoSr {
         href == other.href &&
         id == other.id &&
         inMaintenanceMode == other.inMaintenanceMode &&
+        isToolsSr == other.isToolsSr &&
         nameDescription == other.nameDescription &&
         nameLabel == other.nameLabel &&
         otherConfig == other.otherConfig &&
@@ -384,6 +388,7 @@ class _$WithHrefPartialUnbrandXoSr extends WithHrefPartialUnbrandXoSr {
     _$hash = $jc(_$hash, href.hashCode);
     _$hash = $jc(_$hash, id.hashCode);
     _$hash = $jc(_$hash, inMaintenanceMode.hashCode);
+    _$hash = $jc(_$hash, isToolsSr.hashCode);
     _$hash = $jc(_$hash, nameDescription.hashCode);
     _$hash = $jc(_$hash, nameLabel.hashCode);
     _$hash = $jc(_$hash, otherConfig.hashCode);
@@ -415,6 +420,7 @@ class _$WithHrefPartialUnbrandXoSr extends WithHrefPartialUnbrandXoSr {
           ..add('href', href)
           ..add('id', id)
           ..add('inMaintenanceMode', inMaintenanceMode)
+          ..add('isToolsSr', isToolsSr)
           ..add('nameDescription', nameDescription)
           ..add('nameLabel', nameLabel)
           ..add('otherConfig', otherConfig)
@@ -499,6 +505,10 @@ class WithHrefPartialUnbrandXoSrBuilder
   set inMaintenanceMode(bool? inMaintenanceMode) =>
       _$this._inMaintenanceMode = inMaintenanceMode;
 
+  bool? _isToolsSr;
+  bool? get isToolsSr => _$this._isToolsSr;
+  set isToolsSr(bool? isToolsSr) => _$this._isToolsSr = isToolsSr;
+
   String? _nameDescription;
   String? get nameDescription => _$this._nameDescription;
   set nameDescription(String? nameDescription) =>
@@ -565,6 +575,7 @@ class WithHrefPartialUnbrandXoSrBuilder
       _href = $v.href;
       _id = $v.id;
       _inMaintenanceMode = $v.inMaintenanceMode;
+      _isToolsSr = $v.isToolsSr;
       _nameDescription = $v.nameDescription;
       _nameLabel = $v.nameLabel;
       _otherConfig = $v.otherConfig;
@@ -613,6 +624,7 @@ class WithHrefPartialUnbrandXoSrBuilder
                 href, r'WithHrefPartialUnbrandXoSr', 'href'),
             id: id,
             inMaintenanceMode: inMaintenanceMode,
+            isToolsSr: isToolsSr,
             nameDescription: nameDescription,
             nameLabel: nameLabel,
             otherConfig: otherConfig,

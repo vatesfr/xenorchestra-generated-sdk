@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
+import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_any_xo_backup_job_variant_mirror_backup_filter.dart';
 import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_any_xo_backup_job_variant_mirror_backup_settings.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
@@ -14,6 +15,7 @@ part 'partial_unbrand_xo_mirror_backup_job.g.dart';
 /// Make all properties in T optional
 ///
 /// Properties:
+/// * [filter]
 /// * [id]
 /// * [mode]
 /// * [name]
@@ -27,6 +29,9 @@ abstract class PartialUnbrandXoMirrorBackupJob
     implements
         Built<PartialUnbrandXoMirrorBackupJob,
             PartialUnbrandXoMirrorBackupJobBuilder> {
+  @BuiltValueField(wireName: r'filter')
+  PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter? get filter;
+
   @BuiltValueField(wireName: r'id')
   String? get id;
 
@@ -83,6 +88,14 @@ class _$PartialUnbrandXoMirrorBackupJobSerializer
     PartialUnbrandXoMirrorBackupJob object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.filter != null) {
+      yield r'filter';
+      yield serializers.serialize(
+        object.filter,
+        specifiedType: const FullType.nullable(
+            PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter),
+      );
+    }
     if (object.id != null) {
       yield r'id';
       yield serializers.serialize(
@@ -165,6 +178,15 @@ class _$PartialUnbrandXoMirrorBackupJobSerializer
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'filter':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(
+                PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter),
+          ) as PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter?;
+          if (valueDes == null) continue;
+          result.filter.replace(valueDes);
+          break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,

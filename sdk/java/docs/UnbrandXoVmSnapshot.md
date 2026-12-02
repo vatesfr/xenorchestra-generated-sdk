@@ -71,7 +71,7 @@
 |**viridian** | **Boolean** |  |  |
 |**virtualizationMode** | **DOMAINTYPE** |  |  |
 |**xenStoreData** | **Object** | Construct a type with a set of properties K of type T |  |
-|**xentools** | [**PartialUnbrandXoVmControllerXentools**](PartialUnbrandXoVmControllerXentools.md) |  |  [optional] |
+|**xenTools** | [**PartialUnbrandXoVmControllerXenTools**](PartialUnbrandXoVmControllerXenTools.md) |  |  [optional] |
 
 
 

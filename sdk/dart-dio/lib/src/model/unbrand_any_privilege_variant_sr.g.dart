@@ -28,6 +28,9 @@ const UnbrandAnyPrivilegeVariantSrActionEnum
     _$unbrandAnyPrivilegeVariantSrActionEnum_read =
     const UnbrandAnyPrivilegeVariantSrActionEnum._('read');
 const UnbrandAnyPrivilegeVariantSrActionEnum
+    _$unbrandAnyPrivilegeVariantSrActionEnum_reclaimSpace =
+    const UnbrandAnyPrivilegeVariantSrActionEnum._('reclaimSpace');
+const UnbrandAnyPrivilegeVariantSrActionEnum
     _$unbrandAnyPrivilegeVariantSrActionEnum_migrateReceive =
     const UnbrandAnyPrivilegeVariantSrActionEnum._('migrateReceive');
 const UnbrandAnyPrivilegeVariantSrActionEnum
@@ -37,11 +40,14 @@ const UnbrandAnyPrivilegeVariantSrActionEnum
     _$unbrandAnyPrivilegeVariantSrActionEnum_importColonVdi =
     const UnbrandAnyPrivilegeVariantSrActionEnum._('importColonVdi');
 const UnbrandAnyPrivilegeVariantSrActionEnum
+    _$unbrandAnyPrivilegeVariantSrActionEnum_importColonVdiColonUpload =
+    const UnbrandAnyPrivilegeVariantSrActionEnum._('importColonVdiColonUpload');
+const UnbrandAnyPrivilegeVariantSrActionEnum
+    _$unbrandAnyPrivilegeVariantSrActionEnum_importColonVdiColonUrl =
+    const UnbrandAnyPrivilegeVariantSrActionEnum._('importColonVdiColonUrl');
+const UnbrandAnyPrivilegeVariantSrActionEnum
     _$unbrandAnyPrivilegeVariantSrActionEnum_importColonVm =
     const UnbrandAnyPrivilegeVariantSrActionEnum._('importColonVm');
-const UnbrandAnyPrivilegeVariantSrActionEnum
-    _$unbrandAnyPrivilegeVariantSrActionEnum_reclaimSpace =
-    const UnbrandAnyPrivilegeVariantSrActionEnum._('reclaimSpace');
 const UnbrandAnyPrivilegeVariantSrActionEnum
     _$unbrandAnyPrivilegeVariantSrActionEnum_scan =
     const UnbrandAnyPrivilegeVariantSrActionEnum._('scan');
@@ -66,16 +72,20 @@ UnbrandAnyPrivilegeVariantSrActionEnum
       return _$unbrandAnyPrivilegeVariantSrActionEnum_delete;
     case 'read':
       return _$unbrandAnyPrivilegeVariantSrActionEnum_read;
+    case 'reclaimSpace':
+      return _$unbrandAnyPrivilegeVariantSrActionEnum_reclaimSpace;
     case 'migrateReceive':
       return _$unbrandAnyPrivilegeVariantSrActionEnum_migrateReceive;
     case 'updateColonTags':
       return _$unbrandAnyPrivilegeVariantSrActionEnum_updateColonTags;
     case 'importColonVdi':
       return _$unbrandAnyPrivilegeVariantSrActionEnum_importColonVdi;
+    case 'importColonVdiColonUpload':
+      return _$unbrandAnyPrivilegeVariantSrActionEnum_importColonVdiColonUpload;
+    case 'importColonVdiColonUrl':
+      return _$unbrandAnyPrivilegeVariantSrActionEnum_importColonVdiColonUrl;
     case 'importColonVm':
       return _$unbrandAnyPrivilegeVariantSrActionEnum_importColonVm;
-    case 'reclaimSpace':
-      return _$unbrandAnyPrivilegeVariantSrActionEnum_reclaimSpace;
     case 'scan':
       return _$unbrandAnyPrivilegeVariantSrActionEnum_scan;
     case 'unknownDefaultOpenApi':
@@ -95,11 +105,13 @@ final BuiltSet<UnbrandAnyPrivilegeVariantSrActionEnum>
   _$unbrandAnyPrivilegeVariantSrActionEnum_create,
   _$unbrandAnyPrivilegeVariantSrActionEnum_delete,
   _$unbrandAnyPrivilegeVariantSrActionEnum_read,
+  _$unbrandAnyPrivilegeVariantSrActionEnum_reclaimSpace,
   _$unbrandAnyPrivilegeVariantSrActionEnum_migrateReceive,
   _$unbrandAnyPrivilegeVariantSrActionEnum_updateColonTags,
   _$unbrandAnyPrivilegeVariantSrActionEnum_importColonVdi,
+  _$unbrandAnyPrivilegeVariantSrActionEnum_importColonVdiColonUpload,
+  _$unbrandAnyPrivilegeVariantSrActionEnum_importColonVdiColonUrl,
   _$unbrandAnyPrivilegeVariantSrActionEnum_importColonVm,
-  _$unbrandAnyPrivilegeVariantSrActionEnum_reclaimSpace,
   _$unbrandAnyPrivilegeVariantSrActionEnum_scan,
   _$unbrandAnyPrivilegeVariantSrActionEnum_unknownDefaultOpenApi,
 ]);

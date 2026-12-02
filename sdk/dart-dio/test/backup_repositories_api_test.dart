@@ -49,6 +49,13 @@ void main() {
       // TODO
     });
 
+    // Reclaim space from disk when a backup doesnt have its metadata  Required privilege: - resource: backup-repository, action: reclaim-space
+    //
+    //Future reclaimSpaceBackupRepository(String id, { bool sync_, ReclaimSpaceBackupRepositoryRequest reclaimSpaceBackupRepositoryRequest }) async
+    test('test reclaimSpaceBackupRepository', () async {
+      // TODO
+    });
+
     // Required privileges: - resource: backup-repository, action: update (grants all fields) - resource: backup-repository, action: update:enabled (if enabled is passed) - resource: backup-repository, action: update:name (if name is passed) - resource: backup-repository, action: update:options (if options is passed) - resource: backup-repository, action: update:proxy (if proxy is passed) - resource: backup-repository, action: update:url (if url is passed)
     //
     //Future updateBackupRepository(String id, UnbrandParametersXoAppAtUpdateRemote91193 unbrandParametersXoAppAtUpdateRemote91193) async

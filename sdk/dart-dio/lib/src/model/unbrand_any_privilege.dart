@@ -16,6 +16,7 @@ import 'unbrand_any_privilege_variant_pbd.dart';
 import 'unbrand_any_privilege_variant_pci.dart';
 import 'unbrand_any_privilege_variant_pgpu.dart';
 import 'unbrand_any_privilege_variant_pif.dart';
+import 'unbrand_any_privilege_variant_plugin.dart';
 import 'unbrand_any_privilege_variant_pool.dart';
 import 'unbrand_any_privilege_variant_proxy.dart';
 import 'unbrand_any_privilege_variant_restore_log.dart';
@@ -59,6 +60,7 @@ import 'package:xenorchestra_dart_sdk/src/model/unbrand_any_privilege_variant_pr
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_any_privilege_variant_vdi_unmanaged.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_any_privilege_variant_pci.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_any_privilege_variant_vm_template.dart';
+import 'package:xenorchestra_dart_sdk/src/model/unbrand_any_privilege_variant_plugin.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_any_privilege_variant_alarm.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_any_privilege_variant_host.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_any_privilege_variant_pif.dart';
@@ -98,7 +100,7 @@ part 'unbrand_any_privilege.g.dart';
 @BuiltValue()
 abstract class UnbrandAnyPrivilege
     implements Built<UnbrandAnyPrivilege, UnbrandAnyPrivilegeBuilder> {
-  /// Any Of [UnbrandAnyPrivilegeVariantAclPrivilege], [UnbrandAnyPrivilegeVariantAclRole], [UnbrandAnyPrivilegeVariantAlarm], [UnbrandAnyPrivilegeVariantBackupArchive], [UnbrandAnyPrivilegeVariantBackupJob], [UnbrandAnyPrivilegeVariantBackupLog], [UnbrandAnyPrivilegeVariantBackupRepository], [UnbrandAnyPrivilegeVariantGpuGroup], [UnbrandAnyPrivilegeVariantGroup], [UnbrandAnyPrivilegeVariantHost], [UnbrandAnyPrivilegeVariantMessage], [UnbrandAnyPrivilegeVariantNetwork], [UnbrandAnyPrivilegeVariantPbd], [UnbrandAnyPrivilegeVariantPci], [UnbrandAnyPrivilegeVariantPgpu], [UnbrandAnyPrivilegeVariantPif], [UnbrandAnyPrivilegeVariantPool], [UnbrandAnyPrivilegeVariantProxy], [UnbrandAnyPrivilegeVariantRestoreLog], [UnbrandAnyPrivilegeVariantSchedule], [UnbrandAnyPrivilegeVariantServer], [UnbrandAnyPrivilegeVariantSm], [UnbrandAnyPrivilegeVariantSr], [UnbrandAnyPrivilegeVariantTask], [UnbrandAnyPrivilegeVariantUser], [UnbrandAnyPrivilegeVariantVbd], [UnbrandAnyPrivilegeVariantVdi], [UnbrandAnyPrivilegeVariantVdiSnapshot], [UnbrandAnyPrivilegeVariantVdiUnmanaged], [UnbrandAnyPrivilegeVariantVgpu], [UnbrandAnyPrivilegeVariantVgpuType], [UnbrandAnyPrivilegeVariantVif], [UnbrandAnyPrivilegeVariantVm], [UnbrandAnyPrivilegeVariantVmController], [UnbrandAnyPrivilegeVariantVmSnapshot], [UnbrandAnyPrivilegeVariantVmTemplate], [UnbrandAnyPrivilegeVariantVtpm]
+  /// Any Of [UnbrandAnyPrivilegeVariantAclPrivilege], [UnbrandAnyPrivilegeVariantAclRole], [UnbrandAnyPrivilegeVariantAlarm], [UnbrandAnyPrivilegeVariantBackupArchive], [UnbrandAnyPrivilegeVariantBackupJob], [UnbrandAnyPrivilegeVariantBackupLog], [UnbrandAnyPrivilegeVariantBackupRepository], [UnbrandAnyPrivilegeVariantGpuGroup], [UnbrandAnyPrivilegeVariantGroup], [UnbrandAnyPrivilegeVariantHost], [UnbrandAnyPrivilegeVariantMessage], [UnbrandAnyPrivilegeVariantNetwork], [UnbrandAnyPrivilegeVariantPbd], [UnbrandAnyPrivilegeVariantPci], [UnbrandAnyPrivilegeVariantPgpu], [UnbrandAnyPrivilegeVariantPif], [UnbrandAnyPrivilegeVariantPlugin], [UnbrandAnyPrivilegeVariantPool], [UnbrandAnyPrivilegeVariantProxy], [UnbrandAnyPrivilegeVariantRestoreLog], [UnbrandAnyPrivilegeVariantSchedule], [UnbrandAnyPrivilegeVariantServer], [UnbrandAnyPrivilegeVariantSm], [UnbrandAnyPrivilegeVariantSr], [UnbrandAnyPrivilegeVariantTask], [UnbrandAnyPrivilegeVariantUser], [UnbrandAnyPrivilegeVariantVbd], [UnbrandAnyPrivilegeVariantVdi], [UnbrandAnyPrivilegeVariantVdiSnapshot], [UnbrandAnyPrivilegeVariantVdiUnmanaged], [UnbrandAnyPrivilegeVariantVgpu], [UnbrandAnyPrivilegeVariantVgpuType], [UnbrandAnyPrivilegeVariantVif], [UnbrandAnyPrivilegeVariantVm], [UnbrandAnyPrivilegeVariantVmController], [UnbrandAnyPrivilegeVariantVmSnapshot], [UnbrandAnyPrivilegeVariantVmTemplate], [UnbrandAnyPrivilegeVariantVtpm]
   AnyOf get anyOf;
 
   UnbrandAnyPrivilege._();
@@ -431,6 +433,24 @@ class _$UnbrandAnyPrivilegeSerializer
         return (UnbrandAnyPrivilegeBuilder()
               ..anyOf = AnyOfDynamic(
                   types: [UnbrandAnyPrivilegeVariantPif], values: {0: value}))
+            .build();
+      case "plugin":
+        if (!data.containsKey("id"))
+          throw ArgumentError("Missing required field id");
+        if (!data.containsKey("resource"))
+          throw ArgumentError("Missing required field resource");
+        if (!data.containsKey("action"))
+          throw ArgumentError("Missing required field action");
+        if (!data.containsKey("effect"))
+          throw ArgumentError("Missing required field effect");
+        if (!data.containsKey("roleId"))
+          throw ArgumentError("Missing required field roleId");
+        final value = serializers.deserialize(data,
+            specifiedType: const FullType(UnbrandAnyPrivilegeVariantPlugin))!;
+        return (UnbrandAnyPrivilegeBuilder()
+              ..anyOf = AnyOfDynamic(
+                  types: [UnbrandAnyPrivilegeVariantPlugin],
+                  values: {0: value}))
             .build();
       case "pool":
         if (!data.containsKey("id"))

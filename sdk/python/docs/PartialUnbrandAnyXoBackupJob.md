@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **pools** | **object** |  | [optional] 
 **user_id** | **str** |  | [optional] 
 **xo_metadata** | **bool** |  | [optional] 
+**filter** | [**PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter**](PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter.md) |  | [optional] 
 **source_remote** | **str** |  | [optional] 
 
 ## Example

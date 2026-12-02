@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**get_pif_messages**](PifsApi.md#get_pif_messages) | **GET** /pifs/{id}/messages | 
 [**get_pif_tasks**](PifsApi.md#get_pif_tasks) | **GET** /pifs/{id}/tasks | 
 [**get_pifs**](PifsApi.md#get_pifs) | **GET** /pifs | 
+[**host_scan_pifs**](PifsApi.md#host_scan_pifs) | **POST** /hosts/{id}/actions/scan_pifs | 
 
 
 
@@ -168,6 +169,37 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::SendObjectsPartialUnbrandedXoPif**](SendObjects_Partial_UnbrandedXoPif__.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## host_scan_pifs
+
+> models::CreateActionReturnTypeVoid host_scan_pifs(id, sync)
+
+
+Required privilege: - resource: host, action: scan-pifs  Scan for physical interfaces on a host and create PIF objects to represent them. Host must be running.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**sync** | Option<**bool**> |  |  |
+
+### Return type
+
+[**models::CreateActionReturnTypeVoid**](CreateActionReturnType_void_.md)
 
 ### Authorization
 

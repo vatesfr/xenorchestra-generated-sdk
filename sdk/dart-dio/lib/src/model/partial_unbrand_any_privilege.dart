@@ -16,6 +16,7 @@ import 'partial_unbrand_any_privilege_variant_pbd.dart';
 import 'partial_unbrand_any_privilege_variant_pci.dart';
 import 'partial_unbrand_any_privilege_variant_pgpu.dart';
 import 'partial_unbrand_any_privilege_variant_pif.dart';
+import 'partial_unbrand_any_privilege_variant_plugin.dart';
 import 'partial_unbrand_any_privilege_variant_pool.dart';
 import 'partial_unbrand_any_privilege_variant_proxy.dart';
 import 'partial_unbrand_any_privilege_variant_restore_log.dart';
@@ -79,6 +80,7 @@ import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_any_privilege_va
 import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_any_privilege_variant_restore_log.dart';
 import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_any_privilege_variant_alarm.dart';
 import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_any_privilege_variant_pci.dart';
+import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_any_privilege_variant_plugin.dart';
 import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_any_privilege_variant_vgpu.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -99,7 +101,7 @@ part 'partial_unbrand_any_privilege.g.dart';
 abstract class PartialUnbrandAnyPrivilege
     implements
         Built<PartialUnbrandAnyPrivilege, PartialUnbrandAnyPrivilegeBuilder> {
-  /// Any Of [PartialUnbrandAnyPrivilegeVariantAclPrivilege], [PartialUnbrandAnyPrivilegeVariantAclRole], [PartialUnbrandAnyPrivilegeVariantAlarm], [PartialUnbrandAnyPrivilegeVariantBackupArchive], [PartialUnbrandAnyPrivilegeVariantBackupJob], [PartialUnbrandAnyPrivilegeVariantBackupLog], [PartialUnbrandAnyPrivilegeVariantBackupRepository], [PartialUnbrandAnyPrivilegeVariantGpuGroup], [PartialUnbrandAnyPrivilegeVariantGroup], [PartialUnbrandAnyPrivilegeVariantHost], [PartialUnbrandAnyPrivilegeVariantMessage], [PartialUnbrandAnyPrivilegeVariantNetwork], [PartialUnbrandAnyPrivilegeVariantPbd], [PartialUnbrandAnyPrivilegeVariantPci], [PartialUnbrandAnyPrivilegeVariantPgpu], [PartialUnbrandAnyPrivilegeVariantPif], [PartialUnbrandAnyPrivilegeVariantPool], [PartialUnbrandAnyPrivilegeVariantProxy], [PartialUnbrandAnyPrivilegeVariantRestoreLog], [PartialUnbrandAnyPrivilegeVariantSchedule], [PartialUnbrandAnyPrivilegeVariantServer], [PartialUnbrandAnyPrivilegeVariantSm], [PartialUnbrandAnyPrivilegeVariantSr], [PartialUnbrandAnyPrivilegeVariantTask], [PartialUnbrandAnyPrivilegeVariantUser], [PartialUnbrandAnyPrivilegeVariantVbd], [PartialUnbrandAnyPrivilegeVariantVdi], [PartialUnbrandAnyPrivilegeVariantVdiSnapshot], [PartialUnbrandAnyPrivilegeVariantVdiUnmanaged], [PartialUnbrandAnyPrivilegeVariantVgpu], [PartialUnbrandAnyPrivilegeVariantVgpuType], [PartialUnbrandAnyPrivilegeVariantVif], [PartialUnbrandAnyPrivilegeVariantVm], [PartialUnbrandAnyPrivilegeVariantVmController], [PartialUnbrandAnyPrivilegeVariantVmSnapshot], [PartialUnbrandAnyPrivilegeVariantVmTemplate], [PartialUnbrandAnyPrivilegeVariantVtpm]
+  /// Any Of [PartialUnbrandAnyPrivilegeVariantAclPrivilege], [PartialUnbrandAnyPrivilegeVariantAclRole], [PartialUnbrandAnyPrivilegeVariantAlarm], [PartialUnbrandAnyPrivilegeVariantBackupArchive], [PartialUnbrandAnyPrivilegeVariantBackupJob], [PartialUnbrandAnyPrivilegeVariantBackupLog], [PartialUnbrandAnyPrivilegeVariantBackupRepository], [PartialUnbrandAnyPrivilegeVariantGpuGroup], [PartialUnbrandAnyPrivilegeVariantGroup], [PartialUnbrandAnyPrivilegeVariantHost], [PartialUnbrandAnyPrivilegeVariantMessage], [PartialUnbrandAnyPrivilegeVariantNetwork], [PartialUnbrandAnyPrivilegeVariantPbd], [PartialUnbrandAnyPrivilegeVariantPci], [PartialUnbrandAnyPrivilegeVariantPgpu], [PartialUnbrandAnyPrivilegeVariantPif], [PartialUnbrandAnyPrivilegeVariantPlugin], [PartialUnbrandAnyPrivilegeVariantPool], [PartialUnbrandAnyPrivilegeVariantProxy], [PartialUnbrandAnyPrivilegeVariantRestoreLog], [PartialUnbrandAnyPrivilegeVariantSchedule], [PartialUnbrandAnyPrivilegeVariantServer], [PartialUnbrandAnyPrivilegeVariantSm], [PartialUnbrandAnyPrivilegeVariantSr], [PartialUnbrandAnyPrivilegeVariantTask], [PartialUnbrandAnyPrivilegeVariantUser], [PartialUnbrandAnyPrivilegeVariantVbd], [PartialUnbrandAnyPrivilegeVariantVdi], [PartialUnbrandAnyPrivilegeVariantVdiSnapshot], [PartialUnbrandAnyPrivilegeVariantVdiUnmanaged], [PartialUnbrandAnyPrivilegeVariantVgpu], [PartialUnbrandAnyPrivilegeVariantVgpuType], [PartialUnbrandAnyPrivilegeVariantVif], [PartialUnbrandAnyPrivilegeVariantVm], [PartialUnbrandAnyPrivilegeVariantVmController], [PartialUnbrandAnyPrivilegeVariantVmSnapshot], [PartialUnbrandAnyPrivilegeVariantVmTemplate], [PartialUnbrandAnyPrivilegeVariantVtpm]
   AnyOf get anyOf;
 
   PartialUnbrandAnyPrivilege._();
@@ -289,6 +291,15 @@ class _$PartialUnbrandAnyPrivilegeSerializer
         return (PartialUnbrandAnyPrivilegeBuilder()
               ..anyOf = AnyOfDynamic(
                   types: [PartialUnbrandAnyPrivilegeVariantPif],
+                  values: {0: value}))
+            .build();
+      case "plugin":
+        final value = serializers.deserialize(data,
+            specifiedType:
+                const FullType(PartialUnbrandAnyPrivilegeVariantPlugin))!;
+        return (PartialUnbrandAnyPrivilegeBuilder()
+              ..anyOf = AnyOfDynamic(
+                  types: [PartialUnbrandAnyPrivilegeVariantPlugin],
                   values: {0: value}))
             .build();
       case "pool":

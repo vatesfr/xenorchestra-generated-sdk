@@ -7,7 +7,7 @@ void main() {
   final instance = XenorchestraDartSdk().getVdisApi();
 
   group(VdisApi, () {
-    // Create an empty VDI.  Required privileges: - resource: sr, action: import:vdi (on the target SR) - resource: vdi, action: create
+    // Create an empty VDI.  Required privileges: - resource: vdi, action: create
     //
     //Future<CreateAclV2Privilege201Response> createVdi(CreateVdiBody createVdiBody) async
     test('test createVdi', () async {
@@ -44,14 +44,14 @@ void main() {
 
     //  Export VDI content  Required privilege: - resource: vdi, action: export-content
     //
-    //Future<String> exportVdiContent(String id, ExcludeSUPPORTEDVDIFORMATQcow2 format) async
+    //Future<String> exportVdiContent(String id, SUPPORTEDVDIEXPORTFORMAT format) async
     test('test exportVdiContent', () async {
       // TODO
     });
 
     // Required privilege: - resource: vdi-snapshot, action: export  Export VDI-snapshot content
     //
-    //Future<String> exportVdiSnapshotContent(String id, ExcludeSUPPORTEDVDIFORMATQcow2 format) async
+    //Future<String> exportVdiSnapshotContent(String id, SUPPORTEDVDIEXPORTFORMAT format) async
     test('test exportVdiSnapshotContent', () async {
       // TODO
     });
@@ -182,10 +182,17 @@ void main() {
       // TODO
     });
 
-    // Import an exported VDI  Required privilege: - resource: sr, action: import:vdi
+    // Import an exported VDI  Required privilege: - resource: sr, action: import:vdi:upload
     //
     //Future<CreateAclV2Privilege201Response> srImportVdi(String id, MultipartFile body, { String nameLabel, String nameDescription, bool raw }) async
     test('test srImportVdi', () async {
+      // TODO
+    });
+
+    // Import a VDI from a URL  The XO server fetches the URL and streams its content straight to the SR, without storing it on the XO server.  Requirements:  - The URL must be reachable by the XO server.  - The URL must use `http` or `https`.  - The URL must not contain a username/password (`https://user:password@...`).  - The remote server must send a `Content-Length` header.  Only ISO SRs are supported for now.  Warning: The XO server sends a GET request to the given URL, whatever its address. It can reach internal services, and the response can then be read by exporting the imported VDI.  Required privilege: - resource: sr, action: import:vdi:url
+    //
+    //Future srImportVdiFromUrl(String id, ImportVdiFromUrlBody importVdiFromUrlBody, { bool sync_ }) async
+    test('test srImportVdiFromUrl', () async {
       // TODO
     });
 

@@ -68,6 +68,11 @@ void main() {
       // TODO
     });
 
+    // bool isToolsSr
+    test('to test the property `isToolsSr`', () async {
+      // TODO
+    });
+
     // String nameDescription
     test('to test the property `nameDescription`', () async {
       // TODO

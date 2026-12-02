@@ -12,8 +12,7 @@ class _$PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequest
   final PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule
       newRule;
   @override
-  final PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestOldRule
-      oldRule;
+  final PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest oldRule;
 
   factory _$PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequest(
           [void Function(
@@ -84,13 +83,13 @@ class PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestBuilder
               newRule) =>
       _$this._newRule = newRule;
 
-  PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestOldRuleBuilder?
+  PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequestBuilder?
       _oldRule;
-  PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestOldRuleBuilder
+  PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequestBuilder
       get oldRule => _$this._oldRule ??=
-          PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestOldRuleBuilder();
+          PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequestBuilder();
   set oldRule(
-          PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestOldRuleBuilder?
+          PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequestBuilder?
               oldRule) =>
       _$this._oldRule = oldRule;
 

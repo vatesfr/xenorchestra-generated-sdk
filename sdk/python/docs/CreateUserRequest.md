@@ -5,9 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**firstname** | **str** |  | [optional] 
+**lastname** | **str** |  | [optional] 
 **name** | **str** |  | 
 **password** | **str** |  | 
 **permission** | **str** |  | [optional] 
+**username** | **str** |  | [optional] 
 
 ## Example
 

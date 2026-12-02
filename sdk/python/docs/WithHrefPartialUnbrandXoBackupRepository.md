@@ -5,14 +5,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**benchmarks** | [**List[PartialUnbrandXoBackupRepositoryBenchmarksInner]**](PartialUnbrandXoBackupRepositoryBenchmarksInner.md) |  | [optional] 
+**available** | **float** |  | [optional] 
+**benchmarks** | [**List[XoBackupRepositoryBenchmark]**](XoBackupRepositoryBenchmark.md) |  | [optional] 
 **enabled** | **bool** |  | [optional] 
 **error** | **Dict[str, object]** | Construct a type with a set of properties K of type T | [optional] 
 **id** | **str** |  | [optional] 
 **name** | **str** |  | [optional] 
 **options** | **str** |  | [optional] 
 **proxy** | **str** |  | [optional] 
+**size** | **float** |  | [optional] 
 **url** | **str** |  | [optional] 
+**used** | **float** |  | [optional] 
 **href** | **str** |  | 
 
 ## Example

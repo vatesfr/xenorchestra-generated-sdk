@@ -12,7 +12,7 @@ part 'unbrand_create_vm_body_vdis_inner_any_of2.g.dart';
 ///
 /// Properties:
 /// * [destroy]
-/// * [userdervice]
+/// * [userdevice]
 @BuiltValue()
 abstract class UnbrandCreateVmBodyVdisInnerAnyOf2
     implements
@@ -21,8 +21,8 @@ abstract class UnbrandCreateVmBodyVdisInnerAnyOf2
   @BuiltValueField(wireName: r'destroy')
   bool get destroy;
 
-  @BuiltValueField(wireName: r'userdervice')
-  String get userdervice;
+  @BuiltValueField(wireName: r'userdevice')
+  String get userdevice;
 
   UnbrandCreateVmBodyVdisInnerAnyOf2._();
 
@@ -59,9 +59,9 @@ class _$UnbrandCreateVmBodyVdisInnerAnyOf2Serializer
       object.destroy,
       specifiedType: const FullType(bool),
     );
-    yield r'userdervice';
+    yield r'userdevice';
     yield serializers.serialize(
-      object.userdervice,
+      object.userdevice,
       specifiedType: const FullType(String),
     );
   }
@@ -96,12 +96,12 @@ class _$UnbrandCreateVmBodyVdisInnerAnyOf2Serializer
           ) as bool;
           result.destroy = valueDes;
           break;
-        case r'userdervice':
+        case r'userdevice':
           final valueDes = serializers.deserialize(
             value,
             specifiedType: const FullType(String),
           ) as String;
-          result.userdervice = valueDes;
+          result.userdevice = valueDes;
           break;
         default:
           unhandled.add(key);

@@ -16,6 +16,7 @@ import 'unbrand_safe_omit_any_privilege_id_variant_pbd.dart';
 import 'unbrand_safe_omit_any_privilege_id_variant_pci.dart';
 import 'unbrand_safe_omit_any_privilege_id_variant_pgpu.dart';
 import 'unbrand_safe_omit_any_privilege_id_variant_pif.dart';
+import 'unbrand_safe_omit_any_privilege_id_variant_plugin.dart';
 import 'unbrand_safe_omit_any_privilege_id_variant_pool.dart';
 import 'unbrand_safe_omit_any_privilege_id_variant_proxy.dart';
 import 'unbrand_safe_omit_any_privilege_id_variant_restore_log.dart';
@@ -80,6 +81,7 @@ import 'package:xenorchestra_dart_sdk/src/model/unbrand_safe_omit_any_privilege_
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_safe_omit_any_privilege_id_variant_restore_log.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_safe_omit_any_privilege_id_variant_vm_controller.dart';
 import 'package:xenorchestra_dart_sdk/src/model/unbrand_safe_omit_any_privilege_id_variant_vif.dart';
+import 'package:xenorchestra_dart_sdk/src/model/unbrand_safe_omit_any_privilege_id_variant_plugin.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 import 'package:one_of/any_of.dart';
@@ -99,7 +101,7 @@ abstract class UnbrandSafeOmitAnyPrivilegeId
     implements
         Built<UnbrandSafeOmitAnyPrivilegeId,
             UnbrandSafeOmitAnyPrivilegeIdBuilder> {
-  /// Any Of [UnbrandSafeOmitAnyPrivilegeIdVariantAclPrivilege], [UnbrandSafeOmitAnyPrivilegeIdVariantAclRole], [UnbrandSafeOmitAnyPrivilegeIdVariantAlarm], [UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchive], [UnbrandSafeOmitAnyPrivilegeIdVariantBackupJob], [UnbrandSafeOmitAnyPrivilegeIdVariantBackupLog], [UnbrandSafeOmitAnyPrivilegeIdVariantBackupRepository], [UnbrandSafeOmitAnyPrivilegeIdVariantGpuGroup], [UnbrandSafeOmitAnyPrivilegeIdVariantGroup], [UnbrandSafeOmitAnyPrivilegeIdVariantHost], [UnbrandSafeOmitAnyPrivilegeIdVariantMessage], [UnbrandSafeOmitAnyPrivilegeIdVariantNetwork], [UnbrandSafeOmitAnyPrivilegeIdVariantPbd], [UnbrandSafeOmitAnyPrivilegeIdVariantPci], [UnbrandSafeOmitAnyPrivilegeIdVariantPgpu], [UnbrandSafeOmitAnyPrivilegeIdVariantPif], [UnbrandSafeOmitAnyPrivilegeIdVariantPool], [UnbrandSafeOmitAnyPrivilegeIdVariantProxy], [UnbrandSafeOmitAnyPrivilegeIdVariantRestoreLog], [UnbrandSafeOmitAnyPrivilegeIdVariantSchedule], [UnbrandSafeOmitAnyPrivilegeIdVariantServer], [UnbrandSafeOmitAnyPrivilegeIdVariantSm], [UnbrandSafeOmitAnyPrivilegeIdVariantSr], [UnbrandSafeOmitAnyPrivilegeIdVariantTask], [UnbrandSafeOmitAnyPrivilegeIdVariantUser], [UnbrandSafeOmitAnyPrivilegeIdVariantVbd], [UnbrandSafeOmitAnyPrivilegeIdVariantVdi], [UnbrandSafeOmitAnyPrivilegeIdVariantVdiSnapshot], [UnbrandSafeOmitAnyPrivilegeIdVariantVdiUnmanaged], [UnbrandSafeOmitAnyPrivilegeIdVariantVgpu], [UnbrandSafeOmitAnyPrivilegeIdVariantVgpuType], [UnbrandSafeOmitAnyPrivilegeIdVariantVif], [UnbrandSafeOmitAnyPrivilegeIdVariantVm], [UnbrandSafeOmitAnyPrivilegeIdVariantVmController], [UnbrandSafeOmitAnyPrivilegeIdVariantVmSnapshot], [UnbrandSafeOmitAnyPrivilegeIdVariantVmTemplate], [UnbrandSafeOmitAnyPrivilegeIdVariantVtpm]
+  /// Any Of [UnbrandSafeOmitAnyPrivilegeIdVariantAclPrivilege], [UnbrandSafeOmitAnyPrivilegeIdVariantAclRole], [UnbrandSafeOmitAnyPrivilegeIdVariantAlarm], [UnbrandSafeOmitAnyPrivilegeIdVariantBackupArchive], [UnbrandSafeOmitAnyPrivilegeIdVariantBackupJob], [UnbrandSafeOmitAnyPrivilegeIdVariantBackupLog], [UnbrandSafeOmitAnyPrivilegeIdVariantBackupRepository], [UnbrandSafeOmitAnyPrivilegeIdVariantGpuGroup], [UnbrandSafeOmitAnyPrivilegeIdVariantGroup], [UnbrandSafeOmitAnyPrivilegeIdVariantHost], [UnbrandSafeOmitAnyPrivilegeIdVariantMessage], [UnbrandSafeOmitAnyPrivilegeIdVariantNetwork], [UnbrandSafeOmitAnyPrivilegeIdVariantPbd], [UnbrandSafeOmitAnyPrivilegeIdVariantPci], [UnbrandSafeOmitAnyPrivilegeIdVariantPgpu], [UnbrandSafeOmitAnyPrivilegeIdVariantPif], [UnbrandSafeOmitAnyPrivilegeIdVariantPlugin], [UnbrandSafeOmitAnyPrivilegeIdVariantPool], [UnbrandSafeOmitAnyPrivilegeIdVariantProxy], [UnbrandSafeOmitAnyPrivilegeIdVariantRestoreLog], [UnbrandSafeOmitAnyPrivilegeIdVariantSchedule], [UnbrandSafeOmitAnyPrivilegeIdVariantServer], [UnbrandSafeOmitAnyPrivilegeIdVariantSm], [UnbrandSafeOmitAnyPrivilegeIdVariantSr], [UnbrandSafeOmitAnyPrivilegeIdVariantTask], [UnbrandSafeOmitAnyPrivilegeIdVariantUser], [UnbrandSafeOmitAnyPrivilegeIdVariantVbd], [UnbrandSafeOmitAnyPrivilegeIdVariantVdi], [UnbrandSafeOmitAnyPrivilegeIdVariantVdiSnapshot], [UnbrandSafeOmitAnyPrivilegeIdVariantVdiUnmanaged], [UnbrandSafeOmitAnyPrivilegeIdVariantVgpu], [UnbrandSafeOmitAnyPrivilegeIdVariantVgpuType], [UnbrandSafeOmitAnyPrivilegeIdVariantVif], [UnbrandSafeOmitAnyPrivilegeIdVariantVm], [UnbrandSafeOmitAnyPrivilegeIdVariantVmController], [UnbrandSafeOmitAnyPrivilegeIdVariantVmSnapshot], [UnbrandSafeOmitAnyPrivilegeIdVariantVmTemplate], [UnbrandSafeOmitAnyPrivilegeIdVariantVtpm]
   AnyOf get anyOf;
 
   UnbrandSafeOmitAnyPrivilegeId._();
@@ -420,6 +422,23 @@ class _$UnbrandSafeOmitAnyPrivilegeIdSerializer
         return (UnbrandSafeOmitAnyPrivilegeIdBuilder()
               ..anyOf = AnyOfDynamic(
                   types: [UnbrandSafeOmitAnyPrivilegeIdVariantPif],
+                  values: {0: value}))
+            .build();
+      case "plugin":
+        if (!data.containsKey("resource"))
+          throw ArgumentError("Missing required field resource");
+        if (!data.containsKey("action"))
+          throw ArgumentError("Missing required field action");
+        if (!data.containsKey("effect"))
+          throw ArgumentError("Missing required field effect");
+        if (!data.containsKey("roleId"))
+          throw ArgumentError("Missing required field roleId");
+        final value = serializers.deserialize(data,
+            specifiedType:
+                const FullType(UnbrandSafeOmitAnyPrivilegeIdVariantPlugin))!;
+        return (UnbrandSafeOmitAnyPrivilegeIdBuilder()
+              ..anyOf = AnyOfDynamic(
+                  types: [UnbrandSafeOmitAnyPrivilegeIdVariantPlugin],
                   values: {0: value}))
             .build();
       case "pool":

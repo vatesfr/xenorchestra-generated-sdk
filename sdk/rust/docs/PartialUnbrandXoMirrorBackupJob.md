@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**filter** | Option<[**models::PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter**](PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter.md)> |  | [optional]
 **id** | Option<**String**> |  | [optional]
 **mode** | Option<**Mode**> |  (enum: full, delta) | [optional]
 **name** | Option<**String**> |  | [optional]

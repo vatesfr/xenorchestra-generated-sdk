@@ -24,7 +24,7 @@ abstract class PartialUnbrandXoAlarmObject
 
   @BuiltValueField(wireName: r'type')
   PartialUnbrandXoAlarmObjectTypeEnum get type;
-  // enum typeEnum {  pool,  VBD,  host,  VIF,  VTPM,  VM-snapshot,  SR,  VM,  VM-template,  message,  vgpu,  gpuGroup,  network,  PBD,  PCI,  PGPU,  PIF,  VDI,  VDI-snapshot,  VDI-unmanaged,  vgpuType,  VM-controller,  SM,  unknown,  };
+  // enum typeEnum {  pool,  VBD,  host,  VIF,  VTPM,  VM-snapshot,  SR,  VM,  VM-template,  VDI,  message,  vgpu,  gpuGroup,  network,  PBD,  PCI,  PGPU,  PIF,  VDI-snapshot,  VDI-unmanaged,  vgpuType,  VM-controller,  SM,  unknown,  };
 
   @BuiltValueField(wireName: r'uuid')
   String get uuid;
@@ -180,6 +180,9 @@ class PartialUnbrandXoAlarmObjectTypeEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'VM-template')
   static const PartialUnbrandXoAlarmObjectTypeEnum vMTemplate =
       _$partialUnbrandXoAlarmObjectTypeEnum_vMTemplate;
+  @BuiltValueEnumConst(wireName: r'VDI')
+  static const PartialUnbrandXoAlarmObjectTypeEnum VDI =
+      _$partialUnbrandXoAlarmObjectTypeEnum_VDI;
   @BuiltValueEnumConst(wireName: r'message')
   static const PartialUnbrandXoAlarmObjectTypeEnum message =
       _$partialUnbrandXoAlarmObjectTypeEnum_message;
@@ -204,9 +207,6 @@ class PartialUnbrandXoAlarmObjectTypeEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'PIF')
   static const PartialUnbrandXoAlarmObjectTypeEnum PIF =
       _$partialUnbrandXoAlarmObjectTypeEnum_PIF;
-  @BuiltValueEnumConst(wireName: r'VDI')
-  static const PartialUnbrandXoAlarmObjectTypeEnum VDI =
-      _$partialUnbrandXoAlarmObjectTypeEnum_VDI;
   @BuiltValueEnumConst(wireName: r'VDI-snapshot')
   static const PartialUnbrandXoAlarmObjectTypeEnum vDISnapshot =
       _$partialUnbrandXoAlarmObjectTypeEnum_vDISnapshot;
@@ -260,6 +260,8 @@ class PartialUnbrandXoAlarmObjectTypeEnum extends EnumClass {
         return VM;
       case r'VM-template':
         return vMTemplate;
+      case r'VDI':
+        return VDI;
       case r'message':
         return message;
       case r'vgpu':
@@ -276,8 +278,6 @@ class PartialUnbrandXoAlarmObjectTypeEnum extends EnumClass {
         return PGPU;
       case r'PIF':
         return PIF;
-      case r'VDI':
-        return VDI;
       case r'VDI-snapshot':
         return vDISnapshot;
       case r'VDI-unmanaged':
@@ -305,6 +305,7 @@ class PartialUnbrandXoAlarmObjectTypeEnum extends EnumClass {
     if (identical(this, SR)) return r'SR';
     if (identical(this, VM)) return r'VM';
     if (identical(this, vMTemplate)) return r'VM-template';
+    if (identical(this, VDI)) return r'VDI';
     if (identical(this, message)) return r'message';
     if (identical(this, vgpu)) return r'vgpu';
     if (identical(this, gpuGroup)) return r'gpuGroup';
@@ -313,7 +314,6 @@ class PartialUnbrandXoAlarmObjectTypeEnum extends EnumClass {
     if (identical(this, PCI)) return r'PCI';
     if (identical(this, PGPU)) return r'PGPU';
     if (identical(this, PIF)) return r'PIF';
-    if (identical(this, VDI)) return r'VDI';
     if (identical(this, vDISnapshot)) return r'VDI-snapshot';
     if (identical(this, vDIUnmanaged)) return r'VDI-unmanaged';
     if (identical(this, vgpuType)) return r'vgpuType';

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **new_rule** | [**models::PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule**](PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule.md) |  | 
-**old_rule** | [**models::PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestOldRule**](PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestOldRule.md) |  | 
+**old_rule** | [**models::PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest**](PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest.md) |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

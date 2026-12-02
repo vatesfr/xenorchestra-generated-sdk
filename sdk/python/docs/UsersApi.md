@@ -64,7 +64,7 @@ configuration.api_key['token'] = os.environ["API_KEY"]
 with xenorchestra_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = xenorchestra_client.UsersApi(api_client)
-    create_user_request = {"name":"new user","password":"password","permission":"none"} # CreateUserRequest | 
+    create_user_request = {"firstname":"Ada","lastname":"Lovelace","name":"new user","password":"password","permission":"none","username":"ada.lovelace"} # CreateUserRequest | 
 
     try:
         api_response = api_instance.create_user(create_user_request)
@@ -666,6 +666,8 @@ Name | Type | Description  | Notes
 # **get_user_privileges**
 > SendObjectsPartialUnbrandAnyPrivilege get_user_privileges(id, fields=fields, ndjson=ndjson, filter=filter, limit=limit)
 
+An admin has no privileges listed as RBAC does not apply to them
+
 Returns all ACL privileges that match the following privilege:
 - resource: acl-privilege, action: read (if not self)
 
@@ -1131,10 +1133,13 @@ You cannot change your own `permission` (even with the right privilege)
 
 Required privileges:
 - resource: user, action: update (grants all fields)
+- resource: user, action: update:firstname (if firstname is passed)
+- resource: user, action: update:lastname (if lastname is passed)
 - resource: user, action: update:name (if name is passed)
 - resource: user, action: update:password (if password is passed)
 - resource: user, action: update:permission (if permission is passed)
 - resource: user, action: update:preferences (if preferences is passed)
+- resource: user, action: update:username (if username is passed)
 
 ### Example
 

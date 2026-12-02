@@ -18,6 +18,7 @@ pub enum UnbrandAnyPrivilege {
     Pci(Box<super::UnbrandAnyPrivilegeVariantPci>),
     Pgpu(Box<super::UnbrandAnyPrivilegeVariantPgpu>),
     Pif(Box<super::UnbrandAnyPrivilegeVariantPif>),
+    Plugin(Box<super::UnbrandAnyPrivilegeVariantPlugin>),
     Pool(Box<super::UnbrandAnyPrivilegeVariantPool>),
     Proxy(Box<super::UnbrandAnyPrivilegeVariantProxy>),
     RestoreLog(Box<super::UnbrandAnyPrivilegeVariantRestoreLog>),
@@ -65,6 +66,7 @@ impl Serialize for UnbrandAnyPrivilege {
             Self::Pci(value) => value.serialize(serializer),
             Self::Pgpu(value) => value.serialize(serializer),
             Self::Pif(value) => value.serialize(serializer),
+            Self::Plugin(value) => value.serialize(serializer),
             Self::Pool(value) => value.serialize(serializer),
             Self::Proxy(value) => value.serialize(serializer),
             Self::RestoreLog(value) => value.serialize(serializer),
@@ -420,6 +422,26 @@ impl<'de> Deserialize<'de> for UnbrandAnyPrivilege {
                 }
                 serde_json::from_value::<super::UnbrandAnyPrivilegeVariantPif>(value)
                     .map(|v| Self::Pif(Box::new(v)))
+                    .map_err(serde::de::Error::custom)
+            }
+            Some("plugin") => {
+                if !object.contains_key("id") {
+                    return Err(serde::de::Error::custom("missing required field id"));
+                }
+                if !object.contains_key("resource") {
+                    return Err(serde::de::Error::custom("missing required field resource"));
+                }
+                if !object.contains_key("action") {
+                    return Err(serde::de::Error::custom("missing required field action"));
+                }
+                if !object.contains_key("effect") {
+                    return Err(serde::de::Error::custom("missing required field effect"));
+                }
+                if !object.contains_key("roleId") {
+                    return Err(serde::de::Error::custom("missing required field roleId"));
+                }
+                serde_json::from_value::<super::UnbrandAnyPrivilegeVariantPlugin>(value)
+                    .map(|v| Self::Plugin(Box::new(v)))
                     .map_err(serde::de::Error::custom)
             }
             Some("pool") => {

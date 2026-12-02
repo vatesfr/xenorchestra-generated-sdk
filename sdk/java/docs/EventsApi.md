@@ -390,7 +390,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**|  | |
-| **subscriptionId** | [**XoListenerType**](.md)|  | [enum: pool, VBD, host, VIF, VTPM, VM-snapshot, SR, VM, VM-template, message, vgpu, gpuGroup, network, PBD, PCI, PGPU, PIF, VDI, VDI-snapshot, VDI-unmanaged, vgpuType, VM-controller, SM, alarm, task] |
+| **subscriptionId** | [**XoListenerType**](.md)|  | [enum: pool, VBD, host, VIF, VTPM, VM-snapshot, SR, VM, VM-template, VDI, message, vgpu, gpuGroup, network, PBD, PCI, PGPU, PIF, VDI-snapshot, VDI-unmanaged, vgpuType, VM-controller, SM, alarm, task, user, group, acl-privilege, acl-role, plugin, proxy, server, backup-repository, backup-job, backup-archive, schedule, authentication_token, backup-log] |
 
 ### Return type
 
@@ -474,7 +474,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**|  | |
-| **subscriptionId** | [**XoListenerType**](.md)|  | [enum: pool, VBD, host, VIF, VTPM, VM-snapshot, SR, VM, VM-template, message, vgpu, gpuGroup, network, PBD, PCI, PGPU, PIF, VDI, VDI-snapshot, VDI-unmanaged, vgpuType, VM-controller, SM, alarm, task] |
+| **subscriptionId** | [**XoListenerType**](.md)|  | [enum: pool, VBD, host, VIF, VTPM, VM-snapshot, SR, VM, VM-template, VDI, message, vgpu, gpuGroup, network, PBD, PCI, PGPU, PIF, VDI-snapshot, VDI-unmanaged, vgpuType, VM-controller, SM, alarm, task, user, group, acl-privilege, acl-role, plugin, proxy, server, backup-repository, backup-job, backup-archive, schedule, authentication_token, backup-log] |
 
 ### Return type
 

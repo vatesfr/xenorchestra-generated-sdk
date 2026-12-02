@@ -87,7 +87,7 @@ void (empty response body)
 
 
 
-Attach an ACL V2 role to a user.  Required privilege: - resource: acl-role, action: update:users
+Attach an ACL V2 role to a user.  An admin cannot be given a role: the RBAC does not apply to them.  Required privilege: - resource: acl-role, action: update:users
 
 ### Example
 ```dart
@@ -242,7 +242,7 @@ Name | Type | Description  | Notes
 
 
 
-Required privilege: - resource: acl-role, action: create
+Required privilege: - resource: acl-role, action: create - resource: acl-privilege, action: create (if privileges is passed)
 
 ### Example
 ```dart
@@ -256,7 +256,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
 final api = XenorchestraDartSdk().getRbacsApi();
-final CreateAclV2RoleRequest createAclV2RoleRequest = {"description":"Allow to create VMs","name":"VMs creator"}; // CreateAclV2RoleRequest | 
+final CreateAclV2RoleRequest createAclV2RoleRequest = {"description":"Allow to create VMs","name":"VMs creator","privileges":[{"action":"instantiate","resource":"vm-template"},{"action":"create:vm","resource":"pool"}]}; // CreateAclV2RoleRequest | 
 
 try {
     final response = api.createAclV2Role(createAclV2RoleRequest);
@@ -942,7 +942,7 @@ Name | Type | Description  | Notes
 
 
 
-Returns all ACL privileges that match the following privilege: - resource: acl-privilege, action: read (if not self)
+An admin has no privileges listed as RBAC does not apply to them  Returns all ACL privileges that match the following privilege: - resource: acl-privilege, action: read (if not self)
 
 ### Example
 ```dart

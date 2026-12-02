@@ -12,6 +12,12 @@ void main() {
       // TODO
     });
 
+    // NBD in clear, only on a network dedicated to backups. Mutually exclusive with `nbd`
+    // bool insecureNbd
+    test('to test the property `insecureNbd`', () async {
+      // TODO
+    });
+
     // double mtu (default value: 1500)
     test('to test the property `mtu`', () async {
       // TODO

@@ -17,6 +17,7 @@ Make all properties in T optional
 |**label** | **String** |  |  [optional] |
 |**master** | **String** |  |  [optional] |
 |**poolId** | **String** |  |  [optional] |
+|**poolMembersAddresses** | **List&lt;String&gt;** |  |  [optional] |
 |**poolNameDescription** | **String** |  |  [optional] |
 |**poolNameLabel** | **String** |  |  [optional] |
 |**readOnly** | **Boolean** |  |  [optional] |
@@ -30,6 +31,7 @@ Make all properties in T optional
 | Name | Value |
 |---- | -----|
 | CONNECTED | &quot;connected&quot; |
+| DISCONNECTING | &quot;disconnecting&quot; |
 | DISCONNECTED | &quot;disconnected&quot; |
 | CONNECTING | &quot;connecting&quot; |
 | UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |

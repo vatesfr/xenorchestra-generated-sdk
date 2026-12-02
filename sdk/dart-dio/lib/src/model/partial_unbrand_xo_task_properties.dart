@@ -37,7 +37,7 @@ abstract class PartialUnbrandXoTaskProperties
 
   @BuiltValueField(wireName: r'objectType')
   PartialUnbrandXoTaskPropertiesObjectTypeEnum? get objectType;
-  // enum objectTypeEnum {  backup,  pool,  VBD,  host,  VIF,  VTPM,  VM-snapshot,  SR,  VM,  VM-template,  message,  vgpu,  gpuGroup,  network,  PBD,  PCI,  PGPU,  PIF,  VDI,  VDI-snapshot,  VDI-unmanaged,  vgpuType,  VM-controller,  SM,  user,  proxy,  task,  backup-archive,  backup-job,  backup-log,  backup-repository,  group,  restore,  restore-log,  schedule,  server,  acl-privilege,  acl-role,  };
+  // enum objectTypeEnum {  backup,  pool,  VBD,  host,  VIF,  VTPM,  VM-snapshot,  SR,  VM,  VM-template,  VDI,  message,  vgpu,  gpuGroup,  network,  PBD,  PCI,  PGPU,  PIF,  VDI-snapshot,  VDI-unmanaged,  vgpuType,  VM-controller,  SM,  user,  proxy,  task,  backup-archive,  backup-job,  backup-log,  backup-repository,  browser-media,  group,  plugin,  restore,  restore-log,  schedule,  server,  acl-privilege,  acl-role,  };
 
   /// Construct a type with a set of properties K of type T
   @BuiltValueField(wireName: r'params')
@@ -291,6 +291,9 @@ class PartialUnbrandXoTaskPropertiesObjectTypeEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'VM-template')
   static const PartialUnbrandXoTaskPropertiesObjectTypeEnum vMTemplate =
       _$partialUnbrandXoTaskPropertiesObjectTypeEnum_vMTemplate;
+  @BuiltValueEnumConst(wireName: r'VDI')
+  static const PartialUnbrandXoTaskPropertiesObjectTypeEnum VDI =
+      _$partialUnbrandXoTaskPropertiesObjectTypeEnum_VDI;
   @BuiltValueEnumConst(wireName: r'message')
   static const PartialUnbrandXoTaskPropertiesObjectTypeEnum message =
       _$partialUnbrandXoTaskPropertiesObjectTypeEnum_message;
@@ -315,9 +318,6 @@ class PartialUnbrandXoTaskPropertiesObjectTypeEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'PIF')
   static const PartialUnbrandXoTaskPropertiesObjectTypeEnum PIF =
       _$partialUnbrandXoTaskPropertiesObjectTypeEnum_PIF;
-  @BuiltValueEnumConst(wireName: r'VDI')
-  static const PartialUnbrandXoTaskPropertiesObjectTypeEnum VDI =
-      _$partialUnbrandXoTaskPropertiesObjectTypeEnum_VDI;
   @BuiltValueEnumConst(wireName: r'VDI-snapshot')
   static const PartialUnbrandXoTaskPropertiesObjectTypeEnum vDISnapshot =
       _$partialUnbrandXoTaskPropertiesObjectTypeEnum_vDISnapshot;
@@ -354,9 +354,15 @@ class PartialUnbrandXoTaskPropertiesObjectTypeEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'backup-repository')
   static const PartialUnbrandXoTaskPropertiesObjectTypeEnum backupRepository =
       _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupRepository;
+  @BuiltValueEnumConst(wireName: r'browser-media')
+  static const PartialUnbrandXoTaskPropertiesObjectTypeEnum browserMedia =
+      _$partialUnbrandXoTaskPropertiesObjectTypeEnum_browserMedia;
   @BuiltValueEnumConst(wireName: r'group')
   static const PartialUnbrandXoTaskPropertiesObjectTypeEnum group =
       _$partialUnbrandXoTaskPropertiesObjectTypeEnum_group;
+  @BuiltValueEnumConst(wireName: r'plugin')
+  static const PartialUnbrandXoTaskPropertiesObjectTypeEnum plugin =
+      _$partialUnbrandXoTaskPropertiesObjectTypeEnum_plugin;
   @BuiltValueEnumConst(wireName: r'restore')
   static const PartialUnbrandXoTaskPropertiesObjectTypeEnum restore =
       _$partialUnbrandXoTaskPropertiesObjectTypeEnum_restore;
@@ -415,6 +421,8 @@ class PartialUnbrandXoTaskPropertiesObjectTypeEnum extends EnumClass {
         return VM;
       case r'VM-template':
         return vMTemplate;
+      case r'VDI':
+        return VDI;
       case r'message':
         return message;
       case r'vgpu':
@@ -431,8 +439,6 @@ class PartialUnbrandXoTaskPropertiesObjectTypeEnum extends EnumClass {
         return PGPU;
       case r'PIF':
         return PIF;
-      case r'VDI':
-        return VDI;
       case r'VDI-snapshot':
         return vDISnapshot;
       case r'VDI-unmanaged':
@@ -457,8 +463,12 @@ class PartialUnbrandXoTaskPropertiesObjectTypeEnum extends EnumClass {
         return backupLog;
       case r'backup-repository':
         return backupRepository;
+      case r'browser-media':
+        return browserMedia;
       case r'group':
         return group;
+      case r'plugin':
+        return plugin;
       case r'restore':
         return restore;
       case r'restore-log':
@@ -487,6 +497,7 @@ class PartialUnbrandXoTaskPropertiesObjectTypeEnum extends EnumClass {
     if (identical(this, SR)) return r'SR';
     if (identical(this, VM)) return r'VM';
     if (identical(this, vMTemplate)) return r'VM-template';
+    if (identical(this, VDI)) return r'VDI';
     if (identical(this, message)) return r'message';
     if (identical(this, vgpu)) return r'vgpu';
     if (identical(this, gpuGroup)) return r'gpuGroup';
@@ -495,7 +506,6 @@ class PartialUnbrandXoTaskPropertiesObjectTypeEnum extends EnumClass {
     if (identical(this, PCI)) return r'PCI';
     if (identical(this, PGPU)) return r'PGPU';
     if (identical(this, PIF)) return r'PIF';
-    if (identical(this, VDI)) return r'VDI';
     if (identical(this, vDISnapshot)) return r'VDI-snapshot';
     if (identical(this, vDIUnmanaged)) return r'VDI-unmanaged';
     if (identical(this, vgpuType)) return r'vgpuType';
@@ -508,7 +518,9 @@ class PartialUnbrandXoTaskPropertiesObjectTypeEnum extends EnumClass {
     if (identical(this, backupJob)) return r'backup-job';
     if (identical(this, backupLog)) return r'backup-log';
     if (identical(this, backupRepository)) return r'backup-repository';
+    if (identical(this, browserMedia)) return r'browser-media';
     if (identical(this, group)) return r'group';
+    if (identical(this, plugin)) return r'plugin';
     if (identical(this, restore)) return r'restore';
     if (identical(this, restoreLog)) return r'restore-log';
     if (identical(this, schedule)) return r'schedule';

@@ -7,6 +7,11 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(MigrateVmRequestAnyOf1, () {
+    // bool bypassCpuCheck
+    test('to test the property `bypassCpuCheck`', () async {
+      // TODO
+    });
+
     // String hostId
     test('to test the property `hostId`', () async {
       // TODO

@@ -10,6 +10,9 @@ const XoMirrorBackupGeneralSettingsBackupReportTplEnum
     _$xoMirrorBackupGeneralSettingsBackupReportTplEnum_compactMjml =
     const XoMirrorBackupGeneralSettingsBackupReportTplEnum._('compactMjml');
 const XoMirrorBackupGeneralSettingsBackupReportTplEnum
+    _$xoMirrorBackupGeneralSettingsBackupReportTplEnum_mjml =
+    const XoMirrorBackupGeneralSettingsBackupReportTplEnum._('mjml');
+const XoMirrorBackupGeneralSettingsBackupReportTplEnum
     _$xoMirrorBackupGeneralSettingsBackupReportTplEnum_unknownDefaultOpenApi =
     const XoMirrorBackupGeneralSettingsBackupReportTplEnum._(
         'unknownDefaultOpenApi');
@@ -19,6 +22,8 @@ XoMirrorBackupGeneralSettingsBackupReportTplEnum
   switch (name) {
     case 'compactMjml':
       return _$xoMirrorBackupGeneralSettingsBackupReportTplEnum_compactMjml;
+    case 'mjml':
+      return _$xoMirrorBackupGeneralSettingsBackupReportTplEnum_mjml;
     case 'unknownDefaultOpenApi':
       return _$xoMirrorBackupGeneralSettingsBackupReportTplEnum_unknownDefaultOpenApi;
     default:
@@ -30,12 +35,22 @@ final BuiltSet<XoMirrorBackupGeneralSettingsBackupReportTplEnum>
     _$xoMirrorBackupGeneralSettingsBackupReportTplEnumValues = BuiltSet<
         XoMirrorBackupGeneralSettingsBackupReportTplEnum>(const <XoMirrorBackupGeneralSettingsBackupReportTplEnum>[
   _$xoMirrorBackupGeneralSettingsBackupReportTplEnum_compactMjml,
+  _$xoMirrorBackupGeneralSettingsBackupReportTplEnum_mjml,
   _$xoMirrorBackupGeneralSettingsBackupReportTplEnum_unknownDefaultOpenApi,
 ]);
 
 const XoMirrorBackupGeneralSettingsReportWhenEnum
+    _$xoMirrorBackupGeneralSettingsReportWhenEnum_always =
+    const XoMirrorBackupGeneralSettingsReportWhenEnum._('always');
+const XoMirrorBackupGeneralSettingsReportWhenEnum
+    _$xoMirrorBackupGeneralSettingsReportWhenEnum_error =
+    const XoMirrorBackupGeneralSettingsReportWhenEnum._('error');
+const XoMirrorBackupGeneralSettingsReportWhenEnum
     _$xoMirrorBackupGeneralSettingsReportWhenEnum_failure =
     const XoMirrorBackupGeneralSettingsReportWhenEnum._('failure');
+const XoMirrorBackupGeneralSettingsReportWhenEnum
+    _$xoMirrorBackupGeneralSettingsReportWhenEnum_never =
+    const XoMirrorBackupGeneralSettingsReportWhenEnum._('never');
 const XoMirrorBackupGeneralSettingsReportWhenEnum
     _$xoMirrorBackupGeneralSettingsReportWhenEnum_unknownDefaultOpenApi =
     const XoMirrorBackupGeneralSettingsReportWhenEnum._(
@@ -44,8 +59,14 @@ const XoMirrorBackupGeneralSettingsReportWhenEnum
 XoMirrorBackupGeneralSettingsReportWhenEnum
     _$xoMirrorBackupGeneralSettingsReportWhenEnumValueOf(String name) {
   switch (name) {
+    case 'always':
+      return _$xoMirrorBackupGeneralSettingsReportWhenEnum_always;
+    case 'error':
+      return _$xoMirrorBackupGeneralSettingsReportWhenEnum_error;
     case 'failure':
       return _$xoMirrorBackupGeneralSettingsReportWhenEnum_failure;
+    case 'never':
+      return _$xoMirrorBackupGeneralSettingsReportWhenEnum_never;
     case 'unknownDefaultOpenApi':
       return _$xoMirrorBackupGeneralSettingsReportWhenEnum_unknownDefaultOpenApi;
     default:
@@ -56,7 +77,10 @@ XoMirrorBackupGeneralSettingsReportWhenEnum
 final BuiltSet<XoMirrorBackupGeneralSettingsReportWhenEnum>
     _$xoMirrorBackupGeneralSettingsReportWhenEnumValues = BuiltSet<
         XoMirrorBackupGeneralSettingsReportWhenEnum>(const <XoMirrorBackupGeneralSettingsReportWhenEnum>[
+  _$xoMirrorBackupGeneralSettingsReportWhenEnum_always,
+  _$xoMirrorBackupGeneralSettingsReportWhenEnum_error,
   _$xoMirrorBackupGeneralSettingsReportWhenEnum_failure,
+  _$xoMirrorBackupGeneralSettingsReportWhenEnum_never,
   _$xoMirrorBackupGeneralSettingsReportWhenEnum_unknownDefaultOpenApi,
 ]);
 
@@ -68,6 +92,8 @@ class _$XoMirrorBackupGeneralSettings extends XoMirrorBackupGeneralSettings {
   @override
   final bool? hideSuccessfulItems;
   @override
+  final XoBackupJobLongTermRetention? longTermRetention;
+  @override
   final double? maxExportRate;
   @override
   final bool? mergeBackupsSynchronously;
@@ -76,9 +102,11 @@ class _$XoMirrorBackupGeneralSettings extends XoMirrorBackupGeneralSettings {
   @override
   final BuiltList<String>? reportRecipients;
   @override
-  final XoMirrorBackupGeneralSettingsReportWhenEnum reportWhen;
+  final XoMirrorBackupGeneralSettingsReportWhenEnum? reportWhen;
   @override
   final double? timeout;
+  @override
+  final String? timezone;
 
   factory _$XoMirrorBackupGeneralSettings(
           [void Function(XoMirrorBackupGeneralSettingsBuilder)? updates]) =>
@@ -88,12 +116,14 @@ class _$XoMirrorBackupGeneralSettings extends XoMirrorBackupGeneralSettings {
       {this.backupReportTpl,
       this.concurrency,
       this.hideSuccessfulItems,
+      this.longTermRetention,
       this.maxExportRate,
       this.mergeBackupsSynchronously,
       this.nRetriesVmBackupFailures,
       this.reportRecipients,
-      required this.reportWhen,
-      this.timeout})
+      this.reportWhen,
+      this.timeout,
+      this.timezone})
       : super._();
   @override
   XoMirrorBackupGeneralSettings rebuild(
@@ -111,12 +141,14 @@ class _$XoMirrorBackupGeneralSettings extends XoMirrorBackupGeneralSettings {
         backupReportTpl == other.backupReportTpl &&
         concurrency == other.concurrency &&
         hideSuccessfulItems == other.hideSuccessfulItems &&
+        longTermRetention == other.longTermRetention &&
         maxExportRate == other.maxExportRate &&
         mergeBackupsSynchronously == other.mergeBackupsSynchronously &&
         nRetriesVmBackupFailures == other.nRetriesVmBackupFailures &&
         reportRecipients == other.reportRecipients &&
         reportWhen == other.reportWhen &&
-        timeout == other.timeout;
+        timeout == other.timeout &&
+        timezone == other.timezone;
   }
 
   @override
@@ -125,12 +157,14 @@ class _$XoMirrorBackupGeneralSettings extends XoMirrorBackupGeneralSettings {
     _$hash = $jc(_$hash, backupReportTpl.hashCode);
     _$hash = $jc(_$hash, concurrency.hashCode);
     _$hash = $jc(_$hash, hideSuccessfulItems.hashCode);
+    _$hash = $jc(_$hash, longTermRetention.hashCode);
     _$hash = $jc(_$hash, maxExportRate.hashCode);
     _$hash = $jc(_$hash, mergeBackupsSynchronously.hashCode);
     _$hash = $jc(_$hash, nRetriesVmBackupFailures.hashCode);
     _$hash = $jc(_$hash, reportRecipients.hashCode);
     _$hash = $jc(_$hash, reportWhen.hashCode);
     _$hash = $jc(_$hash, timeout.hashCode);
+    _$hash = $jc(_$hash, timezone.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -141,12 +175,14 @@ class _$XoMirrorBackupGeneralSettings extends XoMirrorBackupGeneralSettings {
           ..add('backupReportTpl', backupReportTpl)
           ..add('concurrency', concurrency)
           ..add('hideSuccessfulItems', hideSuccessfulItems)
+          ..add('longTermRetention', longTermRetention)
           ..add('maxExportRate', maxExportRate)
           ..add('mergeBackupsSynchronously', mergeBackupsSynchronously)
           ..add('nRetriesVmBackupFailures', nRetriesVmBackupFailures)
           ..add('reportRecipients', reportRecipients)
           ..add('reportWhen', reportWhen)
-          ..add('timeout', timeout))
+          ..add('timeout', timeout)
+          ..add('timezone', timezone))
         .toString();
   }
 }
@@ -172,6 +208,13 @@ class XoMirrorBackupGeneralSettingsBuilder
   bool? get hideSuccessfulItems => _$this._hideSuccessfulItems;
   set hideSuccessfulItems(bool? hideSuccessfulItems) =>
       _$this._hideSuccessfulItems = hideSuccessfulItems;
+
+  XoBackupJobLongTermRetentionBuilder? _longTermRetention;
+  XoBackupJobLongTermRetentionBuilder get longTermRetention =>
+      _$this._longTermRetention ??= XoBackupJobLongTermRetentionBuilder();
+  set longTermRetention(
+          XoBackupJobLongTermRetentionBuilder? longTermRetention) =>
+      _$this._longTermRetention = longTermRetention;
 
   double? _maxExportRate;
   double? get maxExportRate => _$this._maxExportRate;
@@ -204,6 +247,10 @@ class XoMirrorBackupGeneralSettingsBuilder
   double? get timeout => _$this._timeout;
   set timeout(double? timeout) => _$this._timeout = timeout;
 
+  String? _timezone;
+  String? get timezone => _$this._timezone;
+  set timezone(String? timezone) => _$this._timezone = timezone;
+
   XoMirrorBackupGeneralSettingsBuilder() {
     XoMirrorBackupGeneralSettings._defaults(this);
   }
@@ -214,12 +261,14 @@ class XoMirrorBackupGeneralSettingsBuilder
       _backupReportTpl = $v.backupReportTpl;
       _concurrency = $v.concurrency;
       _hideSuccessfulItems = $v.hideSuccessfulItems;
+      _longTermRetention = $v.longTermRetention?.toBuilder();
       _maxExportRate = $v.maxExportRate;
       _mergeBackupsSynchronously = $v.mergeBackupsSynchronously;
       _nRetriesVmBackupFailures = $v.nRetriesVmBackupFailures;
       _reportRecipients = $v.reportRecipients?.toBuilder();
       _reportWhen = $v.reportWhen;
       _timeout = $v.timeout;
+      _timezone = $v.timezone;
       _$v = null;
     }
     return this;
@@ -246,17 +295,21 @@ class XoMirrorBackupGeneralSettingsBuilder
             backupReportTpl: backupReportTpl,
             concurrency: concurrency,
             hideSuccessfulItems: hideSuccessfulItems,
+            longTermRetention: _longTermRetention?.build(),
             maxExportRate: maxExportRate,
             mergeBackupsSynchronously: mergeBackupsSynchronously,
             nRetriesVmBackupFailures: nRetriesVmBackupFailures,
             reportRecipients: _reportRecipients?.build(),
-            reportWhen: BuiltValueNullFieldError.checkNotNull(
-                reportWhen, r'XoMirrorBackupGeneralSettings', 'reportWhen'),
+            reportWhen: reportWhen,
             timeout: timeout,
+            timezone: timezone,
           );
     } catch (_) {
       late String _$failedField;
       try {
+        _$failedField = 'longTermRetention';
+        _longTermRetention?.build();
+
         _$failedField = 'reportRecipients';
         _reportRecipients?.build();
       } catch (e) {

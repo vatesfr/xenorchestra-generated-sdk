@@ -8,6 +8,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**filter** | [**PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter**](PartialUnbrandAnyXoBackupJobVariantMirrorBackupFilter.md) |  | [optional] 
 **id** | **String** |  | [optional] 
 **mode** | **String** |  | [optional] 
 **name** | **String** |  | [optional] 

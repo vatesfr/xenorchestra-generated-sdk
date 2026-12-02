@@ -51,6 +51,10 @@ const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionE
     const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum
         ._('updateColonUrl');
 const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum
+    _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum_reclaimSpace =
+    const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum
+        ._('reclaimSpace');
+const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum
     _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum_unknownDefaultOpenApi =
     const UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum
         ._('unknownDefaultOpenApi');
@@ -81,6 +85,8 @@ UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum_updateColonProxy;
     case 'updateColonUrl':
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum_updateColonUrl;
+    case 'reclaimSpace':
+      return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum_reclaimSpace;
     case 'unknownDefaultOpenApi':
       return _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum_unknownDefaultOpenApi;
     default:
@@ -104,6 +110,7 @@ final BuiltSet<
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum_updateColonOptions,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum_updateColonProxy,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum_updateColonUrl,
+  _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum_reclaimSpace,
   _$unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum_unknownDefaultOpenApi,
 ]);
 

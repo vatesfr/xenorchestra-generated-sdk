@@ -30,6 +30,8 @@ All URIs are relative to */rest/v0*
 | [**scanSrWithHttpInfo**](SrsApi.md#scanSrWithHttpInfo) | **POST** /srs/{id}/actions/scan |  |
 | [**srImportVdi**](SrsApi.md#srImportVdi) | **POST** /srs/{id}/vdis |  |
 | [**srImportVdiWithHttpInfo**](SrsApi.md#srImportVdiWithHttpInfo) | **POST** /srs/{id}/vdis |  |
+| [**srImportVdiFromUrl**](SrsApi.md#srImportVdiFromUrl) | **POST** /srs/{id}/actions/import_vdi_from_url |  |
+| [**srImportVdiFromUrlWithHttpInfo**](SrsApi.md#srImportVdiFromUrlWithHttpInfo) | **POST** /srs/{id}/actions/import_vdi_from_url |  |
 
 
 
@@ -2135,7 +2137,7 @@ ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
 
 
 
-Import an exported VDI  Required privilege: - resource: sr, action: import:vdi
+Import an exported VDI  Required privilege: - resource: sr, action: import:vdi:upload
 
 ### Example
 
@@ -2224,7 +2226,7 @@ public class Example {
 
 
 
-Import an exported VDI  Required privilege: - resource: sr, action: import:vdi
+Import an exported VDI  Required privilege: - resource: sr, action: import:vdi:upload
 
 ### Example
 
@@ -2309,4 +2311,184 @@ ApiResponse<[**CreateAclV2Privilege201Response**](CreateAclV2Privilege201Respons
 | **401** | Authentication required |  -  |
 | **403** | Forbidden |  -  |
 | **404** | Resource not found |  -  |
+
+
+## srImportVdiFromUrl
+
+> void srImportVdiFromUrl(id, importVdiFromUrlBody, sync)
+
+
+
+Import a VDI from a URL  The XO server fetches the URL and streams its content straight to the SR, without storing it on the XO server.  Requirements:  - The URL must be reachable by the XO server.  - The URL must use &#x60;http&#x60; or &#x60;https&#x60;.  - The URL must not contain a username/password (&#x60;https://user:password@...&#x60;).  - The remote server must send a &#x60;Content-Length&#x60; header.  Only ISO SRs are supported for now.  Warning: The XO server sends a GET request to the given URL, whatever its address. It can reach internal services, and the response can then be read by exporting the imported VDI.  Required privilege: - resource: sr, action: import:vdi:url
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.SrsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        SrsApi apiInstance = new SrsApi(defaultClient);
+        String id = "c4284e12-37c9-7967-b9e8-83ef229c3e03"; // String | 
+        ImportVdiFromUrlBody importVdiFromUrlBody = new ImportVdiFromUrlBody(); // ImportVdiFromUrlBody | 
+        Boolean sync = true; // Boolean | 
+        try {
+            apiInstance.srImportVdiFromUrl(id, importVdiFromUrlBody, sync);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling SrsApi#srImportVdiFromUrl");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **importVdiFromUrlBody** | [**ImportVdiFromUrlBody**](ImportVdiFromUrlBody.md)|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | VDI imported |  -  |
+| **202** | Action executed asynchronously |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
+| **500** | Internal server error, XenServer/XCP-ng error |  -  |
+| **502** | The remote server is unreachable or failed to provide the file |  -  |
+
+## srImportVdiFromUrlWithHttpInfo
+
+> ApiResponse<Void> srImportVdiFromUrlWithHttpInfo(id, importVdiFromUrlBody, sync)
+
+
+
+Import a VDI from a URL  The XO server fetches the URL and streams its content straight to the SR, without storing it on the XO server.  Requirements:  - The URL must be reachable by the XO server.  - The URL must use &#x60;http&#x60; or &#x60;https&#x60;.  - The URL must not contain a username/password (&#x60;https://user:password@...&#x60;).  - The remote server must send a &#x60;Content-Length&#x60; header.  Only ISO SRs are supported for now.  Warning: The XO server sends a GET request to the given URL, whatever its address. It can reach internal services, and the response can then be read by exporting the imported VDI.  Required privilege: - resource: sr, action: import:vdi:url
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.SrsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        SrsApi apiInstance = new SrsApi(defaultClient);
+        String id = "c4284e12-37c9-7967-b9e8-83ef229c3e03"; // String | 
+        ImportVdiFromUrlBody importVdiFromUrlBody = new ImportVdiFromUrlBody(); // ImportVdiFromUrlBody | 
+        Boolean sync = true; // Boolean | 
+        try {
+            ApiResponse<Void> response = apiInstance.srImportVdiFromUrlWithHttpInfo(id, importVdiFromUrlBody, sync);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling SrsApi#srImportVdiFromUrl");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **importVdiFromUrlBody** | [**ImportVdiFromUrlBody**](ImportVdiFromUrlBody.md)|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | VDI imported |  -  |
+| **202** | Action executed asynchronously |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
+| **500** | Internal server error, XenServer/XCP-ng error |  -  |
+| **502** | The remote server is unreachable or failed to provide the file |  -  |
 

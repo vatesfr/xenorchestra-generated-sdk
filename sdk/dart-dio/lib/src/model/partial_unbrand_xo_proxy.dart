@@ -29,6 +29,7 @@ abstract class PartialUnbrandXoProxy
   @BuiltValueField(wireName: r'name')
   String? get name;
 
+  @Deprecated('url has been deprecated')
   @BuiltValueField(wireName: r'url')
   String? get url;
 

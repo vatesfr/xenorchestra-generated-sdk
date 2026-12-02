@@ -11,6 +11,10 @@ const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum
     const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum
         ._('compactMjml');
 const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum
+    _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum_mjml =
+    const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum
+        ._('mjml');
+const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum
     _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum_unknownDefaultOpenApi =
     const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum
         ._('unknownDefaultOpenApi');
@@ -21,6 +25,8 @@ PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum
   switch (name) {
     case 'compactMjml':
       return _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum_compactMjml;
+    case 'mjml':
+      return _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum_mjml;
     case 'unknownDefaultOpenApi':
       return _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum_unknownDefaultOpenApi;
     default:
@@ -34,13 +40,26 @@ final BuiltSet<
     BuiltSet<
         PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum>(const <PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum>[
   _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum_compactMjml,
+  _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum_mjml,
   _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBackupReportTplEnum_unknownDefaultOpenApi,
 ]);
 
 const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
+    _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_always =
+    const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
+        ._('always');
+const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
+    _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_error =
+    const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
+        ._('error');
+const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
     _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_failure =
     const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
         ._('failure');
+const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
+    _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_never =
+    const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
+        ._('never');
 const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
     _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_unknownDefaultOpenApi =
     const PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
@@ -50,8 +69,14 @@ PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
     _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnumValueOf(
         String name) {
   switch (name) {
+    case 'always':
+      return _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_always;
+    case 'error':
+      return _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_error;
     case 'failure':
       return _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_failure;
+    case 'never':
+      return _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_never;
     case 'unknownDefaultOpenApi':
       return _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_unknownDefaultOpenApi;
     default:
@@ -64,7 +89,10 @@ final BuiltSet<
     _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnumValues =
     BuiltSet<
         PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum>(const <PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum>[
+  _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_always,
+  _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_error,
   _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_failure,
+  _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_never,
   _$partialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum_unknownDefaultOpenApi,
 ]);
 
@@ -78,6 +106,8 @@ class _$PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettings
   @override
   final bool? hideSuccessfulItems;
   @override
+  final XoBackupJobLongTermRetention? longTermRetention;
+  @override
   final double? maxExportRate;
   @override
   final bool? mergeBackupsSynchronously;
@@ -86,10 +116,12 @@ class _$PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettings
   @override
   final BuiltList<String>? reportRecipients;
   @override
-  final PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum
+  final PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsReportWhenEnum?
       reportWhen;
   @override
   final double? timeout;
+  @override
+  final String? timezone;
 
   factory _$PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettings(
           [void Function(
@@ -103,12 +135,14 @@ class _$PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettings
       {this.backupReportTpl,
       this.concurrency,
       this.hideSuccessfulItems,
+      this.longTermRetention,
       this.maxExportRate,
       this.mergeBackupsSynchronously,
       this.nRetriesVmBackupFailures,
       this.reportRecipients,
-      required this.reportWhen,
-      this.timeout})
+      this.reportWhen,
+      this.timeout,
+      this.timezone})
       : super._();
   @override
   PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettings rebuild(
@@ -129,12 +163,14 @@ class _$PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettings
         backupReportTpl == other.backupReportTpl &&
         concurrency == other.concurrency &&
         hideSuccessfulItems == other.hideSuccessfulItems &&
+        longTermRetention == other.longTermRetention &&
         maxExportRate == other.maxExportRate &&
         mergeBackupsSynchronously == other.mergeBackupsSynchronously &&
         nRetriesVmBackupFailures == other.nRetriesVmBackupFailures &&
         reportRecipients == other.reportRecipients &&
         reportWhen == other.reportWhen &&
-        timeout == other.timeout;
+        timeout == other.timeout &&
+        timezone == other.timezone;
   }
 
   @override
@@ -143,12 +179,14 @@ class _$PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettings
     _$hash = $jc(_$hash, backupReportTpl.hashCode);
     _$hash = $jc(_$hash, concurrency.hashCode);
     _$hash = $jc(_$hash, hideSuccessfulItems.hashCode);
+    _$hash = $jc(_$hash, longTermRetention.hashCode);
     _$hash = $jc(_$hash, maxExportRate.hashCode);
     _$hash = $jc(_$hash, mergeBackupsSynchronously.hashCode);
     _$hash = $jc(_$hash, nRetriesVmBackupFailures.hashCode);
     _$hash = $jc(_$hash, reportRecipients.hashCode);
     _$hash = $jc(_$hash, reportWhen.hashCode);
     _$hash = $jc(_$hash, timeout.hashCode);
+    _$hash = $jc(_$hash, timezone.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -160,12 +198,14 @@ class _$PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettings
           ..add('backupReportTpl', backupReportTpl)
           ..add('concurrency', concurrency)
           ..add('hideSuccessfulItems', hideSuccessfulItems)
+          ..add('longTermRetention', longTermRetention)
           ..add('maxExportRate', maxExportRate)
           ..add('mergeBackupsSynchronously', mergeBackupsSynchronously)
           ..add('nRetriesVmBackupFailures', nRetriesVmBackupFailures)
           ..add('reportRecipients', reportRecipients)
           ..add('reportWhen', reportWhen)
-          ..add('timeout', timeout))
+          ..add('timeout', timeout)
+          ..add('timezone', timezone))
         .toString();
   }
 }
@@ -193,6 +233,13 @@ class PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBuilder
   bool? get hideSuccessfulItems => _$this._hideSuccessfulItems;
   set hideSuccessfulItems(bool? hideSuccessfulItems) =>
       _$this._hideSuccessfulItems = hideSuccessfulItems;
+
+  XoBackupJobLongTermRetentionBuilder? _longTermRetention;
+  XoBackupJobLongTermRetentionBuilder get longTermRetention =>
+      _$this._longTermRetention ??= XoBackupJobLongTermRetentionBuilder();
+  set longTermRetention(
+          XoBackupJobLongTermRetentionBuilder? longTermRetention) =>
+      _$this._longTermRetention = longTermRetention;
 
   double? _maxExportRate;
   double? get maxExportRate => _$this._maxExportRate;
@@ -228,6 +275,10 @@ class PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBuilder
   double? get timeout => _$this._timeout;
   set timeout(double? timeout) => _$this._timeout = timeout;
 
+  String? _timezone;
+  String? get timezone => _$this._timezone;
+  set timezone(String? timezone) => _$this._timezone = timezone;
+
   PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBuilder() {
     PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettings._defaults(this);
   }
@@ -238,12 +289,14 @@ class PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBuilder
       _backupReportTpl = $v.backupReportTpl;
       _concurrency = $v.concurrency;
       _hideSuccessfulItems = $v.hideSuccessfulItems;
+      _longTermRetention = $v.longTermRetention?.toBuilder();
       _maxExportRate = $v.maxExportRate;
       _mergeBackupsSynchronously = $v.mergeBackupsSynchronously;
       _nRetriesVmBackupFailures = $v.nRetriesVmBackupFailures;
       _reportRecipients = $v.reportRecipients?.toBuilder();
       _reportWhen = $v.reportWhen;
       _timeout = $v.timeout;
+      _timezone = $v.timezone;
       _$v = null;
     }
     return this;
@@ -273,19 +326,21 @@ class PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettingsBuilder
             backupReportTpl: backupReportTpl,
             concurrency: concurrency,
             hideSuccessfulItems: hideSuccessfulItems,
+            longTermRetention: _longTermRetention?.build(),
             maxExportRate: maxExportRate,
             mergeBackupsSynchronously: mergeBackupsSynchronously,
             nRetriesVmBackupFailures: nRetriesVmBackupFailures,
             reportRecipients: _reportRecipients?.build(),
-            reportWhen: BuiltValueNullFieldError.checkNotNull(
-                reportWhen,
-                r'PartialUnbrandAnyXoBackupJobVariantMirrorBackupSettings',
-                'reportWhen'),
+            reportWhen: reportWhen,
             timeout: timeout,
+            timezone: timezone,
           );
     } catch (_) {
       late String _$failedField;
       try {
+        _$failedField = 'longTermRetention';
+        _longTermRetention?.build();
+
         _$failedField = 'reportRecipients';
         _reportRecipients?.build();
       } catch (e) {

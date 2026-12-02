@@ -26,7 +26,7 @@ abstract class WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchive
             WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveBuilder> {
   @BuiltValueField(wireName: r'action')
   WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum? get action;
-  // enum actionEnum {  *,  read,  };
+  // enum actionEnum {  export,  *,  read,  mount,  };
 
   @BuiltValueField(wireName: r'effect')
   WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveEffectEnum? get effect;
@@ -252,6 +252,10 @@ class _$WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveSerializer
 
 class WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     extends EnumClass {
+  @BuiltValueEnumConst(wireName: r'export')
+  static const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
+      export_ =
+      _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_export_;
   @BuiltValueEnumConst(wireName: r'*')
   static const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
       star =
@@ -260,6 +264,10 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
   static const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
       read =
       _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_read;
+  @BuiltValueEnumConst(wireName: r'mount')
+  static const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
+      mount =
+      _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_mount;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
       unknownDefaultOpenApi =
@@ -287,10 +295,14 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
   static WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
       fromValue(String value) {
     switch (value) {
+      case r'export':
+        return export_;
       case r'*':
         return star;
       case r'read':
         return read;
+      case r'mount':
+        return mount;
       default:
         return WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
             ._(value);
@@ -298,8 +310,10 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
   }
 
   String get value {
+    if (identical(this, export_)) return r'export';
     if (identical(this, star)) return r'*';
     if (identical(this, read)) return r'read';
+    if (identical(this, mount)) return r'mount';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;
