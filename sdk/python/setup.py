@@ -31,7 +31,7 @@ REQUIRES = [
 setup(
     name=NAME,
     version=VERSION,
-    description="@xen-orchestra/rest-api",
+    description="Python client for the Xen Orchestra REST API",
     author="Vates SAS",
     author_email="",
     url="https://github.com/vatesfr/xenorchestra-generated-sdk",

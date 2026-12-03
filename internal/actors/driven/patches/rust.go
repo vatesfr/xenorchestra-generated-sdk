@@ -68,6 +68,7 @@ func patchGeneratedRust(root string) error {
 	manifest := filepath.Join(root, "Cargo.toml")
 	manifestReplacements := [][2]string{
 		{`authors = ["OpenAPI Generator team and contributors"]`, `authors = ["Vates SAS"]`},
+		{`description = "REST API to manage your XOA"`, `description = "Rust client for the Xen Orchestra REST API"`},
 		{`default = ["native-tls"]`, `default = ["rustls"]`},
 		{`edition = "2021"`, `edition = "2021"
 repository = "https://github.com/vatesfr/xenorchestra-generated-sdk"

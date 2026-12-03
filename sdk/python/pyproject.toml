@@ -1,7 +1,7 @@
 [project]
 name = "xenorchestra-generated-sdk"
 version = "0.1.0"
-description = "@xen-orchestra/rest-api"
+description = "Python client for the Xen Orchestra REST API"
 authors = [
   {name = "Vates SAS"},
 ]

@@ -2,7 +2,7 @@
 name = "xenorchestra-generated-sdk"
 version = "0.1.0"
 authors = ["Vates SAS"]
-description = "REST API to manage your XOA"
+description = "Rust client for the Xen Orchestra REST API"
 license = "AGPL-3.0-or-later"
 edition = "2021"
 repository = "https://github.com/vatesfr/xenorchestra-generated-sdk"

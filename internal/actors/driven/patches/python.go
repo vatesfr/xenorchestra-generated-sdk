@@ -38,6 +38,7 @@ func patchGeneratedPython(root string) error {
 		{`name = "xenorchestra_client"`, `name = "xenorchestra-generated-sdk"`},
 		{`{name = "Vates SAS",email = "team@openapitools.org"}`, `{name = "Vates SAS"}`},
 		{`Repository = "https://github.com/GIT_USER_ID/GIT_REPO_ID"`, `Repository = "https://github.com/vatesfr/xenorchestra-generated-sdk"`},
+		{`description = "@xen-orchestra/rest-api"`, `description = "Python client for the Xen Orchestra REST API"`},
 	}
 	if err := applyExactReplacements(metadata, metadataReplacements); err != nil {
 		return fmt.Errorf("patch Python package metadata: %w", err)
@@ -47,6 +48,7 @@ func patchGeneratedPython(root string) error {
 	setupReplacements := [][2]string{
 		{`author_email="team@openapitools.org"`, `author_email=""`},
 		{`url=""`, `url="https://github.com/vatesfr/xenorchestra-generated-sdk"`},
+		{`description="@xen-orchestra/rest-api"`, `description="Python client for the Xen Orchestra REST API"`},
 	}
 	if err := applyExactReplacements(setup, setupReplacements); err != nil {
 		return fmt.Errorf("patch Python legacy metadata: %w", err)
