@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.model.PartialUnbrandAnyPrivilegeVariantPci
+# xenorchestra_generated_sdk.model.PartialUnbrandAnyPrivilegeVariantPci
 
 ## Load the model package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 ## Properties

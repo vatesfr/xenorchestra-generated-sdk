@@ -10,17 +10,17 @@ import 'package:dio/dio.dart';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_acl_v2_privilege201_response.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_id_unbrand_xo_vdi91_id93.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_vdi_body.dart';
-import 'package:xenorchestra_dart_sdk/src/model/exclude_supportedvdiformat_qcow2.dart';
-import 'package:xenorchestra_dart_sdk/src/model/import_vdi_from_url_body.dart';
-import 'package:xenorchestra_dart_sdk/src/model/migrate_vdi_request.dart';
-import 'package:xenorchestra_dart_sdk/src/model/supportedvdiexportformat.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_vdi.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_vdi_snapshot.dart';
-import 'package:xenorchestra_dart_sdk/src/model/update_vdi_request_body.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_acl_v2_privilege201_response.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_id_unbrand_xo_vdi91_id93.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_vdi_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/exclude_supportedvdiformat_qcow2.dart';
+import 'package:xenorchestra_generated_sdk/src/model/import_vdi_from_url_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/migrate_vdi_request.dart';
+import 'package:xenorchestra_generated_sdk/src/model/supportedvdiexportformat.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_vdi.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_vdi_snapshot.dart';
+import 'package:xenorchestra_generated_sdk/src/model/update_vdi_request_body.dart';
 
 class VdisApi {
   final Dio _dio;

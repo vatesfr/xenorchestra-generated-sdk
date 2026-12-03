@@ -10,16 +10,16 @@ import 'package:dio/dio.dart';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/copy_acl_v2_role_request.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_acl_v2_privilege201_response.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_acl_v2_role_request.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_id_string.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_any_privilege.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_safe_omit_any_privilege_id.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_acl_role.dart';
-import 'package:xenorchestra_dart_sdk/src/model/update_acl_v2_role_request.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/copy_acl_v2_role_request.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_acl_v2_privilege201_response.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_acl_v2_role_request.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_id_string.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_any_privilege.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_any_privilege_id.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_acl_role.dart';
+import 'package:xenorchestra_generated_sdk/src/model/update_acl_v2_role_request.dart';
 
 class RbacsApi {
   final Dio _dio;

@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.model.XoAuthOidcPluginManualAdvancedConfiguration
+# xenorchestra_generated_sdk.model.XoAuthOidcPluginManualAdvancedConfiguration
 
 ## Load the model package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 ## Properties

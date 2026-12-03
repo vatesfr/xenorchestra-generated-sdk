@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for RbacsApi
 void main() {
-  final instance = XenorchestraDartSdk().getRbacsApi();
+  final instance = XenorchestraGeneratedSdk().getRbacsApi();
 
   group(RbacsApi, () {
     // Attach an ACL V2 role to a group.  Required privilege: - resource: acl-role, action: update:groups

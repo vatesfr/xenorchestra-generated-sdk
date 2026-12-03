@@ -3,13 +3,13 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/xo_v2v_datastore.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_v2v_host.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_v2v_vm.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_v2v_datacenter.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_v2v_cluster.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_v2v_datacenter.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_v2v_vm.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_v2v_host.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_v2v_port_group.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_v2v_datastore.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_v2v_cluster.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_v2v_port_group.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

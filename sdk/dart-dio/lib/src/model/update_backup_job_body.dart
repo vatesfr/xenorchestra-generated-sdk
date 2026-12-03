@@ -3,13 +3,13 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:xenorchestra_generated_sdk/src/model/partial_omit_unbrand_xo_vm_backup_job_id_or_type.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_any_xo_backup_job_variant_mirror_backup_settings.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_omit_unbrand_xo_metadata_backup_job_id_or_type_or_user_id.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_any_xo_backup_job_variant_mirror_backup_filter.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_any_xo_backup_job_variant_mirror_backup_filter.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_omit_unbrand_xo_mirror_backup_job_id_or_type.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_any_xo_backup_job_variant_mirror_backup_settings.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_omit_unbrand_xo_vm_backup_job_id_or_type.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_omit_unbrand_xo_mirror_backup_job_id_or_type.dart';
 import 'package:built_value/json_object.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_omit_unbrand_xo_metadata_backup_job_id_or_type_or_user_id.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 import 'package:one_of/any_of.dart';

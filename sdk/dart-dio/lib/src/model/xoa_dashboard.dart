@@ -3,14 +3,14 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/xoa_dashboard_backups.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xoa_dashboard_hosts_status.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xoa_dashboard_resources_overview.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xoa_dashboard_missing_patches.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xoa_dashboard_pools_status.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xoa_dashboard_storage_repositories.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xoa_dashboard_vms_status.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xoa_dashboard_backup_repositories.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xoa_dashboard_vms_status.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xoa_dashboard_missing_patches.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xoa_dashboard_pools_status.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xoa_dashboard_hosts_status.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xoa_dashboard_storage_repositories.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xoa_dashboard_backup_repositories.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xoa_dashboard_backups.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xoa_dashboard_resources_overview.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

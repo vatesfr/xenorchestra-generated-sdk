@@ -3,10 +3,10 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:xenorchestra_generated_sdk/src/model/mirror_backup_job_schedule_settings_health_check_vms_with_tags.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/mirror_backup_job_schedule_settings_health_check_vms_with_tags.dart';
+import 'package:xenorchestra_generated_sdk/src/model/update_vm_request_body_cpus_static_max.dart';
 import 'package:built_value/json_object.dart';
-import 'package:xenorchestra_dart_sdk/src/model/update_vm_request_body_cpus_static_max.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

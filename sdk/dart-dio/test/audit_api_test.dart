@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for AuditApi
 void main() {
-  final instance = XenorchestraDartSdk().getAuditApi();
+  final instance = XenorchestraGeneratedSdk().getAuditApi();
 
   group(AuditApi, () {
     // List audit records, newest first

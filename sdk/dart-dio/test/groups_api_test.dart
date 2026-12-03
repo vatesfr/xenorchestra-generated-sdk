@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for GroupsApi
 void main() {
-  final instance = XenorchestraDartSdk().getGroupsApi();
+  final instance = XenorchestraGeneratedSdk().getGroupsApi();
 
   group(GroupsApi, () {
     // You cannot manage users of `synchronized` groups (even with the right privilege)  Required privilege: - resource: group, action: update:users

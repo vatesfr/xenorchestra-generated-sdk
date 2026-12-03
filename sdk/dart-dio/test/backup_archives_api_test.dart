@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for BackupArchivesApi
 void main() {
-  final instance = XenorchestraDartSdk().getBackupArchivesApi();
+  final instance = XenorchestraGeneratedSdk().getBackupArchivesApi();
 
   group(BackupArchivesApi, () {
     // Downloads the selected files from a bare disk (no partition table) of a backup archive as a tgz or zip archive. Symbolic links are not supported: a path going through one is refused, and the links found while walking a directory are skipped.  Required privileges: - resource: backup-archive, action: mount - resource: backup-archive, action: read - resource: backup-archive, action: export

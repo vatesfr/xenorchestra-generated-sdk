@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.api.RestoreLogsApi
+# xenorchestra_generated_sdk.api.RestoreLogsApi
 
 ## Load the API package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 All URIs are relative to */rest/v0*
@@ -22,7 +22,7 @@ Method | HTTP request | Description
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -31,7 +31,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRestoreLogsApi();
+final api = XenorchestraGeneratedSdk().getRestoreLogsApi();
 final String id = 1758180544428; // String | 
 
 try {
@@ -72,7 +72,7 @@ Returns all restore logs that match the following privilege: - resource: restore
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -81,7 +81,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRestoreLogsApi();
+final api = XenorchestraGeneratedSdk().getRestoreLogsApi();
 final String fields = jobName,status,data; // String | 
 final bool ndjson = true; // bool | 
 final bool markdown = true; // bool | 
@@ -130,7 +130,7 @@ Required privilege: - resource: restore-log, action: read
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -139,7 +139,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRestoreLogsApi();
+final api = XenorchestraGeneratedSdk().getRestoreLogsApi();
 final String id = 1758180544428; // String | 
 
 try {
@@ -180,7 +180,7 @@ Returns all restore logs that match the following privilege: - resource: restore
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -189,7 +189,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRestoreLogsApi();
+final api = XenorchestraGeneratedSdk().getRestoreLogsApi();
 final String fields = jobName,status,data; // String | 
 final bool ndjson = true; // bool | 
 final bool markdown = true; // bool | 

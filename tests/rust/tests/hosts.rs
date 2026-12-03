@@ -1,4 +1,4 @@
-use xenorchestra_rust_sdk::apis::{configuration::Configuration, hosts_api};
+use xenorchestra_generated_sdk::apis::{configuration::Configuration, hosts_api};
 
 const HOST_ID: &str = "11111111-1111-4111-8111-111111111111";
 

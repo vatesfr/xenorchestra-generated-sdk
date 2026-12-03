@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/xo_transport_email_plugin_configuration_transport_secure.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_transport_email_plugin_configuration_transport_secure.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

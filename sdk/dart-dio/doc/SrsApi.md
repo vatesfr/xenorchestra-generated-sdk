@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.api.SrsApi
+# xenorchestra_generated_sdk.api.SrsApi
 
 ## Load the API package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 All URIs are relative to */rest/v0*
@@ -34,7 +34,7 @@ Create a storage repository (SR) on the given host.  `device_config` is passed a
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -43,7 +43,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSrsApi();
+final api = XenorchestraGeneratedSdk().getSrsApi();
 final CreateSrBody createSrBody = {"SR_type":"nfs","device_config":{"server":"10.0.0.1","serverpath":"/data"},"hostId":"f8b8d2a5-7d40-a104-efc6-fb797b58f258","name_label":"NFS store"}; // CreateSrBody | 
 
 try {
@@ -84,7 +84,7 @@ Required privilege: - resource: sr, action: delete
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -93,7 +93,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSrsApi();
+final api = XenorchestraGeneratedSdk().getSrsApi();
 final String id = c4284e12-37c9-7967-b9e8-83ef229c3e03; // String | 
 
 try {
@@ -133,7 +133,7 @@ Required privilege: - resource: sr, action: update:tags
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -142,7 +142,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSrsApi();
+final api = XenorchestraGeneratedSdk().getSrsApi();
 final String id = c4284e12-37c9-7967-b9e8-83ef229c3e03; // String | 
 final String tag = from-rest-api; // String | 
 
@@ -184,7 +184,7 @@ Required privilege: - resource: sr, action: forget
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -193,7 +193,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSrsApi();
+final api = XenorchestraGeneratedSdk().getSrsApi();
 final String id = c4284e12-37c9-7967-b9e8-83ef229c3e03; // String | 
 final bool sync_ = true; // bool | 
 
@@ -236,7 +236,7 @@ Required privilege: - resource: sr, action: read
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -245,7 +245,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSrsApi();
+final api = XenorchestraGeneratedSdk().getSrsApi();
 final String id = c4284e12-37c9-7967-b9e8-83ef229c3e03; // String | 
 
 try {
@@ -286,7 +286,7 @@ Returns all alarms that match the following privilege: - resource: alarm, action
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -295,7 +295,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSrsApi();
+final api = XenorchestraGeneratedSdk().getSrsApi();
 final String id = c4284e12-37c9-7967-b9e8-83ef229c3e03; // String | 
 final String fields = id,time; // String | 
 final bool ndjson = true; // bool | 
@@ -346,7 +346,7 @@ Returns all messages that match the following privilege: - resource: message, ac
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -355,7 +355,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSrsApi();
+final api = XenorchestraGeneratedSdk().getSrsApi();
 final String id = c4284e12-37c9-7967-b9e8-83ef229c3e03; // String | 
 final String fields = name,id,$object; // String | 
 final bool ndjson = true; // bool | 
@@ -406,7 +406,7 @@ Returns all tasks that match the following privilege: - resource: task, action: 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -415,7 +415,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSrsApi();
+final api = XenorchestraGeneratedSdk().getSrsApi();
 final String id = c4284e12-37c9-7967-b9e8-83ef229c3e03; // String | 
 final String fields = id,status,properties; // String | 
 final bool ndjson = true; // bool | 
@@ -466,7 +466,7 @@ Returns all SRs that match the following privilege: - resource: sr, action: read
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -475,7 +475,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSrsApi();
+final api = XenorchestraGeneratedSdk().getSrsApi();
 final String fields = uuid,name_label,allocationStrategy; // String | 
 final bool ndjson = true; // bool | 
 final bool markdown = true; // bool | 
@@ -524,7 +524,7 @@ Required privilege: - resource: sr, action: update:tags
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -533,7 +533,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSrsApi();
+final api = XenorchestraGeneratedSdk().getSrsApi();
 final String id = c4284e12-37c9-7967-b9e8-83ef229c3e03; // String | 
 final String tag = from-rest-api; // String | 
 
@@ -575,7 +575,7 @@ Required privilege: - resource: sr, action: reclaim-space
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -584,7 +584,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSrsApi();
+final api = XenorchestraGeneratedSdk().getSrsApi();
 final String id = b61a5c92-700e-4966-a13b-00633f03eea8; // String | 
 final bool sync_ = true; // bool | 
 
@@ -627,7 +627,7 @@ Required privilege: - resource: sr, action: scan
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -636,7 +636,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSrsApi();
+final api = XenorchestraGeneratedSdk().getSrsApi();
 final String id = b61a5c92-700e-4966-a13b-00633f03eea8; // String | 
 final bool sync_ = true; // bool | 
 
@@ -679,7 +679,7 @@ Import an exported VDI  Required privilege: - resource: sr, action: import:vdi:u
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -688,7 +688,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSrsApi();
+final api = XenorchestraGeneratedSdk().getSrsApi();
 final String id = c4284e12-37c9-7967-b9e8-83ef229c3e03; // String | 
 final MultipartFile body = BINARY_DATA_HERE; // MultipartFile | 
 final String nameLabel = VDI_foo_import; // String | 
@@ -737,7 +737,7 @@ Import a VDI from a URL  The XO server fetches the URL and streams its content s
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -746,7 +746,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSrsApi();
+final api = XenorchestraGeneratedSdk().getSrsApi();
 final String id = c4284e12-37c9-7967-b9e8-83ef229c3e03; // String | 
 final ImportVdiFromUrlBody importVdiFromUrlBody = {"name_description":"Debian 13 installer","name_label":"debian-13.iso","url":"https://example.com/debian-13.iso"}; // ImportVdiFromUrlBody | 
 final bool sync_ = true; // bool | 

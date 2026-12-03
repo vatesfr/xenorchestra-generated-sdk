@@ -1894,7 +1894,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ffae5123b2d3fc086436f8834ae3ab053a283cfac8fe0a0b8eaae044768a4c4"
 
 [[package]]
-name = "xenorchestra-rust-sdk"
+name = "xenorchestra-generated-sdk"
 version = "0.1.0"
 dependencies = [
  "reqwest",
@@ -1908,12 +1908,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "xenorchestra-rust-sdk-contract-tests"
+name = "xenorchestra-generated-sdk-contract-tests"
 version = "0.1.0"
 dependencies = [
  "serde_json",
  "tokio",
- "xenorchestra-rust-sdk",
+ "xenorchestra-generated-sdk",
 ]
 
 [[package]]

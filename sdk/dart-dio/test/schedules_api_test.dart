@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for SchedulesApi
 void main() {
-  final instance = XenorchestraDartSdk().getSchedulesApi();
+  final instance = XenorchestraGeneratedSdk().getSchedulesApi();
 
   group(SchedulesApi, () {
     // Create a schedule for an existing job.  Only usable by administrators.

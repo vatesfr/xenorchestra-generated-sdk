@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for BackupRepositoriesApi
 void main() {
-  final instance = XenorchestraDartSdk().getBackupRepositoriesApi();
+  final instance = XenorchestraGeneratedSdk().getBackupRepositoriesApi();
 
   group(BackupRepositoriesApi, () {
     // Runs a benchmark for write and read speed on the Backup-repository. Saves the benchmark result on the BR and returns the results, speeds are in bytes/sec. 502 if the BR cannot be reached, 400 if there was a problem during the benchmark with the error.  Required privilege: - resource: backup-repository, action: benchmark

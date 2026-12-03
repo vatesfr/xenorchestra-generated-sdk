@@ -1,4 +1,4 @@
-use xenorchestra_rust_sdk::{
+use xenorchestra_generated_sdk::{
     apis::{configuration::Configuration, users_api},
     models::{CreateUserRequest, UpdateUserRequestBody},
 };
@@ -15,7 +15,7 @@ async fn creates_updates_reads_and_deletes_a_user() {
     let configuration = configuration();
     let mut request =
         CreateUserRequest::new("sdk-created-user".to_owned(), "initial-password".to_owned());
-    request.permission = Some(xenorchestra_rust_sdk::models::create_user_request::Permission::None);
+    request.permission = Some(xenorchestra_generated_sdk::models::create_user_request::Permission::None);
 
     let created = users_api::create_user(&configuration, request)
         .await

@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for NetworksApi
 void main() {
-  final instance = XenorchestraDartSdk().getNetworksApi();
+  final instance = XenorchestraGeneratedSdk().getNetworksApi();
 
   group(NetworksApi, () {
     // Required privileges: - resource: pool, action: create:network - resource: network, action: create

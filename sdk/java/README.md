@@ -1,4 +1,4 @@
-# xenorchestra-java-sdk
+# xenorchestra-generated-sdk
 
 @xen-orchestra/rest-api
 
@@ -42,7 +42,7 @@ Add this dependency to your project's POM:
 ```xml
 <dependency>
   <groupId>tech.vates</groupId>
-  <artifactId>xenorchestra-java-sdk</artifactId>
+  <artifactId>xenorchestra-generated-sdk</artifactId>
   <version>0.1.0</version>
   <scope>compile</scope>
 </dependency>
@@ -53,7 +53,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "tech.vates:xenorchestra-java-sdk:0.1.0"
+compile "tech.vates:xenorchestra-generated-sdk:0.1.0"
 ```
 
 ### Others
@@ -66,7 +66,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/xenorchestra-java-sdk-0.1.0.jar`
+- `target/xenorchestra-generated-sdk-0.1.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started

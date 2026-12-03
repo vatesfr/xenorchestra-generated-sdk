@@ -10,8 +10,8 @@ import 'package:dio/dio.dart';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_alarm.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_alarm.dart';
 
 class AlarmsApi {
   final Dio _dio;

@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.model.WithHrefPartialUnbrandXoSchedule
+# xenorchestra_generated_sdk.model.WithHrefPartialUnbrandXoSchedule
 
 ## Load the model package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 ## Properties

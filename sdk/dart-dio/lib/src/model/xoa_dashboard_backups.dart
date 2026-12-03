@@ -3,13 +3,13 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/promise_write_in_stream_error.dart';
-import 'package:xenorchestra_dart_sdk/src/model/is_maybe_expired_dashboard_backups_info.dart';
+import 'package:xenorchestra_generated_sdk/src/model/is_maybe_expired_is_empty_data.dart';
+import 'package:xenorchestra_generated_sdk/src/model/is_maybe_expired_dashboard_backups_info.dart';
+import 'package:xenorchestra_generated_sdk/src/model/promise_write_in_stream_error.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/dashboard_backups_info_vms_protection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/dashboard_backups_info_issues_inner.dart';
-import 'package:xenorchestra_dart_sdk/src/model/dashboard_backups_info_jobs.dart';
-import 'package:xenorchestra_dart_sdk/src/model/is_maybe_expired_is_empty_data.dart';
+import 'package:xenorchestra_generated_sdk/src/model/dashboard_backups_info_vms_protection.dart';
+import 'package:xenorchestra_generated_sdk/src/model/dashboard_backups_info_jobs.dart';
+import 'package:xenorchestra_generated_sdk/src/model/dashboard_backups_info_issues_inner.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 import 'package:one_of/any_of.dart';

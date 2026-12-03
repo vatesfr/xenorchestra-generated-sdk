@@ -4,57 +4,57 @@
 
 import 'package:dio/dio.dart';
 import 'package:built_value/serializer.dart';
-import 'package:xenorchestra_dart_sdk/src/serializers.dart';
-import 'package:xenorchestra_dart_sdk/src/auth/api_key_auth.dart';
-import 'package:xenorchestra_dart_sdk/src/auth/basic_auth.dart';
-import 'package:xenorchestra_dart_sdk/src/auth/bearer_auth.dart';
-import 'package:xenorchestra_dart_sdk/src/auth/oauth.dart';
-import 'package:xenorchestra_dart_sdk/src/api/alarms_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/audit_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/backup_archives_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/backup_jobs_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/backup_logs_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/backup_repositories_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/browser_media_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/docs_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/events_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/external_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/groups_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/hosts_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/ipmi_sensors_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/mcp_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/messages_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/networks_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/pbds_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/pcis_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/pgpus_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/pifs_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/plugins_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/pools_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/proxies_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/rbacs_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/restore_logs_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/schedules_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/sdn_controller_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/servers_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/sms_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/srs_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/tasks_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/users_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/v2v_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/vbds_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/vdis_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/vifs_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/vms_api.dart';
-import 'package:xenorchestra_dart_sdk/src/api/xoa_api.dart';
+import 'package:xenorchestra_generated_sdk/src/serializers.dart';
+import 'package:xenorchestra_generated_sdk/src/auth/api_key_auth.dart';
+import 'package:xenorchestra_generated_sdk/src/auth/basic_auth.dart';
+import 'package:xenorchestra_generated_sdk/src/auth/bearer_auth.dart';
+import 'package:xenorchestra_generated_sdk/src/auth/oauth.dart';
+import 'package:xenorchestra_generated_sdk/src/api/alarms_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/audit_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/backup_archives_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/backup_jobs_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/backup_logs_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/backup_repositories_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/browser_media_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/docs_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/events_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/external_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/groups_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/hosts_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/ipmi_sensors_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/mcp_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/messages_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/networks_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/pbds_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/pcis_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/pgpus_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/pifs_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/plugins_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/pools_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/proxies_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/rbacs_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/restore_logs_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/schedules_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/sdn_controller_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/servers_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/sms_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/srs_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/tasks_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/users_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/v2v_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/vbds_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/vdis_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/vifs_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/vms_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/xoa_api.dart';
 
-class XenorchestraDartSdk {
+class XenorchestraGeneratedSdk {
   static const String basePath = r'/rest/v0';
 
   final Dio dio;
   final Serializers serializers;
 
-  XenorchestraDartSdk({
+  XenorchestraGeneratedSdk({
     Dio? dio,
     Serializers? serializers,
     String? basePathOverride,

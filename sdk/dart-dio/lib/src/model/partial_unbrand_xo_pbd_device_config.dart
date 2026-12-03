@@ -3,12 +3,12 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_pbd_device_config_any_of.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_pbd_device_config_any_of3.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_pbd_device_config_any_of1.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_pbd_device_config_any_of5.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_pbd_device_config_any_of2.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_pbd_device_config_any_of4.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_pbd_device_config_any_of1.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_pbd_device_config_any_of4.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_pbd_device_config_any_of2.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_pbd_device_config_any_of5.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_pbd_device_config_any_of.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_pbd_device_config_any_of3.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';

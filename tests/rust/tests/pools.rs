@@ -1,4 +1,4 @@
-use xenorchestra_rust_sdk::apis::{configuration::Configuration, pools_api};
+use xenorchestra_generated_sdk::apis::{configuration::Configuration, pools_api};
 
 const POOL_ID: &str = "22222222-2222-4222-8222-222222222222";
 const HOST_ID: &str = "11111111-1111-4111-8111-111111111111";

@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for V2vApi
 void main() {
-  final instance = XenorchestraDartSdk().getV2vApi();
+  final instance = XenorchestraGeneratedSdk().getV2vApi();
 
   group(V2vApi, () {
     // Reads the whole inventory of the source: datacenters, clusters, hosts, datastores, networks and VMs with their disks and network cards, with the product, version and instance UUID of the source.  Also validates the credentials: 422 with the `V2V_INVALID_CREDENTIALS` code when they are refused by the source.  A read, not an action: it is a `POST` only because the credentials have to stay out of the URL.

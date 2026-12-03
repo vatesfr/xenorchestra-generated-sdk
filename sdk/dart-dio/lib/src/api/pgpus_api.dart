@@ -10,8 +10,8 @@ import 'package:dio/dio.dart';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_pgpu.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_pgpu.dart';
 
 class PgpusApi {
   final Dio _dio;

@@ -9,11 +9,11 @@ import 'with_href_partial_unbrand_xo_browser_media_session_variant_ejecting.dart
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/with_href_partial_unbrand_xo_browser_media_session_variant_ejecting.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/with_href_partial_unbrand_xo_browser_media_session_variant_inserting.dart';
-import 'package:xenorchestra_dart_sdk/src/model/with_href_partial_unbrand_xo_browser_media_session_variant_connected.dart';
-import 'package:xenorchestra_dart_sdk/src/model/with_href_partial_unbrand_xo_browser_media_session_variant_inserted.dart';
+import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_browser_media_session_variant_inserting.dart';
+import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_browser_media_session_variant_connected.dart';
+import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_browser_media_session_variant_ejecting.dart';
+import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_browser_media_session_variant_inserted.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 import 'package:one_of/any_of.dart';

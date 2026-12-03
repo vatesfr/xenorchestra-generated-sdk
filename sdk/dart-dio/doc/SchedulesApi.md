@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.api.SchedulesApi
+# xenorchestra_generated_sdk.api.SchedulesApi
 
 ## Load the API package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 All URIs are relative to */rest/v0*
@@ -26,7 +26,7 @@ Create a schedule for an existing job.  Only usable by administrators.
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -35,7 +35,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSchedulesApi();
+final api = XenorchestraGeneratedSdk().getSchedulesApi();
 final CreateScheduleBody createScheduleBody = {"cron":"0 0 * * *","enabled":true,"jobId":"a87827cf-57fc-48a6-aa77-a0a14771f8f3","name":"daily","timezone":"Europe/Paris"}; // CreateScheduleBody | 
 
 try {
@@ -76,7 +76,7 @@ Delete a schedule, and its settings from the related job.  The job settings are 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -85,7 +85,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSchedulesApi();
+final api = XenorchestraGeneratedSdk().getSchedulesApi();
 final String id = cf7249f8-d20b-494f-97f4-b1f32f94e780; // String | 
 
 try {
@@ -125,7 +125,7 @@ void (empty response body)
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -134,7 +134,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSchedulesApi();
+final api = XenorchestraGeneratedSdk().getSchedulesApi();
 final String id = cf7249f8-d20b-494f-97f4-b1f32f94e780; // String | 
 
 try {
@@ -175,7 +175,7 @@ Returns all schedules that match the following privilege: - resource: schedule, 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -184,7 +184,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSchedulesApi();
+final api = XenorchestraGeneratedSdk().getSchedulesApi();
 final String fields = enabled,jobId,cron,id; // String | 
 final bool ndjson = true; // bool | 
 final bool markdown = true; // bool | 
@@ -233,7 +233,7 @@ Name | Type | Description  | Notes
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -242,7 +242,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSchedulesApi();
+final api = XenorchestraGeneratedSdk().getSchedulesApi();
 final String id = cf7249f8-d20b-494f-97f4-b1f32f94e780; // String | 
 final bool sync_ = true; // bool | 
 
@@ -285,7 +285,7 @@ Only usable by administrators.
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -294,7 +294,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getSchedulesApi();
+final api = XenorchestraGeneratedSdk().getSchedulesApi();
 final String id = cf7249f8-d20b-494f-97f4-b1f32f94e780; // String | 
 final UpdateScheduleBody updateScheduleBody = {"enabled":false}; // UpdateScheduleBody | 
 

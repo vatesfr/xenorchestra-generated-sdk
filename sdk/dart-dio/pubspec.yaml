@@ -1,4 +1,4 @@
-name: xenorchestra_dart_sdk
+name: xenorchestra_generated_sdk
 version: 0.1.0
 description: Dart Dio client for the Xen Orchestra REST API
 homepage: https://xen-orchestra.com

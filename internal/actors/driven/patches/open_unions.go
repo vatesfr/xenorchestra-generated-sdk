@@ -458,7 +458,7 @@ class OpenUnionJsonPlugin implements SerializerPlugin {
 		return err
 	}
 	source := string(data)
-	source = "import 'package:xenorchestra_dart_sdk/src/open_union_json_plugin.dart';\n" + source
+	source = "import 'package:xenorchestra_generated_sdk/src/open_union_json_plugin.dart';\n" + source
 	re := regexp.MustCompile(`\.\.addPlugin\(StandardJsonPlugin\(\)\)`)
 	if !re.MatchString(source) {
 		return fmt.Errorf("Dart StandardJsonPlugin registration missing")

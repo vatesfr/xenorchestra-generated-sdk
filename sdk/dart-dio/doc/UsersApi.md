@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.api.UsersApi
+# xenorchestra_generated_sdk.api.UsersApi
 
 ## Load the API package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 All URIs are relative to */rest/v0*
@@ -33,7 +33,7 @@ Required privilege: - resource: user, action: create
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -42,7 +42,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getUsersApi();
+final api = XenorchestraGeneratedSdk().getUsersApi();
 final CreateUserRequest createUserRequest = {"firstname":"Ada","lastname":"Lovelace","name":"new user","password":"password","permission":"none","username":"ada.lovelace"}; // CreateUserRequest | 
 
 try {
@@ -83,7 +83,7 @@ Required privilege: - resource: user, action: delete
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -92,7 +92,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getUsersApi();
+final api = XenorchestraGeneratedSdk().getUsersApi();
 final String id = 722d17b9-699b-49d2-8193-be1ac573d3de; // String | 
 
 try {
@@ -132,7 +132,7 @@ Returns all users that match the following privilege: - resource: user, action: 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -141,7 +141,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getUsersApi();
+final api = XenorchestraGeneratedSdk().getUsersApi();
 final String id = 426622cc-b2db-4545-a2f0-6ec47b3a6450; // String | 
 final String fields = permission,name,id; // String | 
 final bool ndjson = true; // bool | 
@@ -192,7 +192,7 @@ You can only see your own authentication tokens
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -201,7 +201,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getUsersApi();
+final api = XenorchestraGeneratedSdk().getUsersApi();
 final String id = 722d17b9-699b-49d2-8193-be1ac573d3de; // String | 
 final String filter = expiration:>1757371582496; // String | 
 final double limit = 42; // double | 
@@ -246,7 +246,7 @@ Returns all users that match the following privilege: - resource: user, action: 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -255,7 +255,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getUsersApi();
+final api = XenorchestraGeneratedSdk().getUsersApi();
 final String id = 6c81b5e1-afc1-43ea-8f8d-939ceb5f3f90; // String | 
 final String fields = permission,name,id; // String | 
 final bool ndjson = true; // bool | 
@@ -306,7 +306,7 @@ Required privilege: - resource: user, action: read (if not self)
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -315,7 +315,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getUsersApi();
+final api = XenorchestraGeneratedSdk().getUsersApi();
 final String id = 722d17b9-699b-49d2-8193-be1ac573d3de; // String | 
 
 try {
@@ -356,7 +356,7 @@ Returns all groups that match the following privilege: - resource: group, action
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -365,7 +365,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getUsersApi();
+final api = XenorchestraGeneratedSdk().getUsersApi();
 final String id = 722d17b9-699b-49d2-8193-be1ac573d3de; // String | 
 final String fields = name,id,users; // String | 
 final bool ndjson = true; // bool | 
@@ -416,7 +416,7 @@ An admin has no privileges listed as RBAC does not apply to them  Returns all AC
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -425,7 +425,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getUsersApi();
+final api = XenorchestraGeneratedSdk().getUsersApi();
 final String id = me; // String | 
 final String fields = id,action,resource; // String | 
 final bool ndjson = true; // bool | 
@@ -474,7 +474,7 @@ Returns all tasks that match the following privilege: - resource: task, action: 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -483,7 +483,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getUsersApi();
+final api = XenorchestraGeneratedSdk().getUsersApi();
 final String id = 722d17b9-699b-49d2-8193-be1ac573d3de; // String | 
 final String fields = id,status,properties; // String | 
 final bool ndjson = true; // bool | 
@@ -534,7 +534,7 @@ Returns all users that match the following privilege: - resource: user, action: 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -543,7 +543,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getUsersApi();
+final api = XenorchestraGeneratedSdk().getUsersApi();
 final String fields = permission,name,id; // String | 
 final bool ndjson = true; // bool | 
 final bool markdown = true; // bool | 
@@ -592,7 +592,7 @@ You can only create authentication token for yourself
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -601,7 +601,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getUsersApi();
+final api = XenorchestraGeneratedSdk().getUsersApi();
 final String id = me; // String | 
 final PostDeprecatedAuthenticationTokensRequest postDeprecatedAuthenticationTokensRequest = {"client":{"id":"my-fav-client"},"description":"token for CLI usage","expiresIn":"1 hour"}; // PostDeprecatedAuthenticationTokensRequest | 
 
@@ -642,7 +642,7 @@ Name | Type | Description  | Notes
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -651,7 +651,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getUsersApi();
+final api = XenorchestraGeneratedSdk().getUsersApi();
 final PostDeprecatedAuthenticationTokensRequest postDeprecatedAuthenticationTokensRequest = {"client":{"id":"my-fav-client"},"description":"token for CLI usage","expiresIn":"1 hour"}; // PostDeprecatedAuthenticationTokensRequest | 
 
 try {
@@ -692,7 +692,7 @@ You cannot change your own `permission` (even with the right privilege)  Require
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -701,7 +701,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getUsersApi();
+final api = XenorchestraGeneratedSdk().getUsersApi();
 final String id = 722d17b9-699b-49d2-8193-be1ac573d3de; // String | 
 final UpdateUserRequestBody updateUserRequestBody = {"name":"updated user name","password":"newP4ssword","permission":"admin","preferences":{}}; // UpdateUserRequestBody | 
 

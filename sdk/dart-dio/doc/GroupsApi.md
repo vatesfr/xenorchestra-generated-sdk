@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.api.GroupsApi
+# xenorchestra_generated_sdk.api.GroupsApi
 
 ## Load the API package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 All URIs are relative to */rest/v0*
@@ -32,7 +32,7 @@ You cannot manage users of `synchronized` groups (even with the right privilege)
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -41,7 +41,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getGroupsApi();
+final api = XenorchestraGeneratedSdk().getGroupsApi();
 final String id = 6c81b5e1-afc1-43ea-8f8d-939ceb5f3f90; // String | 
 final String userId = 722d17b9-699b-49d2-8193-be1ac573d3de; // String | 
 
@@ -83,7 +83,7 @@ Required privilege: - resource: group, action: create
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -92,7 +92,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getGroupsApi();
+final api = XenorchestraGeneratedSdk().getGroupsApi();
 final CreateGroupRequest createGroupRequest = {"name":"new group"}; // CreateGroupRequest | 
 
 try {
@@ -133,7 +133,7 @@ Required privilege: - resource: group, action: delete
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -142,7 +142,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getGroupsApi();
+final api = XenorchestraGeneratedSdk().getGroupsApi();
 final String id = 7d98fee4-3357-41a7-ac3f-9124212badb7; // String | 
 
 try {
@@ -182,7 +182,7 @@ Returns all groups that match the following privilege: - resource: group, action
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -191,7 +191,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getGroupsApi();
+final api = XenorchestraGeneratedSdk().getGroupsApi();
 final String id = 426622cc-b2db-4545-a2f0-6ec47b3a6450; // String | 
 final String fields = name,id,users; // String | 
 final bool ndjson = true; // bool | 
@@ -242,7 +242,7 @@ Required privilege: - resource: group, action: read
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -251,7 +251,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getGroupsApi();
+final api = XenorchestraGeneratedSdk().getGroupsApi();
 final String id = 7d98fee4-3357-41a7-ac3f-9124212badb7; // String | 
 
 try {
@@ -292,7 +292,7 @@ Returns all acl-roles that match the following privilege: - resource: acl-role, 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -301,7 +301,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getGroupsApi();
+final api = XenorchestraGeneratedSdk().getGroupsApi();
 final String id = 6c81b5e1-afc1-43ea-8f8d-939ceb5f3f90; // String | 
 final String fields = id,name,isTemplate; // String | 
 final bool ndjson = true; // bool | 
@@ -352,7 +352,7 @@ Returns all tasks that match the following privilege: - resource: task, action: 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -361,7 +361,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getGroupsApi();
+final api = XenorchestraGeneratedSdk().getGroupsApi();
 final String id = 6c81b5e1-afc1-43ea-8f8d-939ceb5f3f90; // String | 
 final String fields = id,status,properties; // String | 
 final bool ndjson = true; // bool | 
@@ -412,7 +412,7 @@ Returns all users that match the following privilege: - resource: user, action: 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -421,7 +421,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getGroupsApi();
+final api = XenorchestraGeneratedSdk().getGroupsApi();
 final String id = 6c81b5e1-afc1-43ea-8f8d-939ceb5f3f90; // String | 
 final String fields = permission,name,id; // String | 
 final bool ndjson = true; // bool | 
@@ -472,7 +472,7 @@ Returns all groups that match the following privilege: - resource: group, action
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -481,7 +481,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getGroupsApi();
+final api = XenorchestraGeneratedSdk().getGroupsApi();
 final String fields = name,id,users; // String | 
 final bool ndjson = true; // bool | 
 final bool markdown = true; // bool | 
@@ -530,7 +530,7 @@ Returns all groups that match the following privilege: - resource: group, action
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -539,7 +539,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getGroupsApi();
+final api = XenorchestraGeneratedSdk().getGroupsApi();
 final String id = 722d17b9-699b-49d2-8193-be1ac573d3de; // String | 
 final String fields = name,id,users; // String | 
 final bool ndjson = true; // bool | 
@@ -590,7 +590,7 @@ You cannot manage users of `synchronized` groups (even with the right privilege)
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -599,7 +599,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getGroupsApi();
+final api = XenorchestraGeneratedSdk().getGroupsApi();
 final String id = c98395a7-26d8-4e09-b055-d5f0f4a98312; // String | 
 final String userId = 722d17b9-699b-49d2-8193-be1ac573d3de; // String | 
 
@@ -641,7 +641,7 @@ You cannot patch `synchronized` groups (even with the right privilege)  Required
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -650,7 +650,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getGroupsApi();
+final api = XenorchestraGeneratedSdk().getGroupsApi();
 final String id = c98395a7-26d8-4e09-b055-d5f0f4a98312; // String | 
 final UpdateGroupRequestBody updateGroupRequestBody = {"name":"new group name"}; // UpdateGroupRequestBody | 
 

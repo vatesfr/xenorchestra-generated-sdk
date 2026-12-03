@@ -10,12 +10,12 @@ import 'package:dio/dio.dart';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/base_create_network_body.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_id_unbrand_xo_network91_id93.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_create_bonded_network_body.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_create_network_body.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_network.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/base_create_network_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_id_unbrand_xo_network91_id93.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_create_bonded_network_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_create_network_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_network.dart';
 
 class NetworksApi {
   final Dio _dio;

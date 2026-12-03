@@ -3,9 +3,9 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/xo_auth_ldap_plugin_domain_schema_properties_base.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_auth_saml_plugin_configuration_schema_properties_cert.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_auth_ldap_plugin_domain_schema_properties_check_certificate.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_auth_ldap_plugin_domain_schema_properties_check_certificate.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_auth_ldap_plugin_domain_schema_properties_base.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_auth_saml_plugin_configuration_schema_properties_cert.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

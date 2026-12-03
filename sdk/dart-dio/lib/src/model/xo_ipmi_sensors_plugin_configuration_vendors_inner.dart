@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/xo_ipmi_sensors_plugin_configuration_vendors_inner_sensor_regexps.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_ipmi_sensors_plugin_configuration_vendors_inner_sensor_regexps.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

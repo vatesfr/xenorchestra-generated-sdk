@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.model.UpdateVifRequestBody
+# xenorchestra_generated_sdk.model.UpdateVifRequestBody
 
 ## Load the model package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 ## Properties

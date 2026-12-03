@@ -3,11 +3,11 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/update_vm_request_body_cores_per_socket.dart';
+import 'package:xenorchestra_generated_sdk/src/model/update_vm_request_body_creation.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_record_vmoperations_boolean_or_string_or_null.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/update_vm_request_body_creation.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_record_vmoperations_boolean_or_string_or_null.dart';
-import 'package:xenorchestra_dart_sdk/src/model/update_vm_request_body_cpus_static_max.dart';
+import 'package:xenorchestra_generated_sdk/src/model/update_vm_request_body_cpus_static_max.dart';
+import 'package:xenorchestra_generated_sdk/src/model/update_vm_request_body_cores_per_socket.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

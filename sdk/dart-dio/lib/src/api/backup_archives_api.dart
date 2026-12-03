@@ -10,14 +10,14 @@ import 'package:dio/dio.dart';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/backup_archive_disk_mount.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_backup_archive_disk_mount.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_void.dart';
-import 'package:xenorchestra_dart_sdk/src/model/get_backup_archive_disk_files200_response_inner.dart';
-import 'package:xenorchestra_dart_sdk/src/model/mount_live_disk_body.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_vm_backup_archive.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_backup_disk_partition.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/backup_archive_disk_mount.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_backup_archive_disk_mount.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_void.dart';
+import 'package:xenorchestra_generated_sdk/src/model/get_backup_archive_disk_files200_response_inner.dart';
+import 'package:xenorchestra_generated_sdk/src/model/mount_live_disk_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_vm_backup_archive.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_backup_disk_partition.dart';
 
 class BackupArchivesApi {
   final Dio _dio;

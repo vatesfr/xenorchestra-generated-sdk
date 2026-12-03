@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for TasksApi
 void main() {
-  final instance = XenorchestraDartSdk().getTasksApi();
+  final instance = XenorchestraGeneratedSdk().getTasksApi();
 
   group(TasksApi, () {
     // Required privilege: - resource: task, action: abort

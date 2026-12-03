@@ -10,11 +10,11 @@ import 'package:dio/dio.dart';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_acl_v2_privilege201_response.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_group_request.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_group.dart';
-import 'package:xenorchestra_dart_sdk/src/model/update_group_request_body.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_acl_v2_privilege201_response.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_group_request.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_group.dart';
+import 'package:xenorchestra_generated_sdk/src/model/update_group_request_body.dart';
 
 class GroupsApi {
   final Dio _dio;

@@ -8,7 +8,7 @@ import 'package:built_value/json_object.dart';
 import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
-import 'package:xenorchestra_dart_sdk/src/model/mcp_status.dart';
+import 'package:xenorchestra_generated_sdk/src/model/mcp_status.dart';
 
 class McpApi {
   final Dio _dio;

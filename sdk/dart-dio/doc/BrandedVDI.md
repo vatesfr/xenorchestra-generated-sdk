@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.model.BrandedVDI
+# xenorchestra_generated_sdk.model.BrandedVDI
 
 ## Load the model package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 ## Properties

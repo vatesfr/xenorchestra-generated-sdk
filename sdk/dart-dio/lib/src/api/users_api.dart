@@ -10,14 +10,14 @@ import 'package:dio/dio.dart';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_acl_v2_privilege201_response.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_user_request.dart';
-import 'package:xenorchestra_dart_sdk/src/model/post_deprecated_authentication_tokens201_response.dart';
-import 'package:xenorchestra_dart_sdk/src/model/post_deprecated_authentication_tokens_request.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_authentication_token.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_user.dart';
-import 'package:xenorchestra_dart_sdk/src/model/update_user_request_body.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_acl_v2_privilege201_response.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_user_request.dart';
+import 'package:xenorchestra_generated_sdk/src/model/post_deprecated_authentication_tokens201_response.dart';
+import 'package:xenorchestra_generated_sdk/src/model/post_deprecated_authentication_tokens_request.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_authentication_token.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_user.dart';
+import 'package:xenorchestra_generated_sdk/src/model/update_user_request_body.dart';
 
 class UsersApi {
   final Dio _dio;

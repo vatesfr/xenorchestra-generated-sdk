@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.api.AuditApi
+# xenorchestra_generated_sdk.api.AuditApi
 
 ## Load the API package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 All URIs are relative to */rest/v0*
@@ -22,9 +22,9 @@ List audit records, newest first
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 
-final api = XenorchestraDartSdk().getAuditApi();
+final api = XenorchestraGeneratedSdk().getAuditApi();
 final String from = FYUYLGWX0uUv6uKyDpc6ftAJhrEB7iuf/BYefEbBLYc=; // String | 
 final num limit = 100; // num | 
 final String filter = event:apiCall; // String | 
@@ -71,9 +71,9 @@ Get a single audit record by its ID
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 
-final api = XenorchestraDartSdk().getAuditApi();
+final api = XenorchestraGeneratedSdk().getAuditApi();
 final String id = FYUYLGWX0uUv6uKyDpc6ftAJhrEB7iuf/BYefEbBLYc=; // String | 
 
 try {

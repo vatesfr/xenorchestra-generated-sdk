@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.api.VifsApi
+# xenorchestra_generated_sdk.api.VifsApi
 
 ## Load the API package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 All URIs are relative to */rest/v0*
@@ -30,7 +30,7 @@ Hotplug the VIF, dynamically attaching it to the running VM Requires PV drivers 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -39,7 +39,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getVifsApi();
+final api = XenorchestraGeneratedSdk().getVifsApi();
 final String id = f07ab729-c0e8-721c-45ec-f11276377030; // String | 
 final bool sync_ = true; // bool | 
 
@@ -82,7 +82,7 @@ Required privilege: - resource: vif, action: create
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -91,7 +91,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getVifsApi();
+final api = XenorchestraGeneratedSdk().getVifsApi();
 final CreateVifBody createVifBody = {"networkId":"6b6ca0f5-6611-0636-4b0a-1fb1c1e96414","other_config":{"ethtool-tx":"false"},"qos_algorithm_params":{"kbps":"42"},"qos_algorithm_type":"ratelimit","vmId":"613f541c-4bed-fc77-7ca8-2db6b68f079c"}; // CreateVifBody | 
 
 try {
@@ -132,7 +132,7 @@ Required privilege: - resource: vif, action: delete
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -141,7 +141,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getVifsApi();
+final api = XenorchestraGeneratedSdk().getVifsApi();
 final String id = 6b6ca0f5-6611-0636-4b0a-1fb1c1e96414; // String | 
 
 try {
@@ -181,7 +181,7 @@ Hot-unplug the VIF, dynamically detaching it from the running VM Requires PV dri
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -190,7 +190,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getVifsApi();
+final api = XenorchestraGeneratedSdk().getVifsApi();
 final String id = f07ab729-c0e8-721c-45ec-f11276377030; // String | 
 final bool sync_ = true; // bool | 
 
@@ -233,7 +233,7 @@ Required privilege: - resource: vif, action: read
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -242,7 +242,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getVifsApi();
+final api = XenorchestraGeneratedSdk().getVifsApi();
 final String id = f028c5d4-578a-332c-394e-087aaca32dd3; // String | 
 
 try {
@@ -283,7 +283,7 @@ Returns all alarms that match the following privilege: - resource: alarm, action
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -292,7 +292,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getVifsApi();
+final api = XenorchestraGeneratedSdk().getVifsApi();
 final String id = f028c5d4-578a-332c-394e-087aaca32dd3; // String | 
 final String fields = id,time; // String | 
 final bool ndjson = true; // bool | 
@@ -343,7 +343,7 @@ Returns all messages that match the following privilege: - resource: message, ac
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -352,7 +352,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getVifsApi();
+final api = XenorchestraGeneratedSdk().getVifsApi();
 final String id = f028c5d4-578a-332c-394e-087aaca32dd3; // String | 
 final String fields = name,id,$object; // String | 
 final bool ndjson = true; // bool | 
@@ -403,7 +403,7 @@ Returns all tasks that match the following privilege: - resource: task, action: 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -412,7 +412,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getVifsApi();
+final api = XenorchestraGeneratedSdk().getVifsApi();
 final String id = f028c5d4-578a-332c-394e-087aaca32dd3; // String | 
 final String fields = id,status,properties; // String | 
 final bool ndjson = true; // bool | 
@@ -463,7 +463,7 @@ Returns all VIFs that match the following privilege: - resource: vif, action: re
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -472,7 +472,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getVifsApi();
+final api = XenorchestraGeneratedSdk().getVifsApi();
 final String fields = attached,id,device; // String | 
 final bool ndjson = true; // bool | 
 final bool markdown = true; // bool | 
@@ -521,7 +521,7 @@ Partial update of a VIF: only the fields present in the body are modified. Setti
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -530,7 +530,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getVifsApi();
+final api = XenorchestraGeneratedSdk().getVifsApi();
 final String id = f028c5d4-578a-332c-394e-087aaca32dd3; // String | 
 final UpdateVifRequestBody updateVifRequestBody = {"allowedIpv4Addresses":["192.168.0.42"],"lockingMode":"locked","rateLimit":1000}; // UpdateVifRequestBody | 
 

@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.api.DocsApi
+# xenorchestra_generated_sdk.api.DocsApi
 
 ## Load the API package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 All URIs are relative to */rest/v0*
@@ -21,9 +21,9 @@ Returns the swagger json ready to use for REST API clients
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 
-final api = XenorchestraDartSdk().getDocsApi();
+final api = XenorchestraGeneratedSdk().getDocsApi();
 
 try {
     api.swaggerSpec();

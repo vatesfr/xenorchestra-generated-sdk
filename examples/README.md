@@ -35,7 +35,7 @@ After publishing the package:
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python3 -m pip install xenorchestra-python-sdk
+python3 -m pip install xenorchestra-generated-sdk
 python3 examples/python/inventory.py
 ```
 
@@ -57,7 +57,7 @@ cargo run --manifest-path examples/rust/Cargo.toml
 In an external backend, replace the path dependency with:
 
 ```toml
-xenorchestra-rust-sdk = "<published-version>"
+xenorchestra-generated-sdk = "<published-version>"
 ```
 
 Both examples request selected Host fields and print the returned inventory.
@@ -75,7 +75,7 @@ The Dart example points to the locally generated package:
 dart run examples/dart/inventory.dart
 ```
 
-In an external project, depend on `xenorchestra_dart_sdk` from pub.dev. The
+In an external project, depend on `xenorchestra_generated_sdk` from pub.dev. The
 example supports the same token-cookie or Basic authentication configuration.
 
 Their imports and types are checked automatically with:

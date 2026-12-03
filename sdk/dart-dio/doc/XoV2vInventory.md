@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.model.XoV2vInventory
+# xenorchestra_generated_sdk.model.XoV2vInventory
 
 ## Load the model package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 ## Properties

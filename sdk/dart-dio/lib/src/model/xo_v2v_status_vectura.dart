@@ -8,8 +8,8 @@ import 'xo_v2v_status_vectura_variant_error.dart';
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_v2v_status_vectura_variant_success.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_v2v_status_vectura_variant_error.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_v2v_status_vectura_variant_success.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_v2v_status_vectura_variant_error.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 import 'package:one_of/any_of.dart';

@@ -9,13 +9,13 @@ import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/plugins_audit_records_get200_response_inner.dart';
-import 'package:xenorchestra_dart_sdk/src/model/plugins_ipmi_sensors_hosts_id_ipmi_get200_response.dart';
-import 'package:xenorchestra_dart_sdk/src/model/plugins_sdn_controller_networks_id_actions_add_traffic_rule_post_request.dart';
-import 'package:xenorchestra_dart_sdk/src/model/plugins_sdn_controller_networks_id_actions_update_traffic_rule_post_request.dart';
-import 'package:xenorchestra_dart_sdk/src/model/plugins_sdn_controller_pools_actions_create_private_network_post201_response.dart';
-import 'package:xenorchestra_dart_sdk/src/model/plugins_sdn_controller_pools_actions_create_private_network_post_request.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/plugins_audit_records_get200_response_inner.dart';
+import 'package:xenorchestra_generated_sdk/src/model/plugins_ipmi_sensors_hosts_id_ipmi_get200_response.dart';
+import 'package:xenorchestra_generated_sdk/src/model/plugins_sdn_controller_networks_id_actions_add_traffic_rule_post_request.dart';
+import 'package:xenorchestra_generated_sdk/src/model/plugins_sdn_controller_networks_id_actions_update_traffic_rule_post_request.dart';
+import 'package:xenorchestra_generated_sdk/src/model/plugins_sdn_controller_pools_actions_create_private_network_post201_response.dart';
+import 'package:xenorchestra_generated_sdk/src/model/plugins_sdn_controller_pools_actions_create_private_network_post_request.dart';
 
 class ExternalApi {
   final Dio _dio;

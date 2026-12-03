@@ -10,12 +10,12 @@ import 'package:dio/dio.dart';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_void.dart';
-import 'package:xenorchestra_dart_sdk/src/model/plugin_test_request_body.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_plugin.dart';
-import 'package:xenorchestra_dart_sdk/src/model/update_plugin_request_body.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_plugin_configuration.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_void.dart';
+import 'package:xenorchestra_generated_sdk/src/model/plugin_test_request_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_plugin.dart';
+import 'package:xenorchestra_generated_sdk/src/model/update_plugin_request_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_plugin_configuration.dart';
 
 class PluginsApi {
   final Dio _dio;

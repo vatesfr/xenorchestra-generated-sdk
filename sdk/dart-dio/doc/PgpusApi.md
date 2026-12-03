@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.api.PgpusApi
+# xenorchestra_generated_sdk.api.PgpusApi
 
 ## Load the API package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 All URIs are relative to */rest/v0*
@@ -22,7 +22,7 @@ Required privilege: - resource: pgpu, action: read
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -31,7 +31,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getPgpusApi();
+final api = XenorchestraGeneratedSdk().getPgpusApi();
 final String id = 838335fa-ee21-15e1-760a-a37a3a4ef1db; // String | 
 
 try {
@@ -72,7 +72,7 @@ Returns all PGPUs that match the following privilege: - resource: pgpu, action: 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -81,7 +81,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getPgpusApi();
+final api = XenorchestraGeneratedSdk().getPgpusApi();
 final String fields = id,dom0Access,gpuGroup; // String | 
 final bool ndjson = true; // bool | 
 final bool markdown = true; // bool | 

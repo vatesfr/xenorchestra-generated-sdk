@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for ProxiesApi
 void main() {
-  final instance = XenorchestraDartSdk().getProxiesApi();
+  final instance = XenorchestraGeneratedSdk().getProxiesApi();
 
   group(ProxiesApi, () {
     // Returns all proxies that match the following privilege: - resource: proxy, action: read

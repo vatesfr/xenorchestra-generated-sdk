@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for XoaApi
 void main() {
-  final instance = XenorchestraDartSdk().getXoaApi();
+  final instance = XenorchestraGeneratedSdk().getXoaApi();
 
   group(XoaApi, () {
     //Future<XoaDashboard> getDashboard({ bool ndjson }) async

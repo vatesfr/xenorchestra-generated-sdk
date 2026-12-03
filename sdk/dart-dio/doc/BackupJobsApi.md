@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.api.BackupJobsApi
+# xenorchestra_generated_sdk.api.BackupJobsApi
 
 ## Load the API package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 All URIs are relative to */rest/v0*
@@ -32,7 +32,7 @@ Create a backup job, and optionally its schedules.  `schedules` are keyed by tem
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -41,7 +41,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getBackupJobsApi();
+final api = XenorchestraGeneratedSdk().getBackupJobsApi();
 final CreateBackupJobBody createBackupJobBody = {"mode":"delta","name":"Daily delta backup","remotes":{"id":"b2b8a8d8-a7cd-4ac2-8a1b-a3e9ec9a7fe1"},"schedules":{"tmp-schedule":{"cron":"0 0 * * *","enabled":true,"name":"daily","timezone":"Europe/Paris"}},"settings":{"":{"reportWhen":"failure"},"tmp-schedule":{"exportRetention":7}},"type":"backup","vms":{"id":"613f541c-4bed-fc77-7ca8-2db6b68f079c"}}; // CreateBackupJobBody | 
 
 try {
@@ -82,7 +82,7 @@ Delete a backup job and its schedules.  Only usable by administrators.
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -91,7 +91,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getBackupJobsApi();
+final api = XenorchestraGeneratedSdk().getBackupJobsApi();
 final String id = d33f3dc1-92b4-469c-ad58-4c2a106a4721; // String | 
 
 try {
@@ -131,7 +131,7 @@ void (empty response body)
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -140,7 +140,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getBackupJobsApi();
+final api = XenorchestraGeneratedSdk().getBackupJobsApi();
 final String id = d33f3dc1-92b4-469c-ad58-4c2a106a4721; // String | 
 
 try {
@@ -181,7 +181,7 @@ Returns all backup jobs that match the following privilege: - resource: backup-j
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -190,7 +190,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getBackupJobsApi();
+final api = XenorchestraGeneratedSdk().getBackupJobsApi();
 final String fields = name,mode,type,id; // String | 
 final bool ndjson = true; // bool | 
 final bool markdown = true; // bool | 
@@ -237,7 +237,7 @@ Name | Type | Description  | Notes
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -246,7 +246,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getBackupJobsApi();
+final api = XenorchestraGeneratedSdk().getBackupJobsApi();
 final String id = b50f95fd-f6b7-4027-87b6-6a02c7dcd5f5; // String | 
 
 try {
@@ -287,7 +287,7 @@ Returns all metadata backup jobs that match the following privilege: - resource:
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -296,7 +296,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getBackupJobsApi();
+final api = XenorchestraGeneratedSdk().getBackupJobsApi();
 final String fields = name,xoMetadata,id; // String | 
 final bool ndjson = true; // bool | 
 final bool markdown = true; // bool | 
@@ -343,7 +343,7 @@ Name | Type | Description  | Notes
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -352,7 +352,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getBackupJobsApi();
+final api = XenorchestraGeneratedSdk().getBackupJobsApi();
 final String id = e680c14c-ab52-45c8-bb0e-bd4ca12ea8f9; // String | 
 
 try {
@@ -393,7 +393,7 @@ Returns all mirror backup jobs that match the following privilege: - resource: b
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -402,7 +402,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getBackupJobsApi();
+final api = XenorchestraGeneratedSdk().getBackupJobsApi();
 final String fields = name,mode,id; // String | 
 final bool ndjson = true; // bool | 
 final bool markdown = true; // bool | 
@@ -449,7 +449,7 @@ Name | Type | Description  | Notes
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -458,7 +458,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getBackupJobsApi();
+final api = XenorchestraGeneratedSdk().getBackupJobsApi();
 final String id = d33f3dc1-92b4-469c-ad58-4c2a106a4721; // String | 
 
 try {
@@ -499,7 +499,7 @@ Returns all VM backup jobs that match the following privilege: - resource: backu
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -508,7 +508,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getBackupJobsApi();
+final api = XenorchestraGeneratedSdk().getBackupJobsApi();
 final String fields = name,mode,id; // String | 
 final bool ndjson = true; // bool | 
 final bool markdown = true; // bool | 
@@ -557,7 +557,7 @@ Update a backup job.  Root properties are replaced (`settings` must be passed en
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -566,7 +566,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getBackupJobsApi();
+final api = XenorchestraGeneratedSdk().getBackupJobsApi();
 final String id = d33f3dc1-92b4-469c-ad58-4c2a106a4721; // String | 
 final UpdateBackupJobBody updateBackupJobBody = {"name":"new backup job name"}; // UpdateBackupJobBody | 
 
@@ -608,7 +608,7 @@ Returns all backup jobs that match the following privilege: - resource: backup-j
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -617,7 +617,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getBackupJobsApi();
+final api = XenorchestraGeneratedSdk().getBackupJobsApi();
 final String id = f07ab729-c0e8-721c-45ec-f11276377030; // String | 
 final String fields = mode,name,type,id; // String | 
 final bool ndjson = true; // bool | 

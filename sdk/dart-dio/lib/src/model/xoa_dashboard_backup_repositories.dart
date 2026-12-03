@@ -3,11 +3,11 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/promise_write_in_stream_error.dart';
-import 'package:xenorchestra_dart_sdk/src/model/is_maybe_expired_dashboard_backup_repositories_size_info.dart';
-import 'package:xenorchestra_dart_sdk/src/model/is_maybe_expired_is_empty_data.dart';
-import 'package:xenorchestra_dart_sdk/src/model/dashboard_backup_repositories_size_info_other.dart';
-import 'package:xenorchestra_dart_sdk/src/model/dashboard_backup_repositories_size_info_s3.dart';
+import 'package:xenorchestra_generated_sdk/src/model/dashboard_backup_repositories_size_info_other.dart';
+import 'package:xenorchestra_generated_sdk/src/model/dashboard_backup_repositories_size_info_s3.dart';
+import 'package:xenorchestra_generated_sdk/src/model/is_maybe_expired_is_empty_data.dart';
+import 'package:xenorchestra_generated_sdk/src/model/promise_write_in_stream_error.dart';
+import 'package:xenorchestra_generated_sdk/src/model/is_maybe_expired_dashboard_backup_repositories_size_info.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 import 'package:one_of/any_of.dart';

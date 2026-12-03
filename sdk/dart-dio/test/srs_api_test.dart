@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for SrsApi
 void main() {
-  final instance = XenorchestraDartSdk().getSrsApi();
+  final instance = XenorchestraGeneratedSdk().getSrsApi();
 
   group(SrsApi, () {
     // Create a storage repository (SR) on the given host.  `device_config` is passed as-is to XAPI and its keys depend on `SR_type` (e.g. nfs: `{ server, serverpath }`, smb: `{ server, username, password }`, lvmoiscsi: `{ target, targetIQN, SCSIid }`).  `shared` is computed from `SR_type`: network/SAN backed SRs are shared, local ones are not.  XOSTOR (`SR_type: \"linstor\"`) creation is not supported yet: such requests fail with `501 Not Implemented`.  Required privilege: - resource: sr, action: create

@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.model.GetBackupArchiveDiskFiles200ResponseInner
+# xenorchestra_generated_sdk.model.GetBackupArchiveDiskFiles200ResponseInner
 
 ## Load the model package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 ## Properties

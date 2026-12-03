@@ -2052,7 +2052,7 @@ lib/src/model/xoa_dashboard_storage_repositories.dart
 lib/src/model/xoa_dashboard_vms_status.dart
 lib/src/model/xs_patches.dart
 lib/src/serializers.dart
-lib/xenorchestra_dart_sdk.dart
+lib/xenorchestra_generated_sdk.dart
 pubspec.yaml
 test/add_host_request_test.dart
 test/add_subscription_request_test.dart

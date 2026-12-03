@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_vm_dashboard_at_backups_info91_replication93_any_of.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_vm_dashboard_at_backups_info91_replication93_any_of.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';

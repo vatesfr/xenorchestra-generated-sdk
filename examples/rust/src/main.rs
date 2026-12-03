@@ -1,6 +1,6 @@
 use std::{env, error::Error, fs};
 
-use xenorchestra_rust_sdk::apis::{configuration, hosts_api};
+use xenorchestra_generated_sdk::apis::{configuration, hosts_api};
 
 fn required(name: &str) -> Result<String, Box<dyn Error>> {
     env::var(name).map_err(|_| format!("missing required environment variable {name}").into())

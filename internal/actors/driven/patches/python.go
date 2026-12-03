@@ -35,7 +35,7 @@ func patchGeneratedPython(root string) error {
 
 	metadata := filepath.Join(root, "pyproject.toml")
 	metadataReplacements := [][2]string{
-		{`name = "xenorchestra_client"`, `name = "xenorchestra-python-sdk"`},
+		{`name = "xenorchestra_client"`, `name = "xenorchestra-generated-sdk"`},
 		{`{name = "Vates SAS",email = "team@openapitools.org"}`, `{name = "Vates SAS"}`},
 		{`Repository = "https://github.com/GIT_USER_ID/GIT_REPO_ID"`, `Repository = "https://github.com/vatesfr/xenorchestra-generated-sdk"`},
 	}
@@ -55,7 +55,7 @@ func patchGeneratedPython(root string) error {
 	readme := filepath.Join(root, "README.md")
 	readmeReplacements := [][2]string{
 		{`(you may need to run ` + "`pip`" + ` with root permission: ` + "`sudo pip install git+https://github.com/GIT_USER_ID/GIT_REPO_ID.git`" + `)`, `Use a virtual environment instead of installing packages as root.`},
-		{`pip install git+https://github.com/GIT_USER_ID/GIT_REPO_ID.git`, `pip install xenorchestra-python-sdk`},
+		{`pip install git+https://github.com/GIT_USER_ID/GIT_REPO_ID.git`, `pip install xenorchestra-generated-sdk`},
 	}
 	if err := applyExactReplacements(readme, readmeReplacements); err != nil {
 		return fmt.Errorf("patch Python README: %w", err)

@@ -7,10 +7,11 @@ are available under [`examples/`](examples/README.md).
 
 Made with OpenAPI Generator. Go, Docker, Cargo and Python 3 are required.
 
-The published distributions are named `xenorchestra-rust-sdk` on crates.io and
-`xenorchestra-python-sdk` on PyPI. The Python import package remains
-`xenorchestra_client`. The Dart package is `xenorchestra_dart_sdk` on pub.dev. The Java artifact is
-`tech.vates:xenorchestra-java-sdk` on Maven Central.
+The SDKs are published as `xenorchestra-generated-sdk` on PyPI and crates.io,
+`xenorchestra_generated_sdk` on pub.dev and `tech.vates:xenorchestra-generated-sdk`
+on Maven Central. "Generated" says that they are produced from the OpenAPI
+document rather than written by hand. The Python import package remains
+`xenorchestra_client` and the Java package `tech.vates.xenorchestra.client`.
 
 ## Building
 

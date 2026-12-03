@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for UsersApi
 void main() {
-  final instance = XenorchestraDartSdk().getUsersApi();
+  final instance = XenorchestraGeneratedSdk().getUsersApi();
 
   group(UsersApi, () {
     // Required privilege: - resource: user, action: create

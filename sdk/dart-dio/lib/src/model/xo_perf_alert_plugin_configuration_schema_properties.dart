@@ -3,11 +3,11 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/xo_auth_ldap_plugin_domain_schema_properties_base.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_perf_alert_plugin_configuration_schema_properties_sr_monitors.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_perf_alert_plugin_configuration_schema_properties_host_monitors.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_backup_reports_plugin_configuration_schema_properties_to_mails.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_perf_alert_plugin_configuration_schema_properties_vm_monitors.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_perf_alert_plugin_configuration_schema_properties_host_monitors.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_perf_alert_plugin_configuration_schema_properties_sr_monitors.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_backup_reports_plugin_configuration_schema_properties_to_mails.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_perf_alert_plugin_configuration_schema_properties_vm_monitors.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_auth_ldap_plugin_domain_schema_properties_base.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

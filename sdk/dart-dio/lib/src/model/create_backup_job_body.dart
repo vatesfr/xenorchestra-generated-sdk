@@ -8,11 +8,11 @@ import 'create_mirror_backup_job_body.dart';
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/create_mirror_backup_job_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_vm_backup_job_body.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_backup_job_schedule.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_metadata_backup_job_body.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_vm_backup_job_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_mirror_backup_job_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_metadata_backup_job_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_backup_job_schedule.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 import 'package:one_of/any_of.dart';

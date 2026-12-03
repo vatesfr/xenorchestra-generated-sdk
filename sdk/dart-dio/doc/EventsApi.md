@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.api.EventsApi
+# xenorchestra_generated_sdk.api.EventsApi
 
 ## Load the API package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 All URIs are relative to */rest/v0*
@@ -23,7 +23,7 @@ Add a subscription
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -32,7 +32,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getEventsApi();
+final api = XenorchestraGeneratedSdk().getEventsApi();
 final String id = 0d8b28c6-e9bf-4c9d-a382-3c9e0d7cfbff; // String | 
 final AddSubscriptionRequest addSubscriptionRequest = {"collection":"VM","fields":["id","name_label"]}; // AddSubscriptionRequest | 
 
@@ -75,7 +75,7 @@ Opens an SSE (Server-Sent Events) connection.  By default, there are no active s
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -84,7 +84,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getEventsApi();
+final api = XenorchestraGeneratedSdk().getEventsApi();
 
 try {
     api.openSseConnection();
@@ -120,7 +120,7 @@ Remove a subscription
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -129,7 +129,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getEventsApi();
+final api = XenorchestraGeneratedSdk().getEventsApi();
 final String id = 0d8b28c6-e9bf-4c9d-a382-3c9e0d7cfbff; // String | 
 final XoListenerType subscriptionId = ; // XoListenerType | 
 

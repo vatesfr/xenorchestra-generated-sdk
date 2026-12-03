@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.api.McpApi
+# xenorchestra_generated_sdk.api.McpApi
 
 ## Load the API package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 All URIs are relative to */rest/v0*
@@ -21,9 +21,9 @@ Returns whether MCP is currently enabled on this XO server.  The route is public
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 
-final api = XenorchestraDartSdk().getMcpApi();
+final api = XenorchestraGeneratedSdk().getMcpApi();
 
 try {
     final response = api.getMcpStatus();

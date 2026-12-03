@@ -3,8 +3,8 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/is_empty_data.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xoa_dashboard_resources_overview_any_of.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xoa_dashboard_resources_overview_any_of.dart';
+import 'package:xenorchestra_generated_sdk/src/model/is_empty_data.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 import 'package:one_of/any_of.dart';

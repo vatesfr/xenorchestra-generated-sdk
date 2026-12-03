@@ -1,4 +1,4 @@
-use xenorchestra_rust_sdk::{
+use xenorchestra_generated_sdk::{
     apis::{configuration::Configuration, tasks_api, vms_api},
     models::{RevertSnapshotVmRequest, StartVmRequest, unbrand_xo_task_::Status},
 };

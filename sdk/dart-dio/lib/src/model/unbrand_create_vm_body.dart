@@ -3,10 +3,10 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_create_vm_body_vifs_inner.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_create_vm_body_install.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_create_vm_body_vifs_inner.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_create_vm_body_vdis_inner.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_create_vm_body_vdis_inner.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_create_vm_body_install.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

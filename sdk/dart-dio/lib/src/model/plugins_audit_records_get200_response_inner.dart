@@ -3,8 +3,8 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/plugins_audit_records_get200_response_inner_data.dart';
-import 'package:xenorchestra_dart_sdk/src/model/plugins_audit_records_get200_response_inner_subject.dart';
+import 'package:xenorchestra_generated_sdk/src/model/plugins_audit_records_get200_response_inner_subject.dart';
+import 'package:xenorchestra_generated_sdk/src/model/plugins_audit_records_get200_response_inner_data.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

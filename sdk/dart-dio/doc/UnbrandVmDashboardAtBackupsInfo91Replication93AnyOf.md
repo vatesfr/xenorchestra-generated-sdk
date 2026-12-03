@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.model.UnbrandVmDashboardAtBackupsInfo91Replication93AnyOf
+# xenorchestra_generated_sdk.model.UnbrandVmDashboardAtBackupsInfo91Replication93AnyOf
 
 ## Load the model package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 ## Properties

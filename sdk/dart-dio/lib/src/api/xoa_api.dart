@@ -8,10 +8,10 @@ import 'package:built_value/json_object.dart';
 import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/ping_response.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_gui_routes.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xoa_dashboard.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/ping_response.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_gui_routes.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xoa_dashboard.dart';
 
 class XoaApi {
   final Dio _dio;

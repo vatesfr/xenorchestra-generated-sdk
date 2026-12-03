@@ -3,11 +3,11 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/ipconfigurationmode.dart';
-import 'package:xenorchestra_dart_sdk/src/model/ipv6_configurationmode.dart';
+import 'package:xenorchestra_generated_sdk/src/model/ipv6_configurationmode.dart';
+import 'package:xenorchestra_generated_sdk/src/model/primaryaddresstype.dart';
+import 'package:xenorchestra_generated_sdk/src/model/ipconfigurationmode.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/branded_pif.dart';
-import 'package:xenorchestra_dart_sdk/src/model/primaryaddresstype.dart';
+import 'package:xenorchestra_generated_sdk/src/model/branded_pif.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

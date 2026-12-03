@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.model.UnbrandSafeOmitAnyPrivilegeIdVariantVdi
+# xenorchestra_generated_sdk.model.UnbrandSafeOmitAnyPrivilegeIdVariantVdi
 
 ## Load the model package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 ## Properties

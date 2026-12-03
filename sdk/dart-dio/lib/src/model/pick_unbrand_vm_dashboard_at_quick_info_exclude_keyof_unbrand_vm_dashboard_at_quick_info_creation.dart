@@ -3,12 +3,12 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/pick_unbrand_vm_dashboard_at_quick_info_exclude_keyof_unbrand_vm_dashboard_at_quick_info_creation_cpus.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pick_unbrand_vm_dashboard_at_quick_info_exclude_keyof_unbrand_vm_dashboard_at_quick_info_creation_cpus.dart';
+import 'package:xenorchestra_generated_sdk/src/model/vmpowerstate.dart';
+import 'package:xenorchestra_generated_sdk/src/model/domaintype.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/domaintype.dart';
-import 'package:xenorchestra_dart_sdk/src/model/pick_unbrand_vm_dashboard_at_quick_info_exclude_keyof_unbrand_vm_dashboard_at_quick_info_creation_os_version.dart';
-import 'package:xenorchestra_dart_sdk/src/model/vmpowerstate.dart';
-import 'package:xenorchestra_dart_sdk/src/model/pick_unbrand_vm_dashboard_at_quick_info_exclude_keyof_unbrand_vm_dashboard_at_quick_info_creation_memory.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pick_unbrand_vm_dashboard_at_quick_info_exclude_keyof_unbrand_vm_dashboard_at_quick_info_creation_memory.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pick_unbrand_vm_dashboard_at_quick_info_exclude_keyof_unbrand_vm_dashboard_at_quick_info_creation_os_version.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

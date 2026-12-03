@@ -3,9 +3,9 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/xo_audit_plugin_configuration_schema_properties_active.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_usage_report_plugin_configuration_schema_properties_emails.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_usage_report_plugin_configuration_schema_properties_periodicity.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_audit_plugin_configuration_schema_properties_active.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_usage_report_plugin_configuration_schema_properties_emails.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_usage_report_plugin_configuration_schema_properties_periodicity.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

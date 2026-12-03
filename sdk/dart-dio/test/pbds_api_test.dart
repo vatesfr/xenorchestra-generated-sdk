@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for PbdsApi
 void main() {
-  final instance = XenorchestraDartSdk().getPbdsApi();
+  final instance = XenorchestraGeneratedSdk().getPbdsApi();
 
   group(PbdsApi, () {
     // Required privilege: - resource: pbd, action: read

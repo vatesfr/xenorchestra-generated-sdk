@@ -2,12 +2,12 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 const vmId = '33333333-3333-4333-8333-333333333333';
 
-XenorchestraDartSdk client() {
-  return XenorchestraDartSdk(
+XenorchestraGeneratedSdk client() {
+  return XenorchestraGeneratedSdk(
     basePathOverride:
         Platform.environment['XO_API_URL'] ?? 'http://127.0.0.1:3001/rest/v0',
   );

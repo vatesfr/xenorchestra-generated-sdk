@@ -10,9 +10,9 @@ import 'package:dio/dio.dart';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_void.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_browser_media_session.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_void.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_browser_media_session.dart';
 
 class BrowserMediaApi {
   final Dio _dio;

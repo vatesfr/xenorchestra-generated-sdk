@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.api.SdnControllerApi
+# xenorchestra_generated_sdk.api.SdnControllerApi
 
 ## Load the API package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 All URIs are relative to */rest/v0*
@@ -27,9 +27,9 @@ Add a traffic rule to a network.  `priority` is the OpenFlow priority of the rul
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 
-final api = XenorchestraDartSdk().getSdnControllerApi();
+final api = XenorchestraGeneratedSdk().getSdnControllerApi();
 final String id = b97f4e69-d275-4b25-9dc9-c1ac4e9b3fa5; // String | 
 final PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest pluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest = ; // PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest | 
 final bool sync_ = true; // bool | 
@@ -73,9 +73,9 @@ Delete a traffic rule from a network.  Required privilege:  - resource: network,
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 
-final api = XenorchestraDartSdk().getSdnControllerApi();
+final api = XenorchestraGeneratedSdk().getSdnControllerApi();
 final String id = b97f4e69-d275-4b25-9dc9-c1ac4e9b3fa5; // String | 
 final PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest pluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest = ; // PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest | 
 final bool sync_ = true; // bool | 
@@ -119,9 +119,9 @@ Update a rule on a network: `oldRule` identifies the rule to update and must be 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 
-final api = XenorchestraDartSdk().getSdnControllerApi();
+final api = XenorchestraGeneratedSdk().getSdnControllerApi();
 final String id = b97f4e69-d275-4b25-9dc9-c1ac4e9b3fa5; // String | 
 final PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequest pluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequest = ; // PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequest | 
 final bool sync_ = true; // bool | 
@@ -165,9 +165,9 @@ Create a Global Private Network: one network per pool, whose hosts are linked by
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 
-final api = XenorchestraDartSdk().getSdnControllerApi();
+final api = XenorchestraGeneratedSdk().getSdnControllerApi();
 final PluginsSdnControllerPoolsActionsCreatePrivateNetworkPostRequest pluginsSdnControllerPoolsActionsCreatePrivateNetworkPostRequest = ; // PluginsSdnControllerPoolsActionsCreatePrivateNetworkPostRequest | 
 final bool sync_ = true; // bool | 
 
@@ -210,9 +210,9 @@ Add a traffic rule to a VIF.  `priority` is the OpenFlow priority of the rule, a
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 
-final api = XenorchestraDartSdk().getSdnControllerApi();
+final api = XenorchestraGeneratedSdk().getSdnControllerApi();
 final String id = b97f4e69-d275-4b25-9dc9-c1ac4e9b3fa5; // String | 
 final PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest pluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest = ; // PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest | 
 final bool sync_ = true; // bool | 
@@ -256,9 +256,9 @@ Delete a traffic rule from a VIF.  Required privilege:  - resource: vif, action:
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 
-final api = XenorchestraDartSdk().getSdnControllerApi();
+final api = XenorchestraGeneratedSdk().getSdnControllerApi();
 final String id = b97f4e69-d275-4b25-9dc9-c1ac4e9b3fa5; // String | 
 final PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest pluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest = ; // PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest | 
 final bool sync_ = true; // bool | 
@@ -302,9 +302,9 @@ Update a rule on a VIF: `oldRule` identifies the rule to update and must be give
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 
-final api = XenorchestraDartSdk().getSdnControllerApi();
+final api = XenorchestraGeneratedSdk().getSdnControllerApi();
 final String id = b97f4e69-d275-4b25-9dc9-c1ac4e9b3fa5; // String | 
 final PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequest pluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequest = ; // PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequest | 
 final bool sync_ = true; // bool | 

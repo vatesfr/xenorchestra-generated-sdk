@@ -3,8 +3,8 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/plugins_sdn_controller_networks_id_actions_update_traffic_rule_post_request_new_rule.dart';
-import 'package:xenorchestra_dart_sdk/src/model/plugins_sdn_controller_networks_id_actions_add_traffic_rule_post_request.dart';
+import 'package:xenorchestra_generated_sdk/src/model/plugins_sdn_controller_networks_id_actions_update_traffic_rule_post_request_new_rule.dart';
+import 'package:xenorchestra_generated_sdk/src/model/plugins_sdn_controller_networks_id_actions_add_traffic_rule_post_request.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

@@ -8,11 +8,11 @@ import 'package:built_value/json_object.dart';
 import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/plugins_sdn_controller_networks_id_actions_add_traffic_rule_post_request.dart';
-import 'package:xenorchestra_dart_sdk/src/model/plugins_sdn_controller_networks_id_actions_update_traffic_rule_post_request.dart';
-import 'package:xenorchestra_dart_sdk/src/model/plugins_sdn_controller_pools_actions_create_private_network_post201_response.dart';
-import 'package:xenorchestra_dart_sdk/src/model/plugins_sdn_controller_pools_actions_create_private_network_post_request.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/plugins_sdn_controller_networks_id_actions_add_traffic_rule_post_request.dart';
+import 'package:xenorchestra_generated_sdk/src/model/plugins_sdn_controller_networks_id_actions_update_traffic_rule_post_request.dart';
+import 'package:xenorchestra_generated_sdk/src/model/plugins_sdn_controller_pools_actions_create_private_network_post201_response.dart';
+import 'package:xenorchestra_generated_sdk/src/model/plugins_sdn_controller_pools_actions_create_private_network_post_request.dart';
 
 class SdnControllerApi {
   final Dio _dio;

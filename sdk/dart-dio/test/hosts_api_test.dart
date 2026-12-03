@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for HostsApi
 void main() {
-  final instance = XenorchestraDartSdk().getHostsApi();
+  final instance = XenorchestraGeneratedSdk().getHostsApi();
 
   group(HostsApi, () {
     // Required privilege: - resource: host, action: reboot:clean  Reboot a host by evacuating its VMs to other hosts first.  Checks for active backup jobs and version compatibility before rebooting.

@@ -10,12 +10,12 @@ import 'package:dio/dio.dart';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_acl_v2_privilege201_response.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_void.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_vif_body.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_vif.dart';
-import 'package:xenorchestra_dart_sdk/src/model/update_vif_request_body.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_acl_v2_privilege201_response.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_void.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_vif_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_vif.dart';
+import 'package:xenorchestra_generated_sdk/src/model/update_vif_request_body.dart';
 
 class VifsApi {
   final Dio _dio;

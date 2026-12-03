@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for PluginsApi
 void main() {
-  final instance = XenorchestraDartSdk().getPluginsApi();
+  final instance = XenorchestraGeneratedSdk().getPluginsApi();
 
   group(PluginsApi, () {
     // Required privilege: - resource: plugin, action: update:configuration  Properties not declared in the `configurationSchema` are rejected.

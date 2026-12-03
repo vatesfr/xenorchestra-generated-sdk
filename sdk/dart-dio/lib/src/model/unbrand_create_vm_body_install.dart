@@ -7,9 +7,9 @@ import 'unbrand_create_vm_body_install_variant_network.dart';
 //
 
 // ignore_for_file: unused_element
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_create_vm_body_install_variant_cdrom.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_create_vm_body_install_variant_network.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_create_vm_body_install_variant_cdrom.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_create_vm_body_install_variant_network.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 import 'package:one_of/any_of.dart';

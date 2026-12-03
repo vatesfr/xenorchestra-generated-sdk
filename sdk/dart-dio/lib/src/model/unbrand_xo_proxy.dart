@@ -3,9 +3,9 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_proxy_any_of.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_proxy_any_of2.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_proxy_any_of1.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_proxy_any_of1.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_proxy_any_of.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_proxy_any_of2.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 import 'package:one_of/any_of.dart';

@@ -8,12 +8,12 @@ import 'package:built_value/json_object.dart';
 import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_v2v_start_result.dart';
-import 'package:xenorchestra_dart_sdk/src/model/v2v_inventory_body.dart';
-import 'package:xenorchestra_dart_sdk/src/model/v2v_start_body.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_v2v_inventory.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_v2v_status.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_v2v_start_result.dart';
+import 'package:xenorchestra_generated_sdk/src/model/v2v_inventory_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/v2v_start_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_v2v_inventory.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_v2v_status.dart';
 
 class V2vApi {
   final Dio _dio;

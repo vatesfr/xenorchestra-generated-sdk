@@ -72,7 +72,7 @@ func patchGeneratedRust(root string) error {
 		{`edition = "2021"`, `edition = "2021"
 repository = "https://github.com/vatesfr/xenorchestra-generated-sdk"
 homepage = "https://xen-orchestra.com"
-documentation = "https://docs.rs/xenorchestra-rust-sdk"`},
+documentation = "https://docs.rs/xenorchestra-generated-sdk"`},
 	}
 	if err := applyExactReplacements(manifest, manifestReplacements); err != nil {
 		return fmt.Errorf("patch Rust package metadata: %w", err)
@@ -80,8 +80,8 @@ documentation = "https://docs.rs/xenorchestra-rust-sdk"`},
 
 	readme := filepath.Join(root, "README.md")
 	readmeReplacements := [][2]string{
-		{`Put the package under your project folder in a directory named ` + "`xenorchestra-rust-sdk`" + ` and add the following to ` + "`Cargo.toml`" + ` under ` + "`[dependencies]`" + `:`, `Add the published crate with Cargo:`},
-		{`xenorchestra-rust-sdk = { path = "./xenorchestra-rust-sdk" }`, `cargo add xenorchestra-rust-sdk`},
+		{`Put the package under your project folder in a directory named ` + "`xenorchestra-generated-sdk`" + ` and add the following to ` + "`Cargo.toml`" + ` under ` + "`[dependencies]`" + `:`, `Add the published crate with Cargo:`},
+		{`xenorchestra-generated-sdk = { path = "./xenorchestra-generated-sdk" }`, `cargo add xenorchestra-generated-sdk`},
 		{`## Documentation for API Endpoints`, `## Collection responses
 
 Collection endpoints return ` + "`ResourceCollection<T>`" + `. Request typed fields and

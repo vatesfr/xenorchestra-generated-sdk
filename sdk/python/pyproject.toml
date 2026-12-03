@@ -1,5 +1,5 @@
 [project]
-name = "xenorchestra-python-sdk"
+name = "xenorchestra-generated-sdk"
 version = "0.1.0"
 description = "@xen-orchestra/rest-api"
 authors = [

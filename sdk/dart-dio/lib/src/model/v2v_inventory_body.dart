@@ -3,8 +3,8 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/v2v_platform.dart';
-import 'package:xenorchestra_dart_sdk/src/model/v2v_connection.dart';
+import 'package:xenorchestra_generated_sdk/src/model/v2v_connection.dart';
+import 'package:xenorchestra_generated_sdk/src/model/v2v_platform.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

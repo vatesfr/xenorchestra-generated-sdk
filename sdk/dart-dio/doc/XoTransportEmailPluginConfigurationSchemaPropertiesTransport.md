@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.model.XoTransportEmailPluginConfigurationSchemaPropertiesTransport
+# xenorchestra_generated_sdk.model.XoTransportEmailPluginConfigurationSchemaPropertiesTransport
 
 ## Load the model package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 ## Properties

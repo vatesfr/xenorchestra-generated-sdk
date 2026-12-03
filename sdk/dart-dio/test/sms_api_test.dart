@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for SmsApi
 void main() {
-  final instance = XenorchestraDartSdk().getSmsApi();
+  final instance = XenorchestraGeneratedSdk().getSmsApi();
 
   group(SmsApi, () {
     // Required privilege: - resource: sm, action: read

@@ -1,5 +1,5 @@
 [package]
-name = "xenorchestra-rust-sdk"
+name = "xenorchestra-generated-sdk"
 version = "0.1.0"
 authors = ["Vates SAS"]
 description = "REST API to manage your XOA"
@@ -7,7 +7,7 @@ license = "AGPL-3.0-or-later"
 edition = "2021"
 repository = "https://github.com/vatesfr/xenorchestra-generated-sdk"
 homepage = "https://xen-orchestra.com"
-documentation = "https://docs.rs/xenorchestra-rust-sdk"
+documentation = "https://docs.rs/xenorchestra-generated-sdk"
 
 [dependencies]
 serde = { version = "^1.0", features = ["derive"] }

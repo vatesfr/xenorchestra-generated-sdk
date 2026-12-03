@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for VifsApi
 void main() {
-  final instance = XenorchestraDartSdk().getVifsApi();
+  final instance = XenorchestraGeneratedSdk().getVifsApi();
 
   group(VifsApi, () {
     // Hotplug the VIF, dynamically attaching it to the running VM Requires PV drivers to be installed on the VM  Required privilege: - resource: vif, action: connect

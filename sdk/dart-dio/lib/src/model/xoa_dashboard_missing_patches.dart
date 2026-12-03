@@ -3,10 +3,10 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/promise_write_in_stream_error.dart';
-import 'package:xenorchestra_dart_sdk/src/model/missing_patches_info_n_hosts_eol.dart';
-import 'package:xenorchestra_dart_sdk/src/model/has_no_authorization.dart';
-import 'package:xenorchestra_dart_sdk/src/model/missing_patches_info.dart';
+import 'package:xenorchestra_generated_sdk/src/model/promise_write_in_stream_error.dart';
+import 'package:xenorchestra_generated_sdk/src/model/missing_patches_info.dart';
+import 'package:xenorchestra_generated_sdk/src/model/missing_patches_info_n_hosts_eol.dart';
+import 'package:xenorchestra_generated_sdk/src/model/has_no_authorization.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 import 'package:one_of/any_of.dart';

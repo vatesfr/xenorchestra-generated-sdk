@@ -10,16 +10,16 @@ import 'package:dio/dio.dart';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_acl_v2_privilege201_response.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_benchmark_repository_result.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_reclaim_space_result.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_void.dart';
-import 'package:xenorchestra_dart_sdk/src/model/reclaim_space_backup_repository_request.dart';
-import 'package:xenorchestra_dart_sdk/src/model/return_type_xo_app_at_ping_remote.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_parameters_xo_app_at_create_remote91093.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_parameters_xo_app_at_update_remote91193.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_xo_backup_repository.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_acl_v2_privilege201_response.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_benchmark_repository_result.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_reclaim_space_result.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_void.dart';
+import 'package:xenorchestra_generated_sdk/src/model/reclaim_space_backup_repository_request.dart';
+import 'package:xenorchestra_generated_sdk/src/model/return_type_xo_app_at_ping_remote.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_parameters_xo_app_at_create_remote91093.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_parameters_xo_app_at_update_remote91193.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_backup_repository.dart';
 
 class BackupRepositoriesApi {
   final Dio _dio;

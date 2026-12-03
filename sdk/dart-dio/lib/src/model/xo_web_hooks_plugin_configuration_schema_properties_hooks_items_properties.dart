@@ -3,11 +3,11 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/xo_auth_ldap_plugin_domain_schema_properties_base.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_netbox_plugin_configuration_schema_properties_allow_unauthorized.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_web_hooks_plugin_configuration_schema_properties_hooks_items_properties_format.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_web_hooks_plugin_configuration_schema_properties_hooks_items_properties_method.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_web_hooks_plugin_configuration_schema_properties_hooks_items_properties_type.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_netbox_plugin_configuration_schema_properties_allow_unauthorized.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_web_hooks_plugin_configuration_schema_properties_hooks_items_properties_method.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_web_hooks_plugin_configuration_schema_properties_hooks_items_properties_type.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_web_hooks_plugin_configuration_schema_properties_hooks_items_properties_format.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_auth_ldap_plugin_domain_schema_properties_base.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

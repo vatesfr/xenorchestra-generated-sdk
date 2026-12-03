@@ -2,9 +2,9 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>tech.vates</groupId>
-    <artifactId>xenorchestra-java-sdk</artifactId>
+    <artifactId>xenorchestra-generated-sdk</artifactId>
     <packaging>jar</packaging>
-    <name>xenorchestra-java-sdk</name>
+    <name>xenorchestra-generated-sdk</name>
     <version>0.1.0</version>
     <url>https://github.com/vatesfr/xenorchestra-generated-sdk</url>
     <description>Java client for the Xen Orchestra REST API</description>

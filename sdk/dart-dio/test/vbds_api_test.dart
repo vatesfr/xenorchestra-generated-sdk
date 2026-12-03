@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for VbdsApi
 void main() {
-  final instance = XenorchestraDartSdk().getVbdsApi();
+  final instance = XenorchestraGeneratedSdk().getVbdsApi();
 
   group(VbdsApi, () {
     // Required privilege: - resource: vbd, action: connect  Hotplug the VBD, dynamically attaching it to the running VM

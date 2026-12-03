@@ -1,4 +1,4 @@
-name: xenorchestra_dart_sdk_tests
+name: xenorchestra_generated_sdk_tests
 publish_to: none
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -6,7 +6,7 @@ dependencies:
   built_collection: ^5.1.1
   built_value: ">=8.4.0 <9.0.0"
   dio: ^5.7.0
-  xenorchestra_dart_sdk:
+  xenorchestra_generated_sdk:
     path: ../../sdk/dart-dio
 dev_dependencies:
   test: ^1.25.0

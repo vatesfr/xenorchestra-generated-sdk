@@ -3,9 +3,9 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/xo_auth_google_plugin_configuration_schema_properties_scope.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_auth_github_plugin_configuration_schema_properties_client_id.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_auth_google_plugin_configuration_schema_properties_callback_url.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_auth_google_plugin_configuration_schema_properties_callback_url.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_auth_google_plugin_configuration_schema_properties_scope.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_auth_github_plugin_configuration_schema_properties_client_id.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

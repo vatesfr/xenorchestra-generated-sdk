@@ -4,8 +4,8 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/pool_dashboard_hosts_top_five_usage_cpu_inner.dart';
-import 'package:xenorchestra_dart_sdk/src/model/pool_dashboard_vms_top_five_usage_ram_inner.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_dashboard_hosts_top_five_usage_cpu_inner.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_dashboard_vms_top_five_usage_ram_inner.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

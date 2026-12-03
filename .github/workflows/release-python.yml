@@ -45,7 +45,7 @@ jobs:
         run: |
           python -m pip install --upgrade build twine
           python -m build
-          test "$(find dist -maxdepth 1 -name 'xenorchestra_python_sdk-*.whl' | wc -l)" -eq 1
+          test "$(find dist -maxdepth 1 -name 'xenorchestra_generated_sdk-*.whl' | wc -l)" -eq 1
           python -m twine check dist/*
           # Import the built wheel with its dependencies, outside the source tree.
           python -m venv "$RUNNER_TEMP/wheel-check"

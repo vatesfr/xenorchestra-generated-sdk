@@ -3,11 +3,11 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/xo_auth_ldap_plugin_test_data.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_transport_email_plugin_test_data.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_transport_nagios_plugin_test_data.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_test_plugin_plugin_test_data.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xo_backup_reports_plugin_test_data.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_backup_reports_plugin_test_data.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_test_plugin_plugin_test_data.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_transport_email_plugin_test_data.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_transport_nagios_plugin_test_data.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_auth_ldap_plugin_test_data.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 import 'package:one_of/any_of.dart';

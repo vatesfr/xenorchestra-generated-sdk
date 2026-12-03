@@ -8,8 +8,8 @@ import 'package:built_value/json_object.dart';
 import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/plugins_ipmi_sensors_hosts_id_ipmi_get200_response.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/plugins_ipmi_sensors_hosts_id_ipmi_get200_response.dart';
 
 class IpmiSensorsApi {
   final Dio _dio;

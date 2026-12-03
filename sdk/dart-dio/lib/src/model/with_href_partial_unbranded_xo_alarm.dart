@@ -3,9 +3,9 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_alarm_object.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_alarm_object.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_alarm_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_alarm_body.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

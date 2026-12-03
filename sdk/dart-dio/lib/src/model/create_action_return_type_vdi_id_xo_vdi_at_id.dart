@@ -3,9 +3,9 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_backup_archive_disk_mount_any_of.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_action_return_type_vdi_id_xo_vdi_at_id_any_of.dart';
-import 'package:xenorchestra_dart_sdk/src/model/branded_vdi.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_vdi_id_xo_vdi_at_id_any_of.dart';
+import 'package:xenorchestra_generated_sdk/src/model/branded_vdi.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_backup_archive_disk_mount_any_of.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 import 'package:one_of/any_of.dart';

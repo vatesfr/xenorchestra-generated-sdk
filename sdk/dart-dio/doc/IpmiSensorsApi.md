@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.api.IpmiSensorsApi
+# xenorchestra_generated_sdk.api.IpmiSensorsApi
 
 ## Load the API package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 All URIs are relative to */rest/v0*
@@ -21,9 +21,9 @@ Get the IPMI inventory of a host: product context and the raw sensor list.  Requ
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 
-final api = XenorchestraDartSdk().getIpmiSensorsApi();
+final api = XenorchestraGeneratedSdk().getIpmiSensorsApi();
 final String id = 5b2c9e6a-1d3f-4c7b-9f2e-8a1b0c4d5e6f; // String | 
 
 try {

@@ -3,15 +3,15 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/pool_rolling_update_recovery_host_last_error.dart';
-import 'package:xenorchestra_dart_sdk/src/model/pool_rolling_update_recovery_run.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_plan_change.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_host_last_error.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/pool_rolling_update_recovery_operator_change.dart';
-import 'package:xenorchestra_dart_sdk/src/model/pool_rolling_update_recovery_plan_change.dart';
-import 'package:xenorchestra_dart_sdk/src/model/pool_rolling_update_recovery_blocked.dart';
-import 'package:xenorchestra_dart_sdk/src/model/pool_rolling_update_recovery_vm_conflict.dart';
-import 'package:xenorchestra_dart_sdk/src/model/pool_rolling_update_recovery_host.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_run.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_operator_change.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_host.dart';
 import 'package:built_value/json_object.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_blocked.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_vm_conflict.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 import 'package:one_of/any_of.dart';

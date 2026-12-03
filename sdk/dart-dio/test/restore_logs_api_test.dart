@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for RestoreLogsApi
 void main() {
-  final instance = XenorchestraDartSdk().getRestoreLogsApi();
+  final instance = XenorchestraGeneratedSdk().getRestoreLogsApi();
 
   group(RestoreLogsApi, () {
     //Future<UnbrandXoRestoreLog> getDeprecatedRestoreLog(String id) async

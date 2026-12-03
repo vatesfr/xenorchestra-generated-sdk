@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>tech.vates</groupId>
-  <artifactId>xenorchestra-java-sdk-compatibility-tests</artifactId>
+  <artifactId>xenorchestra-generated-sdk-compatibility-tests</artifactId>
   <version>0.0.0</version>
 
   <properties>
@@ -16,7 +16,7 @@
   <dependencies>
     <dependency>
       <groupId>tech.vates</groupId>
-      <artifactId>xenorchestra-java-sdk</artifactId>
+      <artifactId>xenorchestra-generated-sdk</artifactId>
       <version>${sdk.version}</version>
       <scope>test</scope>
     </dependency>

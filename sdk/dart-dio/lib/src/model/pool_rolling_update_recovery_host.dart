@@ -3,9 +3,9 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/pool_rolling_update_recovery_host_last_error.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_host_last_error.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/pool_rolling_update_recovery_step.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_step.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

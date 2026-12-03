@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.model.VBDMODE
+# xenorchestra_generated_sdk.model.VBDMODE
 
 ## Load the model package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 ## Properties

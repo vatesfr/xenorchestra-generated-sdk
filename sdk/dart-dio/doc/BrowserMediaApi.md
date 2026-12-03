@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.api.BrowserMediaApi
+# xenorchestra_generated_sdk.api.BrowserMediaApi
 
 ## Load the API package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 All URIs are relative to */rest/v0*
@@ -23,7 +23,7 @@ Restricted to administrators.  Eject the ISO if it is inserted, release its stor
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -32,7 +32,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getBrowserMediaApi();
+final api = XenorchestraGeneratedSdk().getBrowserMediaApi();
 final String id = 3f1d0c9e8b7a6f5e4d3c2b1a09f8e7d6; // String | 
 final bool sync_ = true; // bool | 
 
@@ -75,7 +75,7 @@ Restricted to administrators.
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -84,7 +84,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getBrowserMediaApi();
+final api = XenorchestraGeneratedSdk().getBrowserMediaApi();
 final String id = 3f1d0c9e8b7a6f5e4d3c2b1a09f8e7d6; // String | 
 
 try {
@@ -125,7 +125,7 @@ Restricted to administrators.  Every browser media session, whoever owns it.
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -134,7 +134,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getBrowserMediaApi();
+final api = XenorchestraGeneratedSdk().getBrowserMediaApi();
 final String fields = name,status,vmId; // String | 
 final bool ndjson = true; // bool | 
 final bool markdown = true; // bool | 

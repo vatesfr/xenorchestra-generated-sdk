@@ -3,10 +3,10 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/xapi_vm_stats_raw_xvds.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xapi_host_stats_raw_pifs.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xapi_host_stats_raw_pifs.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xapi_vm_stats_raw_xvds.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/xapi_host_stats_raw_io_throughput.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xapi_host_stats_raw_io_throughput.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

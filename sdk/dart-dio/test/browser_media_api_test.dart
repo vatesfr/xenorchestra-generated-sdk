@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for BrowserMediaApi
 void main() {
-  final instance = XenorchestraDartSdk().getBrowserMediaApi();
+  final instance = XenorchestraGeneratedSdk().getBrowserMediaApi();
 
   group(BrowserMediaApi, () {
     // Restricted to administrators.  Eject the ISO if it is inserted, release its storage, and disconnect the browser serving it.

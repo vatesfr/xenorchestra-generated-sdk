@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.api.RbacsApi
+# xenorchestra_generated_sdk.api.RbacsApi
 
 ## Load the API package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 All URIs are relative to */rest/v0*
@@ -40,7 +40,7 @@ Attach an ACL V2 role to a group.  Required privilege: - resource: acl-role, act
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -49,7 +49,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String id = 784bd959-08de-4b26-b575-92ded5aef872; // String | 
 final String groupId = ee4965bf-d8af-4ca2-aa0e-5f29d0c5f9e2; // String | 
 
@@ -91,7 +91,7 @@ Attach an ACL V2 role to a user.  An admin cannot be given a role: the RBAC does
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -100,7 +100,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String id = 784bd959-08de-4b26-b575-92ded5aef872; // String | 
 final String userId = ee4965bf-d8af-4ca2-aa0e-5f29d0c5f9e2; // String | 
 
@@ -142,7 +142,7 @@ Copy a role with all its privileges. Possibility to modify the name and descript
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -151,7 +151,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String id = 784bd959-08de-4b26-b575-92ded5aef872; // String | 
 final bool sync_ = true; // bool | 
 final CopyAclV2RoleRequest copyAclV2RoleRequest = {"name":"Copied role"}; // CopyAclV2RoleRequest | 
@@ -196,7 +196,7 @@ Required privilege: - resource: acl-privilege, action: create
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -205,7 +205,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final UnbrandSafeOmitAnyPrivilegeId unbrandSafeOmitAnyPrivilegeId = {"action":"read","effect":"allow","resource":"alarm","roleId":"784bd959-08de-4b26-b575-92ded5aef872","selector":"id:784bd959-08de-4b26-b575-92ded5aef872"}; // UnbrandSafeOmitAnyPrivilegeId | 
 
 try {
@@ -246,7 +246,7 @@ Required privilege: - resource: acl-role, action: create - resource: acl-privile
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -255,7 +255,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final CreateAclV2RoleRequest createAclV2RoleRequest = {"description":"Allow to create VMs","name":"VMs creator","privileges":[{"action":"instantiate","resource":"vm-template"},{"action":"create:vm","resource":"pool"}]}; // CreateAclV2RoleRequest | 
 
 try {
@@ -296,7 +296,7 @@ Required privilege: - resource: acl-privilege, action: delete
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -305,7 +305,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String id = 784bd959-08de-4b26-b575-92ded5aef872; // String | 
 
 try {
@@ -345,7 +345,7 @@ Required privilege: - resource: acl-role, action: delete
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -354,7 +354,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String id = 784bd959-08de-4b26-b575-92ded5aef872; // String | 
 
 try {
@@ -394,7 +394,7 @@ Detach an ACL V2 role from a group.  Required privilege: - resource: acl-role, a
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -403,7 +403,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String id = 784bd959-08de-4b26-b575-92ded5aef872; // String | 
 final String groupId = ee4965bf-d8af-4ca2-aa0e-5f29d0c5f9e2; // String | 
 
@@ -445,7 +445,7 @@ Detach an ACL V2 role from a user.  Required privilege: - resource: acl-role, ac
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -454,7 +454,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String id = 784bd959-08de-4b26-b575-92ded5aef872; // String | 
 final String userId = ee4965bf-d8af-4ca2-aa0e-5f29d0c5f9e2; // String | 
 
@@ -496,7 +496,7 @@ Returns all groups that match the following privilege: - resource: group, action
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -505,7 +505,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String id = 426622cc-b2db-4545-a2f0-6ec47b3a6450; // String | 
 final String fields = name,id,users; // String | 
 final bool ndjson = true; // bool | 
@@ -556,7 +556,7 @@ Returns all users that match the following privilege: - resource: user, action: 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -565,7 +565,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String id = 426622cc-b2db-4545-a2f0-6ec47b3a6450; // String | 
 final String fields = permission,name,id; // String | 
 final bool ndjson = true; // bool | 
@@ -616,7 +616,7 @@ Required privilege: - resource: acl-privilege, action: read
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -625,7 +625,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String id = c5d89d1a-df1e-4b72-98a0-c40adfdf49c1; // String | 
 
 try {
@@ -666,7 +666,7 @@ Returns all ACL privileges that match the following privilege: - resource: acl-p
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -675,7 +675,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String fields = id,action,resource; // String | 
 final bool ndjson = true; // bool | 
 final String filter = action:create; // String | 
@@ -722,7 +722,7 @@ Required privilege: - resource: acl-role, action: read
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -731,7 +731,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String id = 784bd959-08de-4b26-b575-92ded5aef872; // String | 
 
 try {
@@ -772,7 +772,7 @@ Returns all ACL privileges that match the following privilege: - resource: acl-p
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -781,7 +781,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String id = 426622cc-b2db-4545-a2f0-6ec47b3a6450; // String | 
 final String fields = id,action,resource; // String | 
 final bool ndjson = true; // bool | 
@@ -830,7 +830,7 @@ Returns all ACL roles that match the following privilege: - resource: acl-role, 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -839,7 +839,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String fields = id,name,isTemplate; // String | 
 final bool ndjson = true; // bool | 
 final String filter = name:read only; // String | 
@@ -886,7 +886,7 @@ Returns all acl-roles that match the following privilege: - resource: acl-role, 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -895,7 +895,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String id = 6c81b5e1-afc1-43ea-8f8d-939ceb5f3f90; // String | 
 final String fields = id,name,isTemplate; // String | 
 final bool ndjson = true; // bool | 
@@ -946,7 +946,7 @@ An admin has no privileges listed as RBAC does not apply to them  Returns all AC
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -955,7 +955,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String id = me; // String | 
 final String fields = id,action,resource; // String | 
 final bool ndjson = true; // bool | 
@@ -1004,7 +1004,7 @@ Required privileges: - resource: acl-privilege, action: update (grants all field
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -1013,7 +1013,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String id = 784bd959-08de-4b26-b575-92ded5aef872; // String | 
 final UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId unbrandSafeOmitPartialAnyPrivilegeIdOrRoleId = {"action":"read","effect":"allow","resource":"alarm","selector":"id:784bd959-08de-4b26-b575-92ded5aef872"}; // UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId | 
 
@@ -1055,7 +1055,7 @@ Required privileges: - resource: acl-role, action: update (grants all fields) - 
 
 ### Example
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 // TODO Configure HTTP basic authorization: basic
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
 //defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
@@ -1064,7 +1064,7 @@ import 'package:xenorchestra_dart_sdk/api.dart';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 //defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
 
-final api = XenorchestraDartSdk().getRbacsApi();
+final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String id = 784bd959-08de-4b26-b575-92ded5aef872; // String | 
 final UpdateAclV2RoleRequest updateAclV2RoleRequest = {"description":"Allow to create VMs","name":"VMs creator"}; // UpdateAclV2RoleRequest | 
 

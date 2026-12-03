@@ -3,15 +3,15 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_vm_controller_memory.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_vm_controller_xen_tools.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_vm_controller_memory.dart';
+import 'package:xenorchestra_generated_sdk/src/model/vmpowerstate.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_vm_controller_docker.dart';
+import 'package:xenorchestra_generated_sdk/src/model/domaintype.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_vm_controller_xen_tools.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/domaintype.dart';
-import 'package:xenorchestra_dart_sdk/src/model/vmpowerstate.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_vm_controller_docker.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_vm_controller_cpus.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_vm_vulnerabilities.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_vm_controller_cpus.dart';
 import 'package:built_value/json_object.dart';
-import 'package:xenorchestra_dart_sdk/src/model/partial_unbrand_xo_vm_vulnerabilities.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

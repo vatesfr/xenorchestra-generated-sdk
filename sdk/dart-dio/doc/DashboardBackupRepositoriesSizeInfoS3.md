@@ -1,8 +1,8 @@
-# xenorchestra_dart_sdk.model.DashboardBackupRepositoriesSizeInfoS3
+# xenorchestra_generated_sdk.model.DashboardBackupRepositoriesSizeInfoS3
 
 ## Load the model package
 ```dart
-import 'package:xenorchestra_dart_sdk/api.dart';
+import 'package:xenorchestra_generated_sdk/api.dart';
 ```
 
 ## Properties

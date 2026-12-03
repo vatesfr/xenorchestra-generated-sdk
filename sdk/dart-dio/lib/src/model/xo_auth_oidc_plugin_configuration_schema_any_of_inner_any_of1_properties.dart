@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/xo_auth_oidc_plugin_configuration_schema_any_of_inner_any_of1_properties_advanced.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xo_auth_oidc_plugin_configuration_schema_any_of_inner_any_of1_properties_advanced.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

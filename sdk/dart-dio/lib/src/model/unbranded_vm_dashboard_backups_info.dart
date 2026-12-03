@@ -3,10 +3,10 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_vm_dashboard_at_backups_info91_replication93.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_vm_dashboard_backup_archive.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_vm_dashboard_run.dart';
 import 'package:built_collection/built_collection.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_vm_dashboard_backup_archive.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_vm_dashboard_run.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_vm_dashboard_at_backups_info91_replication93.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

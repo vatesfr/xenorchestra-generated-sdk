@@ -10,14 +10,14 @@ import 'package:dio/dio.dart';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
-import 'package:xenorchestra_dart_sdk/src/api_util.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_acl_v2_privilege201_response.dart';
-import 'package:xenorchestra_dart_sdk/src/model/create_backup_job_body.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_any_xo_backup_job.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_unbranded_xo_metadata_backup_job.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_unbranded_xo_mirror_backup_job.dart';
-import 'package:xenorchestra_dart_sdk/src/model/unbrand_unbranded_xo_vm_backup_job.dart';
-import 'package:xenorchestra_dart_sdk/src/model/update_backup_job_body.dart';
+import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_acl_v2_privilege201_response.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_backup_job_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_any_xo_backup_job.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_unbranded_xo_metadata_backup_job.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_unbranded_xo_mirror_backup_job.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_unbranded_xo_vm_backup_job.dart';
+import 'package:xenorchestra_generated_sdk/src/model/update_backup_job_body.dart';
 
 class BackupJobsApi {
   final Dio _dio;

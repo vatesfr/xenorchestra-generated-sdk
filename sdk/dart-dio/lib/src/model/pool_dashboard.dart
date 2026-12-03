@@ -3,11 +3,11 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_dart_sdk/src/model/pool_dashboard_vms.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_dashboard_srs.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_dart_sdk/src/model/pool_dashboard_srs.dart';
-import 'package:xenorchestra_dart_sdk/src/model/pool_dashboard_hosts.dart';
-import 'package:xenorchestra_dart_sdk/src/model/pool_dashboard_cpu_provisioning.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_dashboard_cpu_provisioning.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_dashboard_hosts.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_dashboard_vms.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

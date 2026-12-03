@@ -3,7 +3,7 @@
 //
 
 import 'package:dio/dio.dart';
-import 'package:xenorchestra_dart_sdk/src/auth/auth.dart';
+import 'package:xenorchestra_generated_sdk/src/auth/auth.dart';
 
 class OAuthInterceptor extends AuthInterceptor {
   final Map<String, String> tokens = {};

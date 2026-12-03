@@ -1,10 +1,10 @@
 import 'package:test/test.dart';
-import 'package:xenorchestra_dart_sdk/xenorchestra_dart_sdk.dart';
+import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
 
 
 /// tests for BackupJobsApi
 void main() {
-  final instance = XenorchestraDartSdk().getBackupJobsApi();
+  final instance = XenorchestraGeneratedSdk().getBackupJobsApi();
 
   group(BackupJobsApi, () {
     // Create a backup job, and optionally its schedules.  `schedules` are keyed by temporary IDs that can be used as keys in `settings`, they are replaced by the IDs of the created schedules.  Only usable by administrators.

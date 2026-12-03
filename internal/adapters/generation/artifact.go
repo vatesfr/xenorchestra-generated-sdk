@@ -15,10 +15,10 @@ type generatedSDK struct {
 
 func generatedSDKs(rustVersion, pythonVersion, dartVersion, javaVersion string) []generatedSDK {
 	return []generatedSDK{
-		{Artifact: patches.RustArtifact, Generator: "rust", GeneratorProperties: "packageName=xenorchestra-rust-sdk,packageVersion=" + rustVersion},
-		{Artifact: patches.PythonArtifact, Generator: "python", GeneratorProperties: "packageName=xenorchestra_client,projectName=xenorchestra-python-sdk,packageVersion=" + pythonVersion},
-		{Artifact: patches.DartArtifact, Generator: "dart-dio", GeneratorProperties: "pubName=xenorchestra_dart_sdk,pubVersion=" + dartVersion},
-		{Artifact: patches.JavaArtifact, Generator: "java", GeneratorProperties: "library=native,groupId=tech.vates,artifactId=xenorchestra-java-sdk,artifactVersion=" + javaVersion +
+		{Artifact: patches.RustArtifact, Generator: "rust", GeneratorProperties: "packageName=xenorchestra-generated-sdk,packageVersion=" + rustVersion},
+		{Artifact: patches.PythonArtifact, Generator: "python", GeneratorProperties: "packageName=xenorchestra_client,projectName=xenorchestra-generated-sdk,packageVersion=" + pythonVersion},
+		{Artifact: patches.DartArtifact, Generator: "dart-dio", GeneratorProperties: "pubName=xenorchestra_generated_sdk,pubVersion=" + dartVersion},
+		{Artifact: patches.JavaArtifact, Generator: "java", GeneratorProperties: "library=native,groupId=tech.vates,artifactId=xenorchestra-generated-sdk,artifactVersion=" + javaVersion +
 			",invokerPackage=tech.vates.xenorchestra.client,apiPackage=tech.vates.xenorchestra.client.api,modelPackage=tech.vates.xenorchestra.client.model" +
 			",hideGenerationTimestamp=true,containerDefaultToNull=true,enumUnknownDefaultCase=true" +
 			",artifactDescription=Java client for the Xen Orchestra REST API,artifactUrl=https://github.com/vatesfr/xenorchestra-generated-sdk" +
