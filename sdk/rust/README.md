@@ -1,6 +1,6 @@
 # Rust API client for xenorchestra-generated-sdk
 
-REST API to manage your XOA
+Rust client for the Xen Orchestra REST API.
 
 For more information, please visit [https://vates.fr](https://vates.fr)
 

@@ -90,7 +90,10 @@ func patchGeneratedDart(root string) error {
 	}); err != nil {
 		return fmt.Errorf("patch Dart package metadata: %w", err)
 	}
-	if err := replaceExactlyInFile(filepath.Join(root, "README.md"), "https://github.com/GIT_USER_ID/GIT_REPO_ID.git", "https://github.com/vatesfr/xenorchestra-generated-sdk.git", 1); err != nil {
+	if err := applyExactReplacements(filepath.Join(root, "README.md"), [][2]string{
+		{"# xenorchestra_generated_sdk (EXPERIMENTAL)\nREST API to manage your XOA\n", "# xenorchestra_generated_sdk (EXPERIMENTAL)\nDart Dio client for the Xen Orchestra REST API.\n"},
+		{"https://github.com/GIT_USER_ID/GIT_REPO_ID.git", "https://github.com/vatesfr/xenorchestra-generated-sdk.git"},
+	}); err != nil {
 		return fmt.Errorf("patch Dart README: %w", err)
 	}
 	// dart pub publish fails on analyzer warnings; these only flag unused or

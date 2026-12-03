@@ -116,8 +116,11 @@ func patchGeneratedJava(root string) error {
 		"                <artifactId>maven-javadoc-plugin</artifactId>\n                <version>3.4.1</version>\n                <configuration>\n                    <doclint>none</doclint>\n                </configuration>\n", 1); err != nil {
 		return fmt.Errorf("patch Java javadoc: %w", err)
 	}
-	if err := replaceExactlyInFile(filepath.Join(root, "README.md"), "1. Java 11+\n", "1. Java 25+\n", 1); err != nil {
-		return fmt.Errorf("patch Java README requirement: %w", err)
+	if err := applyExactReplacements(filepath.Join(root, "README.md"), [][2]string{
+		{"# xenorchestra-generated-sdk\n\n@xen-orchestra/rest-api\n", "# xenorchestra-generated-sdk\n\nJava client for the Xen Orchestra REST API.\n"},
+		{"1. Java 11+\n", "1. Java 25+\n"},
+	}); err != nil {
+		return fmt.Errorf("patch Java README: %w", err)
 	}
 	return nil
 }

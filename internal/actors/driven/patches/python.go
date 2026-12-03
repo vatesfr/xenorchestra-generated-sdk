@@ -56,6 +56,7 @@ func patchGeneratedPython(root string) error {
 
 	readme := filepath.Join(root, "README.md")
 	readmeReplacements := [][2]string{
+		{"# xenorchestra-generated-sdk\nREST API to manage your XOA\n", "# xenorchestra-generated-sdk\nPython client for the Xen Orchestra REST API.\n"},
 		{`(you may need to run ` + "`pip`" + ` with root permission: ` + "`sudo pip install git+https://github.com/GIT_USER_ID/GIT_REPO_ID.git`" + `)`, `Use a virtual environment instead of installing packages as root.`},
 		{`pip install git+https://github.com/GIT_USER_ID/GIT_REPO_ID.git`, `pip install xenorchestra-generated-sdk`},
 	}

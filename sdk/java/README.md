@@ -1,6 +1,6 @@
 # xenorchestra-generated-sdk
 
-@xen-orchestra/rest-api
+Java client for the Xen Orchestra REST API.
 
 - API version: 0.43.1
 

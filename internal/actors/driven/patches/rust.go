@@ -81,6 +81,7 @@ documentation = "https://docs.rs/xenorchestra-generated-sdk"`},
 
 	readme := filepath.Join(root, "README.md")
 	readmeReplacements := [][2]string{
+		{"# Rust API client for xenorchestra-generated-sdk\n\nREST API to manage your XOA\n", "# Rust API client for xenorchestra-generated-sdk\n\nRust client for the Xen Orchestra REST API.\n"},
 		{`Put the package under your project folder in a directory named ` + "`xenorchestra-generated-sdk`" + ` and add the following to ` + "`Cargo.toml`" + ` under ` + "`[dependencies]`" + `:`, `Add the published crate with Cargo:`},
 		{`xenorchestra-generated-sdk = { path = "./xenorchestra-generated-sdk" }`, `cargo add xenorchestra-generated-sdk`},
 		{`## Documentation for API Endpoints`, `## Collection responses
