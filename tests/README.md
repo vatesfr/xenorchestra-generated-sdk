@@ -38,7 +38,8 @@ scenario against the pinned simulator.
 All generated clients currently exercise the same scenarios:
 
 - deserialization of a complete Host fixture;
-- `import xenorchestra_client` loads no model module (Python);
+- `import xenorchestra_client` loads no model nor API module, and every
+  exported name still resolves (Python);
 - deserialization of a complete Pool fixture;
 - deserialization of the Host collection as resource links;
 - collection `limit`, `filter`, selected `fields` and an empty result;
