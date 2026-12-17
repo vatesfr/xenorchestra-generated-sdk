@@ -28,10 +28,10 @@ class WithHrefPartialUnbrandXoPgpu(BaseModel):
     """
     WithHrefPartialUnbrandXoPgpu
     """ # noqa: E501
-    host: Optional[StrictStr] = Field(default=None, alias="$host")
+    dollar_host: Optional[StrictStr] = Field(default=None, alias="$host")
     pool: Optional[StrictStr] = Field(default=None, alias="$pool")
     pool_id: Optional[StrictStr] = Field(default=None, alias="$poolId")
-    vgpus: Optional[List[StrictStr]] = Field(default=None, alias="$vgpus")
+    dollar_vgpus: Optional[List[StrictStr]] = Field(default=None, alias="$vgpus")
     xapi_ref: Optional[StrictStr] = Field(default=None, alias="_xapiRef")
     dom0_access: Optional[PGPUDOM0ACCESS] = Field(default=None, alias="dom0Access")
     enabled_vgpu_types: Optional[List[StrictStr]] = Field(default=None, alias="enabledVgpuTypes")

@@ -49,6 +49,10 @@ func (p SourcePatcherActor) Apply(artifact Artifact, target string) error {
 		if err := patchPythonOpenValues(target); err != nil {
 			return err
 		}
+		p.announce("python/dollar_field_collisions")
+		if err := patchPythonDollarFieldCollisions(target); err != nil {
+			return err
+		}
 	case JavaArtifact:
 		p.announce("java/open_values")
 		root := filepath.Join(target, "src", "main", "java")

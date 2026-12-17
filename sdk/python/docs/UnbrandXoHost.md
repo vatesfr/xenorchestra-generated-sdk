@@ -6,9 +6,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **pbds** | **List[str]** |  | 
-**pcis** | **List[str]** |  | 
-**pgpus** | **List[str]** |  | 
-**pifs** | **List[str]** |  | 
+**dollar_pcis** | **List[str]** |  | 
+**dollar_pgpus** | **List[str]** |  | 
+**dollar_pifs** | **List[str]** |  | 
 **pool** | **str** |  | 
 **pool_id** | **str** |  | 
 **pcis** | **List[str]** |  | 

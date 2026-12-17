@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **vbds** | **List[str]** |  | [optional] 
-**vgpus** | **List[str]** |  | [optional] 
+**dollar_vgpus** | **List[str]** |  | [optional] 
 **container** | **str** |  | [optional] 
 **pool** | **str** |  | [optional] 
 **pool_id** | **str** |  | [optional] 

@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**host** | **str** |  | [optional] 
+**dollar_host** | **str** |  | [optional] 
 **pool** | **str** |  | [optional] 
 **pool_id** | **str** |  | [optional] 
-**vgpus** | **List[str]** |  | [optional] 
+**dollar_vgpus** | **List[str]** |  | [optional] 
 **xapi_ref** | **str** |  | [optional] 
 **dom0_access** | [**PGPUDOM0ACCESS**](PGPUDOM0ACCESS.md) |  | [optional] 
 **enabled_vgpu_types** | **List[str]** |  | [optional] 
