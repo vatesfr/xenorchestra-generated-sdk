@@ -36,7 +36,10 @@ jobs:
         shell: bash
         run: |
           actual="$(cargo metadata --no-deps --format-version 1 --manifest-path sdk/rust/Cargo.toml | jq -r '.packages[0].version')"
-          test "$actual" = "$RUST_SDK_VERSION"
+          if [[ "$actual" != "$RUST_SDK_VERSION" ]]; then
+            echo "Generated version '$actual' does not match the tag version $RUST_SDK_VERSION" >&2
+            exit 1
+          fi
       - name: Test generated SDK
         run: make lint-generated-sdks test-generated-sdks test-examples
       - name: Verify crate package

@@ -37,7 +37,14 @@ jobs:
       - name: Test generator and reproducibility
         run: make test-sdk check-idempotence
       - name: Verify generated version
-        run: test "$(mvn --batch-mode --quiet --file sdk/java/pom.xml help:evaluate -Dexpression=project.version -DforceStdout)" = "$JAVA_SDK_VERSION"
+        shell: bash
+        run: |
+          # Maven reports errors on stdout: print the output when it does not match.
+          actual="$(mvn --batch-mode --quiet --file sdk/java/pom.xml help:evaluate -Dexpression=project.version -DforceStdout)" || { echo "$actual" >&2; exit 1; }
+          if [[ "$actual" != "$JAVA_SDK_VERSION" ]]; then
+            echo "Generated version '$actual' does not match the tag version $JAVA_SDK_VERSION" >&2
+            exit 1
+          fi
       - name: Test generated SDK
         run: make lint-generated-sdks test-generated-sdks test-examples
       # Lay out the artifacts as a Maven repository; signing happens in the
