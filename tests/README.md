@@ -41,6 +41,8 @@ All generated clients currently exercise the same scenarios:
 - `import xenorchestra_client` loads no model nor API module, and every
   exported name still resolves (Python);
 - preservation of a Host property the schema does not declare (Python);
+- a plugin schema's own `additionalProperties` property, kept beside the
+  properties the schema does not declare (Python);
 - deserialization of a complete Pool fixture;
 - deserialization of the Host collection as resource links;
 - collection `limit`, `filter`, selected `fields` and an empty result;

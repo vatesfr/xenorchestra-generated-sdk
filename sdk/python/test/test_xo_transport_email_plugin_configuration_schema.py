@@ -35,7 +35,7 @@ class TestXoTransportEmailPluginConfigurationSchema(unittest.TestCase):
         model = XoTransportEmailPluginConfigurationSchema()
         if include_optional:
             return XoTransportEmailPluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_transport_email_plugin_configuration_schema_properties.XoTransportEmailPluginConfigurationSchema_properties(
                     from = xenorchestra_client.models.xo_transport_email_plugin_configuration_schema_properties_from.XoTransportEmailPluginConfigurationSchema_properties_from(
                         additional_properties = True, 
@@ -92,7 +92,7 @@ class TestXoTransportEmailPluginConfigurationSchema(unittest.TestCase):
             )
         else:
             return XoTransportEmailPluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_transport_email_plugin_configuration_schema_properties.XoTransportEmailPluginConfigurationSchema_properties(
                     from = xenorchestra_client.models.xo_transport_email_plugin_configuration_schema_properties_from.XoTransportEmailPluginConfigurationSchema_properties_from(
                         additional_properties = True, 

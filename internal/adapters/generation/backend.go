@@ -55,6 +55,7 @@ func (a *Adapter) Generate(ctx context.Context, build common.Build, target commo
 		"-i", "/local/"+a.mustRelative(specification), "-g", definition.Generator,
 		"-o", "/local/"+a.mustRelative(output), "--additional-properties="+definition.GeneratorProperties,
 		"--skip-validate-spec")
+	arguments = append(arguments, definition.GeneratorArguments...)
 	command := a.command("docker", arguments...)
 	command.Stdout, command.Stderr = &log, &log
 	if err := a.runner.Run(ctx, command); err != nil {

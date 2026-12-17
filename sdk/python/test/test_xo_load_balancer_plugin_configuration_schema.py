@@ -35,7 +35,7 @@ class TestXoLoadBalancerPluginConfigurationSchema(unittest.TestCase):
         model = XoLoadBalancerPluginConfigurationSchema()
         if include_optional:
             return XoLoadBalancerPluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_load_balancer_plugin_configuration_schema_properties.XoLoadBalancerPluginConfigurationSchema_properties(
                     advanced = xenorchestra_client.models.xo_load_balancer_plugin_configuration_schema_properties_advanced.XoLoadBalancerPluginConfigurationSchema_properties_advanced(
                         default = xenorchestra_client.models.xo_load_balancer_plugin_configuration_schema_properties_advanced_default.XoLoadBalancerPluginConfigurationSchema_properties_advanced_default(
@@ -143,7 +143,7 @@ class TestXoLoadBalancerPluginConfigurationSchema(unittest.TestCase):
             )
         else:
             return XoLoadBalancerPluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_load_balancer_plugin_configuration_schema_properties.XoLoadBalancerPluginConfigurationSchema_properties(
                     advanced = xenorchestra_client.models.xo_load_balancer_plugin_configuration_schema_properties_advanced.XoLoadBalancerPluginConfigurationSchema_properties_advanced(
                         default = xenorchestra_client.models.xo_load_balancer_plugin_configuration_schema_properties_advanced_default.XoLoadBalancerPluginConfigurationSchema_properties_advanced_default(

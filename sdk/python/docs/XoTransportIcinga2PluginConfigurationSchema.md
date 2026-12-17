@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**additional_properties** | **bool** |  | 
+**additional_properties_** | **bool** |  | 
 **properties** | [**XoTransportIcinga2PluginConfigurationSchemaProperties**](XoTransportIcinga2PluginConfigurationSchemaProperties.md) |  | 
 **required** | **List[str]** |  | 
 **type** | **str** |  | 

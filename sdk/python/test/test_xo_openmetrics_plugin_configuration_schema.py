@@ -35,7 +35,7 @@ class TestXoOpenmetricsPluginConfigurationSchema(unittest.TestCase):
         model = XoOpenmetricsPluginConfigurationSchema()
         if include_optional:
             return XoOpenmetricsPluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_openmetrics_plugin_configuration_schema_properties.XoOpenmetricsPluginConfigurationSchema_properties(
                     secret = xenorchestra_client.models.xo_auth_ldap_plugin_domain_schema_properties_base.XoAuthLdapPluginDomainSchema_properties_base(
                         description = '', 
@@ -45,7 +45,7 @@ class TestXoOpenmetricsPluginConfigurationSchema(unittest.TestCase):
             )
         else:
             return XoOpenmetricsPluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_openmetrics_plugin_configuration_schema_properties.XoOpenmetricsPluginConfigurationSchema_properties(
                     secret = xenorchestra_client.models.xo_auth_ldap_plugin_domain_schema_properties_base.XoAuthLdapPluginDomainSchema_properties_base(
                         description = '', 

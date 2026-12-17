@@ -35,7 +35,7 @@ class TestXoBackupReportsPluginTestSchema(unittest.TestCase):
         model = XoBackupReportsPluginTestSchema()
         if include_optional:
             return XoBackupReportsPluginTestSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_backup_reports_plugin_test_schema_properties.XoBackupReportsPluginTestSchema_properties(
                     run_id = xenorchestra_client.models.xo_auth_google_plugin_configuration_schema_properties_callback_url.XoAuthGooglePluginConfigurationSchema_properties_callbackURL(
                         description = '', 
@@ -47,7 +47,7 @@ class TestXoBackupReportsPluginTestSchema(unittest.TestCase):
             )
         else:
             return XoBackupReportsPluginTestSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_backup_reports_plugin_test_schema_properties.XoBackupReportsPluginTestSchema_properties(
                     run_id = xenorchestra_client.models.xo_auth_google_plugin_configuration_schema_properties_callback_url.XoAuthGooglePluginConfigurationSchema_properties_callbackURL(
                         description = '', 

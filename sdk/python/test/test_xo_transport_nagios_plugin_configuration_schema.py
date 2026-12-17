@@ -35,7 +35,7 @@ class TestXoTransportNagiosPluginConfigurationSchema(unittest.TestCase):
         model = XoTransportNagiosPluginConfigurationSchema()
         if include_optional:
             return XoTransportNagiosPluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_transport_nagios_plugin_configuration_schema_properties.XoTransportNagiosPluginConfigurationSchema_properties(
                     host = xenorchestra_client.models.xo_transport_nagios_plugin_configuration_schema_properties_host.XoTransportNagiosPluginConfigurationSchema_properties_host(
                         default = '', 
@@ -61,7 +61,7 @@ class TestXoTransportNagiosPluginConfigurationSchema(unittest.TestCase):
             )
         else:
             return XoTransportNagiosPluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_transport_nagios_plugin_configuration_schema_properties.XoTransportNagiosPluginConfigurationSchema_properties(
                     host = xenorchestra_client.models.xo_transport_nagios_plugin_configuration_schema_properties_host.XoTransportNagiosPluginConfigurationSchema_properties_host(
                         default = '', 

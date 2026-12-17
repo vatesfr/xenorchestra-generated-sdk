@@ -35,7 +35,7 @@ class TestXoUsageReportPluginConfigurationSchema(unittest.TestCase):
         model = XoUsageReportPluginConfigurationSchema()
         if include_optional:
             return XoUsageReportPluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_usage_report_plugin_configuration_schema_properties.XoUsageReportPluginConfigurationSchema_properties(
                     all = xenorchestra_client.models.xo_audit_plugin_configuration_schema_properties_active.XoAuditPluginConfigurationSchema_properties_active(
                         description = '', 
@@ -57,7 +57,7 @@ class TestXoUsageReportPluginConfigurationSchema(unittest.TestCase):
             )
         else:
             return XoUsageReportPluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_usage_report_plugin_configuration_schema_properties.XoUsageReportPluginConfigurationSchema_properties(
                     all = xenorchestra_client.models.xo_audit_plugin_configuration_schema_properties_active.XoAuditPluginConfigurationSchema_properties_active(
                         description = '', 

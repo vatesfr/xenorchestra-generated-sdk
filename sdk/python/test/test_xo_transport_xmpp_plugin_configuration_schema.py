@@ -35,7 +35,7 @@ class TestXoTransportXmppPluginConfigurationSchema(unittest.TestCase):
         model = XoTransportXmppPluginConfigurationSchema()
         if include_optional:
             return XoTransportXmppPluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_transport_xmpp_plugin_configuration_schema_properties.XoTransportXmppPluginConfigurationSchema_properties(
                     host = xenorchestra_client.models.xo_auth_google_plugin_configuration_schema_properties_callback_url.XoAuthGooglePluginConfigurationSchema_properties_callbackURL(
                         description = '', 
@@ -58,7 +58,7 @@ class TestXoTransportXmppPluginConfigurationSchema(unittest.TestCase):
             )
         else:
             return XoTransportXmppPluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_transport_xmpp_plugin_configuration_schema_properties.XoTransportXmppPluginConfigurationSchema_properties(
                     host = xenorchestra_client.models.xo_auth_google_plugin_configuration_schema_properties_callback_url.XoAuthGooglePluginConfigurationSchema_properties_callbackURL(
                         description = '', 

@@ -35,7 +35,7 @@ class TestXoTransportSlackPluginConfigurationSchema(unittest.TestCase):
         model = XoTransportSlackPluginConfigurationSchema()
         if include_optional:
             return XoTransportSlackPluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_transport_slack_plugin_configuration_schema_properties.XoTransportSlackPluginConfigurationSchema_properties(
                     channel = xenorchestra_client.models.xo_auth_google_plugin_configuration_schema_properties_callback_url.XoAuthGooglePluginConfigurationSchema_properties_callbackURL(
                         description = '', 
@@ -56,7 +56,7 @@ class TestXoTransportSlackPluginConfigurationSchema(unittest.TestCase):
             )
         else:
             return XoTransportSlackPluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_transport_slack_plugin_configuration_schema_properties.XoTransportSlackPluginConfigurationSchema_properties(
                     channel = xenorchestra_client.models.xo_auth_google_plugin_configuration_schema_properties_callback_url.XoAuthGooglePluginConfigurationSchema_properties_callbackURL(
                         description = '', 
