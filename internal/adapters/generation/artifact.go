@@ -16,7 +16,9 @@ type generatedSDK struct {
 func generatedSDKs(rustVersion, pythonVersion, dartVersion, javaVersion string) []generatedSDK {
 	return []generatedSDK{
 		{Artifact: patches.RustArtifact, Generator: "rust", GeneratorProperties: "packageName=xenorchestra-generated-sdk,packageVersion=" + rustVersion},
-		{Artifact: patches.PythonArtifact, Generator: "python", GeneratorProperties: "packageName=xenorchestra_client,projectName=xenorchestra-generated-sdk,packageVersion=" + pythonVersion},
+		{Artifact: patches.PythonArtifact, Generator: "python", GeneratorProperties: "packageName=xenorchestra_client,projectName=xenorchestra-generated-sdk,packageVersion=" + pythonVersion +
+			// Import a model or an API class on first use, not the thousand of them on import xenorchestra_client.
+			",lazyImports=true"},
 		{Artifact: patches.DartArtifact, Generator: "dart-dio", GeneratorProperties: "pubName=xenorchestra_generated_sdk,pubVersion=" + dartVersion},
 		{Artifact: patches.JavaArtifact, Generator: "java", GeneratorProperties: "library=native,groupId=tech.vates,artifactId=xenorchestra-generated-sdk,artifactVersion=" + javaVersion +
 			",invokerPackage=tech.vates.xenorchestra.client,apiPackage=tech.vates.xenorchestra.client.api,modelPackage=tech.vates.xenorchestra.client.model" +
