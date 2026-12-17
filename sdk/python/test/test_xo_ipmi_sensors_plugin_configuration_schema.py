@@ -35,7 +35,7 @@ class TestXoIpmiSensorsPluginConfigurationSchema(unittest.TestCase):
         model = XoIpmiSensorsPluginConfigurationSchema()
         if include_optional:
             return XoIpmiSensorsPluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_ipmi_sensors_plugin_configuration_schema_properties.XoIpmiSensorsPluginConfigurationSchema_properties(
                     vendors = xenorchestra_client.models.xo_ipmi_sensors_plugin_configuration_schema_properties_vendors.XoIpmiSensorsPluginConfigurationSchema_properties_vendors(
                         default = [
@@ -106,7 +106,7 @@ class TestXoIpmiSensorsPluginConfigurationSchema(unittest.TestCase):
             )
         else:
             return XoIpmiSensorsPluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_ipmi_sensors_plugin_configuration_schema_properties.XoIpmiSensorsPluginConfigurationSchema_properties(
                     vendors = xenorchestra_client.models.xo_ipmi_sensors_plugin_configuration_schema_properties_vendors.XoIpmiSensorsPluginConfigurationSchema_properties_vendors(
                         default = [

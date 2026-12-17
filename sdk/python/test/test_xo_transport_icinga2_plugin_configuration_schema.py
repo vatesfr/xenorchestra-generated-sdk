@@ -35,7 +35,7 @@ class TestXoTransportIcinga2PluginConfigurationSchema(unittest.TestCase):
         model = XoTransportIcinga2PluginConfigurationSchema()
         if include_optional:
             return XoTransportIcinga2PluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_transport_icinga2_plugin_configuration_schema_properties.XoTransportIcinga2PluginConfigurationSchema_properties(
                     accept_unauthorized = xenorchestra_client.models.xo_sdn_controller_plugin_configuration_schema_properties_override_certs.XoSdnControllerPluginConfigurationSchema_properties_override_certs(
                         default = True, 
@@ -60,7 +60,7 @@ class TestXoTransportIcinga2PluginConfigurationSchema(unittest.TestCase):
             )
         else:
             return XoTransportIcinga2PluginConfigurationSchema(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_transport_icinga2_plugin_configuration_schema_properties.XoTransportIcinga2PluginConfigurationSchema_properties(
                     accept_unauthorized = xenorchestra_client.models.xo_sdn_controller_plugin_configuration_schema_properties_override_certs.XoSdnControllerPluginConfigurationSchema_properties_override_certs(
                         default = True, 

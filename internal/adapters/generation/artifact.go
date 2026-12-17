@@ -11,6 +11,7 @@ type generatedSDK struct {
 	Artifact            patches.Artifact
 	Generator           string
 	GeneratorProperties string
+	GeneratorArguments  []string
 }
 
 func generatedSDKs(rustVersion, pythonVersion, dartVersion, javaVersion string) []generatedSDK {
@@ -20,7 +21,10 @@ func generatedSDKs(rustVersion, pythonVersion, dartVersion, javaVersion string) 
 			// Import a model or an API class on first use, not the thousand of them on import xenorchestra_client.
 			",lazyImports=true" +
 			// Keep the properties a schema does not declare, as OpenAPI allows when additionalProperties is absent.
-			",disallowAdditionalPropertiesIfNotPresent=false"},
+			",disallowAdditionalPropertiesIfNotPresent=false",
+			// The models hold those properties in additional_properties: the plugin schemas' own
+			// additionalProperties property needs another attribute.
+			GeneratorArguments: []string{"--name-mappings=additionalProperties=additional_properties_"}},
 		{Artifact: patches.DartArtifact, Generator: "dart-dio", GeneratorProperties: "pubName=xenorchestra_generated_sdk,pubVersion=" + dartVersion},
 		{Artifact: patches.JavaArtifact, Generator: "java", GeneratorProperties: "library=native,groupId=tech.vates,artifactId=xenorchestra-generated-sdk,artifactVersion=" + javaVersion +
 			",invokerPackage=tech.vates.xenorchestra.client,apiPackage=tech.vates.xenorchestra.client.api,modelPackage=tech.vates.xenorchestra.client.model" +

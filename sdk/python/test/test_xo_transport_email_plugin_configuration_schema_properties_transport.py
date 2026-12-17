@@ -35,7 +35,7 @@ class TestXoTransportEmailPluginConfigurationSchemaPropertiesTransport(unittest.
         model = XoTransportEmailPluginConfigurationSchemaPropertiesTransport()
         if include_optional:
             return XoTransportEmailPluginConfigurationSchemaPropertiesTransport(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_transport_email_plugin_configuration_schema_properties_transport_properties.XoTransportEmailPluginConfigurationSchema_properties_transport_properties(
                     host = xenorchestra_client.models.xo_auth_google_plugin_configuration_schema_properties_callback_url.XoAuthGooglePluginConfigurationSchema_properties_callbackURL(
                         description = '', 
@@ -72,7 +72,7 @@ class TestXoTransportEmailPluginConfigurationSchemaPropertiesTransport(unittest.
             )
         else:
             return XoTransportEmailPluginConfigurationSchemaPropertiesTransport(
-                additional_properties = True,
+                additional_properties_ = True,
                 properties = xenorchestra_client.models.xo_transport_email_plugin_configuration_schema_properties_transport_properties.XoTransportEmailPluginConfigurationSchema_properties_transport_properties(
                     host = xenorchestra_client.models.xo_auth_google_plugin_configuration_schema_properties_callback_url.XoAuthGooglePluginConfigurationSchema_properties_callbackURL(
                         description = '', 

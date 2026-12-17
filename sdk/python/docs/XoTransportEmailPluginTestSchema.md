@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**additional_properties** | **bool** |  | 
+**additional_properties_** | **bool** |  | 
 **properties** | [**XoTransportEmailPluginTestSchemaProperties**](XoTransportEmailPluginTestSchemaProperties.md) |  | 
 **required** | **List[str]** |  | 
 **type** | **str** |  | 

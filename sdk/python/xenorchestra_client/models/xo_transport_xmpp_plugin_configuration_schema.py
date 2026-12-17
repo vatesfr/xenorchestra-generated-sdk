@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List
+from collections.abc import Mapping as _Mapping
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, ModelWrapValidatorHandler as _ModelWrapValidatorHandler, StrictBool, StrictStr, field_validator, model_validator as _model_validator
+from typing import Any, ClassVar, Dict, List, cast as _cast
 from xenorchestra_client.models.xo_transport_xmpp_plugin_configuration_schema_properties import XoTransportXmppPluginConfigurationSchemaProperties
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,7 +29,7 @@ class XoTransportXmppPluginConfigurationSchema(BaseModel):
     """
     XoTransportXmppPluginConfigurationSchema
     """ # noqa: E501
-    additional_properties: StrictBool = Field(alias="additionalProperties")
+    additional_properties_: StrictBool = Field(validation_alias=AliasChoices("additionalProperties", "additional_properties_"), serialization_alias="additionalProperties")
     properties: XoTransportXmppPluginConfigurationSchemaProperties
     required: List[StrictStr]
     type: StrictStr
@@ -44,6 +45,47 @@ class XoTransportXmppPluginConfigurationSchema(BaseModel):
     def type_validate_enum(cls, value):
         """Validates the enum"""
         return value
+
+    @classmethod
+    def __preprocess_input_names(
+        cls,
+        obj: Any,
+        remove_hidden_storage_names: bool = True,
+    ) -> Any:
+        if not isinstance(obj, _Mapping):
+            return obj
+        obj = dict(obj)
+        if (
+            "additionalProperties" in obj
+            and "additional_properties_" in obj
+        ):
+            raise ValueError(
+                "%s received both %r and %r"
+                % (
+                    cls.__name__,
+                    "additionalProperties",
+                    "additional_properties_",
+                )
+            )
+        if "additionalProperties" not in obj and "additional_properties_" in obj:
+            obj["additionalProperties"] = obj["additional_properties_"]
+        obj.pop("additional_properties_", None)
+        return obj
+
+    # Pydantic passes the model instance to wrap validators during assignment:
+    # https://docs.pydantic.dev/2.11/migration/#changes-to-validators
+    # Private names also keep inherited model validators distinct:
+    # https://docs.pydantic.dev/2.11/concepts/validators/#on-inheritance
+    @_model_validator(mode="wrap")
+    @classmethod
+    def __validate_input_names(
+        cls,
+        obj: Any,
+        handler: _ModelWrapValidatorHandler[Self],
+    ) -> Self:
+        if not isinstance(obj, cls):
+            obj = cls.__preprocess_input_names(obj)
+        return handler(obj)
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -104,6 +146,14 @@ class XoTransportXmppPluginConfigurationSchema(BaseModel):
 
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
+
+        obj = _cast(
+            Dict[str, Any],
+            cls.__preprocess_input_names(
+                obj,
+                remove_hidden_storage_names=True,
+            ),
+        )
 
         _obj = cls.model_validate({
             "additionalProperties": obj.get("additionalProperties"),
