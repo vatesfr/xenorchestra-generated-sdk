@@ -31,6 +31,7 @@ class SmartRebootHostRequest(BaseModel):
     bypass_blocked_suspend: Optional[StrictBool] = Field(default=None, description="Allow suspending VMs even if suspend is blocked. Defaults to false.", alias="bypassBlockedSuspend")
     bypass_current_vm_check: Optional[StrictBool] = Field(default=None, description="Skip the check that blocks smart reboot when XOA is running on this host. Defaults to false.", alias="bypassCurrentVmCheck")
     bypass_version_check: Optional[StrictBool] = Field(default=None, description="Skip the version/upgrade compatibility check before rebooting. Defaults to false.", alias="bypassVersionCheck")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["bypassBackupCheck", "bypassBlockedSuspend", "bypassCurrentVmCheck", "bypassVersionCheck"]
 
     model_config = ConfigDict(
@@ -63,8 +64,10 @@ class SmartRebootHostRequest(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -72,6 +75,11 @@ class SmartRebootHostRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -89,6 +97,11 @@ class SmartRebootHostRequest(BaseModel):
             "bypassCurrentVmCheck": obj.get("bypassCurrentVmCheck"),
             "bypassVersionCheck": obj.get("bypassVersionCheck")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

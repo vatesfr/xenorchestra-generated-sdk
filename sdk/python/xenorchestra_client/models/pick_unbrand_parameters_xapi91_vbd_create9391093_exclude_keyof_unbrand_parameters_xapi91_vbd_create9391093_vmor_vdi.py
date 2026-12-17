@@ -38,6 +38,7 @@ class PickUnbrandParametersXapi91VBDCreate9391093ExcludeKeyofUnbrandParametersXa
     type: Optional[VBDTYPE] = None
     unpluggable: Optional[StrictBool] = None
     userdevice: Optional[StrictStr] = None
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["bootable", "empty", "mode", "other_config", "qos_algorithm_params", "qos_algorithm_type", "type", "unpluggable", "userdevice"]
 
     model_config = ConfigDict(
@@ -70,8 +71,10 @@ class PickUnbrandParametersXapi91VBDCreate9391093ExcludeKeyofUnbrandParametersXa
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -79,6 +82,11 @@ class PickUnbrandParametersXapi91VBDCreate9391093ExcludeKeyofUnbrandParametersXa
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -101,6 +109,11 @@ class PickUnbrandParametersXapi91VBDCreate9391093ExcludeKeyofUnbrandParametersXa
             "unpluggable": obj.get("unpluggable"),
             "userdevice": obj.get("userdevice")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

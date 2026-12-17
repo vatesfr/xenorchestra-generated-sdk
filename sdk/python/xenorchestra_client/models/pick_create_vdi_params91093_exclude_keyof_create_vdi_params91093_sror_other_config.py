@@ -36,6 +36,7 @@ class PickCreateVdiParams91093ExcludeKeyofCreateVdiParams91093SROrOtherConfig(Ba
     type: Optional[VDITYPE] = None
     virtual_size: Union[StrictFloat, StrictInt]
     xenstore_data: Optional[Dict[str, Any]] = Field(default=None, description="Construct a type with a set of properties K of type T")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["name_description", "name_label", "read_only", "sharable", "tags", "type", "virtual_size", "xenstore_data"]
 
     model_config = ConfigDict(
@@ -68,8 +69,10 @@ class PickCreateVdiParams91093ExcludeKeyofCreateVdiParams91093SROrOtherConfig(Ba
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -77,6 +80,11 @@ class PickCreateVdiParams91093ExcludeKeyofCreateVdiParams91093SROrOtherConfig(Ba
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -98,6 +106,11 @@ class PickCreateVdiParams91093ExcludeKeyofCreateVdiParams91093SROrOtherConfig(Ba
             "virtual_size": obj.get("virtual_size"),
             "xenstore_data": obj.get("xenstore_data")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

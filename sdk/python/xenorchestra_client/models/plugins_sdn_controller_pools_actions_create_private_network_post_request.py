@@ -35,6 +35,7 @@ class PluginsSdnControllerPoolsActionsCreatePrivateNetworkPostRequest(BaseModel)
     pif_ids: List[StrictStr] = Field(alias="pifIds", json_schema_extra={"examples": [["ad15b2c8-3d9a-194e-c43a-e3dcda74b256"]]})
     pool_ids: List[StrictStr] = Field(alias="poolIds", json_schema_extra={"examples": [["355ee47d-ff4c-4924-3db2-fd86ae629676"]]})
     preferred_center_id: Optional[StrictStr] = Field(default=None, alias="preferredCenterId", json_schema_extra={"examples": ["b61a5c92-700e-4966-a13b-00633f03eea8"]})
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["description", "encapsulation", "encrypted", "mtu", "name", "pifIds", "poolIds", "preferredCenterId"]
 
     @field_validator('encapsulation')
@@ -72,8 +73,10 @@ class PluginsSdnControllerPoolsActionsCreatePrivateNetworkPostRequest(BaseModel)
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -81,6 +84,11 @@ class PluginsSdnControllerPoolsActionsCreatePrivateNetworkPostRequest(BaseModel)
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -102,6 +110,11 @@ class PluginsSdnControllerPoolsActionsCreatePrivateNetworkPostRequest(BaseModel)
             "poolIds": obj.get("poolIds"),
             "preferredCenterId": obj.get("preferredCenterId")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

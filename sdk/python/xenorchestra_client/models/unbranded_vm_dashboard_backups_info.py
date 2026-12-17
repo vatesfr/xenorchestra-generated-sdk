@@ -34,6 +34,7 @@ class UnbrandedVmDashboardBackupsInfo(BaseModel):
     last_runs: List[UnbrandVmDashboardRun] = Field(alias="lastRuns")
     replication: UnbrandVmDashboardAtBackupsInfo91Replication93
     vm_protection: StrictStr = Field(alias="vmProtection")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["backupArchives", "lastRuns", "replication", "vmProtection"]
 
     @field_validator('vm_protection')
@@ -71,8 +72,10 @@ class UnbrandedVmDashboardBackupsInfo(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -95,6 +98,11 @@ class UnbrandedVmDashboardBackupsInfo(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of replication
         if self.replication:
             _dict['replication'] = self.replication.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -112,6 +120,11 @@ class UnbrandedVmDashboardBackupsInfo(BaseModel):
             "replication": UnbrandVmDashboardAtBackupsInfo91Replication93.from_dict(obj["replication"]) if obj.get("replication") is not None else None,
             "vmProtection": obj.get("vmProtection")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

@@ -31,6 +31,7 @@ class XoTransportEmailPluginConfiguration(BaseModel):
     """ # noqa: E501
     var_from: XoTransportEmailPluginConfigurationFrom = Field(alias="from")
     transport: XoTransportEmailPluginConfigurationTransport
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["from", "transport"]
 
     model_config = ConfigDict(
@@ -63,8 +64,10 @@ class XoTransportEmailPluginConfiguration(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -78,6 +81,11 @@ class XoTransportEmailPluginConfiguration(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of transport
         if self.transport:
             _dict['transport'] = self.transport.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -93,6 +101,11 @@ class XoTransportEmailPluginConfiguration(BaseModel):
             "from": XoTransportEmailPluginConfigurationFrom.from_dict(obj["from"]) if obj.get("from") is not None else None,
             "transport": XoTransportEmailPluginConfigurationTransport.from_dict(obj["transport"]) if obj.get("transport") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

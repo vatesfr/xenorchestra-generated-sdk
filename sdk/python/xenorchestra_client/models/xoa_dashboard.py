@@ -45,6 +45,7 @@ class XoaDashboard(BaseModel):
     resources_overview: XoaDashboardResourcesOverview = Field(alias="resourcesOverview")
     storage_repositories: XoaDashboardStorageRepositories = Field(alias="storageRepositories")
     vms_status: XoaDashboardVmsStatus = Field(alias="vmsStatus")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["backupRepositories", "backups", "hostsStatus", "missingPatches", "nHosts", "nPools", "poolsStatus", "resourcesOverview", "storageRepositories", "vmsStatus"]
 
     model_config = ConfigDict(
@@ -77,8 +78,10 @@ class XoaDashboard(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -110,6 +113,11 @@ class XoaDashboard(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of vms_status
         if self.vms_status:
             _dict['vmsStatus'] = self.vms_status.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -133,6 +141,11 @@ class XoaDashboard(BaseModel):
             "storageRepositories": XoaDashboardStorageRepositories.from_dict(obj["storageRepositories"]) if obj.get("storageRepositories") is not None else None,
             "vmsStatus": XoaDashboardVmsStatus.from_dict(obj["vmsStatus"]) if obj.get("vmsStatus") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

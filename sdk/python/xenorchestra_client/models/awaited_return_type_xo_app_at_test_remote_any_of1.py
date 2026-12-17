@@ -31,6 +31,7 @@ class AwaitedReturnTypeXoAppAtTestRemoteAnyOf1(BaseModel):
     file: StrictStr
     step: StrictStr
     success: StrictBool
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["error", "file", "step", "success"]
 
     model_config = ConfigDict(
@@ -63,8 +64,10 @@ class AwaitedReturnTypeXoAppAtTestRemoteAnyOf1(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -72,6 +75,11 @@ class AwaitedReturnTypeXoAppAtTestRemoteAnyOf1(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if error (nullable) is None
         # and model_fields_set contains the field
         if self.error is None and "error" in self.model_fields_set:
@@ -94,6 +102,11 @@ class AwaitedReturnTypeXoAppAtTestRemoteAnyOf1(BaseModel):
             "step": obj.get("step"),
             "success": obj.get("success")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

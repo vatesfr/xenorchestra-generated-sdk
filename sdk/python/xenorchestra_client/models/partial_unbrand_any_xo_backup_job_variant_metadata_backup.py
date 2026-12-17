@@ -37,6 +37,7 @@ class PartialUnbrandAnyXoBackupJobVariantMetadataBackup(BaseModel):
     type: Optional[StrictStr] = None
     user_id: Optional[StrictStr] = Field(default=None, alias="userId")
     xo_metadata: Optional[StrictBool] = Field(default=None, alias="xoMetadata")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "name", "pools", "proxy", "remotes", "settings", "type", "userId", "xoMetadata"]
 
     @field_validator('type')
@@ -77,8 +78,10 @@ class PartialUnbrandAnyXoBackupJobVariantMetadataBackup(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -89,6 +92,11 @@ class PartialUnbrandAnyXoBackupJobVariantMetadataBackup(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of settings
         if self.settings:
             _dict['settings'] = self.settings.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if pools (nullable) is None
         # and model_fields_set contains the field
         if self.pools is None and "pools" in self.model_fields_set:
@@ -121,6 +129,11 @@ class PartialUnbrandAnyXoBackupJobVariantMetadataBackup(BaseModel):
             "userId": obj.get("userId"),
             "xoMetadata": obj.get("xoMetadata")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

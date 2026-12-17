@@ -30,6 +30,7 @@ class XoUsageReportPluginConfigurationSchemaPropertiesEmails(BaseModel):
     """ # noqa: E501
     items: XoAuthGithubPluginConfigurationSchemaPropertiesClientID
     type: StrictStr
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["items", "type"]
 
     @field_validator('type')
@@ -67,8 +68,10 @@ class XoUsageReportPluginConfigurationSchemaPropertiesEmails(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -79,6 +82,11 @@ class XoUsageReportPluginConfigurationSchemaPropertiesEmails(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of items
         if self.items:
             _dict['items'] = self.items.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -94,6 +102,11 @@ class XoUsageReportPluginConfigurationSchemaPropertiesEmails(BaseModel):
             "items": XoAuthGithubPluginConfigurationSchemaPropertiesClientID.from_dict(obj["items"]) if obj.get("items") is not None else None,
             "type": obj.get("type")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

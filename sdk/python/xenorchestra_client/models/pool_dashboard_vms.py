@@ -31,6 +31,7 @@ class PoolDashboardVms(BaseModel):
     """ # noqa: E501
     status: PoolDashboardVmsStatus
     top_five_usage: Optional[PoolDashboardVmsTopFiveUsage] = Field(default=None, alias="topFiveUsage")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["status", "topFiveUsage"]
 
     model_config = ConfigDict(
@@ -63,8 +64,10 @@ class PoolDashboardVms(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -78,6 +81,11 @@ class PoolDashboardVms(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of top_five_usage
         if self.top_five_usage:
             _dict['topFiveUsage'] = self.top_five_usage.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -93,6 +101,11 @@ class PoolDashboardVms(BaseModel):
             "status": PoolDashboardVmsStatus.from_dict(obj["status"]) if obj.get("status") is not None else None,
             "topFiveUsage": PoolDashboardVmsTopFiveUsage.from_dict(obj["topFiveUsage"]) if obj.get("topFiveUsage") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

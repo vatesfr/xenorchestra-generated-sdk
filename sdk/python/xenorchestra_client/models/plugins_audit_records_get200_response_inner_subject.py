@@ -30,6 +30,7 @@ class PluginsAuditRecordsGet200ResponseInnerSubject(BaseModel):
     user_id: StrictStr = Field(alias="userId", json_schema_extra={"examples": ["2f8f6c95-2fb7-4b5c-9b6f-8f4e7b6a1c3d"]})
     user_ip: StrictStr = Field(alias="userIp", json_schema_extra={"examples": ["192.168.0.1"]})
     user_name: StrictStr = Field(alias="userName", json_schema_extra={"examples": ["admin@admin.net"]})
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["userId", "userIp", "userName"]
 
     model_config = ConfigDict(
@@ -62,8 +63,10 @@ class PluginsAuditRecordsGet200ResponseInnerSubject(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -71,6 +74,11 @@ class PluginsAuditRecordsGet200ResponseInnerSubject(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -87,6 +95,11 @@ class PluginsAuditRecordsGet200ResponseInnerSubject(BaseModel):
             "userIp": obj.get("userIp"),
             "userName": obj.get("userName")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

@@ -33,6 +33,7 @@ class XoLoadBalancerPluginConfigurationSchemaProperties(BaseModel):
     advanced: XoLoadBalancerPluginConfigurationSchemaPropertiesAdvanced
     ignored_vm_tags: XoLoadBalancerPluginConfigurationSchemaPropertiesIgnoredVmTags = Field(alias="ignoredVmTags")
     plans: XoLoadBalancerPluginConfigurationSchemaPropertiesPlans
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["advanced", "ignoredVmTags", "plans"]
 
     model_config = ConfigDict(
@@ -65,8 +66,10 @@ class XoLoadBalancerPluginConfigurationSchemaProperties(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -83,6 +86,11 @@ class XoLoadBalancerPluginConfigurationSchemaProperties(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of plans
         if self.plans:
             _dict['plans'] = self.plans.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -99,6 +107,11 @@ class XoLoadBalancerPluginConfigurationSchemaProperties(BaseModel):
             "ignoredVmTags": XoLoadBalancerPluginConfigurationSchemaPropertiesIgnoredVmTags.from_dict(obj["ignoredVmTags"]) if obj.get("ignoredVmTags") is not None else None,
             "plans": XoLoadBalancerPluginConfigurationSchemaPropertiesPlans.from_dict(obj["plans"]) if obj.get("plans") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

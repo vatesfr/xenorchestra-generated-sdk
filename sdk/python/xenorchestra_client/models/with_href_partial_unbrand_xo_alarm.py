@@ -40,6 +40,7 @@ class WithHrefPartialUnbrandXoAlarm(BaseModel):
     type: Optional[StrictStr] = None
     uuid: Optional[StrictStr] = None
     href: StrictStr
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["$pool", "$poolId", "_xapiRef", "body", "id", "name", "object", "time", "type", "uuid", "href"]
 
     @field_validator('type')
@@ -80,8 +81,10 @@ class WithHrefPartialUnbrandXoAlarm(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -95,6 +98,11 @@ class WithHrefPartialUnbrandXoAlarm(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of object
         if self.object:
             _dict['object'] = self.object.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -119,6 +127,11 @@ class WithHrefPartialUnbrandXoAlarm(BaseModel):
             "uuid": obj.get("uuid"),
             "href": obj.get("href")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

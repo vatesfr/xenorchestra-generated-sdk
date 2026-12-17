@@ -32,6 +32,7 @@ class XoTransportSlackPluginConfigurationSchemaProperties(BaseModel):
     icon_emoji: XoAuthGooglePluginConfigurationSchemaPropertiesCallbackURL
     username: XoAuthGooglePluginConfigurationSchemaPropertiesCallbackURL
     webhook_uri: XoAuthGooglePluginConfigurationSchemaPropertiesCallbackURL = Field(alias="webhookUri")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["channel", "icon_emoji", "username", "webhookUri"]
 
     model_config = ConfigDict(
@@ -64,8 +65,10 @@ class XoTransportSlackPluginConfigurationSchemaProperties(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -85,6 +88,11 @@ class XoTransportSlackPluginConfigurationSchemaProperties(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of webhook_uri
         if self.webhook_uri:
             _dict['webhookUri'] = self.webhook_uri.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -102,6 +110,11 @@ class XoTransportSlackPluginConfigurationSchemaProperties(BaseModel):
             "username": XoAuthGooglePluginConfigurationSchemaPropertiesCallbackURL.from_dict(obj["username"]) if obj.get("username") is not None else None,
             "webhookUri": XoAuthGooglePluginConfigurationSchemaPropertiesCallbackURL.from_dict(obj["webhookUri"]) if obj.get("webhookUri") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

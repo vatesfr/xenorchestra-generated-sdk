@@ -40,6 +40,7 @@ class WithHrefPartialUnbrandXoBrowserMediaSessionVariantInserting(BaseModel):
     user_id: Optional[StrictStr] = Field(default=None, description="User whose browser serves the ISO", alias="userId")
     vdi_id: Optional[StrictStr] = Field(default=None, alias="vdiId")
     vm_id: Optional[StrictStr] = Field(default=None, description="VM the ISO is being inserted in", alias="vmId")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["bytesRead", "createdAt", "error", "href", "id", "insertedAt", "lastReadAt", "name", "size", "status", "userId", "vdiId", "vmId"]
 
     @field_validator('status')
@@ -80,8 +81,10 @@ class WithHrefPartialUnbrandXoBrowserMediaSessionVariantInserting(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -89,6 +92,11 @@ class WithHrefPartialUnbrandXoBrowserMediaSessionVariantInserting(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -115,6 +123,11 @@ class WithHrefPartialUnbrandXoBrowserMediaSessionVariantInserting(BaseModel):
             "vdiId": obj.get("vdiId"),
             "vmId": obj.get("vmId")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

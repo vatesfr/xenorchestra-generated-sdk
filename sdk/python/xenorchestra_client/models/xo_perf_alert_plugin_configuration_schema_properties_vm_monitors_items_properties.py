@@ -41,6 +41,7 @@ class XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitorsItemsProperties(Ba
     smart_mode: XoAuthLdapPluginDomainSchemaPropertiesCheckCertificate = Field(alias="smartMode")
     uuids: XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitorsItemsPropertiesUuids
     variable_name: XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesVariableName = Field(alias="variableName")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["alarmTriggerLevel", "alarmTriggerPeriod", "comparator", "excludeUuids", "smartMode", "uuids", "variableName"]
 
     model_config = ConfigDict(
@@ -73,8 +74,10 @@ class XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitorsItemsProperties(Ba
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -103,6 +106,11 @@ class XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitorsItemsProperties(Ba
         # override the default output from pydantic by calling `to_dict()` of variable_name
         if self.variable_name:
             _dict['variableName'] = self.variable_name.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -123,6 +131,11 @@ class XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitorsItemsProperties(Ba
             "uuids": XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitorsItemsPropertiesUuids.from_dict(obj["uuids"]) if obj.get("uuids") is not None else None,
             "variableName": XoPerfAlertPluginConfigurationSchemaPropertiesHostMonitorsItemsPropertiesVariableName.from_dict(obj["variableName"]) if obj.get("variableName") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

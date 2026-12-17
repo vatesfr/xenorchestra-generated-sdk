@@ -40,6 +40,7 @@ All generated clients currently exercise the same scenarios:
 - deserialization of a complete Host fixture;
 - `import xenorchestra_client` loads no model nor API module, and every
   exported name still resolves (Python);
+- preservation of a Host property the schema does not declare (Python);
 - deserialization of a complete Pool fixture;
 - deserialization of the Host collection as resource links;
 - collection `limit`, `filter`, selected `fields` and an empty result;

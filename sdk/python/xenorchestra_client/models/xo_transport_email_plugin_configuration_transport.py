@@ -35,6 +35,7 @@ class XoTransportEmailPluginConfigurationTransport(BaseModel):
     port: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="defaults to 25, or 465 for TLS")
     secure: Optional[XoTransportEmailPluginConfigurationTransportSecure] = None
     user: Optional[StrictStr] = None
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["host", "ignoreUnauthorized", "name", "password", "port", "secure", "user"]
 
     model_config = ConfigDict(
@@ -67,8 +68,10 @@ class XoTransportEmailPluginConfigurationTransport(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -79,6 +82,11 @@ class XoTransportEmailPluginConfigurationTransport(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of secure
         if self.secure:
             _dict['secure'] = self.secure.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -99,6 +107,11 @@ class XoTransportEmailPluginConfigurationTransport(BaseModel):
             "secure": XoTransportEmailPluginConfigurationTransportSecure.from_dict(obj["secure"]) if obj.get("secure") is not None else None,
             "user": obj.get("user")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

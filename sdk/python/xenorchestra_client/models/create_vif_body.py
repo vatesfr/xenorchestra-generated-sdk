@@ -40,6 +40,7 @@ class CreateVifBody(BaseModel):
     other_config: Optional[Dict[str, StrictStr]] = None
     qos_algorithm_params: Optional[Dict[str, StrictStr]] = None
     vm_id: StrictStr = Field(alias="vmId")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["MTU", "currently_attached", "device", "ipv4_allowed", "ipv6_allowed", "locking_mode", "qos_algorithm_type", "MAC", "networkId", "other_config", "qos_algorithm_params", "vmId"]
 
     model_config = ConfigDict(
@@ -72,8 +73,10 @@ class CreateVifBody(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -81,6 +84,11 @@ class CreateVifBody(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -106,6 +114,11 @@ class CreateVifBody(BaseModel):
             "qos_algorithm_params": obj.get("qos_algorithm_params"),
             "vmId": obj.get("vmId")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

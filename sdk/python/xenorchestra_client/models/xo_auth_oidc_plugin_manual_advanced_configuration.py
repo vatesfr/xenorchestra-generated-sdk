@@ -34,6 +34,7 @@ class XoAuthOidcPluginManualAdvancedConfiguration(BaseModel):
     token_url: StrictStr = Field(alias="tokenURL")
     user_info_url: StrictStr = Field(alias="userInfoURL")
     username_field: Optional[StrictStr] = Field(default=None, description="field to use as the XO username (e.g. `displayName`, `username` or `email`)", alias="usernameField")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["authorizationURL", "callbackURL", "issuer", "scope", "tokenURL", "userInfoURL", "usernameField"]
 
     model_config = ConfigDict(
@@ -66,8 +67,10 @@ class XoAuthOidcPluginManualAdvancedConfiguration(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -75,6 +78,11 @@ class XoAuthOidcPluginManualAdvancedConfiguration(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -95,6 +103,11 @@ class XoAuthOidcPluginManualAdvancedConfiguration(BaseModel):
             "userInfoURL": obj.get("userInfoURL"),
             "usernameField": obj.get("usernameField")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

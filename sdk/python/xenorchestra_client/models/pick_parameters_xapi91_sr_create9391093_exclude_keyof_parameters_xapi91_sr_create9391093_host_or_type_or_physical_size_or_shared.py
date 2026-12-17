@@ -33,6 +33,7 @@ class PickParametersXapi91SRCreate9391093ExcludeKeyofParametersXapi91SRCreate939
     name_description: Optional[StrictStr] = None
     name_label: StrictStr
     sm_config: Optional[Dict[str, StrictStr]] = None
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["content_type", "device_config", "name_description", "name_label", "sm_config"]
 
     @field_validator('content_type')
@@ -73,8 +74,10 @@ class PickParametersXapi91SRCreate9391093ExcludeKeyofParametersXapi91SRCreate939
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -85,6 +88,11 @@ class PickParametersXapi91SRCreate9391093ExcludeKeyofParametersXapi91SRCreate939
         # override the default output from pydantic by calling `to_dict()` of device_config
         if self.device_config:
             _dict['device_config'] = self.device_config.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -103,6 +111,11 @@ class PickParametersXapi91SRCreate9391093ExcludeKeyofParametersXapi91SRCreate939
             "name_label": obj.get("name_label"),
             "sm_config": obj.get("sm_config")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

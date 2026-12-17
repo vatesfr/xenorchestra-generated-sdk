@@ -39,6 +39,7 @@ class PartialUnbrandXoBackupRepository(BaseModel):
     size: Optional[Union[StrictFloat, StrictInt]] = None
     url: Optional[StrictStr] = None
     used: Optional[Union[StrictFloat, StrictInt]] = None
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["available", "benchmarks", "enabled", "error", "id", "name", "options", "proxy", "size", "url", "used"]
 
     model_config = ConfigDict(
@@ -71,8 +72,10 @@ class PartialUnbrandXoBackupRepository(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -86,6 +89,11 @@ class PartialUnbrandXoBackupRepository(BaseModel):
             for _item_benchmarks in self.benchmarks:
                 _items.append(_item_benchmarks.to_dict() if _item_benchmarks is not None else None)
             _dict['benchmarks'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -110,6 +118,11 @@ class PartialUnbrandXoBackupRepository(BaseModel):
             "url": obj.get("url"),
             "used": obj.get("used")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

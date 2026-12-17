@@ -39,6 +39,7 @@ class XoAuthLdapPluginDomain(BaseModel):
     start_tls: Optional[StrictBool] = Field(default=None, alias="startTls")
     uri: StrictStr
     user_id_attribute: StrictStr = Field(description="attribute used to map LDAP user to XO user, must be unique", alias="userIdAttribute")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["base", "bind", "certificateAuthorities", "checkCertificate", "failoverUris", "filter", "groups", "startTls", "uri", "userIdAttribute"]
 
     model_config = ConfigDict(
@@ -71,8 +72,10 @@ class XoAuthLdapPluginDomain(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -86,6 +89,11 @@ class XoAuthLdapPluginDomain(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of groups
         if self.groups:
             _dict['groups'] = self.groups.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -109,6 +117,11 @@ class XoAuthLdapPluginDomain(BaseModel):
             "uri": obj.get("uri"),
             "userIdAttribute": obj.get("userIdAttribute")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

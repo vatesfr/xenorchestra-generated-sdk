@@ -43,6 +43,7 @@ class XoTask(BaseModel):
     tasks: Optional[List[XoTask]] = None
     updated_at: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="updatedAt")
     warnings: Optional[List[PartialUnbrandXoBackupLogInfosInner]] = None
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["abortionRequestedAt", "data", "end", "id", "infos", "progress", "properties", "result", "start", "status", "tasks", "updatedAt", "warnings"]
 
     @field_validator('status')
@@ -80,8 +81,10 @@ class XoTask(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -113,6 +116,11 @@ class XoTask(BaseModel):
             for _item_warnings in self.warnings:
                 _items.append(_item_warnings.to_dict() if _item_warnings is not None else None)
             _dict['warnings'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -139,6 +147,11 @@ class XoTask(BaseModel):
             "updatedAt": obj.get("updatedAt"),
             "warnings": [PartialUnbrandXoBackupLogInfosInner.from_dict(_item) for _item in obj["warnings"]] if obj.get("warnings") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 # TODO: Rewrite to not use raise_errors

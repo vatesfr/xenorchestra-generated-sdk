@@ -28,6 +28,12 @@ class HostsContractTest(unittest.TestCase):
         self.assertEqual(host.address, "192.0.2.10")
         self.assertTrue(host.enabled)
 
+    def test_keeps_a_property_the_host_schema_does_not_declare(self):
+        # The fixture has an href, the host schema does not declare it.
+        host = hosts_api().get_host(HOST_ID)
+
+        self.assertEqual(host.to_dict()["href"], f"/rest/v0/hosts/{HOST_ID}")
+
     def test_lists_host_fixture_links(self):
         hosts = hosts_api().get_hosts(limit=10)
 

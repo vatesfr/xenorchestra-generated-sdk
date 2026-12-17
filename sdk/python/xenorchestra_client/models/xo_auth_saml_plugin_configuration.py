@@ -36,6 +36,7 @@ class XoAuthSamlPluginConfiguration(BaseModel):
     username_field: StrictStr = Field(description="field to use as the XO username", alias="usernameField")
     want_assertions_signed: Optional[StrictBool] = Field(default=None, alias="wantAssertionsSigned")
     want_authn_response_signed: Optional[StrictBool] = Field(default=None, alias="wantAuthnResponseSigned")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["callbackUrl", "cert", "disableRequestedAuthnContext", "entryPoint", "forceAuthn", "issuer", "usernameField", "wantAssertionsSigned", "wantAuthnResponseSigned"]
 
     model_config = ConfigDict(
@@ -68,8 +69,10 @@ class XoAuthSamlPluginConfiguration(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -77,6 +80,11 @@ class XoAuthSamlPluginConfiguration(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -99,6 +107,11 @@ class XoAuthSamlPluginConfiguration(BaseModel):
             "wantAssertionsSigned": obj.get("wantAssertionsSigned"),
             "wantAuthnResponseSigned": obj.get("wantAuthnResponseSigned")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

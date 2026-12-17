@@ -30,6 +30,7 @@ class XoLoadBalancerPluginConfigurationSchemaPropertiesAdvancedProperties(BaseMo
     """ # noqa: E501
     max_concurrent_migrations: XoLoadBalancerPluginConfigurationSchemaPropertiesAdvancedPropertiesMaxConcurrentMigrations = Field(alias="maxConcurrentMigrations")
     migration_cooldown: XoLoadBalancerPluginConfigurationSchemaPropertiesAdvancedPropertiesMaxConcurrentMigrations = Field(alias="migrationCooldown")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["maxConcurrentMigrations", "migrationCooldown"]
 
     model_config = ConfigDict(
@@ -62,8 +63,10 @@ class XoLoadBalancerPluginConfigurationSchemaPropertiesAdvancedProperties(BaseMo
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -77,6 +80,11 @@ class XoLoadBalancerPluginConfigurationSchemaPropertiesAdvancedProperties(BaseMo
         # override the default output from pydantic by calling `to_dict()` of migration_cooldown
         if self.migration_cooldown:
             _dict['migrationCooldown'] = self.migration_cooldown.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -92,6 +100,11 @@ class XoLoadBalancerPluginConfigurationSchemaPropertiesAdvancedProperties(BaseMo
             "maxConcurrentMigrations": XoLoadBalancerPluginConfigurationSchemaPropertiesAdvancedPropertiesMaxConcurrentMigrations.from_dict(obj["maxConcurrentMigrations"]) if obj.get("maxConcurrentMigrations") is not None else None,
             "migrationCooldown": XoLoadBalancerPluginConfigurationSchemaPropertiesAdvancedPropertiesMaxConcurrentMigrations.from_dict(obj["migrationCooldown"]) if obj.get("migrationCooldown") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

@@ -32,6 +32,7 @@ class PoolRollingUpdateRecoveryHost(BaseModel):
     last_error: Optional[PoolRollingUpdateRecoveryError] = Field(alias="lastError")
     status: StrictStr = Field(description="`interrupted`: left in progress by a run that is over")
     steps: RecordRPURECOVERYSTEPNAMEPoolRollingUpdateRecoveryStep
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["lastError", "status", "steps"]
 
     @field_validator('status')
@@ -69,8 +70,10 @@ class PoolRollingUpdateRecoveryHost(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -84,6 +87,11 @@ class PoolRollingUpdateRecoveryHost(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of steps
         if self.steps:
             _dict['steps'] = self.steps.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if last_error (nullable) is None
         # and model_fields_set contains the field
         if self.last_error is None and "last_error" in self.model_fields_set:
@@ -105,6 +113,11 @@ class PoolRollingUpdateRecoveryHost(BaseModel):
             "status": obj.get("status"),
             "steps": RecordRPURECOVERYSTEPNAMEPoolRollingUpdateRecoveryStep.from_dict(obj["steps"]) if obj.get("steps") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

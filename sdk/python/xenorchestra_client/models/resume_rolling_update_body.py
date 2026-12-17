@@ -29,6 +29,7 @@ class ResumeRollingUpdateBody(BaseModel):
     """ # noqa: E501
     accept_operator_changes: Optional[StrictBool] = Field(default=None, description="Keep what an operator changed since the update: the update starts from the current state, as a new one would. Without it, such changes block the update. Defaults to false.", alias="acceptOperatorChanges")
     bypass_backup_check: Optional[StrictBool] = Field(default=None, description="Skip the backup safety check before rebooting the hosts, asked again on each resume. Defaults to false.", alias="bypassBackupCheck")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["acceptOperatorChanges", "bypassBackupCheck"]
 
     model_config = ConfigDict(
@@ -61,8 +62,10 @@ class ResumeRollingUpdateBody(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -70,6 +73,11 @@ class ResumeRollingUpdateBody(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -85,6 +93,11 @@ class ResumeRollingUpdateBody(BaseModel):
             "acceptOperatorChanges": obj.get("acceptOperatorChanges"),
             "bypassBackupCheck": obj.get("bypassBackupCheck")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

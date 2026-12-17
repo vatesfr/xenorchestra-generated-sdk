@@ -36,6 +36,7 @@ class V2vStartBody(BaseModel):
     defaults: V2vDefaults
     stop_on_error: Optional[StrictBool] = Field(default=None, description="stop at the first failed VM instead of importing the others", alias="stopOnError")
     vms: Annotated[List[V2vStartVm], Field(min_length=1)]
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["concurrency", "connection", "defaults", "stopOnError", "vms"]
 
     model_config = ConfigDict(
@@ -68,8 +69,10 @@ class V2vStartBody(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -89,6 +92,11 @@ class V2vStartBody(BaseModel):
             for _item_vms in self.vms:
                 _items.append(_item_vms.to_dict() if _item_vms is not None else None)
             _dict['vms'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -107,6 +115,11 @@ class V2vStartBody(BaseModel):
             "stopOnError": obj.get("stopOnError"),
             "vms": [V2vStartVm.from_dict(_item) for _item in obj["vms"]] if obj.get("vms") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

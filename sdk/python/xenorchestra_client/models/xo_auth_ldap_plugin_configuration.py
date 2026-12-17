@@ -41,6 +41,7 @@ class XoAuthLdapPluginConfiguration(BaseModel):
     uri: StrictStr
     user_id_attribute: StrictStr = Field(description="attribute used to map LDAP user to XO user, must be unique", alias="userIdAttribute")
     additional_domains: Optional[List[XoAuthLdapPluginDomain]] = Field(default=None, description="extra LDAP domains tried in order when the primary domain returns no match", alias="additionalDomains")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["base", "bind", "certificateAuthorities", "checkCertificate", "failoverUris", "filter", "groups", "startTls", "uri", "userIdAttribute", "additionalDomains"]
 
     model_config = ConfigDict(
@@ -73,8 +74,10 @@ class XoAuthLdapPluginConfiguration(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -94,6 +97,11 @@ class XoAuthLdapPluginConfiguration(BaseModel):
             for _item_additional_domains in self.additional_domains:
                 _items.append(_item_additional_domains.to_dict() if _item_additional_domains is not None else None)
             _dict['additionalDomains'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -118,6 +126,11 @@ class XoAuthLdapPluginConfiguration(BaseModel):
             "userIdAttribute": obj.get("userIdAttribute"),
             "additionalDomains": [XoAuthLdapPluginDomain.from_dict(_item) for _item in obj["additionalDomains"]] if obj.get("additionalDomains") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

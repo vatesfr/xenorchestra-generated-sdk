@@ -33,6 +33,7 @@ class XoV2vNic(BaseModel):
     label: StrictStr
     mac_address: StrictStr = Field(alias="macAddress")
     port_group_id: Optional[BrandedV2vPortGroup] = Field(default=None, alias="portGroupId")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["key", "label", "macAddress", "portGroupId"]
 
     model_config = ConfigDict(
@@ -65,8 +66,10 @@ class XoV2vNic(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -80,6 +83,11 @@ class XoV2vNic(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of port_group_id
         if self.port_group_id:
             _dict['portGroupId'] = self.port_group_id.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -97,6 +105,11 @@ class XoV2vNic(BaseModel):
             "macAddress": obj.get("macAddress"),
             "portGroupId": BrandedV2vPortGroup.from_dict(obj["portGroupId"]) if obj.get("portGroupId") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

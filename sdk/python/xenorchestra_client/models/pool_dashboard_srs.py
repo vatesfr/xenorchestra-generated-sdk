@@ -29,6 +29,7 @@ class PoolDashboardSrs(BaseModel):
     PoolDashboardSrs
     """ # noqa: E501
     top_five_usage: List[PoolDashboardSrsTopFiveUsageInner] = Field(alias="topFiveUsage")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["topFiveUsage"]
 
     model_config = ConfigDict(
@@ -61,8 +62,10 @@ class PoolDashboardSrs(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -76,6 +79,11 @@ class PoolDashboardSrs(BaseModel):
             for _item_top_five_usage in self.top_five_usage:
                 _items.append(_item_top_five_usage.to_dict() if _item_top_five_usage is not None else None)
             _dict['topFiveUsage'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -90,6 +98,11 @@ class PoolDashboardSrs(BaseModel):
         _obj = cls.model_validate({
             "topFiveUsage": [PoolDashboardSrsTopFiveUsageInner.from_dict(_item) for _item in obj["topFiveUsage"]] if obj.get("topFiveUsage") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

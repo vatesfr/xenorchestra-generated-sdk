@@ -63,6 +63,7 @@ class WithHrefPartialUnbrandedXoPif(BaseModel):
     uuid: Optional[StrictStr] = None
     vlan: Optional[Union[StrictFloat, StrictInt]] = None
     href: StrictStr
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["$host", "$network", "$pool", "$poolId", "_xapiRef", "attached", "bondMaster", "bondSlaves", "carrier", "device", "deviceName", "disallowUnplug", "dns", "gateway", "id", "ip", "ipv6", "ipv6Mode", "isBondMaster", "isBondSlave", "mac", "management", "mode", "mtu", "netmask", "physical", "primaryAddressType", "speed", "type", "uuid", "vlan", "href"]
 
     @field_validator('type')
@@ -103,8 +104,10 @@ class WithHrefPartialUnbrandedXoPif(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -118,6 +121,11 @@ class WithHrefPartialUnbrandedXoPif(BaseModel):
             for _item_bond_slaves in self.bond_slaves:
                 _items.append(_item_bond_slaves.to_dict() if _item_bond_slaves is not None else None)
             _dict['bondSlaves'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -163,6 +171,11 @@ class WithHrefPartialUnbrandedXoPif(BaseModel):
             "vlan": obj.get("vlan"),
             "href": obj.get("href")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

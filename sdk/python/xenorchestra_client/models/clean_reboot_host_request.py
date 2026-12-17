@@ -30,6 +30,7 @@ class CleanRebootHostRequest(BaseModel):
     bypass_backup_check: Optional[StrictBool] = Field(default=None, description="Skip the backup safety check before rebooting. Defaults to false.", alias="bypassBackupCheck")
     bypass_version_check: Optional[StrictBool] = Field(default=None, description="Skip the version/upgrade compatibility check before rebooting. Defaults to false.", alias="bypassVersionCheck")
     force: Optional[StrictBool] = Field(default=None, description="Force the reboot, ignoring evacuation errors. Defaults to false.")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["bypassBackupCheck", "bypassVersionCheck", "force"]
 
     model_config = ConfigDict(
@@ -62,8 +63,10 @@ class CleanRebootHostRequest(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -71,6 +74,11 @@ class CleanRebootHostRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -87,6 +95,11 @@ class CleanRebootHostRequest(BaseModel):
             "bypassVersionCheck": obj.get("bypassVersionCheck"),
             "force": obj.get("force")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

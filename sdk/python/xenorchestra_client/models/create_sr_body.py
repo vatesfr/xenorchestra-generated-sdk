@@ -36,6 +36,7 @@ class CreateSrBody(BaseModel):
     sr_type: StrictStr = Field(alias="SR_type")
     host_id: StrictStr = Field(alias="hostId")
     size: Optional[Union[StrictFloat, StrictInt]] = None
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["content_type", "device_config", "name_description", "name_label", "sm_config", "SR_type", "hostId", "size"]
 
     @field_validator('content_type')
@@ -81,8 +82,10 @@ class CreateSrBody(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -93,6 +96,11 @@ class CreateSrBody(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of device_config
         if self.device_config:
             _dict['device_config'] = self.device_config.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -114,6 +122,11 @@ class CreateSrBody(BaseModel):
             "hostId": obj.get("hostId"),
             "size": obj.get("size")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

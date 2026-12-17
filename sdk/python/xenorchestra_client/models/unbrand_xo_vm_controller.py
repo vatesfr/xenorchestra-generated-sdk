@@ -95,6 +95,7 @@ class UnbrandXoVmController(BaseModel):
     virtualization_mode: DOMAINTYPE = Field(alias="virtualizationMode")
     xen_store_data: Dict[str, Any] = Field(description="Construct a type with a set of properties K of type T", alias="xenStoreData")
     xen_tools: Optional[PartialUnbrandXoVmControllerXenTools] = Field(default=None, alias="xenTools")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["$VBDs", "$VGPUs", "$container", "$pool", "$poolId", "CPUs", "PV_args", "VGPUs", "VIFs", "VTPMs", "_xapiRef", "addresses", "affinityHost", "attachedPcis", "auto_poweron", "bios_strings", "blockedOperations", "boot", "coresPerSocket", "cpuCap", "cpuMask", "cpuWeight", "creation", "current_operations", "docker", "expNestedHvm", "hasVendorDevice", "high_availability", "id", "installTime", "isFirmwareSupported", "isNestedVirtEnabled", "mainIpAddress", "managementAgentDetected", "memory", "name_description", "name_label", "needsVtpm", "nicType", "notes", "os_version", "other", "parent", "power_state", "pvDriversDetected", "pvDriversUpToDate", "pvDriversVersion", "resourceSet", "secureBoot", "snapshots", "startDelay", "startTime", "suspendSr", "tags", "type", "uuid", "vga", "videoram", "viridian", "virtualizationMode", "xenStoreData", "xenTools"]
 
     @field_validator('high_availability')
@@ -137,8 +138,10 @@ class UnbrandXoVmController(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -158,6 +161,11 @@ class UnbrandXoVmController(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of xen_tools
         if self.xen_tools:
             _dict['xenTools'] = self.xen_tools.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if install_time (nullable) is None
         # and model_fields_set contains the field
         if self.install_time is None and "install_time" in self.model_fields_set:
@@ -248,6 +256,11 @@ class UnbrandXoVmController(BaseModel):
             "xenStoreData": obj.get("xenStoreData"),
             "xenTools": PartialUnbrandXoVmControllerXenTools.from_dict(obj["xenTools"]) if obj.get("xenTools") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

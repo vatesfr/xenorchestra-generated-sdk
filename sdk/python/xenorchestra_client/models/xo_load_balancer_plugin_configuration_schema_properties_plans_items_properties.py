@@ -43,6 +43,7 @@ class XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsProperties(Base
     pools: XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesPools
     thresholds: XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesThresholds
     vm_to_host_affinity_tags: XoLoadBalancerPluginConfigurationSchemaPropertiesIgnoredVmTags = Field(alias="vmToHostAffinityTags")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["affinityTags", "antiAffinityTags", "balanceVcpus", "excludedHosts", "mode", "name", "pools", "thresholds", "vmToHostAffinityTags"]
 
     model_config = ConfigDict(
@@ -75,8 +76,10 @@ class XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsProperties(Base
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -111,6 +114,11 @@ class XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsProperties(Base
         # override the default output from pydantic by calling `to_dict()` of vm_to_host_affinity_tags
         if self.vm_to_host_affinity_tags:
             _dict['vmToHostAffinityTags'] = self.vm_to_host_affinity_tags.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -133,6 +141,11 @@ class XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsProperties(Base
             "thresholds": XoLoadBalancerPluginConfigurationSchemaPropertiesPlansItemsPropertiesThresholds.from_dict(obj["thresholds"]) if obj.get("thresholds") is not None else None,
             "vmToHostAffinityTags": XoLoadBalancerPluginConfigurationSchemaPropertiesIgnoredVmTags.from_dict(obj["vmToHostAffinityTags"]) if obj.get("vmToHostAffinityTags") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

@@ -50,6 +50,7 @@ class UnbrandedVmDashboardQuickInfo(BaseModel):
     uuid: StrictStr
     virtualization_mode: DOMAINTYPE = Field(alias="virtualizationMode")
     creation: UnbrandVmDashboardAtQuickInfo91Creation93
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["$pool", "CPUs", "host", "id", "mainIpAddress", "memory", "name_description", "os_version", "power_state", "pvDriversDetected", "pvDriversUpToDate", "pvDriversVersion", "startTime", "tags", "uuid", "virtualizationMode", "creation"]
 
     model_config = ConfigDict(
@@ -82,8 +83,10 @@ class UnbrandedVmDashboardQuickInfo(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -103,6 +106,11 @@ class UnbrandedVmDashboardQuickInfo(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of creation
         if self.creation:
             _dict['creation'] = self.creation.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if start_time (nullable) is None
         # and model_fields_set contains the field
         if self.start_time is None and "start_time" in self.model_fields_set:
@@ -138,6 +146,11 @@ class UnbrandedVmDashboardQuickInfo(BaseModel):
             "virtualizationMode": obj.get("virtualizationMode"),
             "creation": UnbrandVmDashboardAtQuickInfo91Creation93.from_dict(obj["creation"]) if obj.get("creation") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

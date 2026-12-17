@@ -38,6 +38,7 @@ class XapiHostStatsRaw(BaseModel):
     memory: Optional[List[Optional[Union[StrictFloat, StrictInt]]]] = None
     memory_free: Optional[List[Optional[Union[StrictFloat, StrictInt]]]] = Field(default=None, alias="memoryFree")
     pifs: Optional[XapiHostStatsRawPifs] = None
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["cpus", "ioThroughput", "iops", "iowait", "latency", "load", "memory", "memoryFree", "pifs"]
 
     model_config = ConfigDict(
@@ -70,8 +71,10 @@ class XapiHostStatsRaw(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -91,6 +94,11 @@ class XapiHostStatsRaw(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of pifs
         if self.pifs:
             _dict['pifs'] = self.pifs.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -113,6 +121,11 @@ class XapiHostStatsRaw(BaseModel):
             "memoryFree": obj.get("memoryFree"),
             "pifs": XapiHostStatsRawPifs.from_dict(obj["pifs"]) if obj.get("pifs") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 
