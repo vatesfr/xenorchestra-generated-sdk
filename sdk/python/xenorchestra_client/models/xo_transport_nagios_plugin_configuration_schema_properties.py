@@ -35,6 +35,7 @@ class XoTransportNagiosPluginConfigurationSchemaProperties(BaseModel):
     port: XoTransportEmailPluginConfigurationSchemaPropertiesTransportPropertiesPort
     server: XoAuthGooglePluginConfigurationSchemaPropertiesCallbackURL
     service: XoTransportNagiosPluginConfigurationSchemaPropertiesHost
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["host", "key", "port", "server", "service"]
 
     model_config = ConfigDict(
@@ -67,8 +68,10 @@ class XoTransportNagiosPluginConfigurationSchemaProperties(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -91,6 +94,11 @@ class XoTransportNagiosPluginConfigurationSchemaProperties(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of service
         if self.service:
             _dict['service'] = self.service.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -109,6 +117,11 @@ class XoTransportNagiosPluginConfigurationSchemaProperties(BaseModel):
             "server": XoAuthGooglePluginConfigurationSchemaPropertiesCallbackURL.from_dict(obj["server"]) if obj.get("server") is not None else None,
             "service": XoTransportNagiosPluginConfigurationSchemaPropertiesHost.from_dict(obj["service"]) if obj.get("service") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

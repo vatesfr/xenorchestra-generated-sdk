@@ -38,6 +38,7 @@ class XoNetboxPluginConfigurationSchemaProperties(BaseModel):
     sync_interval: XoNetboxPluginConfigurationSchemaPropertiesSyncInterval = Field(alias="syncInterval")
     sync_users: XoNetboxPluginConfigurationSchemaPropertiesAllowUnauthorized = Field(alias="syncUsers")
     token: XoAuthLdapPluginDomainSchemaPropertiesBase
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["allowUnauthorized", "endpoint", "ignoreRfc1918", "pools", "syncInterval", "syncUsers", "token"]
 
     model_config = ConfigDict(
@@ -70,8 +71,10 @@ class XoNetboxPluginConfigurationSchemaProperties(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -100,6 +103,11 @@ class XoNetboxPluginConfigurationSchemaProperties(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of token
         if self.token:
             _dict['token'] = self.token.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -120,6 +128,11 @@ class XoNetboxPluginConfigurationSchemaProperties(BaseModel):
             "syncUsers": XoNetboxPluginConfigurationSchemaPropertiesAllowUnauthorized.from_dict(obj["syncUsers"]) if obj.get("syncUsers") is not None else None,
             "token": XoAuthLdapPluginDomainSchemaPropertiesBase.from_dict(obj["token"]) if obj.get("token") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

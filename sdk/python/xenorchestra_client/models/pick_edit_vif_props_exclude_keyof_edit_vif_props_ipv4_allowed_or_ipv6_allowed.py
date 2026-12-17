@@ -31,6 +31,7 @@ class PickEditVifPropsExcludeKeyofEditVifPropsIpv4AllowedOrIpv6Allowed(BaseModel
     locking_mode: Optional[VIFLOCKINGMODE] = Field(default=None, alias="lockingMode")
     rate_limit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="rateLimit")
     tx_checksumming: Optional[StrictBool] = Field(default=None, alias="txChecksumming")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["lockingMode", "rateLimit", "txChecksumming"]
 
     model_config = ConfigDict(
@@ -63,8 +64,10 @@ class PickEditVifPropsExcludeKeyofEditVifPropsIpv4AllowedOrIpv6Allowed(BaseModel
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -72,6 +75,11 @@ class PickEditVifPropsExcludeKeyofEditVifPropsIpv4AllowedOrIpv6Allowed(BaseModel
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if rate_limit (nullable) is None
         # and model_fields_set contains the field
         if self.rate_limit is None and "rate_limit" in self.model_fields_set:
@@ -93,6 +101,11 @@ class PickEditVifPropsExcludeKeyofEditVifPropsIpv4AllowedOrIpv6Allowed(BaseModel
             "rateLimit": obj.get("rateLimit"),
             "txChecksumming": obj.get("txChecksumming")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

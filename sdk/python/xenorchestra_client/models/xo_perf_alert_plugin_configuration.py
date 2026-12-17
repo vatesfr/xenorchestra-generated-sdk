@@ -35,6 +35,7 @@ class XoPerfAlertPluginConfiguration(BaseModel):
     sr_monitors: Optional[List[XoPerfAlertPluginSrMonitor]] = Field(default=None, alias="srMonitors")
     to_emails: Optional[List[StrictStr]] = Field(default=None, alias="toEmails")
     vm_monitors: Optional[List[XoPerfAlertPluginVmMonitor]] = Field(default=None, alias="vmMonitors")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["baseUrl", "hostMonitors", "srMonitors", "toEmails", "vmMonitors"]
 
     model_config = ConfigDict(
@@ -67,8 +68,10 @@ class XoPerfAlertPluginConfiguration(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -94,6 +97,11 @@ class XoPerfAlertPluginConfiguration(BaseModel):
             for _item_vm_monitors in self.vm_monitors:
                 _items.append(_item_vm_monitors.to_dict() if _item_vm_monitors is not None else None)
             _dict['vmMonitors'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -112,6 +120,11 @@ class XoPerfAlertPluginConfiguration(BaseModel):
             "toEmails": obj.get("toEmails"),
             "vmMonitors": [XoPerfAlertPluginVmMonitor.from_dict(_item) for _item in obj["vmMonitors"]] if obj.get("vmMonitors") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

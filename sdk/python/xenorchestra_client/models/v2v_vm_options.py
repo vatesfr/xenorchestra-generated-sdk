@@ -30,6 +30,7 @@ class V2vVmOptions(BaseModel):
     docking: Optional[StrictBool] = Field(default=None, description="once the import is complete, boot the VM on the docking ISO deployed on the pool (`vates-autopilot-docking-*.iso`), which prepares the guest to run on XCP-ng. Off by default. Needs a complete import: a source stopped, or stopped by `stopSource`. Without a docking ISO on the pool, the import fails before any transfer. A failed docking does not fail the import: the task reports a warning, and the VM is left stopped, even with `startVm`")
     start_vm: Optional[StrictBool] = Field(default=None, description="start the VM once its import is complete. With `docking`, the first boot of the guest is followed: Windows installs its drivers and agent, then Secure Boot is enabled again when the source had it. Needs a complete import. A failed start or first boot does not fail the import: the task reports a warning, and the VM is left stopped. A client waiting for a running VM must check the warnings of the task", alias="startVm")
     stop_source: Optional[StrictBool] = Field(default=None, description="stop the source VM before the last delta, which completes the import", alias="stopSource")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["docking", "startVm", "stopSource"]
 
     model_config = ConfigDict(
@@ -62,8 +63,10 @@ class V2vVmOptions(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -71,6 +74,11 @@ class V2vVmOptions(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -87,6 +95,11 @@ class V2vVmOptions(BaseModel):
             "startVm": obj.get("startVm"),
             "stopSource": obj.get("stopSource")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

@@ -77,6 +77,7 @@ class PartialRecordVMOPERATIONSBooleanOrStringOrNull(BaseModel):
     suspend: Optional[PartialRecordVMOPERATIONSBooleanOrStringOrNullAssertOperationValid] = None
     unpause: Optional[PartialRecordVMOPERATIONSBooleanOrStringOrNullAssertOperationValid] = None
     update_allowed_operations: Optional[PartialRecordVMOPERATIONSBooleanOrStringOrNullAssertOperationValid] = None
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["assert_operation_valid", "awaiting_memory_live", "call_plugin", "changing_NVRAM", "changing_VCPUs", "changing_VCPUs_live", "changing_dynamic_range", "changing_memory_limits", "changing_memory_live", "changing_shadow_memory", "changing_shadow_memory_live", "changing_static_range", "checkpoint", "clean_reboot", "clean_shutdown", "clone", "copy", "create_template", "create_vtpm", "csvm", "data_source_op", "destroy", "export", "get_boot_record", "hard_reboot", "hard_shutdown", "import", "make_into_template", "metadata_export", "migrate_send", "pause", "pool_migrate", "power_state_reset", "provision", "query_services", "resume", "resume_on", "revert", "reverting", "send_sysrq", "send_trigger", "shutdown", "snapshot", "snapshot_with_quiesce", "start", "start_on", "suspend", "unpause", "update_allowed_operations"]
 
     model_config = ConfigDict(
@@ -109,8 +110,10 @@ class PartialRecordVMOPERATIONSBooleanOrStringOrNull(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -265,6 +268,11 @@ class PartialRecordVMOPERATIONSBooleanOrStringOrNull(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of update_allowed_operations
         if self.update_allowed_operations:
             _dict['update_allowed_operations'] = self.update_allowed_operations.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if assert_operation_valid (nullable) is None
         # and model_fields_set contains the field
         if self.assert_operation_valid is None and "assert_operation_valid" in self.model_fields_set:
@@ -572,6 +580,11 @@ class PartialRecordVMOPERATIONSBooleanOrStringOrNull(BaseModel):
             "unpause": PartialRecordVMOPERATIONSBooleanOrStringOrNullAssertOperationValid.from_dict(obj["unpause"]) if obj.get("unpause") is not None else None,
             "update_allowed_operations": PartialRecordVMOPERATIONSBooleanOrStringOrNullAssertOperationValid.from_dict(obj["update_allowed_operations"]) if obj.get("update_allowed_operations") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

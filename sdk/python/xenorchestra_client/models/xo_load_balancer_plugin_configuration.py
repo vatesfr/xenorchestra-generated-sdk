@@ -32,6 +32,7 @@ class XoLoadBalancerPluginConfiguration(BaseModel):
     advanced: Optional[XoLoadBalancerPluginConfigurationAdvanced] = None
     ignored_vm_tags: Optional[List[StrictStr]] = Field(default=None, description="VM tags to never migrate specific VMs", alias="ignoredVmTags")
     plans: Optional[List[XoLoadBalancerPluginConfigurationPlansInner]] = None
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["advanced", "ignoredVmTags", "plans"]
 
     model_config = ConfigDict(
@@ -64,8 +65,10 @@ class XoLoadBalancerPluginConfiguration(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -82,6 +85,11 @@ class XoLoadBalancerPluginConfiguration(BaseModel):
             for _item_plans in self.plans:
                 _items.append(_item_plans.to_dict() if _item_plans is not None else None)
             _dict['plans'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -98,6 +106,11 @@ class XoLoadBalancerPluginConfiguration(BaseModel):
             "ignoredVmTags": obj.get("ignoredVmTags"),
             "plans": [XoLoadBalancerPluginConfigurationPlansInner.from_dict(_item) for _item in obj["plans"]] if obj.get("plans") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

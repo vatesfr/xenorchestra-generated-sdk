@@ -31,6 +31,7 @@ class PluginsIpmiSensorsHostsIdIpmiGet200Response(BaseModel):
     product_name: StrictStr = Field(alias="productName", json_schema_extra={"examples": ["poweredge r640"]})
     sensors: List[PluginsIpmiSensorsHostsIdIpmiGet200ResponseSensorsInner] = Field(json_schema_extra={"examples": [[{"dataType": "inletTemp", "event": "ok", "name": "Inlet Temp", "value": "23"}, {"dataType": "fanSpeed", "event": "ok", "name": "Fan1", "value": "4800"}, {"dataType": "totalPower", "event": "ok", "name": "Pwr Consumption", "value": "140"}]]})
     system_manufacturer: StrictStr = Field(alias="systemManufacturer", json_schema_extra={"examples": ["dell inc."]})
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["productName", "sensors", "systemManufacturer"]
 
     model_config = ConfigDict(
@@ -63,8 +64,10 @@ class PluginsIpmiSensorsHostsIdIpmiGet200Response(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -78,6 +81,11 @@ class PluginsIpmiSensorsHostsIdIpmiGet200Response(BaseModel):
             for _item_sensors in self.sensors:
                 _items.append(_item_sensors.to_dict() if _item_sensors is not None else None)
             _dict['sensors'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -94,6 +102,11 @@ class PluginsIpmiSensorsHostsIdIpmiGet200Response(BaseModel):
             "sensors": [PluginsIpmiSensorsHostsIdIpmiGet200ResponseSensorsInner.from_dict(_item) for _item in obj["sensors"]] if obj.get("sensors") is not None else None,
             "systemManufacturer": obj.get("systemManufacturer")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

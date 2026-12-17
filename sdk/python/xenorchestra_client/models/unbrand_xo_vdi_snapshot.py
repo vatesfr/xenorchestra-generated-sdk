@@ -51,6 +51,7 @@ class UnbrandXoVdiSnapshot(BaseModel):
     type: StrictStr
     usage: Union[StrictFloat, StrictInt]
     uuid: StrictStr
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["$SR", "$VBDs", "$pool", "$poolId", "$snapshot_of", "VDI_type", "_xapiRef", "cbt_enabled", "current_operations", "id", "image_format", "missing", "name_description", "name_label", "other_config", "parent", "size", "snapshot_time", "snapshots", "tags", "type", "usage", "uuid"]
 
     @field_validator('type')
@@ -88,8 +89,10 @@ class UnbrandXoVdiSnapshot(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -97,6 +100,11 @@ class UnbrandXoVdiSnapshot(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -133,6 +141,11 @@ class UnbrandXoVdiSnapshot(BaseModel):
             "usage": obj.get("usage"),
             "uuid": obj.get("uuid")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

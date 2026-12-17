@@ -35,6 +35,7 @@ class PickCreateVifParams91093ExcludeKeyofCreateVifParams91093NetworkOrVMOrOther
     ipv6_allowed: Optional[List[StrictStr]] = None
     locking_mode: Optional[VIFLOCKINGMODE] = None
     qos_algorithm_type: Optional[StrictStr] = None
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["MTU", "currently_attached", "device", "ipv4_allowed", "ipv6_allowed", "locking_mode", "qos_algorithm_type"]
 
     model_config = ConfigDict(
@@ -67,8 +68,10 @@ class PickCreateVifParams91093ExcludeKeyofCreateVifParams91093NetworkOrVMOrOther
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -76,6 +79,11 @@ class PickCreateVifParams91093ExcludeKeyofCreateVifParams91093NetworkOrVMOrOther
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -96,6 +104,11 @@ class PickCreateVifParams91093ExcludeKeyofCreateVifParams91093NetworkOrVMOrOther
             "locking_mode": obj.get("locking_mode"),
             "qos_algorithm_type": obj.get("qos_algorithm_type")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

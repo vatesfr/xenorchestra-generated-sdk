@@ -33,6 +33,7 @@ class UpdateVifRequestBody(BaseModel):
     tx_checksumming: Optional[StrictBool] = Field(default=None, alias="txChecksumming")
     allowed_ipv4_addresses: Optional[List[StrictStr]] = Field(default=None, alias="allowedIpv4Addresses")
     allowed_ipv6_addresses: Optional[List[StrictStr]] = Field(default=None, alias="allowedIpv6Addresses")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["lockingMode", "rateLimit", "txChecksumming", "allowedIpv4Addresses", "allowedIpv6Addresses"]
 
     model_config = ConfigDict(
@@ -65,8 +66,10 @@ class UpdateVifRequestBody(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -74,6 +77,11 @@ class UpdateVifRequestBody(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if rate_limit (nullable) is None
         # and model_fields_set contains the field
         if self.rate_limit is None and "rate_limit" in self.model_fields_set:
@@ -97,6 +105,11 @@ class UpdateVifRequestBody(BaseModel):
             "allowedIpv4Addresses": obj.get("allowedIpv4Addresses"),
             "allowedIpv6Addresses": obj.get("allowedIpv6Addresses")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

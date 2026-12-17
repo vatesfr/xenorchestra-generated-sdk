@@ -41,6 +41,7 @@ class PickParametersXapi91SRCreate9391093ExcludeKeyofParametersXapi91SRCreate939
     target: Optional[StrictStr] = None
     target_iqn: Optional[StrictStr] = Field(default=None, alias="targetIQN")
     username: Optional[StrictStr] = None
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["SCSIid", "chappassword", "chapuser", "device", "legacy_mode", "location", "nfsversion", "options", "password", "server", "serverpath", "target", "targetIQN", "username"]
 
     model_config = ConfigDict(
@@ -73,8 +74,10 @@ class PickParametersXapi91SRCreate9391093ExcludeKeyofParametersXapi91SRCreate939
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -82,6 +85,11 @@ class PickParametersXapi91SRCreate9391093ExcludeKeyofParametersXapi91SRCreate939
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -109,6 +117,11 @@ class PickParametersXapi91SRCreate9391093ExcludeKeyofParametersXapi91SRCreate939
             "targetIQN": obj.get("targetIQN"),
             "username": obj.get("username")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

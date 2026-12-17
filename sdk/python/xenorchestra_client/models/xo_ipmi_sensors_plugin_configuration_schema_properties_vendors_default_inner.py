@@ -30,6 +30,7 @@ class XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsDefaultInner(BaseMo
     """ # noqa: E501
     sensor_regexps: Optional[XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsDefaultInnerSensorRegexps] = Field(default=None, alias="sensorRegexps")
     vendor: Optional[StrictStr] = None
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["sensorRegexps", "vendor"]
 
     model_config = ConfigDict(
@@ -62,8 +63,10 @@ class XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsDefaultInner(BaseMo
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -74,6 +77,11 @@ class XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsDefaultInner(BaseMo
         # override the default output from pydantic by calling `to_dict()` of sensor_regexps
         if self.sensor_regexps:
             _dict['sensorRegexps'] = self.sensor_regexps.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -89,6 +97,11 @@ class XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsDefaultInner(BaseMo
             "sensorRegexps": XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsDefaultInnerSensorRegexps.from_dict(obj["sensorRegexps"]) if obj.get("sensorRegexps") is not None else None,
             "vendor": obj.get("vendor")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

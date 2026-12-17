@@ -79,6 +79,7 @@ class UnbrandXoHost(BaseModel):
     uuid: StrictStr
     version: StrictStr
     zstd_supported: StrictBool = Field(alias="zstdSupported")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["$PBDs", "$PCIs", "$PGPUs", "$PIFs", "$pool", "$poolId", "PCIs", "PGPUs", "PIFs", "_xapiRef", "address", "agentStartTime", "bios_strings", "build", "certificates", "chipset_info", "controlDomain", "cpus", "current_operations", "enabled", "hostname", "hvmCapable", "id", "iscsiIqn", "license_expiry", "license_params", "license_server", "logging", "memory", "multipathing", "name_description", "name_label", "otherConfig", "patches", "powerOnMode", "power_state", "productBrand", "rebootRequired", "residentVms", "startTime", "supplementalPacks", "tags", "type", "uuid", "version", "zstdSupported"]
 
     @field_validator('type')
@@ -116,8 +117,10 @@ class UnbrandXoHost(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -143,6 +146,11 @@ class UnbrandXoHost(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of supplemental_packs
         if self.supplemental_packs:
             _dict['supplementalPacks'] = self.supplemental_packs.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if agent_start_time (nullable) is None
         # and model_fields_set contains the field
         if self.agent_start_time is None and "agent_start_time" in self.model_fields_set:
@@ -217,6 +225,11 @@ class UnbrandXoHost(BaseModel):
             "version": obj.get("version"),
             "zstdSupported": obj.get("zstdSupported")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

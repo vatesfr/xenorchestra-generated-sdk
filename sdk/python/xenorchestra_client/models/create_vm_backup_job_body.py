@@ -39,6 +39,7 @@ class CreateVmBackupJobBody(BaseModel):
     type: StrictStr
     vms: Optional[Any]
     schedules: Optional[Dict[str, CreateBackupJobSchedule]] = Field(default=None, description="Construct a type with a set of properties K of type T")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["compression", "mode", "name", "proxy", "remotes", "settings", "srs", "type", "vms", "schedules"]
 
     @field_validator('compression')
@@ -89,8 +90,10 @@ class CreateVmBackupJobBody(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -107,6 +110,11 @@ class CreateVmBackupJobBody(BaseModel):
             for _key_schedules in self.schedules:
                 _field_dict[_key_schedules] = self.schedules[_key_schedules].to_dict() if self.schedules[_key_schedules] is not None else None
             _dict['schedules'] = _field_dict
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if remotes (nullable) is None
         # and model_fields_set contains the field
         if self.remotes is None and "remotes" in self.model_fields_set:
@@ -150,6 +158,11 @@ class CreateVmBackupJobBody(BaseModel):
             if obj.get("schedules") is not None
             else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

@@ -33,6 +33,7 @@ class XoAuthLdapPluginDomainGroups(BaseModel):
     filter: StrictStr
     id_attribute: StrictStr = Field(alias="idAttribute")
     members_mapping: XoAuthLdapPluginDomainGroupsMembersMapping = Field(alias="membersMapping")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["base", "displayNameAttribute", "filter", "idAttribute", "membersMapping"]
 
     model_config = ConfigDict(
@@ -65,8 +66,10 @@ class XoAuthLdapPluginDomainGroups(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -77,6 +80,11 @@ class XoAuthLdapPluginDomainGroups(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of members_mapping
         if self.members_mapping:
             _dict['membersMapping'] = self.members_mapping.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -95,6 +103,11 @@ class XoAuthLdapPluginDomainGroups(BaseModel):
             "idAttribute": obj.get("idAttribute"),
             "membersMapping": XoAuthLdapPluginDomainGroupsMembersMapping.from_dict(obj["membersMapping"]) if obj.get("membersMapping") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

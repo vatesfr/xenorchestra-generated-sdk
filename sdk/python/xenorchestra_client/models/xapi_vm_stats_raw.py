@@ -49,6 +49,7 @@ class XapiVmStatsRaw(BaseModel):
     vif_errors: Optional[XapiHostStatsRawPifs] = Field(default=None, alias="vifErrors")
     vifs: Optional[XapiHostStatsRawPifs] = None
     xvds: Optional[XapiVmStatsRawXvds] = None
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["cpuUsage", "cpus", "iops", "memory", "memoryFree", "memoryTarget", "runstateBlocked", "runstateConcurrencyHazard", "runstateFullContention", "runstateFullrun", "runstatePartialContention", "runstatePartialRun", "vbdAvgquSz", "vbdInflight", "vbdIowait", "vbdLatency", "vifErrors", "vifs", "xvds"]
 
     model_config = ConfigDict(
@@ -81,8 +82,10 @@ class XapiVmStatsRaw(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -105,6 +108,11 @@ class XapiVmStatsRaw(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of xvds
         if self.xvds:
             _dict['xvds'] = self.xvds.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -137,6 +145,11 @@ class XapiVmStatsRaw(BaseModel):
             "vifs": XapiHostStatsRawPifs.from_dict(obj["vifs"]) if obj.get("vifs") is not None else None,
             "xvds": XapiVmStatsRawXvds.from_dict(obj["xvds"]) if obj.get("xvds") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

@@ -32,6 +32,7 @@ class XoTransportEmailPluginConfigurationSchemaPropertiesTransportPropertiesSecu
     description: StrictStr
     enum: List[XoTransportEmailPluginConfigurationSchemaPropertiesTransportPropertiesSecureDefault]
     enum_names: List[StrictStr] = Field(alias="enumNames")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["default", "description", "enum", "enumNames"]
 
     model_config = ConfigDict(
@@ -64,8 +65,10 @@ class XoTransportEmailPluginConfigurationSchemaPropertiesTransportPropertiesSecu
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -82,6 +85,11 @@ class XoTransportEmailPluginConfigurationSchemaPropertiesTransportPropertiesSecu
             for _item_enum in self.enum:
                 _items.append(_item_enum.to_dict() if _item_enum is not None else None)
             _dict['enum'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -99,6 +107,11 @@ class XoTransportEmailPluginConfigurationSchemaPropertiesTransportPropertiesSecu
             "enum": [XoTransportEmailPluginConfigurationSchemaPropertiesTransportPropertiesSecureDefault.from_dict(_item) for _item in obj["enum"]] if obj.get("enum") is not None else None,
             "enumNames": obj.get("enumNames")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

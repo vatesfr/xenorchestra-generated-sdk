@@ -31,6 +31,7 @@ class PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequest(BaseMode
     """ # noqa: E501
     new_rule: PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule = Field(alias="newRule")
     old_rule: PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest = Field(alias="oldRule")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["newRule", "oldRule"]
 
     model_config = ConfigDict(
@@ -63,8 +64,10 @@ class PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequest(BaseMode
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -78,6 +81,11 @@ class PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequest(BaseMode
         # override the default output from pydantic by calling `to_dict()` of old_rule
         if self.old_rule:
             _dict['oldRule'] = self.old_rule.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -93,6 +101,11 @@ class PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequest(BaseMode
             "newRule": PluginsSdnControllerNetworksIdActionsUpdateTrafficRulePostRequestNewRule.from_dict(obj["newRule"]) if obj.get("newRule") is not None else None,
             "oldRule": PluginsSdnControllerNetworksIdActionsAddTrafficRulePostRequest.from_dict(obj["oldRule"]) if obj.get("oldRule") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

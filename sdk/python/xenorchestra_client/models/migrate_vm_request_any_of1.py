@@ -33,6 +33,7 @@ class MigrateVmRequestAnyOf1(BaseModel):
     network_id_by_vif_id: Optional[Dict[str, StrictStr]] = Field(default=None, alias="networkIdByVifId")
     sr_id: Optional[StrictStr] = Field(default=None, alias="srId")
     sr_id_by_vdi_id: Optional[Dict[str, StrictStr]] = Field(default=None, alias="srIdByVdiId")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["bypassCpuCheck", "hostId", "migrationNetworkId", "networkIdByVifId", "srId", "srIdByVdiId"]
 
     model_config = ConfigDict(
@@ -65,8 +66,10 @@ class MigrateVmRequestAnyOf1(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -74,6 +77,11 @@ class MigrateVmRequestAnyOf1(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -93,6 +101,11 @@ class MigrateVmRequestAnyOf1(BaseModel):
             "srId": obj.get("srId"),
             "srIdByVdiId": obj.get("srIdByVdiId")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

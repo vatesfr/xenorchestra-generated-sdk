@@ -34,6 +34,7 @@ class XoNetboxPluginConfiguration(BaseModel):
     sync_interval: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="synchronization interval in hours, auto-sync is disabled if undefined", alias="syncInterval")
     sync_users: Optional[StrictBool] = Field(default=None, description="synchronize XO users as Netbox tenants and bind VM creators", alias="syncUsers")
     token: StrictStr
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["allowUnauthorized", "endpoint", "ignoreRfc1918", "pools", "syncInterval", "syncUsers", "token"]
 
     model_config = ConfigDict(
@@ -66,8 +67,10 @@ class XoNetboxPluginConfiguration(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -75,6 +78,11 @@ class XoNetboxPluginConfiguration(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -95,6 +103,11 @@ class XoNetboxPluginConfiguration(BaseModel):
             "syncUsers": obj.get("syncUsers"),
             "token": obj.get("token")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

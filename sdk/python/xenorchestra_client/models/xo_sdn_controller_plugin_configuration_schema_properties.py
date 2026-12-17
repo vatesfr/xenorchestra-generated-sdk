@@ -31,6 +31,7 @@ class XoSdnControllerPluginConfigurationSchemaProperties(BaseModel):
     """ # noqa: E501
     cert_dir: XoAuthGooglePluginConfigurationSchemaPropertiesCallbackURL = Field(alias="cert-dir")
     override_certs: XoSdnControllerPluginConfigurationSchemaPropertiesOverrideCerts = Field(alias="override-certs")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["cert-dir", "override-certs"]
 
     model_config = ConfigDict(
@@ -63,8 +64,10 @@ class XoSdnControllerPluginConfigurationSchemaProperties(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -78,6 +81,11 @@ class XoSdnControllerPluginConfigurationSchemaProperties(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of override_certs
         if self.override_certs:
             _dict['override-certs'] = self.override_certs.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -93,6 +101,11 @@ class XoSdnControllerPluginConfigurationSchemaProperties(BaseModel):
             "cert-dir": XoAuthGooglePluginConfigurationSchemaPropertiesCallbackURL.from_dict(obj["cert-dir"]) if obj.get("cert-dir") is not None else None,
             "override-certs": XoSdnControllerPluginConfigurationSchemaPropertiesOverrideCerts.from_dict(obj["override-certs"]) if obj.get("override-certs") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

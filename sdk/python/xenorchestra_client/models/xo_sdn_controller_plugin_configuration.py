@@ -29,6 +29,7 @@ class XoSdnControllerPluginConfiguration(BaseModel):
     """ # noqa: E501
     cert_dir: Optional[StrictStr] = Field(default=None, description="directory containing `client-cert.pem`, `client-key.pem` and `ca-cert.pem`, self-signed certificates are created if undefined", alias="cert-dir")
     override_certs: Optional[StrictBool] = Field(default=None, description="replace already existing SDN controller CA certificate", alias="override-certs")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["cert-dir", "override-certs"]
 
     model_config = ConfigDict(
@@ -61,8 +62,10 @@ class XoSdnControllerPluginConfiguration(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -70,6 +73,11 @@ class XoSdnControllerPluginConfiguration(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -85,6 +93,11 @@ class XoSdnControllerPluginConfiguration(BaseModel):
             "cert-dir": obj.get("cert-dir"),
             "override-certs": obj.get("override-certs")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 
