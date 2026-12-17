@@ -43,6 +43,8 @@ All generated clients currently exercise the same scenarios:
 - preservation of a Host property the schema does not declare (Python);
 - a plugin schema's own `additionalProperties` property, kept beside the
   properties the schema does not declare (Python);
+- `create_vm` disks that change or remove a template disk keep their
+  `userdevice` and `destroy` in the request body (Python);
 - deserialization of a complete Pool fixture;
 - deserialization of the Host collection as resource links;
 - collection `limit`, `filter`, selected `fields` and an empty result;
