@@ -6,7 +6,7 @@ publish = false
 
 [dependencies]
 serde_json = "1"
-tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
 xenorchestra-generated-sdk = { path = "../../sdk/rust" }
 
 [workspace]

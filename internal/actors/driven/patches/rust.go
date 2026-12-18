@@ -104,7 +104,7 @@ the server returns an incompatible streaming representation.
 	if err := applyExactReplacements(readme, readmeReplacements); err != nil {
 		return fmt.Errorf("patch Rust README: %w", err)
 	}
-	return nil
+	return patchRustEventStream(root)
 }
 
 func patchRustCollectionModels(root string) error {

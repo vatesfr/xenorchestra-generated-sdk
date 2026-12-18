@@ -140,6 +140,7 @@ pub mod rbacs_api;
 pub mod restore_logs_api;
 pub mod schedules_api;
 pub mod sdn_controller_api;
+pub mod server_sent_events;
 pub mod servers_api;
 pub mod sms_api;
 pub mod srs_api;

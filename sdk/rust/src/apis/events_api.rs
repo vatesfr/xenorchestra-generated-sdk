@@ -107,7 +107,7 @@ pub async fn add_subscription(
 /// Opens an SSE (Server-Sent Events) connection.  By default, there are no active subscriptions in the stream. To add subscriptions, use the following endpoint:     POST /rest/v0/events/:id/subscriptions   Events you will receive: - **init**: The first event you will receive.   Data: the connection ID.  - **ping**: A simple event used to keep the connection alive between the server and the client.   Data: the event timestamp.  - **add**: Triggered when an object has been added.   Data: the added object.  - **update**: Triggered when an object has been updated.   Data: the updated object.  - **remove**: Triggered when an object has been removed.   Data: the removed object.
 pub async fn open_sse_connection(
     configuration: &configuration::Configuration,
-) -> Result<(), Error<OpenSseConnectionError>> {
+) -> Result<super::server_sent_events::ServerSentEvents, Error<OpenSseConnectionError>> {
     let uri_str = format!("{}/events", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
@@ -124,13 +124,15 @@ pub async fn open_sse_connection(
         );
     };
 
+    req_builder = req_builder.header(reqwest::header::ACCEPT, "text/event-stream");
+
     let req = req_builder.build()?;
     let resp = configuration.client.execute(req).await?;
 
     let status = resp.status();
 
     if !status.is_client_error() && !status.is_server_error() {
-        Ok(())
+        Ok(super::server_sent_events::ServerSentEvents::new(resp))
     } else {
         let content = resp.text().await?;
         let entity: Option<OpenSseConnectionError> = serde_json::from_str(&content).ok();
