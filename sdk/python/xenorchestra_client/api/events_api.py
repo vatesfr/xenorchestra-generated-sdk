@@ -22,6 +22,7 @@ from xenorchestra_client.models.xo_listener_type import XoListenerType
 
 from xenorchestra_client.api_client import ApiClient, RequestSerialized
 from xenorchestra_client.api_response import ApiResponse
+from xenorchestra_client.server_sent_events import ServerSentEvents
 from xenorchestra_client.rest import RESTResponseType
 
 
@@ -352,7 +353,7 @@ class EventsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
+    ) -> ServerSentEvents:
         """open_sse_connection
 
         Opens an SSE (Server-Sent Events) connection.  By default, there are no active subscriptions in the stream. To add subscriptions, use the following endpoint:     POST /rest/v0/events/:id/subscriptions   Events you will receive: - **init**: The first event you will receive.   Data: the connection ID.  - **ping**: A simple event used to keep the connection alive between the server and the client.   Data: the event timestamp.  - **add**: Triggered when an object has been added.   Data: the added object.  - **update**: Triggered when an object has been updated.   Data: the updated object.  - **remove**: Triggered when an object has been removed.   Data: the removed object.
@@ -376,7 +377,8 @@ class EventsApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: The events as they arrive. Iterating blocks until the next one;
+                 close it, or use it in a with statement, to end the connection.
         """ # noqa: E501
 
         _param = self._open_sse_connection_serialize(
@@ -395,11 +397,13 @@ class EventsApi:
             *_param,
             _request_timeout=_request_timeout
         )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
+        if not 200 <= response_data.status <= 299:
+            response_data.read()
+            self.api_client.response_deserialize(
+                response_data=response_data,
+                response_types_map=_response_types_map,
+            )
+        return ServerSentEvents(response_data.response)
 
 
     @validate_call
@@ -417,7 +421,7 @@ class EventsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
+    ) -> ApiResponse[ServerSentEvents]:
         """open_sse_connection
 
         Opens an SSE (Server-Sent Events) connection.  By default, there are no active subscriptions in the stream. To add subscriptions, use the following endpoint:     POST /rest/v0/events/:id/subscriptions   Events you will receive: - **init**: The first event you will receive.   Data: the connection ID.  - **ping**: A simple event used to keep the connection alive between the server and the client.   Data: the event timestamp.  - **add**: Triggered when an object has been added.   Data: the added object.  - **update**: Triggered when an object has been updated.   Data: the updated object.  - **remove**: Triggered when an object has been removed.   Data: the removed object.
@@ -441,7 +445,8 @@ class EventsApi:
                             request; this effectively ignores the host_index
                             in the spec for a single request.
         :type _host_index: int, optional
-        :return: Returns the result object.
+        :return: The events as they arrive. Iterating blocks until the next one;
+                 close it, or use it in a with statement, to end the connection.
         """ # noqa: E501
 
         _param = self._open_sse_connection_serialize(
@@ -460,10 +465,17 @@ class EventsApi:
             *_param,
             _request_timeout=_request_timeout
         )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
+        if not 200 <= response_data.status <= 299:
+            response_data.read()
+            self.api_client.response_deserialize(
+                response_data=response_data,
+                response_types_map=_response_types_map,
+            )
+        return ApiResponse(
+            status_code=response_data.status,
+            data=ServerSentEvents(response_data.response),
+            headers=response_data.getheaders(),
+            raw_data=b"",
         )
 
 
@@ -555,6 +567,8 @@ class EventsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = 'text/event-stream'
 
 
 
