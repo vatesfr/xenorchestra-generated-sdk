@@ -97,7 +97,9 @@ jobs:
             --form bundle=@bundle.zip \
             "https://central.sonatype.com/api/v1/publisher/upload?publishingType=AUTOMATIC&name=$GITHUB_REF_NAME")"
           echo "Deployment $deployment"
-          for _ in $(seq 120); do
+          # Validation takes minutes, but the PUBLISHING state regularly lasts
+          # more than an hour on the Central Portal.
+          for _ in $(seq 240); do
             status="$(curl --fail-with-body --silent --show-error --request POST --header "$authorization" \
               "https://central.sonatype.com/api/v1/publisher/status?id=$deployment")"
             state="$(jq -r .deploymentState <<<"$status")"
@@ -106,7 +108,7 @@ jobs:
               PUBLISHED) exit 0 ;;
               FAILED) jq . <<<"$status" >&2; exit 1 ;;
             esac
-            sleep 30
+            sleep 60
           done
-          echo "Deployment $deployment was not published after 60 minutes" >&2
+          echo "Deployment $deployment was not published after 4 hours; check https://central.sonatype.com/publishing/deployments before retrying" >&2
           exit 1
