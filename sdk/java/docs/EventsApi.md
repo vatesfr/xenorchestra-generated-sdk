@@ -183,7 +183,7 @@ ApiResponse<[**CreateAclV2Privilege201Response**](CreateAclV2Privilege201Respons
 
 ## openSseConnection
 
-> void openSseConnection()
+> Stream<ServerSentEvent> openSseConnection()
 
 
 
@@ -198,7 +198,9 @@ import tech.vates.xenorchestra.client.ApiException;
 import tech.vates.xenorchestra.client.Configuration;
 import tech.vates.xenorchestra.client.auth.*;
 import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.ServerSentEvent;
 import tech.vates.xenorchestra.client.api.EventsApi;
+import java.util.stream.Stream;
 
 public class Example {
     public static void main(String[] args) {
@@ -218,7 +220,9 @@ public class Example {
 
         EventsApi apiInstance = new EventsApi(defaultClient);
         try {
-            apiInstance.openSseConnection();
+            try (Stream<ServerSentEvent> events = apiInstance.openSseConnection()) {
+                events.forEach(event -> System.out.println(event.event() + ": " + event.data()));
+            }
         } catch (ApiException e) {
             System.err.println("Exception when calling EventsApi#openSseConnection");
             System.err.println("Status code: " + e.getCode());
@@ -237,7 +241,7 @@ This endpoint does not need any parameter.
 ### Return type
 
 
-null (empty response body)
+Stream<ServerSentEvent>: the events as they arrive. Close it to end the connection.
 
 ### Authorization
 
@@ -246,7 +250,7 @@ null (empty response body)
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: text/event-stream
 
 ### HTTP response details
 | Status code | Description | Response headers |
@@ -257,7 +261,7 @@ null (empty response body)
 
 ## openSseConnectionWithHttpInfo
 
-> ApiResponse<Void> openSseConnectionWithHttpInfo()
+> ApiResponse<Stream<ServerSentEvent>> openSseConnectionWithHttpInfo()
 
 
 
@@ -273,7 +277,9 @@ import tech.vates.xenorchestra.client.ApiResponse;
 import tech.vates.xenorchestra.client.Configuration;
 import tech.vates.xenorchestra.client.auth.*;
 import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.ServerSentEvent;
 import tech.vates.xenorchestra.client.api.EventsApi;
+import java.util.stream.Stream;
 
 public class Example {
     public static void main(String[] args) {
@@ -293,9 +299,10 @@ public class Example {
 
         EventsApi apiInstance = new EventsApi(defaultClient);
         try {
-            ApiResponse<Void> response = apiInstance.openSseConnectionWithHttpInfo();
+            ApiResponse<Stream<ServerSentEvent>> response = apiInstance.openSseConnectionWithHttpInfo();
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
+            response.getData().close();
         } catch (ApiException e) {
             System.err.println("Exception when calling EventsApi#openSseConnection");
             System.err.println("Status code: " + e.getCode());
@@ -314,7 +321,7 @@ This endpoint does not need any parameter.
 ### Return type
 
 
-ApiResponse<Void>
+ApiResponse<Stream<ServerSentEvent>>
 
 ### Authorization
 
@@ -323,7 +330,7 @@ ApiResponse<Void>
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: text/event-stream
 
 ### HTTP response details
 | Status code | Description | Response headers |

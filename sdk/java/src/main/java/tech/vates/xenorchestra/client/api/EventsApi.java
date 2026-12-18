@@ -17,6 +17,7 @@ import tech.vates.xenorchestra.client.ApiException;
 import tech.vates.xenorchestra.client.ApiResponse;
 import tech.vates.xenorchestra.client.Configuration;
 import tech.vates.xenorchestra.client.Pair;
+import tech.vates.xenorchestra.client.ServerSentEvent;
 
 import tech.vates.xenorchestra.client.model.AddSubscriptionRequest;
 import tech.vates.xenorchestra.client.model.CreateAclV2Privilege201Response;
@@ -299,29 +300,35 @@ public class EventsApi {
   /**
    * 
    * Opens an SSE (Server-Sent Events) connection.  By default, there are no active subscriptions in the stream. To add subscriptions, use the following endpoint:     POST /rest/v0/events/:id/subscriptions   Events you will receive: - **init**: The first event you will receive.   Data: the connection ID.  - **ping**: A simple event used to keep the connection alive between the server and the client.   Data: the event timestamp.  - **add**: Triggered when an object has been added.   Data: the added object.  - **update**: Triggered when an object has been updated.   Data: the updated object.  - **remove**: Triggered when an object has been removed.   Data: the removed object.
+   * <p>The stream holds the HTTP connection open until it is closed: use it in a
+   * try-with-resources statement. Reading it blocks until the next event, and an
+   * I/O error while reading is thrown as an {@link java.io.UncheckedIOException}.</p>
+   *
+   * @return The events, in the order the server sends them.
    * @throws ApiException if fails to make API call
    */
-  public void openSseConnection() throws ApiException {
-    openSseConnection(null);
+  public java.util.stream.Stream<ServerSentEvent> openSseConnection() throws ApiException {
+    return openSseConnection(null);
   }
 
   /**
    * 
    * Opens an SSE (Server-Sent Events) connection.  By default, there are no active subscriptions in the stream. To add subscriptions, use the following endpoint:     POST /rest/v0/events/:id/subscriptions   Events you will receive: - **init**: The first event you will receive.   Data: the connection ID.  - **ping**: A simple event used to keep the connection alive between the server and the client.   Data: the event timestamp.  - **add**: Triggered when an object has been added.   Data: the added object.  - **update**: Triggered when an object has been updated.   Data: the updated object.  - **remove**: Triggered when an object has been removed.   Data: the removed object.
    * @param headers Optional headers to include in the request
+   * @return The events, in the order the server sends them. Close the stream to end the connection.
    * @throws ApiException if fails to make API call
    */
-  public void openSseConnection(Map<String, String> headers) throws ApiException {
-    openSseConnectionWithHttpInfo(headers);
+  public java.util.stream.Stream<ServerSentEvent> openSseConnection(Map<String, String> headers) throws ApiException {
+    return openSseConnectionWithHttpInfo(headers).getData();
   }
 
   /**
    * 
    * Opens an SSE (Server-Sent Events) connection.  By default, there are no active subscriptions in the stream. To add subscriptions, use the following endpoint:     POST /rest/v0/events/:id/subscriptions   Events you will receive: - **init**: The first event you will receive.   Data: the connection ID.  - **ping**: A simple event used to keep the connection alive between the server and the client.   Data: the event timestamp.  - **add**: Triggered when an object has been added.   Data: the added object.  - **update**: Triggered when an object has been updated.   Data: the updated object.  - **remove**: Triggered when an object has been removed.   Data: the removed object.
-   * @return ApiResponse&lt;Void&gt;
+   * @return ApiResponse&lt;Stream&lt;ServerSentEvent&gt;&gt;: close its data to end the connection.
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Void> openSseConnectionWithHttpInfo() throws ApiException {
+  public ApiResponse<java.util.stream.Stream<ServerSentEvent>> openSseConnectionWithHttpInfo() throws ApiException {
     return openSseConnectionWithHttpInfo(null);
   }
 
@@ -329,10 +336,10 @@ public class EventsApi {
    * 
    * Opens an SSE (Server-Sent Events) connection.  By default, there are no active subscriptions in the stream. To add subscriptions, use the following endpoint:     POST /rest/v0/events/:id/subscriptions   Events you will receive: - **init**: The first event you will receive.   Data: the connection ID.  - **ping**: A simple event used to keep the connection alive between the server and the client.   Data: the event timestamp.  - **add**: Triggered when an object has been added.   Data: the added object.  - **update**: Triggered when an object has been updated.   Data: the updated object.  - **remove**: Triggered when an object has been removed.   Data: the removed object.
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;Void&gt;
+   * @return ApiResponse&lt;Stream&lt;ServerSentEvent&gt;&gt;: close its data to end the connection.
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Void> openSseConnectionWithHttpInfo(Map<String, String> headers) throws ApiException {
+  public ApiResponse<java.util.stream.Stream<ServerSentEvent>> openSseConnectionWithHttpInfo(Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = openSseConnectionRequestBuilder(headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -341,29 +348,17 @@ public class EventsApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
-      InputStream localVarResponseBody = null;
-      try {
-        if (localVarResponse.statusCode()/ 100 != 2) {
-          throw getApiException("openSseConnection", localVarResponse);
-        }
-        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
-        if (localVarResponseBody != null) {
-          localVarResponseBody.readAllBytes();
-        }
-        return new ApiResponse<>(
-            localVarResponse.statusCode(),
-            localVarResponse.headers().map(),
-            null
-        );
-      } finally {
-        if (localVarResponseBody != null) {
-          localVarResponseBody.close();
-        }
+      if (localVarResponse.statusCode() / 100 != 2) {
+        throw getApiException("openSseConnection", localVarResponse);
       }
+      return new ApiResponse<>(
+          localVarResponse.statusCode(),
+          localVarResponse.headers().map(),
+          ServerSentEvent.read(ApiClient.getResponseBody(localVarResponse))
+      );
     } catch (IOException e) {
       throw new ApiException(e);
-    }
-    catch (InterruptedException e) {
+    } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
       throw new ApiException(e);
     }
@@ -377,7 +372,7 @@ public class EventsApi {
 
     localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
 
-    localVarRequestBuilder.header("Accept", "application/json");
+    localVarRequestBuilder.header("Accept", "text/event-stream");
 
     localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
     if (memberVarReadTimeout != null) {

@@ -96,6 +96,9 @@ func patchGeneratedJava(root string) error {
 `, 1); err != nil {
 		return fmt.Errorf("patch Java authentication: %w", err)
 	}
+	if err := patchJavaEventStream(root); err != nil {
+		return err
+	}
 	// The native library's pom template hard-codes Java 11. Target Java 25,
 	// with --release so the build also checks the API against that version.
 	if err := replaceExactlyInFile(filepath.Join(root, "pom.xml"),
