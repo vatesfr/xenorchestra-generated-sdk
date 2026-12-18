@@ -43,6 +43,8 @@ All generated clients currently exercise the same scenarios:
 - preservation of a Host property the schema does not declare (Python);
 - a plugin schema's own `additionalProperties` property, kept beside the
   properties the schema does not declare (Python);
+- a `$` property and its twin without `$` (`$PIFs` and `PIFs`, `$type` and
+  `type`) both kept, the `$` one as a `dollar_` attribute (Python);
 - `create_vm` disks that change or remove a template disk keep their
   `userdevice` and `destroy` in the request body (Python);
 - `create_vm` disks that add, change or remove a disk each send only their own

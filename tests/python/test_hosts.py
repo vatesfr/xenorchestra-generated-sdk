@@ -34,6 +34,13 @@ class HostsContractTest(unittest.TestCase):
 
         self.assertEqual(host.to_dict()["href"], f"/rest/v0/hosts/{HOST_ID}")
 
+    def test_keeps_both_the_dollar_and_the_plain_link_properties(self):
+        # Without the $, $PIFs and PIFs would be the same Python attribute.
+        host = hosts_api().get_host(HOST_ID).to_dict()
+
+        for key in ("$PCIs", "PCIs", "$PGPUs", "PGPUs", "$PIFs", "PIFs"):
+            self.assertIn(key, host)
+
     def test_lists_host_fixture_links(self):
         hosts = hosts_api().get_hosts(limit=10)
 

@@ -34,9 +34,9 @@ class UnbrandXoHost(BaseModel):
     UnbrandXoHost
     """ # noqa: E501
     pbds: List[StrictStr] = Field(alias="$PBDs")
-    pcis: List[StrictStr] = Field(alias="$PCIs")
-    pgpus: List[StrictStr] = Field(alias="$PGPUs")
-    pifs: List[StrictStr] = Field(alias="$PIFs")
+    dollar_pcis: List[StrictStr] = Field(alias="$PCIs")
+    dollar_pgpus: List[StrictStr] = Field(alias="$PGPUs")
+    dollar_pifs: List[StrictStr] = Field(alias="$PIFs")
     pool: StrictStr = Field(alias="$pool")
     pool_id: StrictStr = Field(alias="$poolId")
     pcis: List[StrictStr] = Field(alias="PCIs")

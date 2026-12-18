@@ -27,13 +27,13 @@ class XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitorsItemsPropertiesUui
     """
     XoPerfAlertPluginConfigurationSchemaPropertiesVmMonitorsItemsPropertiesUuidsItems
     """ # noqa: E501
-    type: StrictStr = Field(alias="$type")
+    dollar_type: StrictStr = Field(alias="$type")
     type: StrictStr
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["$type", "type"]
 
-    @field_validator('type')
-    def type_validate_enum(cls, value):
+    @field_validator('dollar_type')
+    def dollar_type_validate_enum(cls, value):
         """Validates the enum"""
         return value
 

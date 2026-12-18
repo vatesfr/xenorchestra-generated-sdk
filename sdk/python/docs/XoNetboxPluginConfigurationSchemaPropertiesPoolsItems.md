@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** | **str** |  | 
+**dollar_type** | **str** |  | 
 **type** | **str** |  | 
 
 ## Example
