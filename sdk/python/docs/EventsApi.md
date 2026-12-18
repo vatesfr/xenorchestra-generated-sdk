@@ -99,7 +99,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **open_sse_connection**
-> open_sse_connection()
+> ServerSentEvents open_sse_connection()
 
 Opens an SSE (Server-Sent Events) connection.
 
@@ -164,7 +164,9 @@ with xenorchestra_client.ApiClient(configuration) as api_client:
     api_instance = xenorchestra_client.EventsApi(api_client)
 
     try:
-        api_instance.open_sse_connection()
+        with api_instance.open_sse_connection() as events:
+            for event in events:
+                print(event.event, event.data)
     except Exception as e:
         print("Exception when calling EventsApi->open_sse_connection: %s\n" % e)
 ```
@@ -177,7 +179,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+ServerSentEvents: the events as they arrive. Close it, or use it in a with statement, to end the connection.
 
 ### Authorization
 
@@ -186,7 +188,7 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: text/event-stream
 
 ### HTTP response details
 

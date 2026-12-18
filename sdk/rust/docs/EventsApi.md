@@ -43,7 +43,7 @@ Name | Type | Description  | Required | Notes
 
 ## open_sse_connection
 
-> open_sse_connection()
+> crate::apis::server_sent_events::ServerSentEvents open_sse_connection()
 
 
 Opens an SSE (Server-Sent Events) connection.  By default, there are no active subscriptions in the stream. To add subscriptions, use the following endpoint:     POST /rest/v0/events/:id/subscriptions   Events you will receive: - **init**: The first event you will receive.   Data: the connection ID.  - **ping**: A simple event used to keep the connection alive between the server and the client.   Data: the event timestamp.  - **add**: Triggered when an object has been added.   Data: the added object.  - **update**: Triggered when an object has been updated.   Data: the updated object.  - **remove**: Triggered when an object has been removed.   Data: the removed object.
@@ -54,7 +54,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
- (empty response body)
+[**ServerSentEvents**](../src/apis/server_sent_events.rs): the events as they arrive, read with `next().await`. Drop it to end the connection.
 
 ### Authorization
 
@@ -63,7 +63,7 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: text/event-stream
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

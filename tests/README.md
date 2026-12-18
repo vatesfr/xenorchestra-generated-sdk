@@ -57,6 +57,12 @@ All generated clients currently exercise the same scenarios:
 - an asynchronous VM start with `sync=false`, HTTP 202 and task lookup;
 - deserialization of the successful task and its association with the VM;
 - preservation of HTTP 400 for an invalid VM action request.
+- reading the `GET /events` Server-Sent Events stream as it arrives, with
+  `Accept: text/event-stream` and the authentication cookie, the connection
+  ended when the events are closed, dropped or cancelled, the status of a
+  refused connection, and the parsing of the event format; in Java, also a
+  read timeout shorter than the gap between events. These tests serve the
+  stream themselves, since the simulator has no event stream.
 
 The target is progressive compatibility with every behavior implemented by
 the pinned simulator. Equivalent generic CRUD routes need not all duplicate
@@ -119,7 +125,8 @@ the single `make test` roadmap, but require improving the mock first:
 - non-404 failures and deserialization of structured API error bodies;
 - actual `ndjson`/Markdown content negotiation rather than merely passing the
   related query parameters;
-- event or streaming endpoints and connection lifecycle;
+- event or streaming endpoints and connection lifecycle against the
+  simulator;
 - long-running actions and state transitions such as VM lifecycle, migration,
   backup and restore operations;
 - transport behavior such as authentication headers, timeouts and connection

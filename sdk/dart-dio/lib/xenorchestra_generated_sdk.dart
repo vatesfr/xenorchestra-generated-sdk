@@ -8,6 +8,7 @@ export 'package:xenorchestra_generated_sdk/src/auth/basic_auth.dart';
 export 'package:xenorchestra_generated_sdk/src/auth/bearer_auth.dart';
 export 'package:xenorchestra_generated_sdk/src/auth/oauth.dart';
 export 'package:xenorchestra_generated_sdk/src/serializers.dart';
+export 'package:xenorchestra_generated_sdk/src/server_sent_events.dart';
 export 'package:xenorchestra_generated_sdk/src/model/date.dart';
 
 export 'package:xenorchestra_generated_sdk/src/api/alarms_api.dart';
