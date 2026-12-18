@@ -121,5 +121,5 @@ func patchGeneratedDart(root string) error {
 	if err := writeGenerated(filepath.Join(root, "CHANGELOG.md"), changelog); err != nil {
 		return fmt.Errorf("write Dart changelog: %w", err)
 	}
-	return nil
+	return patchDartEventStream(root)
 }

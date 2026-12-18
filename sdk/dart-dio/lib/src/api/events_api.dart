@@ -9,6 +9,7 @@ import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
 import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/server_sent_events.dart';
 import 'package:xenorchestra_generated_sdk/src/model/add_subscription_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/create_acl_v2_privilege201_response.dart';
 import 'package:xenorchestra_generated_sdk/src/model/xo_listener_type.dart';
@@ -142,9 +143,11 @@ class EventsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with the events as they arrive as data.
+  /// Cancel the subscription to the stream, or the [cancelToken], to end the connection.
+  /// A [BaseOptions.receiveTimeout] must exceed the time between two events.
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<void>> openSseConnection({
+  Future<Response<Stream<ServerSentEvent>>> openSseConnection({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -156,6 +159,7 @@ class EventsApi {
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
+        'Accept': 'text/event-stream',
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -175,17 +179,34 @@ class EventsApi {
         ...?extra,
       },
       validateStatus: validateStatus,
+      responseType: ResponseType.stream,
     );
 
-    final _response = await _dio.request<Object>(
+    final _connection = CancelToken();
+    cancelToken?.whenCancel.then((_) => _connection.cancel());
+
+    final _response = await _dio.request<ResponseBody>(
       _path,
       options: _options,
-      cancelToken: cancelToken,
+      cancelToken: _connection,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    return Response<Stream<ServerSentEvent>>(
+      data: parseServerSentEvents(_response.data!.stream, onClose: () {
+        if (!_connection.isCancelled) {
+          _connection.cancel();
+        }
+      }),
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// removeSubscription
