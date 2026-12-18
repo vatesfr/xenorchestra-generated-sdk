@@ -12,27 +12,24 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct UnbrandCreateVmBodyVdisInnerAnyOf1 {
+pub struct UnbrandCreateVmBodyVdisInnerOneOf {
     #[serde(rename = "name_description", skip_serializing_if = "Option::is_none")]
     pub name_description: Option<String>,
-    #[serde(rename = "name_label", skip_serializing_if = "Option::is_none")]
-    pub name_label: Option<String>,
-    #[serde(rename = "size", skip_serializing_if = "Option::is_none")]
-    pub size: Option<f64>,
+    #[serde(rename = "name_label")]
+    pub name_label: String,
+    #[serde(rename = "size")]
+    pub size: f64,
     #[serde(rename = "sr", skip_serializing_if = "Option::is_none")]
     pub sr: Option<String>,
-    #[serde(rename = "userdevice")]
-    pub userdevice: String,
 }
 
-impl UnbrandCreateVmBodyVdisInnerAnyOf1 {
-    pub fn new(userdevice: String) -> UnbrandCreateVmBodyVdisInnerAnyOf1 {
-        UnbrandCreateVmBodyVdisInnerAnyOf1 {
+impl UnbrandCreateVmBodyVdisInnerOneOf {
+    pub fn new(name_label: String, size: f64) -> UnbrandCreateVmBodyVdisInnerOneOf {
+        UnbrandCreateVmBodyVdisInnerOneOf {
             name_description: None,
-            name_label: None,
-            size: None,
+            name_label,
+            size,
             sr: None,
-            userdevice,
         }
     }
 }

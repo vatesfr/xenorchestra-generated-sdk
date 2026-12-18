@@ -1,6 +1,10 @@
 use xenorchestra_generated_sdk::{
     apis::{configuration::Configuration, tasks_api, vms_api},
-    models::{RevertSnapshotVmRequest, StartVmRequest, unbrand_xo_task_::Status},
+    models::{
+        RevertSnapshotVmRequest, StartVmRequest, UnbrandCreateVmBody, UnbrandCreateVmBodyVdisInner,
+        UnbrandCreateVmBodyVdisInnerOneOf, UnbrandCreateVmBodyVdisInnerOneOf1,
+        UnbrandCreateVmBodyVdisInnerOneOf2, unbrand_xo_task_::Status,
+    },
 };
 
 const VM_ID: &str = "33333333-3333-4333-8333-333333333333";
@@ -45,4 +49,34 @@ async fn reports_an_invalid_vm_action_as_bad_request() {
     .expect_err("a revert without snapshotId should be rejected");
 
     assert!(error.to_string().contains("400"));
+}
+
+#[test]
+fn create_vm_body_keeps_each_disk_variant() {
+    // A disk adds a disk, changes a template disk or removes one: each sends
+    // only its own properties. The simulator does not keep vdis, so check the
+    // body the client sends.
+    let mut root = UnbrandCreateVmBodyVdisInnerOneOf1::new("0".to_owned());
+    root.name_label = Some("root".to_owned());
+    root.size = Some(21474836480.0);
+    let mut body = UnbrandCreateVmBody::new("vm".to_owned(), "t".to_owned());
+    body.vdis = Some(vec![
+        UnbrandCreateVmBodyVdisInner::UnbrandCreateVmBodyVdisInnerOneOf1(Box::new(root)),
+        UnbrandCreateVmBodyVdisInner::UnbrandCreateVmBodyVdisInnerOneOf2(Box::new(
+            UnbrandCreateVmBodyVdisInnerOneOf2::new(true, "1".to_owned()),
+        )),
+        UnbrandCreateVmBodyVdisInner::UnbrandCreateVmBodyVdisInnerOneOf(Box::new(
+            UnbrandCreateVmBodyVdisInnerOneOf::new("data".to_owned(), 1073741824.0),
+        )),
+    ]);
+
+    let sent = serde_json::to_value(&body).expect("the body should serialize");
+    assert_eq!(
+        sent["vdis"],
+        serde_json::json!([
+            {"userdevice": "0", "name_label": "root", "size": 21474836480.0},
+            {"userdevice": "1", "destroy": true},
+            {"name_label": "data", "size": 1073741824.0},
+        ])
+    );
 }

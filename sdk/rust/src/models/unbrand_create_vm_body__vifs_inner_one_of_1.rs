@@ -12,18 +12,15 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct UnbrandCreateVmBodyVdisInnerAnyOf2 {
+pub struct UnbrandCreateVmBodyVifsInnerOneOf1 {
     #[serde(rename = "destroy")]
     pub destroy: bool,
-    #[serde(rename = "userdevice")]
-    pub userdevice: String,
+    #[serde(rename = "device")]
+    pub device: String,
 }
 
-impl UnbrandCreateVmBodyVdisInnerAnyOf2 {
-    pub fn new(destroy: bool, userdevice: String) -> UnbrandCreateVmBodyVdisInnerAnyOf2 {
-        UnbrandCreateVmBodyVdisInnerAnyOf2 {
-            destroy,
-            userdevice,
-        }
+impl UnbrandCreateVmBodyVifsInnerOneOf1 {
+    pub fn new(destroy: bool, device: String) -> UnbrandCreateVmBodyVifsInnerOneOf1 {
+        UnbrandCreateVmBodyVifsInnerOneOf1 { destroy, device }
     }
 }

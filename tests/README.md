@@ -45,6 +45,8 @@ All generated clients currently exercise the same scenarios:
   properties the schema does not declare (Python);
 - `create_vm` disks that change or remove a template disk keep their
   `userdevice` and `destroy` in the request body (Python);
+- `create_vm` disks that add, change or remove a disk each send only their own
+  properties (Rust);
 - deserialization of a complete Pool fixture;
 - deserialization of the Host collection as resource links;
 - collection `limit`, `filter`, selected `fields` and an empty result;

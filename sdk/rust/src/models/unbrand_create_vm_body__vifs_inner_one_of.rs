@@ -12,7 +12,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct UnbrandCreateVmBodyVifsInnerAnyOf {
+pub struct UnbrandCreateVmBodyVifsInnerOneOf {
     #[serde(rename = "device", skip_serializing_if = "Option::is_none")]
     pub device: Option<String>,
     #[serde(rename = "ipv4_allowed", skip_serializing_if = "Option::is_none")]
@@ -27,9 +27,9 @@ pub struct UnbrandCreateVmBodyVifsInnerAnyOf {
     pub network: String,
 }
 
-impl UnbrandCreateVmBodyVifsInnerAnyOf {
-    pub fn new(network: String) -> UnbrandCreateVmBodyVifsInnerAnyOf {
-        UnbrandCreateVmBodyVifsInnerAnyOf {
+impl UnbrandCreateVmBodyVifsInnerOneOf {
+    pub fn new(network: String) -> UnbrandCreateVmBodyVifsInnerOneOf {
+        UnbrandCreateVmBodyVifsInnerOneOf {
             device: None,
             ipv4_allowed: None,
             ipv6_allowed: None,
