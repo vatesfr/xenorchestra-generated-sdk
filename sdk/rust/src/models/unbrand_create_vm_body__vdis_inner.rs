@@ -11,36 +11,16 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct UnbrandCreateVmBodyVdisInner {
-    #[serde(rename = "name_description", skip_serializing_if = "Option::is_none")]
-    pub name_description: Option<String>,
-    #[serde(rename = "name_label")]
-    pub name_label: String,
-    #[serde(rename = "size")]
-    pub size: f64,
-    #[serde(rename = "sr", skip_serializing_if = "Option::is_none")]
-    pub sr: Option<String>,
-    #[serde(rename = "userdevice")]
-    pub userdevice: String,
-    #[serde(rename = "destroy")]
-    pub destroy: bool,
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UnbrandCreateVmBodyVdisInner {
+    UnbrandCreateVmBodyVdisInnerOneOf(Box<models::UnbrandCreateVmBodyVdisInnerOneOf>),
+    UnbrandCreateVmBodyVdisInnerOneOf1(Box<models::UnbrandCreateVmBodyVdisInnerOneOf1>),
+    UnbrandCreateVmBodyVdisInnerOneOf2(Box<models::UnbrandCreateVmBodyVdisInnerOneOf2>),
 }
 
-impl UnbrandCreateVmBodyVdisInner {
-    pub fn new(
-        name_label: String,
-        size: f64,
-        userdevice: String,
-        destroy: bool,
-    ) -> UnbrandCreateVmBodyVdisInner {
-        UnbrandCreateVmBodyVdisInner {
-            name_description: None,
-            name_label,
-            size,
-            sr: None,
-            userdevice,
-            destroy,
-        }
+impl Default for UnbrandCreateVmBodyVdisInner {
+    fn default() -> Self {
+        Self::UnbrandCreateVmBodyVdisInnerOneOf(Default::default())
     }
 }

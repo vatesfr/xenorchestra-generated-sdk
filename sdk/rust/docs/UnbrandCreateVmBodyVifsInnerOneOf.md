@@ -1,4 +1,4 @@
-# UnbrandCreateVmBodyVifsInnerAnyOf
+# UnbrandCreateVmBodyVifsInnerOneOf
 
 ## Properties
 

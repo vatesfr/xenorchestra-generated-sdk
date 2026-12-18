@@ -11,34 +11,15 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct UnbrandCreateVmBodyVifsInner {
-    #[serde(rename = "device")]
-    pub device: String,
-    #[serde(rename = "ipv4_allowed", skip_serializing_if = "Option::is_none")]
-    pub ipv4_allowed: Option<Vec<String>>,
-    #[serde(rename = "ipv6_allowed", skip_serializing_if = "Option::is_none")]
-    pub ipv6_allowed: Option<Vec<String>>,
-    #[serde(rename = "mac", skip_serializing_if = "Option::is_none")]
-    pub mac: Option<String>,
-    #[serde(rename = "mtu", skip_serializing_if = "Option::is_none")]
-    pub mtu: Option<f64>,
-    #[serde(rename = "network")]
-    pub network: String,
-    #[serde(rename = "destroy")]
-    pub destroy: bool,
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UnbrandCreateVmBodyVifsInner {
+    UnbrandCreateVmBodyVifsInnerOneOf(Box<models::UnbrandCreateVmBodyVifsInnerOneOf>),
+    UnbrandCreateVmBodyVifsInnerOneOf1(Box<models::UnbrandCreateVmBodyVifsInnerOneOf1>),
 }
 
-impl UnbrandCreateVmBodyVifsInner {
-    pub fn new(device: String, network: String, destroy: bool) -> UnbrandCreateVmBodyVifsInner {
-        UnbrandCreateVmBodyVifsInner {
-            device,
-            ipv4_allowed: None,
-            ipv6_allowed: None,
-            mac: None,
-            mtu: None,
-            network,
-            destroy,
-        }
+impl Default for UnbrandCreateVmBodyVifsInner {
+    fn default() -> Self {
+        Self::UnbrandCreateVmBodyVifsInnerOneOf(Default::default())
     }
 }
