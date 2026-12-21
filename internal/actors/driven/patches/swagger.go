@@ -30,6 +30,14 @@ func patchSwaggerGeneratorCompatibility(path string) error {
 		return fmt.Errorf("expected protected security requirements to be rewritten")
 	}
 
+	// The SDKs are MIT licensed, whatever the license of the Xen Orchestra
+	// REST API they are generated from: the generators read it from info.
+	info, err := objectAt(document, "info")
+	if err != nil {
+		return err
+	}
+	info["license"] = map[string]any{"name": "MIT"}
+
 	components, err := objectAt(document, "components", "schemas")
 	if err != nil {
 		return err

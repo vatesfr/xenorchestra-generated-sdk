@@ -31,7 +31,7 @@ func generatedSDKs(rustVersion, pythonVersion, dartVersion, javaVersion string) 
 			",hideGenerationTimestamp=true,containerDefaultToNull=true,enumUnknownDefaultCase=true" +
 			",artifactDescription=Java client for the Xen Orchestra REST API,artifactUrl=https://github.com/vatesfr/xenorchestra-generated-sdk" +
 			",scmConnection=scm:git:https://github.com/vatesfr/xenorchestra-generated-sdk.git,scmDeveloperConnection=scm:git:ssh://git@github.com/vatesfr/xenorchestra-generated-sdk.git,scmUrl=https://github.com/vatesfr/xenorchestra-generated-sdk" +
-			",licenseName=GNU Affero General Public License v3.0 or later,licenseUrl=https://www.gnu.org/licenses/agpl-3.0.html" +
+			",licenseName=MIT License,licenseUrl=https://opensource.org/license/mit" +
 			",developerName=Vates SAS,developerOrganization=Vates,developerOrganizationUrl=https://vates.tech"},
 	}
 }

@@ -5,7 +5,7 @@ info:
     url: https://vates.fr
   description: REST API to manage your XOA
   license:
-    name: AGPL-3.0-or-later
+    name: MIT
   title: '@xen-orchestra/rest-api'
   version: 0.43.1
 servers:

@@ -39,7 +39,7 @@ setup(
     install_requires=REQUIRES,
     packages=find_packages(exclude=["test", "tests"]),
     include_package_data=True,
-    license="AGPL-3.0-or-later",
+    license="MIT",
     long_description_content_type='text/markdown',
     long_description="""\
     REST API to manage your XOA
