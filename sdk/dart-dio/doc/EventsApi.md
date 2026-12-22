@@ -67,7 +67,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **openSseConnection**
-> openSseConnection()
+> Stream<ServerSentEvent> openSseConnection()
 
 
 
@@ -87,7 +87,10 @@ import 'package:xenorchestra_generated_sdk/api.dart';
 final api = XenorchestraGeneratedSdk().getEventsApi();
 
 try {
-    api.openSseConnection();
+    final response = await api.openSseConnection();
+    await for (final event in response.data!) {
+        print('${event.event}: ${event.data}');
+    }
 } on DioException catch (e) {
     print('Exception when calling EventsApi->openSseConnection: $e\n');
 }
@@ -98,7 +101,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+Stream<ServerSentEvent>: the events as they arrive. Cancel the subscription to end the connection.
 
 ### Authorization
 
@@ -107,7 +110,7 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: text/event-stream
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

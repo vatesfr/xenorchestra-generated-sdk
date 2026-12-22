@@ -69,5 +69,5 @@ func patchGeneratedPython(root string) error {
 	if err := replaceExactlyAcrossFiles(root, ".md", `    host = "/rest/v0"`, `    host = "https://xoa.example/rest/v0"`, atLeastOneReplacement); err != nil {
 		return fmt.Errorf("patch Python documentation URLs: %w", err)
 	}
-	return nil
+	return patchPythonEventStream(root)
 }
