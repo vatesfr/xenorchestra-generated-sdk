@@ -248,10 +248,21 @@ SDK's toolchain.
 
 Tests are not linted or executed by these targets. Current Swagger patch
 functions rewrite invalid backup-job settings, normalize authentication
-requirements and remove
+requirements, drop the API's AGPL license and remove
 a legacy Rust field collision. Per-language specification transforms run after
 the shared ones and are no-ops until a language-only correction is required.
 Language patch functions fix generator output
 without introducing manual state under `sdk/`. They are programmable Go
 transformations rather than textual diffs, which lets them operate on
 structures and verify their assumptions explicitly.
+
+## License
+
+The generator and the generated SDKs are released under
+the [MIT license](LICENSE), copied into each SDK under `sdk/`. The first
+releases, `0.1.0` of each SDK, were published under AGPL-3.0-or-later.
+
+Xen Orchestra and its REST API specification, `swagger.json`, remain under
+AGPL-3.0-or-later. Generation therefore drops the specification's license, and
+`generatedSDKs` in `internal/adapters/generation/artifact.go` declares the SDK
+license to the generators.

@@ -30,6 +30,17 @@ func patchSwaggerGeneratorCompatibility(path string) error {
 		return fmt.Errorf("expected protected security requirements to be rewritten")
 	}
 
+	// The license of the Xen Orchestra REST API is not the SDKs' one: drop it,
+	// or the generators would take it over the one they are given.
+	info, err := objectAt(document, "info")
+	if err != nil {
+		return err
+	}
+	if license, _ := info["license"].(map[string]any); license["name"] != "AGPL-3.0-or-later" {
+		return fmt.Errorf("unexpected Xen Orchestra REST API license: %#v", info["license"])
+	}
+	delete(info, "license")
+
 	components, err := objectAt(document, "components", "schemas")
 	if err != nil {
 		return err
