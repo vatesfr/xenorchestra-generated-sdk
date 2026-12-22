@@ -23,8 +23,10 @@
 |---- | -----|
 | EXPORT | &quot;export&quot; |
 | STAR | &quot;*&quot; |
+| DELETE | &quot;delete&quot; |
 | READ | &quot;read&quot; |
 | MOUNT | &quot;mount&quot; |
+| HEALTH_CHECK | &quot;health-check&quot; |
 | UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 

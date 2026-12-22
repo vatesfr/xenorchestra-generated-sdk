@@ -37,6 +37,10 @@ const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum._(
         'disconnect');
 const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
+    _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_changeMac =
+    const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum._(
+        'changeMac');
+const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonAllowedIpv4Addresses =
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum._(
         'updateColonAllowedIpv4Addresses');
@@ -49,9 +53,17 @@ const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum._(
         'updateColonLockingMode');
 const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
+    _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonNetworkId =
+    const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum._(
+        'updateColonNetworkId');
+const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonRateLimit =
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum._(
         'updateColonRateLimit');
+const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
+    _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonTrunks =
+    const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum._(
+        'updateColonTrunks');
 const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonTxChecksumming =
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum._(
@@ -81,14 +93,20 @@ SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_connect;
     case 'disconnect':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_disconnect;
+    case 'changeMac':
+      return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_changeMac;
     case 'updateColonAllowedIpv4Addresses':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonAllowedIpv4Addresses;
     case 'updateColonAllowedIpv6Addresses':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonAllowedIpv6Addresses;
     case 'updateColonLockingMode':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonLockingMode;
+    case 'updateColonNetworkId':
+      return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonNetworkId;
     case 'updateColonRateLimit':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonRateLimit;
+    case 'updateColonTrunks':
+      return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonTrunks;
     case 'updateColonTxChecksumming':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonTxChecksumming;
     case 'unknownDefaultOpenApi':
@@ -110,10 +128,13 @@ final BuiltSet<SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum>
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonOtherConfig,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_connect,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_disconnect,
+  _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_changeMac,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonAllowedIpv4Addresses,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonAllowedIpv6Addresses,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonLockingMode,
+  _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonNetworkId,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonRateLimit,
+  _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonTrunks,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonTxChecksumming,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_unknownDefaultOpenApi,
 ]);

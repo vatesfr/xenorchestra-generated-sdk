@@ -16,6 +16,7 @@ part 'create_vif_body.g.dart';
 /// * [networkId]
 /// * [otherConfig]
 /// * [qosAlgorithmParams]
+/// * [trunks]
 /// * [vmId]
 @BuiltValue()
 abstract class CreateVifBody
@@ -31,6 +32,9 @@ abstract class CreateVifBody
 
   @BuiltValueField(wireName: r'qos_algorithm_params')
   BuiltMap<String, String>? get qosAlgorithmParams;
+
+  @BuiltValueField(wireName: r'trunks')
+  BuiltList<int>? get trunks;
 
   @BuiltValueField(wireName: r'vmId')
   String get vmId;
@@ -86,6 +90,13 @@ class _$CreateVifBodySerializer implements PrimitiveSerializer<CreateVifBody> {
         object.qosAlgorithmParams,
         specifiedType:
             const FullType(BuiltMap, [FullType(String), FullType(String)]),
+      );
+    }
+    if (object.trunks != null) {
+      yield r'trunks';
+      yield serializers.serialize(
+        object.trunks,
+        specifiedType: const FullType(BuiltList, [FullType(int)]),
       );
     }
     yield r'vmId';
@@ -150,6 +161,14 @@ class _$CreateVifBodySerializer implements PrimitiveSerializer<CreateVifBody> {
           ) as BuiltMap<String, String>?;
           if (valueDes == null) continue;
           result.qosAlgorithmParams.replace(valueDes);
+          break;
+        case r'trunks':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(int)]),
+          ) as BuiltList<int>?;
+          if (valueDes == null) continue;
+          result.trunks.replace(valueDes);
           break;
         case r'vmId':
           final valueDes = serializers.deserialize(

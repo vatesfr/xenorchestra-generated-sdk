@@ -26,6 +26,7 @@
 | UPDATE_NAME | &quot;update:name&quot; |
 | UPDATE_FIRSTNAME | &quot;update:firstname&quot; |
 | UPDATE_LASTNAME | &quot;update:lastname&quot; |
+| UPDATE_OTP | &quot;update:otp&quot; |
 | UPDATE_PASSWORD | &quot;update:password&quot; |
 | UPDATE_PERMISSION | &quot;update:permission&quot; |
 | UPDATE_PREFERENCES | &quot;update:preferences&quot; |

@@ -3,12 +3,15 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:xenorchestra_generated_sdk/src/model/branded_host.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_plan_change.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_host_last_error.dart';
+import 'package:xenorchestra_generated_sdk/src/model/branded_task.dart';
 import 'package:built_collection/built_collection.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_unrestored_item.dart';
+import 'package:xenorchestra_generated_sdk/src/model/branded_pool.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_operator_change.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_host.dart';
-import 'package:built_value/json_object.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_vm_conflict.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -33,6 +36,7 @@ part 'pool_rolling_update_recovery_run.g.dart';
 /// * [startedAt]
 /// * [status] - `awaiting-acceptance`: a resume found operator changes and waits for them to be accepted
 /// * [taskId]
+/// * [unrestoredItems] - empty while the run is live, absent when the current state of the pool could not be read
 /// * [updatedAt]
 /// * [variant]
 /// * [vmConflicts]
@@ -50,10 +54,10 @@ abstract class PoolRollingUpdateRecoveryRun
 
   /// Construct a type with a set of properties K of type T
   @BuiltValueField(wireName: r'haltedPinnedVms')
-  JsonObject get haltedPinnedVms;
+  BuiltMap<String, BrandedHost> get haltedPinnedVms;
 
   @BuiltValueField(wireName: r'hostOrder')
-  BuiltList<String>? get hostOrder;
+  BuiltList<BrandedHost>? get hostOrder;
 
   /// Construct a type with a set of properties K of type T
   @BuiltValueField(wireName: r'hosts')
@@ -73,7 +77,7 @@ abstract class PoolRollingUpdateRecoveryRun
   PoolRollingUpdateRecoveryPlanChange? get planChange;
 
   @BuiltValueField(wireName: r'poolId')
-  String get poolId;
+  BrandedPool get poolId;
 
   /// whether a resume would be accepted: run failed, interrupted or awaiting the acceptance of operator changes
   @BuiltValueField(wireName: r'resumable')
@@ -91,7 +95,11 @@ abstract class PoolRollingUpdateRecoveryRun
   // enum statusEnum {  preparing,  running,  interrupted,  resuming,  failed,  cleaning,  succeeded,  awaiting-acceptance,  };
 
   @BuiltValueField(wireName: r'taskId')
-  String? get taskId;
+  BrandedTask? get taskId;
+
+  /// empty while the run is live, absent when the current state of the pool could not be read
+  @BuiltValueField(wireName: r'unrestoredItems')
+  BuiltList<PoolRollingUpdateRecoveryUnrestoredItem>? get unrestoredItems;
 
   @BuiltValueField(wireName: r'updatedAt')
   String get updatedAt;
@@ -150,13 +158,14 @@ class _$PoolRollingUpdateRecoveryRunSerializer
     yield r'haltedPinnedVms';
     yield serializers.serialize(
       object.haltedPinnedVms,
-      specifiedType: const FullType(JsonObject),
+      specifiedType:
+          const FullType(BuiltMap, [FullType(String), FullType(BrandedHost)]),
     );
     if (object.hostOrder != null) {
       yield r'hostOrder';
       yield serializers.serialize(
         object.hostOrder,
-        specifiedType: const FullType(BuiltList, [FullType(String)]),
+        specifiedType: const FullType(BuiltList, [FullType(BrandedHost)]),
       );
     }
     yield r'hosts';
@@ -193,7 +202,7 @@ class _$PoolRollingUpdateRecoveryRunSerializer
     yield r'poolId';
     yield serializers.serialize(
       object.poolId,
-      specifiedType: const FullType(String),
+      specifiedType: const FullType(BrandedPool),
     );
     if (object.resumable != null) {
       yield r'resumable';
@@ -221,7 +230,15 @@ class _$PoolRollingUpdateRecoveryRunSerializer
       yield r'taskId';
       yield serializers.serialize(
         object.taskId,
-        specifiedType: const FullType(String),
+        specifiedType: const FullType(BrandedTask),
+      );
+    }
+    if (object.unrestoredItems != null) {
+      yield r'unrestoredItems';
+      yield serializers.serialize(
+        object.unrestoredItems,
+        specifiedType: const FullType(
+            BuiltList, [FullType(PoolRollingUpdateRecoveryUnrestoredItem)]),
       );
     }
     yield r'updatedAt';
@@ -286,16 +303,17 @@ class _$PoolRollingUpdateRecoveryRunSerializer
         case r'haltedPinnedVms':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(JsonObject),
-          ) as JsonObject;
-          result.haltedPinnedVms = valueDes;
+            specifiedType: const FullType(
+                BuiltMap, [FullType(String), FullType(BrandedHost)]),
+          ) as BuiltMap<String, BrandedHost>;
+          result.haltedPinnedVms.replace(valueDes);
           break;
         case r'hostOrder':
           final valueDes = serializers.deserialize(
             value,
             specifiedType:
-                const FullType.nullable(BuiltList, [FullType(String)]),
-          ) as BuiltList<String>?;
+                const FullType.nullable(BuiltList, [FullType(BrandedHost)]),
+          ) as BuiltList<BrandedHost>?;
           if (valueDes == null) continue;
           result.hostOrder.replace(valueDes);
           break;
@@ -343,9 +361,9 @@ class _$PoolRollingUpdateRecoveryRunSerializer
         case r'poolId':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
-          result.poolId = valueDes;
+            specifiedType: const FullType(BrandedPool),
+          ) as BrandedPool;
+          result.poolId.replace(valueDes);
           break;
         case r'resumable':
           final valueDes = serializers.deserialize(
@@ -380,10 +398,19 @@ class _$PoolRollingUpdateRecoveryRunSerializer
         case r'taskId':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
+            specifiedType: const FullType.nullable(BrandedTask),
+          ) as BrandedTask?;
           if (valueDes == null) continue;
-          result.taskId = valueDes;
+          result.taskId.replace(valueDes);
+          break;
+        case r'unrestoredItems':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(
+                BuiltList, [FullType(PoolRollingUpdateRecoveryUnrestoredItem)]),
+          ) as BuiltList<PoolRollingUpdateRecoveryUnrestoredItem>?;
+          if (valueDes == null) continue;
+          result.unrestoredItems.replace(valueDes);
           break;
         case r'updatedAt':
           final valueDes = serializers.deserialize(

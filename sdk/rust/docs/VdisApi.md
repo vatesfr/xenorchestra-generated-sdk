@@ -855,7 +855,7 @@ Name | Type | Description  | Required | Notes
 
 ## sr_import_vdi
 
-> models::CreateAclV2Privilege201Response sr_import_vdi(id, body, name_label, name_description, raw)
+> models::CreateAclV2Privilege201Response sr_import_vdi(id, body, name_label, name_description, raw, format)
 
 
 Import an exported VDI  Required privilege: - resource: sr, action: import:vdi:upload
@@ -870,6 +870,7 @@ Name | Type | Description  | Required | Notes
 **name_label** | Option<**String**> |  |  |
 **name_description** | Option<**String**> |  |  |
 **raw** | Option<**bool**> |  |  |
+**format** | Option<[**SupportedVdiFormat**](SupportedVdiFormat.md)> |  |  |
 
 ### Return type
 

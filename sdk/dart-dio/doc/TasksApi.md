@@ -33,11 +33,11 @@ Method | HTTP request | Description
 
 
 # **abortTask**
-> CreateActionReturnTypeVoid abortTask(id, sync_)
+> CreateActionReturnTypeVoid abortTask(id, sync_, abortTaskRequest)
 
 
 
-Required privilege: - resource: task, action: abort
+Required privilege: - resource: task, action: abort  Asks the task to stop. A backup job then runs its cleanup (removal of the snapshots, clean of the backup directory and merge of the backups) before it ends.  With `skipCleanup`, the cleanup is stopped too, so the job ends as soon as possible: the steps that have started complete, the next ones are not run, and a merge of VHD files stops between two blocks and is resumed by the next run. A merge of VHD directories already running completes, as the backup it merges cannot be read before. The VM is restarted and unblocked, and the remote unlocked. Snapshots, merges and files may be left, the next run of the job cleans them. It can be sent after a first abort of the task.  In a backup worker, the default, a worker that sends nothing for `backups.workerKillDelay` after the skip of the cleanup is killed: the restart of a VM shut down for an offline backup and the restore of its blocked operations may then not complete, and the lock of the remote stays until it is stale (up to 3 minutes on S3).  A backup job run by a proxy is aborted on the proxy, and with backup workers on the proxy, the default, its worker is killed after the `backups.workerKillDelay` of the proxy. On a proxy too old to abort a backup, the abort fails with `forbiddenOperation`, whose reason is `the proxy … is too old to abort a backup, upgrade it`, and the job goes on.
 
 ### Example
 ```dart
@@ -53,9 +53,10 @@ import 'package:xenorchestra_generated_sdk/api.dart';
 final api = XenorchestraGeneratedSdk().getTasksApi();
 final String id = 0mdd1basu; // String | 
 final bool sync_ = true; // bool | 
+final AbortTaskRequest abortTaskRequest = {"skipCleanup":true}; // AbortTaskRequest | 
 
 try {
-    final response = api.abortTask(id, sync_);
+    final response = api.abortTask(id, sync_, abortTaskRequest);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling TasksApi->abortTask: $e\n');
@@ -68,6 +69,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **sync_** | **bool**|  | [optional] 
+ **abortTaskRequest** | [**AbortTaskRequest**](AbortTaskRequest.md)|  | [optional] 
 
 ### Return type
 
@@ -79,7 +81,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **tx_checksumming** | **bool** |  | [optional] 
 **allowed_ipv4_addresses** | **List[str]** |  | [optional] 
 **allowed_ipv6_addresses** | **List[str]** |  | [optional] 
+**network_id** | **str** |  | [optional] 
+**trunks** | **List[int]** |  | [optional] 
 
 ## Example
 

@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **network_id** | **str** |  | 
 **other_config** | **Dict[str, str]** |  | [optional] 
 **qos_algorithm_params** | **Dict[str, str]** |  | [optional] 
+**trunks** | **List[int]** |  | [optional] 
 **vm_id** | **str** |  | 
 
 ## Example

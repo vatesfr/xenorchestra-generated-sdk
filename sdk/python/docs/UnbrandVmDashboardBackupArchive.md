@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **backup_repository** | **str** |  | 
 **id** | **str** |  | 
 **size** | **float** |  | 
+**size_on_disk** | **float** |  | [optional] 
 **timestamp** | **float** |  | 
 
 ## Example

@@ -37,7 +37,7 @@ abstract class PartialUnbrandXoTaskProperties
 
   @BuiltValueField(wireName: r'objectType')
   PartialUnbrandXoTaskPropertiesObjectTypeEnum? get objectType;
-  // enum objectTypeEnum {  backup,  pool,  VBD,  host,  VIF,  VTPM,  VM-snapshot,  SR,  VM,  VM-template,  VDI,  message,  vgpu,  gpuGroup,  network,  PBD,  PCI,  PGPU,  PIF,  VDI-snapshot,  VDI-unmanaged,  vgpuType,  VM-controller,  SM,  user,  proxy,  task,  backup-archive,  backup-job,  backup-log,  backup-repository,  browser-media,  group,  plugin,  restore,  restore-log,  schedule,  server,  acl-privilege,  acl-role,  };
+  // enum objectTypeEnum {  backup,  backup-repository,  schedule,  pool,  VBD,  host,  VIF,  VTPM,  VM-snapshot,  SR,  VM,  VM-template,  VDI,  message,  vgpu,  gpuGroup,  network,  PBD,  PCI,  PGPU,  PIF,  VDI-snapshot,  VDI-unmanaged,  vgpuType,  VM-controller,  SM,  user,  proxy,  task,  backup-archive,  backup-job,  backup-log,  browser-media,  group,  plugin,  restore,  restore-log,  server,  xo-config-backup-archive,  acl-privilege,  acl-role,  };
 
   /// Construct a type with a set of properties K of type T
   @BuiltValueField(wireName: r'params')
@@ -264,6 +264,12 @@ class PartialUnbrandXoTaskPropertiesObjectTypeEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'backup')
   static const PartialUnbrandXoTaskPropertiesObjectTypeEnum backup =
       _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backup;
+  @BuiltValueEnumConst(wireName: r'backup-repository')
+  static const PartialUnbrandXoTaskPropertiesObjectTypeEnum backupRepository =
+      _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupRepository;
+  @BuiltValueEnumConst(wireName: r'schedule')
+  static const PartialUnbrandXoTaskPropertiesObjectTypeEnum schedule =
+      _$partialUnbrandXoTaskPropertiesObjectTypeEnum_schedule;
   @BuiltValueEnumConst(wireName: r'pool')
   static const PartialUnbrandXoTaskPropertiesObjectTypeEnum pool =
       _$partialUnbrandXoTaskPropertiesObjectTypeEnum_pool;
@@ -351,9 +357,6 @@ class PartialUnbrandXoTaskPropertiesObjectTypeEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'backup-log')
   static const PartialUnbrandXoTaskPropertiesObjectTypeEnum backupLog =
       _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupLog;
-  @BuiltValueEnumConst(wireName: r'backup-repository')
-  static const PartialUnbrandXoTaskPropertiesObjectTypeEnum backupRepository =
-      _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupRepository;
   @BuiltValueEnumConst(wireName: r'browser-media')
   static const PartialUnbrandXoTaskPropertiesObjectTypeEnum browserMedia =
       _$partialUnbrandXoTaskPropertiesObjectTypeEnum_browserMedia;
@@ -369,12 +372,13 @@ class PartialUnbrandXoTaskPropertiesObjectTypeEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'restore-log')
   static const PartialUnbrandXoTaskPropertiesObjectTypeEnum restoreLog =
       _$partialUnbrandXoTaskPropertiesObjectTypeEnum_restoreLog;
-  @BuiltValueEnumConst(wireName: r'schedule')
-  static const PartialUnbrandXoTaskPropertiesObjectTypeEnum schedule =
-      _$partialUnbrandXoTaskPropertiesObjectTypeEnum_schedule;
   @BuiltValueEnumConst(wireName: r'server')
   static const PartialUnbrandXoTaskPropertiesObjectTypeEnum server =
       _$partialUnbrandXoTaskPropertiesObjectTypeEnum_server;
+  @BuiltValueEnumConst(wireName: r'xo-config-backup-archive')
+  static const PartialUnbrandXoTaskPropertiesObjectTypeEnum
+      xoConfigBackupArchive =
+      _$partialUnbrandXoTaskPropertiesObjectTypeEnum_xoConfigBackupArchive;
   @BuiltValueEnumConst(wireName: r'acl-privilege')
   static const PartialUnbrandXoTaskPropertiesObjectTypeEnum aclPrivilege =
       _$partialUnbrandXoTaskPropertiesObjectTypeEnum_aclPrivilege;
@@ -403,6 +407,10 @@ class PartialUnbrandXoTaskPropertiesObjectTypeEnum extends EnumClass {
     switch (value) {
       case r'backup':
         return backup;
+      case r'backup-repository':
+        return backupRepository;
+      case r'schedule':
+        return schedule;
       case r'pool':
         return pool;
       case r'VBD':
@@ -461,8 +469,6 @@ class PartialUnbrandXoTaskPropertiesObjectTypeEnum extends EnumClass {
         return backupJob;
       case r'backup-log':
         return backupLog;
-      case r'backup-repository':
-        return backupRepository;
       case r'browser-media':
         return browserMedia;
       case r'group':
@@ -473,10 +479,10 @@ class PartialUnbrandXoTaskPropertiesObjectTypeEnum extends EnumClass {
         return restore;
       case r'restore-log':
         return restoreLog;
-      case r'schedule':
-        return schedule;
       case r'server':
         return server;
+      case r'xo-config-backup-archive':
+        return xoConfigBackupArchive;
       case r'acl-privilege':
         return aclPrivilege;
       case r'acl-role':
@@ -488,6 +494,8 @@ class PartialUnbrandXoTaskPropertiesObjectTypeEnum extends EnumClass {
 
   String get value {
     if (identical(this, backup)) return r'backup';
+    if (identical(this, backupRepository)) return r'backup-repository';
+    if (identical(this, schedule)) return r'schedule';
     if (identical(this, pool)) return r'pool';
     if (identical(this, VBD)) return r'VBD';
     if (identical(this, host)) return r'host';
@@ -517,14 +525,14 @@ class PartialUnbrandXoTaskPropertiesObjectTypeEnum extends EnumClass {
     if (identical(this, backupArchive)) return r'backup-archive';
     if (identical(this, backupJob)) return r'backup-job';
     if (identical(this, backupLog)) return r'backup-log';
-    if (identical(this, backupRepository)) return r'backup-repository';
     if (identical(this, browserMedia)) return r'browser-media';
     if (identical(this, group)) return r'group';
     if (identical(this, plugin)) return r'plugin';
     if (identical(this, restore)) return r'restore';
     if (identical(this, restoreLog)) return r'restore-log';
-    if (identical(this, schedule)) return r'schedule';
     if (identical(this, server)) return r'server';
+    if (identical(this, xoConfigBackupArchive))
+      return r'xo-config-backup-archive';
     if (identical(this, aclPrivilege)) return r'acl-privilege';
     if (identical(this, aclRole)) return r'acl-role';
     if (identical(this, unknownDefaultOpenApi))

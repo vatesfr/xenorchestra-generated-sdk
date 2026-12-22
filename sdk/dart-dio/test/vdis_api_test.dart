@@ -184,7 +184,7 @@ void main() {
 
     // Import an exported VDI  Required privilege: - resource: sr, action: import:vdi:upload
     //
-    //Future<CreateAclV2Privilege201Response> srImportVdi(String id, MultipartFile body, { String nameLabel, String nameDescription, bool raw }) async
+    //Future<CreateAclV2Privilege201Response> srImportVdi(String id, MultipartFile body, { String nameLabel, String nameDescription, bool raw, SUPPORTEDVDIFORMAT format }) async
     test('test srImportVdi', () async {
       // TODO
     });

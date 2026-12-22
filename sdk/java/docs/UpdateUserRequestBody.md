@@ -10,9 +10,8 @@
 |**firstname** | **String** |  |  [optional] |
 |**lastname** | **String** |  |  [optional] |
 |**name** | **String** |  |  [optional] |
-|**password** | **String** |  |  [optional] |
 |**permission** | [**PermissionEnum**](#PermissionEnum) |  |  [optional] |
-|**preferences** | **Object** | Construct a type with a set of properties K of type T |  [optional] |
+|**preferences** | [**PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp**](PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp.md) |  |  [optional] |
 |**username** | **String** |  |  [optional] |
 
 

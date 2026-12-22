@@ -23,7 +23,7 @@ abstract class SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVif
             SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifBuilder> {
   @BuiltValueField(wireName: r'action')
   SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum get action;
-  // enum actionEnum {  update,  *,  create,  delete,  read,  update:other_config,  connect,  disconnect,  update:allowedIpv4Addresses,  update:allowedIpv6Addresses,  update:lockingMode,  update:rateLimit,  update:txChecksumming,  };
+  // enum actionEnum {  update,  *,  create,  delete,  read,  update:other_config,  connect,  disconnect,  change-mac,  update:allowedIpv4Addresses,  update:allowedIpv6Addresses,  update:lockingMode,  update:networkId,  update:rateLimit,  update:trunks,  update:txChecksumming,  };
 
   @BuiltValueField(wireName: r'effect')
   SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifEffectEnum get effect;
@@ -214,6 +214,10 @@ class SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
   static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
       disconnect =
       _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_disconnect;
+  @BuiltValueEnumConst(wireName: r'change-mac')
+  static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
+      changeMac =
+      _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_changeMac;
   @BuiltValueEnumConst(wireName: r'update:allowedIpv4Addresses')
   static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
       updateColonAllowedIpv4Addresses =
@@ -226,10 +230,18 @@ class SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
   static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
       updateColonLockingMode =
       _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonLockingMode;
+  @BuiltValueEnumConst(wireName: r'update:networkId')
+  static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
+      updateColonNetworkId =
+      _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonNetworkId;
   @BuiltValueEnumConst(wireName: r'update:rateLimit')
   static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
       updateColonRateLimit =
       _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonRateLimit;
+  @BuiltValueEnumConst(wireName: r'update:trunks')
+  static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
+      updateColonTrunks =
+      _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum_updateColonTrunks;
   @BuiltValueEnumConst(wireName: r'update:txChecksumming')
   static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
       updateColonTxChecksumming =
@@ -274,14 +286,20 @@ class SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
         return connect;
       case r'disconnect':
         return disconnect;
+      case r'change-mac':
+        return changeMac;
       case r'update:allowedIpv4Addresses':
         return updateColonAllowedIpv4Addresses;
       case r'update:allowedIpv6Addresses':
         return updateColonAllowedIpv6Addresses;
       case r'update:lockingMode':
         return updateColonLockingMode;
+      case r'update:networkId':
+        return updateColonNetworkId;
       case r'update:rateLimit':
         return updateColonRateLimit;
+      case r'update:trunks':
+        return updateColonTrunks;
       case r'update:txChecksumming':
         return updateColonTxChecksumming;
       default:
@@ -299,12 +317,15 @@ class SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVifActionEnum
     if (identical(this, updateColonOtherConfig)) return r'update:other_config';
     if (identical(this, connect)) return r'connect';
     if (identical(this, disconnect)) return r'disconnect';
+    if (identical(this, changeMac)) return r'change-mac';
     if (identical(this, updateColonAllowedIpv4Addresses))
       return r'update:allowedIpv4Addresses';
     if (identical(this, updateColonAllowedIpv6Addresses))
       return r'update:allowedIpv6Addresses';
     if (identical(this, updateColonLockingMode)) return r'update:lockingMode';
+    if (identical(this, updateColonNetworkId)) return r'update:networkId';
     if (identical(this, updateColonRateLimit)) return r'update:rateLimit';
+    if (identical(this, updateColonTrunks)) return r'update:trunks';
     if (identical(this, updateColonTxChecksumming))
       return r'update:txChecksumming';
     if (identical(this, unknownDefaultOpenApi))

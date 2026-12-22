@@ -19,12 +19,14 @@ Method | HTTP request | Description
 [**get_pool_missing_patches**](PoolsApi.md#get_pool_missing_patches) | **GET** /pools/{id}/missing_patches | 
 [**get_pool_tasks**](PoolsApi.md#get_pool_tasks) | **GET** /pools/{id}/tasks | 
 [**get_pools**](PoolsApi.md#get_pools) | **GET** /pools | 
+[**get_rolling_update_precheck**](PoolsApi.md#get_rolling_update_precheck) | **GET** /pools/{id}/rolling_update_precheck | 
 [**get_rolling_update_recovery**](PoolsApi.md#get_rolling_update_recovery) | **GET** /pools/{id}/rolling_update_recovery | 
 [**get_stats**](PoolsApi.md#get_stats) | **GET** /pools/{id}/stats | 
 [**import_vm**](PoolsApi.md#import_vm) | **POST** /pools/{id}/vms | 
 [**import_vms_from_vmware**](PoolsApi.md#import_vms_from_vmware) | **POST** /pools/{id}/actions/import_vms_from_vmware | 
 [**management_reconfigure**](PoolsApi.md#management_reconfigure) | **POST** /pools/{id}/actions/management_reconfigure | 
 [**put_pool_tag**](PoolsApi.md#put_pool_tag) | **PUT** /pools/{id}/tags/{tag} | 
+[**restore_rolling_update_item**](PoolsApi.md#restore_rolling_update_item) | **POST** /pools/{id}/actions/restore_rolling_update_item | 
 [**resume_rolling_update**](PoolsApi.md#resume_rolling_update) | **POST** /pools/{id}/actions/resume_rolling_update | 
 [**rolling_reboot**](PoolsApi.md#rolling_reboot) | **POST** /pools/{id}/actions/rolling_reboot | 
 [**rolling_update**](PoolsApi.md#rolling_update) | **POST** /pools/{id}/actions/rolling_update | 
@@ -1459,6 +1461,103 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **get_rolling_update_precheck**
+> List[PoolRollingUpdatePrecheck] get_rolling_update_precheck(id)
+
+Returns every check a rolling pool update of the pool would go through,
+without changing anything: hosts running and enabled, running backup
+jobs, VMs which cannot migrate, pool partially updated, health and pending
+packages of XOSTOR, and what the update pauses (HA, load balancer, backup
+schedules). A check is `blocking` when the start would refuse the pool:
+`liftedBy` then names the option of the start which lifts it, if any.
+`info` checks do not block. A check which does not apply to the pool is
+absent.
+
+Required privilege:
+- resource: pool, action: rolling-update
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.pool_rolling_update_precheck import PoolRollingUpdatePrecheck
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.PoolsApi(api_client)
+    id = '355ee47d-ff4c-4924-3db2-fd86ae629676' # str | 
+
+    try:
+        api_response = api_instance.get_rolling_update_precheck(id)
+        print("The response of PoolsApi->get_rolling_update_precheck:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PoolsApi->get_rolling_update_precheck: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+
+### Return type
+
+[**List[PoolRollingUpdatePrecheck]**](PoolRollingUpdatePrecheck.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_rolling_update_recovery**
 > PoolRollingUpdateRecovery get_rolling_update_recovery(id)
 
@@ -2050,6 +2149,108 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **restore_rolling_update_item**
+> CreateActionReturnTypeVoid restore_rolling_update_item(id, body, sync=sync)
+
+Restore a single item a rolling pool update left unrestored, one of the `unrestoredItems` of its recovery: a
+host enabled, a pinned VM started, a VM migrated back to its home host, a setting enabled again. The other
+items are left as they are and the record of the update is kept: finalize the update to close it.
+
+Refused while the update runs, if it did not leave the item unrestored, or if the item cannot be restored now
+(`restorable` is false). The task fails if the item is still unrestored afterwards.
+
+Required privilege:
+- resource: pool, action: rolling-update
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.create_action_return_type_void import CreateActionReturnTypeVoid
+from xenorchestra_client.models.pick_pool_rolling_update_recovery_unrestored_item_type_or_id import PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.PoolsApi(api_client)
+    id = '355ee47d-ff4c-4924-3db2-fd86ae629676' # str | 
+    body = {"id":"b61a5c92-700e-4966-a13b-00633f03eea8","type":"host"} # PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId | 
+    sync = True # bool |  (optional)
+
+    try:
+        api_response = api_instance.restore_rolling_update_item(id, body, sync=sync)
+        print("The response of PoolsApi->restore_rolling_update_item:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PoolsApi->restore_rolling_update_item: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **body** | **PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId**|  | 
+ **sync** | **bool**|  | [optional] 
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Action executed asynchronously |  -  |
+**204** | No content |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+**409** | Incorrect state |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **resume_rolling_update**
 > CreateActionReturnTypeVoid resume_rolling_update(id, sync=sync, resume_rolling_update_body=resume_rolling_update_body)
 
@@ -2173,6 +2374,9 @@ Set `shutdownPinnedVms` to `true` to shut down VMs that cannot be migrated (PCI 
 before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail
 with an `incorrect state` error listing their UUIDs.
 
+A pool with a running HVM VM whose `hvm_serial` is refused by an updated host is refused with an `incorrect state`
+error listing these VMs, the refused values and the commands to remove them.
+
 ### Example
 
 * Basic Authentication (basic):
@@ -2271,6 +2475,9 @@ Required privilege:
 Set `shutdownPinnedVms` to `true` to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF)
 before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail
 with an `incorrect state` error listing their UUIDs.
+
+A pool with a running HVM VM whose `hvm_serial` is refused by an updated host is refused with an `incorrect state`
+error listing these VMs, the refused values and the commands to remove them.
 
 A pool whose previous rolling pool update is still running is refused with an `incorrect state` error.
 

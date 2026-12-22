@@ -27,6 +27,11 @@ void main() {
       // TODO
     });
 
+    // BuiltList<int> trunks
+    test('to test the property `trunks`', () async {
+      // TODO
+    });
+
     // String vmId
     test('to test the property `vmId`', () async {
       // TODO

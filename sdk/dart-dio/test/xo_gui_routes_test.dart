@@ -17,5 +17,10 @@ void main() {
       // TODO
     });
 
+    // bool xo6AllowNonAdminUsers
+    test('to test the property `xo6AllowNonAdminUsers`', () async {
+      // TODO
+    });
+
   });
 }

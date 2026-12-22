@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**clean_reboot_vm**](VmsApi.md#clean_reboot_vm) | **POST** /vms/{id}/actions/clean_reboot | 
 [**clean_shutdown_vm**](VmsApi.md#clean_shutdown_vm) | **POST** /vms/{id}/actions/clean_shutdown | 
 [**clone_vm**](VmsApi.md#clone_vm) | **POST** /vms/{id}/actions/clone | 
+[**convert_vm_to_template**](VmsApi.md#convert_vm_to_template) | **POST** /vms/{id}/actions/convert_to_template | 
 [**create_vm**](VmsApi.md#create_vm) | **POST** /pools/{id}/actions/create_vm | 
 [**delete_data_source**](VmsApi.md#delete_data_source) | **DELETE** /vms/{id}/stats/data_source/{data_source} | 
 [**delete_vm**](VmsApi.md#delete_vm) | **DELETE** /vms/{id} | 
@@ -17,6 +18,7 @@ Method | HTTP request | Description
 [**delete_vm_tag**](VmsApi.md#delete_vm_tag) | **DELETE** /vms/{id}/tags/{tag} | 
 [**delete_vm_template**](VmsApi.md#delete_vm_template) | **DELETE** /vm-templates/{id} | 
 [**delete_vm_template_tag**](VmsApi.md#delete_vm_template_tag) | **DELETE** /vm-templates/{id}/tags/{tag} | 
+[**eject_cd_vm**](VmsApi.md#eject_cd_vm) | **POST** /vms/{id}/actions/eject_cd | 
 [**export_vm**](VmsApi.md#export_vm) | **GET** /vms/{id}.{format} | 
 [**export_vm_snapshot**](VmsApi.md#export_vm_snapshot) | **GET** /vm-snapshots/{id}.{format} | 
 [**export_vm_template**](VmsApi.md#export_vm_template) | **GET** /vm-templates/{id}.{format} | 
@@ -187,6 +189,37 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## convert_vm_to_template
+
+> convert_vm_to_template(id, sync)
+
+
+The VM must be halted. Removable media (e.g. CDs) are ejected before the conversion.  The template keeps the same ID as the VM and is then available under `/vm-templates/{id}`.  Required privilege: - resource: vm, action: convert-to-template
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**sync** | Option<**bool**> |  |  |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -465,6 +498,38 @@ Name | Type | Description  | Required | Notes
 
 - **Content-Type**: Not defined
 - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## eject_cd_vm
+
+> models::CreateActionReturnTypeVoid eject_cd_vm(id, sync, eject_cd_vm_request)
+
+
+Eject CDs from the VM's CD drives. The VM must be halted or running.  - Without `vbdIds`: ejects the CD inserted in the VM. Does nothing if no CD is inserted, and fails listing the VBDs   that can be ejected if several CDs are inserted. - With `vbdIds`: ejects these VBDs, which must be CD drives of the VM, whatever the number of inserted CDs. An   already empty drive is ignored.  Required privilege: - resource: vm, action: eject-cd
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**sync** | Option<**bool**> |  |  |
+**eject_cd_vm_request** | Option<[**EjectCdVmRequest**](EjectCdVmRequest.md)> |  |  |
+
+### Return type
+
+[**models::CreateActionReturnTypeVoid**](CreateActionReturnType_void_.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

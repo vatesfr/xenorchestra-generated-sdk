@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **backupRepository** | **String** |  | 
 **id** | **String** |  | 
 **size** | **double** |  | 
+**sizeOnDisk** | **double** |  | [optional] 
 **timestamp** | **double** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

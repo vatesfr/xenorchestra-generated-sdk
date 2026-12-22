@@ -10,6 +10,12 @@ const PartialUnbrandXoTaskPropertiesObjectTypeEnum
     _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backup =
     const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('backup');
 const PartialUnbrandXoTaskPropertiesObjectTypeEnum
+    _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupRepository =
+    const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('backupRepository');
+const PartialUnbrandXoTaskPropertiesObjectTypeEnum
+    _$partialUnbrandXoTaskPropertiesObjectTypeEnum_schedule =
+    const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('schedule');
+const PartialUnbrandXoTaskPropertiesObjectTypeEnum
     _$partialUnbrandXoTaskPropertiesObjectTypeEnum_pool =
     const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('pool');
 const PartialUnbrandXoTaskPropertiesObjectTypeEnum
@@ -97,9 +103,6 @@ const PartialUnbrandXoTaskPropertiesObjectTypeEnum
     _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupLog =
     const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('backupLog');
 const PartialUnbrandXoTaskPropertiesObjectTypeEnum
-    _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupRepository =
-    const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('backupRepository');
-const PartialUnbrandXoTaskPropertiesObjectTypeEnum
     _$partialUnbrandXoTaskPropertiesObjectTypeEnum_browserMedia =
     const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('browserMedia');
 const PartialUnbrandXoTaskPropertiesObjectTypeEnum
@@ -115,11 +118,12 @@ const PartialUnbrandXoTaskPropertiesObjectTypeEnum
     _$partialUnbrandXoTaskPropertiesObjectTypeEnum_restoreLog =
     const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('restoreLog');
 const PartialUnbrandXoTaskPropertiesObjectTypeEnum
-    _$partialUnbrandXoTaskPropertiesObjectTypeEnum_schedule =
-    const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('schedule');
-const PartialUnbrandXoTaskPropertiesObjectTypeEnum
     _$partialUnbrandXoTaskPropertiesObjectTypeEnum_server =
     const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('server');
+const PartialUnbrandXoTaskPropertiesObjectTypeEnum
+    _$partialUnbrandXoTaskPropertiesObjectTypeEnum_xoConfigBackupArchive =
+    const PartialUnbrandXoTaskPropertiesObjectTypeEnum._(
+        'xoConfigBackupArchive');
 const PartialUnbrandXoTaskPropertiesObjectTypeEnum
     _$partialUnbrandXoTaskPropertiesObjectTypeEnum_aclPrivilege =
     const PartialUnbrandXoTaskPropertiesObjectTypeEnum._('aclPrivilege');
@@ -136,6 +140,10 @@ PartialUnbrandXoTaskPropertiesObjectTypeEnum
   switch (name) {
     case 'backup':
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backup;
+    case 'backupRepository':
+      return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupRepository;
+    case 'schedule':
+      return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_schedule;
     case 'pool':
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_pool;
     case 'VBD':
@@ -194,8 +202,6 @@ PartialUnbrandXoTaskPropertiesObjectTypeEnum
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupJob;
     case 'backupLog':
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupLog;
-    case 'backupRepository':
-      return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupRepository;
     case 'browserMedia':
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_browserMedia;
     case 'group':
@@ -206,10 +212,10 @@ PartialUnbrandXoTaskPropertiesObjectTypeEnum
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_restore;
     case 'restoreLog':
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_restoreLog;
-    case 'schedule':
-      return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_schedule;
     case 'server':
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_server;
+    case 'xoConfigBackupArchive':
+      return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_xoConfigBackupArchive;
     case 'aclPrivilege':
       return _$partialUnbrandXoTaskPropertiesObjectTypeEnum_aclPrivilege;
     case 'aclRole':
@@ -225,6 +231,8 @@ final BuiltSet<PartialUnbrandXoTaskPropertiesObjectTypeEnum>
     _$partialUnbrandXoTaskPropertiesObjectTypeEnumValues = BuiltSet<
         PartialUnbrandXoTaskPropertiesObjectTypeEnum>(const <PartialUnbrandXoTaskPropertiesObjectTypeEnum>[
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backup,
+  _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupRepository,
+  _$partialUnbrandXoTaskPropertiesObjectTypeEnum_schedule,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_pool,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_VBD,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_host,
@@ -254,14 +262,13 @@ final BuiltSet<PartialUnbrandXoTaskPropertiesObjectTypeEnum>
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupArchive,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupJob,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupLog,
-  _$partialUnbrandXoTaskPropertiesObjectTypeEnum_backupRepository,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_browserMedia,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_group,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_plugin,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_restore,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_restoreLog,
-  _$partialUnbrandXoTaskPropertiesObjectTypeEnum_schedule,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_server,
+  _$partialUnbrandXoTaskPropertiesObjectTypeEnum_xoConfigBackupArchive,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_aclPrivilege,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_aclRole,
   _$partialUnbrandXoTaskPropertiesObjectTypeEnum_unknownDefaultOpenApi,

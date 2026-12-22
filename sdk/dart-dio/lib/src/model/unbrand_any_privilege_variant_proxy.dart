@@ -25,7 +25,7 @@ abstract class UnbrandAnyPrivilegeVariantProxy
             UnbrandAnyPrivilegeVariantProxyBuilder> {
   @BuiltValueField(wireName: r'action')
   UnbrandAnyPrivilegeVariantProxyActionEnum get action;
-  // enum actionEnum {  *,  read,  };
+  // enum actionEnum {  update,  *,  delete,  read,  update:name,  upgrade,  };
 
   @BuiltValueField(wireName: r'effect')
   UnbrandAnyPrivilegeVariantProxyEffectEnum get effect;
@@ -208,12 +208,24 @@ class _$UnbrandAnyPrivilegeVariantProxySerializer
 }
 
 class UnbrandAnyPrivilegeVariantProxyActionEnum extends EnumClass {
+  @BuiltValueEnumConst(wireName: r'update')
+  static const UnbrandAnyPrivilegeVariantProxyActionEnum update =
+      _$unbrandAnyPrivilegeVariantProxyActionEnum_update;
   @BuiltValueEnumConst(wireName: r'*')
   static const UnbrandAnyPrivilegeVariantProxyActionEnum star =
       _$unbrandAnyPrivilegeVariantProxyActionEnum_star;
+  @BuiltValueEnumConst(wireName: r'delete')
+  static const UnbrandAnyPrivilegeVariantProxyActionEnum delete =
+      _$unbrandAnyPrivilegeVariantProxyActionEnum_delete;
   @BuiltValueEnumConst(wireName: r'read')
   static const UnbrandAnyPrivilegeVariantProxyActionEnum read =
       _$unbrandAnyPrivilegeVariantProxyActionEnum_read;
+  @BuiltValueEnumConst(wireName: r'update:name')
+  static const UnbrandAnyPrivilegeVariantProxyActionEnum updateColonName =
+      _$unbrandAnyPrivilegeVariantProxyActionEnum_updateColonName;
+  @BuiltValueEnumConst(wireName: r'upgrade')
+  static const UnbrandAnyPrivilegeVariantProxyActionEnum upgrade =
+      _$unbrandAnyPrivilegeVariantProxyActionEnum_upgrade;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const UnbrandAnyPrivilegeVariantProxyActionEnum unknownDefaultOpenApi =
       _$unbrandAnyPrivilegeVariantProxyActionEnum_unknownDefaultOpenApi;
@@ -231,18 +243,30 @@ class UnbrandAnyPrivilegeVariantProxyActionEnum extends EnumClass {
 
   static UnbrandAnyPrivilegeVariantProxyActionEnum fromValue(String value) {
     switch (value) {
+      case r'update':
+        return update;
       case r'*':
         return star;
+      case r'delete':
+        return delete;
       case r'read':
         return read;
+      case r'update:name':
+        return updateColonName;
+      case r'upgrade':
+        return upgrade;
       default:
         return UnbrandAnyPrivilegeVariantProxyActionEnum._(value);
     }
   }
 
   String get value {
+    if (identical(this, update)) return r'update';
     if (identical(this, star)) return r'*';
+    if (identical(this, delete)) return r'delete';
     if (identical(this, read)) return r'read';
+    if (identical(this, updateColonName)) return r'update:name';
+    if (identical(this, upgrade)) return r'upgrade';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

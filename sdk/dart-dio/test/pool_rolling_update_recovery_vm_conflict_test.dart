@@ -7,8 +7,7 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(PoolRollingUpdateRecoveryVmConflict, () {
-    // UUID of the host the VM was running on before the run
-    // String hostId
+    // BrandedHost hostId
     test('to test the property `hostId`', () async {
       // TODO
     });
@@ -25,7 +24,7 @@ void main() {
       // TODO
     });
 
-    // String vmId
+    // BrandedVM vmId
     test('to test the property `vmId`', () async {
       // TODO
     });

@@ -112,9 +112,9 @@ class _$PoolRollingUpdateRecoveryRun extends PoolRollingUpdateRecoveryRun {
   @override
   final String? finishedAt;
   @override
-  final JsonObject haltedPinnedVms;
+  final BuiltMap<String, BrandedHost> haltedPinnedVms;
   @override
-  final BuiltList<String>? hostOrder;
+  final BuiltList<BrandedHost>? hostOrder;
   @override
   final BuiltMap<String, PoolRollingUpdateRecoveryHost> hosts;
   @override
@@ -126,7 +126,7 @@ class _$PoolRollingUpdateRecoveryRun extends PoolRollingUpdateRecoveryRun {
   @override
   final PoolRollingUpdateRecoveryPlanChange? planChange;
   @override
-  final String poolId;
+  final BrandedPool poolId;
   @override
   final bool? resumable;
   @override
@@ -136,7 +136,9 @@ class _$PoolRollingUpdateRecoveryRun extends PoolRollingUpdateRecoveryRun {
   @override
   final PoolRollingUpdateRecoveryRunStatusEnum status;
   @override
-  final String? taskId;
+  final BrandedTask? taskId;
+  @override
+  final BuiltList<PoolRollingUpdateRecoveryUnrestoredItem>? unrestoredItems;
   @override
   final String updatedAt;
   @override
@@ -164,6 +166,7 @@ class _$PoolRollingUpdateRecoveryRun extends PoolRollingUpdateRecoveryRun {
       required this.startedAt,
       required this.status,
       this.taskId,
+      this.unrestoredItems,
       required this.updatedAt,
       this.variant,
       required this.vmConflicts})
@@ -196,6 +199,7 @@ class _$PoolRollingUpdateRecoveryRun extends PoolRollingUpdateRecoveryRun {
         startedAt == other.startedAt &&
         status == other.status &&
         taskId == other.taskId &&
+        unrestoredItems == other.unrestoredItems &&
         updatedAt == other.updatedAt &&
         variant == other.variant &&
         vmConflicts == other.vmConflicts;
@@ -219,6 +223,7 @@ class _$PoolRollingUpdateRecoveryRun extends PoolRollingUpdateRecoveryRun {
     _$hash = $jc(_$hash, startedAt.hashCode);
     _$hash = $jc(_$hash, status.hashCode);
     _$hash = $jc(_$hash, taskId.hashCode);
+    _$hash = $jc(_$hash, unrestoredItems.hashCode);
     _$hash = $jc(_$hash, updatedAt.hashCode);
     _$hash = $jc(_$hash, variant.hashCode);
     _$hash = $jc(_$hash, vmConflicts.hashCode);
@@ -244,6 +249,7 @@ class _$PoolRollingUpdateRecoveryRun extends PoolRollingUpdateRecoveryRun {
           ..add('startedAt', startedAt)
           ..add('status', status)
           ..add('taskId', taskId)
+          ..add('unrestoredItems', unrestoredItems)
           ..add('updatedAt', updatedAt)
           ..add('variant', variant)
           ..add('vmConflicts', vmConflicts))
@@ -265,15 +271,16 @@ class PoolRollingUpdateRecoveryRunBuilder
   String? get finishedAt => _$this._finishedAt;
   set finishedAt(String? finishedAt) => _$this._finishedAt = finishedAt;
 
-  JsonObject? _haltedPinnedVms;
-  JsonObject? get haltedPinnedVms => _$this._haltedPinnedVms;
-  set haltedPinnedVms(JsonObject? haltedPinnedVms) =>
+  MapBuilder<String, BrandedHost>? _haltedPinnedVms;
+  MapBuilder<String, BrandedHost> get haltedPinnedVms =>
+      _$this._haltedPinnedVms ??= MapBuilder<String, BrandedHost>();
+  set haltedPinnedVms(MapBuilder<String, BrandedHost>? haltedPinnedVms) =>
       _$this._haltedPinnedVms = haltedPinnedVms;
 
-  ListBuilder<String>? _hostOrder;
-  ListBuilder<String> get hostOrder =>
-      _$this._hostOrder ??= ListBuilder<String>();
-  set hostOrder(ListBuilder<String>? hostOrder) =>
+  ListBuilder<BrandedHost>? _hostOrder;
+  ListBuilder<BrandedHost> get hostOrder =>
+      _$this._hostOrder ??= ListBuilder<BrandedHost>();
+  set hostOrder(ListBuilder<BrandedHost>? hostOrder) =>
       _$this._hostOrder = hostOrder;
 
   MapBuilder<String, PoolRollingUpdateRecoveryHost>? _hosts;
@@ -308,9 +315,9 @@ class PoolRollingUpdateRecoveryRunBuilder
   set planChange(PoolRollingUpdateRecoveryPlanChangeBuilder? planChange) =>
       _$this._planChange = planChange;
 
-  String? _poolId;
-  String? get poolId => _$this._poolId;
-  set poolId(String? poolId) => _$this._poolId = poolId;
+  BrandedPoolBuilder? _poolId;
+  BrandedPoolBuilder get poolId => _$this._poolId ??= BrandedPoolBuilder();
+  set poolId(BrandedPoolBuilder? poolId) => _$this._poolId = poolId;
 
   bool? _resumable;
   bool? get resumable => _$this._resumable;
@@ -329,9 +336,18 @@ class PoolRollingUpdateRecoveryRunBuilder
   set status(PoolRollingUpdateRecoveryRunStatusEnum? status) =>
       _$this._status = status;
 
-  String? _taskId;
-  String? get taskId => _$this._taskId;
-  set taskId(String? taskId) => _$this._taskId = taskId;
+  BrandedTaskBuilder? _taskId;
+  BrandedTaskBuilder get taskId => _$this._taskId ??= BrandedTaskBuilder();
+  set taskId(BrandedTaskBuilder? taskId) => _$this._taskId = taskId;
+
+  ListBuilder<PoolRollingUpdateRecoveryUnrestoredItem>? _unrestoredItems;
+  ListBuilder<PoolRollingUpdateRecoveryUnrestoredItem> get unrestoredItems =>
+      _$this._unrestoredItems ??=
+          ListBuilder<PoolRollingUpdateRecoveryUnrestoredItem>();
+  set unrestoredItems(
+          ListBuilder<PoolRollingUpdateRecoveryUnrestoredItem>?
+              unrestoredItems) =>
+      _$this._unrestoredItems = unrestoredItems;
 
   String? _updatedAt;
   String? get updatedAt => _$this._updatedAt;
@@ -359,19 +375,20 @@ class PoolRollingUpdateRecoveryRunBuilder
     if ($v != null) {
       _attempt = $v.attempt;
       _finishedAt = $v.finishedAt;
-      _haltedPinnedVms = $v.haltedPinnedVms;
+      _haltedPinnedVms = $v.haltedPinnedVms.toBuilder();
       _hostOrder = $v.hostOrder?.toBuilder();
       _hosts = $v.hosts.toBuilder();
       _interruptedAt = $v.interruptedAt;
       _lastError = $v.lastError.toBuilder();
       _operatorChanges = $v.operatorChanges.toBuilder();
       _planChange = $v.planChange?.toBuilder();
-      _poolId = $v.poolId;
+      _poolId = $v.poolId.toBuilder();
       _resumable = $v.resumable;
       _runId = $v.runId;
       _startedAt = $v.startedAt;
       _status = $v.status;
-      _taskId = $v.taskId;
+      _taskId = $v.taskId?.toBuilder();
+      _unrestoredItems = $v.unrestoredItems?.toBuilder();
       _updatedAt = $v.updatedAt;
       _variant = $v.variant;
       _vmConflicts = $v.vmConflicts.toBuilder();
@@ -400,18 +417,14 @@ class PoolRollingUpdateRecoveryRunBuilder
           _$PoolRollingUpdateRecoveryRun._(
             attempt: attempt,
             finishedAt: finishedAt,
-            haltedPinnedVms: BuiltValueNullFieldError.checkNotNull(
-                haltedPinnedVms,
-                r'PoolRollingUpdateRecoveryRun',
-                'haltedPinnedVms'),
+            haltedPinnedVms: haltedPinnedVms.build(),
             hostOrder: _hostOrder?.build(),
             hosts: hosts.build(),
             interruptedAt: interruptedAt,
             lastError: lastError.build(),
             operatorChanges: operatorChanges.build(),
             planChange: _planChange?.build(),
-            poolId: BuiltValueNullFieldError.checkNotNull(
-                poolId, r'PoolRollingUpdateRecoveryRun', 'poolId'),
+            poolId: poolId.build(),
             resumable: resumable,
             runId: BuiltValueNullFieldError.checkNotNull(
                 runId, r'PoolRollingUpdateRecoveryRun', 'runId'),
@@ -419,7 +432,8 @@ class PoolRollingUpdateRecoveryRunBuilder
                 startedAt, r'PoolRollingUpdateRecoveryRun', 'startedAt'),
             status: BuiltValueNullFieldError.checkNotNull(
                 status, r'PoolRollingUpdateRecoveryRun', 'status'),
-            taskId: taskId,
+            taskId: _taskId?.build(),
+            unrestoredItems: _unrestoredItems?.build(),
             updatedAt: BuiltValueNullFieldError.checkNotNull(
                 updatedAt, r'PoolRollingUpdateRecoveryRun', 'updatedAt'),
             variant: variant,
@@ -428,6 +442,8 @@ class PoolRollingUpdateRecoveryRunBuilder
     } catch (_) {
       late String _$failedField;
       try {
+        _$failedField = 'haltedPinnedVms';
+        haltedPinnedVms.build();
         _$failedField = 'hostOrder';
         _hostOrder?.build();
         _$failedField = 'hosts';
@@ -439,6 +455,13 @@ class PoolRollingUpdateRecoveryRunBuilder
         operatorChanges.build();
         _$failedField = 'planChange';
         _planChange?.build();
+        _$failedField = 'poolId';
+        poolId.build();
+
+        _$failedField = 'taskId';
+        _taskId?.build();
+        _$failedField = 'unrestoredItems';
+        _unrestoredItems?.build();
 
         _$failedField = 'vmConflicts';
         vmConflicts.build();

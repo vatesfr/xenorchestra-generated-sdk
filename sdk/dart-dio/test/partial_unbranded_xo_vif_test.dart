@@ -84,6 +84,12 @@ void main() {
       // TODO
     });
 
+    // VLANs this VIF is restricted to, every VLAN when empty  Missing when the host has no VLAN filtering (xapi < 26.1.16)
+    // BuiltList<double> trunks
+    test('to test the property `trunks`', () async {
+      // TODO
+    });
+
     // bool txChecksumming
     test('to test the property `txChecksumming`', () async {
       // TODO

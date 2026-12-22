@@ -17,7 +17,7 @@ import 'package:xenorchestra_generated_sdk/src/model/create_acl_v2_role_request.
 import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_id_string.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_any_privilege.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_any_privilege_id.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_acl_role.dart';
 import 'package:xenorchestra_generated_sdk/src/model/update_acl_v2_role_request.dart';
 
@@ -1729,7 +1729,7 @@ class RbacsApi {
   ///
   /// Parameters:
   /// * [id]
-  /// * [unbrandSafeOmitPartialAnyPrivilegeIdOrRoleId]
+  /// * [unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -1741,8 +1741,8 @@ class RbacsApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<void>> updateAclV2Privilege({
     required String id,
-    required UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId
-        unbrandSafeOmitPartialAnyPrivilegeIdOrRoleId,
+    required UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull
+        unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -1780,9 +1780,10 @@ class RbacsApi {
     dynamic _bodyData;
 
     try {
-      const _type = FullType(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId);
+      const _type = FullType(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull);
       _bodyData = _serializers.serialize(
-          unbrandSafeOmitPartialAnyPrivilegeIdOrRoleId,
+          unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull,
           specifiedType: _type);
     } catch (error, stackTrace) {
       throw DioException(

@@ -13,6 +13,7 @@ part 'xo_gui_routes.g.dart';
 /// Properties:
 /// * [xo5]
 /// * [xo6]
+/// * [xo6AllowNonAdminUsers]
 @BuiltValue()
 abstract class XoGuiRoutes implements Built<XoGuiRoutes, XoGuiRoutesBuilder> {
   @BuiltValueField(wireName: r'xo5')
@@ -20,6 +21,9 @@ abstract class XoGuiRoutes implements Built<XoGuiRoutes, XoGuiRoutesBuilder> {
 
   @BuiltValueField(wireName: r'xo6')
   String? get xo6;
+
+  @BuiltValueField(wireName: r'xo6AllowNonAdminUsers')
+  bool get xo6AllowNonAdminUsers;
 
   XoGuiRoutes._();
 
@@ -58,6 +62,11 @@ class _$XoGuiRoutesSerializer implements PrimitiveSerializer<XoGuiRoutes> {
         specifiedType: const FullType(String),
       );
     }
+    yield r'xo6AllowNonAdminUsers';
+    yield serializers.serialize(
+      object.xo6AllowNonAdminUsers,
+      specifiedType: const FullType(bool),
+    );
   }
 
   @override
@@ -98,6 +107,13 @@ class _$XoGuiRoutesSerializer implements PrimitiveSerializer<XoGuiRoutes> {
           ) as String?;
           if (valueDes == null) continue;
           result.xo6 = valueDes;
+          break;
+        case r'xo6AllowNonAdminUsers':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.xo6AllowNonAdminUsers = valueDes;
           break;
         default:
           unhandled.add(key);

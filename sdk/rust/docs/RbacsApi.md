@@ -604,7 +604,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_acl_v2_privilege
 
-> update_acl_v2_privilege(id, unbrand_safe_omit_partial_any_privilege_id_or_role_id)
+> update_acl_v2_privilege(id, unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null)
 
 
 Required privileges: - resource: acl-privilege, action: update (grants all fields) - resource: acl-privilege, action: update:action (if action is passed) - resource: acl-privilege, action: update:resource (if resource is passed) - resource: acl-privilege, action: update:effect (if effect is passed) - resource: acl-privilege, action: update:selector (if selector is passed)
@@ -615,7 +615,7 @@ Required privileges: - resource: acl-privilege, action: update (grants all field
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
-**unbrand_safe_omit_partial_any_privilege_id_or_role_id** | [**UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId**](UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId.md) |  | [required] |
+**unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null** | [**UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull**](UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull.md) |  | [required] |
 
 ### Return type
 

@@ -38,6 +38,7 @@ __all__ = [
     "VdisApi",
     "VifsApi",
     "VmsApi",
+    "XoConfigBackupArchivesApi",
     "XoaApi",
 ]
 
@@ -82,6 +83,7 @@ if _typing.TYPE_CHECKING:
     from xenorchestra_client.api.vdis_api import VdisApi
     from xenorchestra_client.api.vifs_api import VifsApi
     from xenorchestra_client.api.vms_api import VmsApi
+    from xenorchestra_client.api.xo_config_backup_archives_api import XoConfigBackupArchivesApi
     from xenorchestra_client.api.xoa_api import XoaApi
     
 else:
@@ -125,6 +127,7 @@ else:
         "VdisApi": ".vdis_api",
         "VifsApi": ".vifs_api",
         "VmsApi": ".vms_api",
+        "XoConfigBackupArchivesApi": ".xo_config_backup_archives_api",
         "XoaApi": ".xoa_api",
     }
 

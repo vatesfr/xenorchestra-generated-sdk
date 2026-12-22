@@ -65,6 +65,13 @@ const WithHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum
     const WithHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum._(
         'migrateSend');
 const WithHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum
+    _$withHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum_convertToTemplate =
+    const WithHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum._(
+        'convertToTemplate');
+const WithHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum
+    _$withHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum_ejectCd =
+    const WithHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum._('ejectCd');
+const WithHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum_rebootColonHard =
     const WithHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum._(
         'rebootColonHard');
@@ -265,6 +272,10 @@ WithHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum
       return _$withHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum_updateColonTags;
     case 'migrateSend':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum_migrateSend;
+    case 'convertToTemplate':
+      return _$withHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum_convertToTemplate;
+    case 'ejectCd':
+      return _$withHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum_ejectCd;
     case 'rebootColonHard':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum_rebootColonHard;
     case 'revertSnapshot':
@@ -371,6 +382,8 @@ final BuiltSet<WithHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum>
   _$withHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum_shutdownColonClean,
   _$withHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum_updateColonTags,
   _$withHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum_migrateSend,
+  _$withHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum_convertToTemplate,
+  _$withHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum_ejectCd,
   _$withHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum_rebootColonHard,
   _$withHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum_revertSnapshot,
   _$withHrefPartialUnbrandAnyPrivilegeVariantVmActionEnum_shutdownColonHard,

@@ -61,6 +61,12 @@ const PartialUnbrandAnyPrivilegeVariantVmActionEnum
     _$partialUnbrandAnyPrivilegeVariantVmActionEnum_migrateSend =
     const PartialUnbrandAnyPrivilegeVariantVmActionEnum._('migrateSend');
 const PartialUnbrandAnyPrivilegeVariantVmActionEnum
+    _$partialUnbrandAnyPrivilegeVariantVmActionEnum_convertToTemplate =
+    const PartialUnbrandAnyPrivilegeVariantVmActionEnum._('convertToTemplate');
+const PartialUnbrandAnyPrivilegeVariantVmActionEnum
+    _$partialUnbrandAnyPrivilegeVariantVmActionEnum_ejectCd =
+    const PartialUnbrandAnyPrivilegeVariantVmActionEnum._('ejectCd');
+const PartialUnbrandAnyPrivilegeVariantVmActionEnum
     _$partialUnbrandAnyPrivilegeVariantVmActionEnum_rebootColonHard =
     const PartialUnbrandAnyPrivilegeVariantVmActionEnum._('rebootColonHard');
 const PartialUnbrandAnyPrivilegeVariantVmActionEnum
@@ -248,6 +254,10 @@ PartialUnbrandAnyPrivilegeVariantVmActionEnum
       return _$partialUnbrandAnyPrivilegeVariantVmActionEnum_updateColonTags;
     case 'migrateSend':
       return _$partialUnbrandAnyPrivilegeVariantVmActionEnum_migrateSend;
+    case 'convertToTemplate':
+      return _$partialUnbrandAnyPrivilegeVariantVmActionEnum_convertToTemplate;
+    case 'ejectCd':
+      return _$partialUnbrandAnyPrivilegeVariantVmActionEnum_ejectCd;
     case 'rebootColonHard':
       return _$partialUnbrandAnyPrivilegeVariantVmActionEnum_rebootColonHard;
     case 'revertSnapshot':
@@ -354,6 +364,8 @@ final BuiltSet<PartialUnbrandAnyPrivilegeVariantVmActionEnum>
   _$partialUnbrandAnyPrivilegeVariantVmActionEnum_shutdownColonClean,
   _$partialUnbrandAnyPrivilegeVariantVmActionEnum_updateColonTags,
   _$partialUnbrandAnyPrivilegeVariantVmActionEnum_migrateSend,
+  _$partialUnbrandAnyPrivilegeVariantVmActionEnum_convertToTemplate,
+  _$partialUnbrandAnyPrivilegeVariantVmActionEnum_ejectCd,
   _$partialUnbrandAnyPrivilegeVariantVmActionEnum_rebootColonHard,
   _$partialUnbrandAnyPrivilegeVariantVmActionEnum_revertSnapshot,
   _$partialUnbrandAnyPrivilegeVariantVmActionEnum_shutdownColonHard,

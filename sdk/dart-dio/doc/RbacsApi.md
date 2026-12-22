@@ -996,7 +996,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updateAclV2Privilege**
-> updateAclV2Privilege(id, unbrandSafeOmitPartialAnyPrivilegeIdOrRoleId)
+> updateAclV2Privilege(id, unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull)
 
 
 
@@ -1015,10 +1015,10 @@ import 'package:xenorchestra_generated_sdk/api.dart';
 
 final api = XenorchestraGeneratedSdk().getRbacsApi();
 final String id = 784bd959-08de-4b26-b575-92ded5aef872; // String | 
-final UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId unbrandSafeOmitPartialAnyPrivilegeIdOrRoleId = {"action":"read","effect":"allow","resource":"alarm","selector":"id:784bd959-08de-4b26-b575-92ded5aef872"}; // UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId | 
+final UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull = {"action":"read","effect":"allow","resource":"alarm","selector":"id:784bd959-08de-4b26-b575-92ded5aef872"}; // UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull | 
 
 try {
-    api.updateAclV2Privilege(id, unbrandSafeOmitPartialAnyPrivilegeIdOrRoleId);
+    api.updateAclV2Privilege(id, unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull);
 } on DioException catch (e) {
     print('Exception when calling RbacsApi->updateAclV2Privilege: $e\n');
 }
@@ -1029,7 +1029,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
- **unbrandSafeOmitPartialAnyPrivilegeIdOrRoleId** | [**UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId**](UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId.md)|  | 
+ **unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull** | [**UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull**](UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull.md)|  | 
 
 ### Return type
 

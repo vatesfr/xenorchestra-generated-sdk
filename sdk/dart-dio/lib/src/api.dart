@@ -46,6 +46,7 @@ import 'package:xenorchestra_generated_sdk/src/api/vbds_api.dart';
 import 'package:xenorchestra_generated_sdk/src/api/vdis_api.dart';
 import 'package:xenorchestra_generated_sdk/src/api/vifs_api.dart';
 import 'package:xenorchestra_generated_sdk/src/api/vms_api.dart';
+import 'package:xenorchestra_generated_sdk/src/api/xo_config_backup_archives_api.dart';
 import 'package:xenorchestra_generated_sdk/src/api/xoa_api.dart';
 
 class XenorchestraGeneratedSdk {
@@ -388,6 +389,12 @@ class XenorchestraGeneratedSdk {
   /// by doing that all interceptors will not be executed
   VmsApi getVmsApi() {
     return VmsApi(dio, serializers);
+  }
+
+  /// Get XoConfigBackupArchivesApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  XoConfigBackupArchivesApi getXoConfigBackupArchivesApi() {
+    return XoConfigBackupArchivesApi(dio, serializers);
   }
 
   /// Get XoaApi instance, base route and serializer can be overridden by a given but be careful,

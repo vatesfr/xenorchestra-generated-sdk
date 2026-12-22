@@ -48,8 +48,7 @@ void main() {
       // TODO
     });
 
-    // Construct a type with a set of properties K of type T
-    // JsonObject preferences
+    // PartialUnbrandXoUserPreferences preferences
     test('to test the property `preferences`', () async {
       // TODO
     });

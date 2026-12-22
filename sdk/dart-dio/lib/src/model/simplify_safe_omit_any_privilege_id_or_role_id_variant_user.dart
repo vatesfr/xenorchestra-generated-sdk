@@ -23,7 +23,7 @@ abstract class SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUser
             SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserBuilder> {
   @BuiltValueField(wireName: r'action')
   SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum get action;
-  // enum actionEnum {  update,  *,  create,  delete,  read,  update:name,  update:firstname,  update:lastname,  update:password,  update:permission,  update:preferences,  update:username,  };
+  // enum actionEnum {  update,  *,  create,  delete,  read,  update:name,  update:firstname,  update:lastname,  update:otp,  update:password,  update:permission,  update:preferences,  update:username,  };
 
   @BuiltValueField(wireName: r'effect')
   SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserEffectEnum get effect;
@@ -214,6 +214,10 @@ class SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum
   static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum
       updateColonLastname =
       _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonLastname;
+  @BuiltValueEnumConst(wireName: r'update:otp')
+  static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum
+      updateColonOtp =
+      _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonOtp;
   @BuiltValueEnumConst(wireName: r'update:password')
   static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum
       updateColonPassword =
@@ -271,6 +275,8 @@ class SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum
         return updateColonFirstname;
       case r'update:lastname':
         return updateColonLastname;
+      case r'update:otp':
+        return updateColonOtp;
       case r'update:password':
         return updateColonPassword;
       case r'update:permission':
@@ -294,6 +300,7 @@ class SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum
     if (identical(this, updateColonName)) return r'update:name';
     if (identical(this, updateColonFirstname)) return r'update:firstname';
     if (identical(this, updateColonLastname)) return r'update:lastname';
+    if (identical(this, updateColonOtp)) return r'update:otp';
     if (identical(this, updateColonPassword)) return r'update:password';
     if (identical(this, updateColonPermission)) return r'update:permission';
     if (identical(this, updateColonPreferences)) return r'update:preferences';

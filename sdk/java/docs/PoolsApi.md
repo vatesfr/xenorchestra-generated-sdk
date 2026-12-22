@@ -34,6 +34,8 @@ All URIs are relative to */rest/v0*
 | [**getPoolTasksWithHttpInfo**](PoolsApi.md#getPoolTasksWithHttpInfo) | **GET** /pools/{id}/tasks |  |
 | [**getPools**](PoolsApi.md#getPools) | **GET** /pools |  |
 | [**getPoolsWithHttpInfo**](PoolsApi.md#getPoolsWithHttpInfo) | **GET** /pools |  |
+| [**getRollingUpdatePrecheck**](PoolsApi.md#getRollingUpdatePrecheck) | **GET** /pools/{id}/rolling_update_precheck |  |
+| [**getRollingUpdatePrecheckWithHttpInfo**](PoolsApi.md#getRollingUpdatePrecheckWithHttpInfo) | **GET** /pools/{id}/rolling_update_precheck |  |
 | [**getRollingUpdateRecovery**](PoolsApi.md#getRollingUpdateRecovery) | **GET** /pools/{id}/rolling_update_recovery |  |
 | [**getRollingUpdateRecoveryWithHttpInfo**](PoolsApi.md#getRollingUpdateRecoveryWithHttpInfo) | **GET** /pools/{id}/rolling_update_recovery |  |
 | [**getStats**](PoolsApi.md#getStats) | **GET** /pools/{id}/stats |  |
@@ -46,6 +48,8 @@ All URIs are relative to */rest/v0*
 | [**managementReconfigureWithHttpInfo**](PoolsApi.md#managementReconfigureWithHttpInfo) | **POST** /pools/{id}/actions/management_reconfigure |  |
 | [**putPoolTag**](PoolsApi.md#putPoolTag) | **PUT** /pools/{id}/tags/{tag} |  |
 | [**putPoolTagWithHttpInfo**](PoolsApi.md#putPoolTagWithHttpInfo) | **PUT** /pools/{id}/tags/{tag} |  |
+| [**restoreRollingUpdateItem**](PoolsApi.md#restoreRollingUpdateItem) | **POST** /pools/{id}/actions/restore_rolling_update_item |  |
+| [**restoreRollingUpdateItemWithHttpInfo**](PoolsApi.md#restoreRollingUpdateItemWithHttpInfo) | **POST** /pools/{id}/actions/restore_rolling_update_item |  |
 | [**resumeRollingUpdate**](PoolsApi.md#resumeRollingUpdate) | **POST** /pools/{id}/actions/resume_rolling_update |  |
 | [**resumeRollingUpdateWithHttpInfo**](PoolsApi.md#resumeRollingUpdateWithHttpInfo) | **POST** /pools/{id}/actions/resume_rolling_update |  |
 | [**rollingReboot**](PoolsApi.md#rollingReboot) | **POST** /pools/{id}/actions/rolling_reboot |  |
@@ -2703,6 +2707,172 @@ ApiResponse<[**SendObjectsPartialUnbrandXoPool**](SendObjectsPartialUnbrandXoPoo
 | **401** | Authentication required |  -  |
 
 
+## getRollingUpdatePrecheck
+
+> List<PoolRollingUpdatePrecheck> getRollingUpdatePrecheck(id)
+
+
+
+Returns every check a rolling pool update of the pool would go through, without changing anything: hosts running and enabled, running backup jobs, VMs which cannot migrate, pool partially updated, health and pending packages of XOSTOR, and what the update pauses (HA, load balancer, backup schedules). A check is &#x60;blocking&#x60; when the start would refuse the pool: &#x60;liftedBy&#x60; then names the option of the start which lifts it, if any. &#x60;info&#x60; checks do not block. A check which does not apply to the pool is absent.  Required privilege: - resource: pool, action: rolling-update
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.PoolsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        PoolsApi apiInstance = new PoolsApi(defaultClient);
+        String id = "355ee47d-ff4c-4924-3db2-fd86ae629676"; // String | 
+        try {
+            List<PoolRollingUpdatePrecheck> result = apiInstance.getRollingUpdatePrecheck(id);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PoolsApi#getRollingUpdatePrecheck");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+
+### Return type
+
+[**List&lt;PoolRollingUpdatePrecheck&gt;**](PoolRollingUpdatePrecheck.md)
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Ok |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+
+## getRollingUpdatePrecheckWithHttpInfo
+
+> ApiResponse<List<PoolRollingUpdatePrecheck>> getRollingUpdatePrecheckWithHttpInfo(id)
+
+
+
+Returns every check a rolling pool update of the pool would go through, without changing anything: hosts running and enabled, running backup jobs, VMs which cannot migrate, pool partially updated, health and pending packages of XOSTOR, and what the update pauses (HA, load balancer, backup schedules). A check is &#x60;blocking&#x60; when the start would refuse the pool: &#x60;liftedBy&#x60; then names the option of the start which lifts it, if any. &#x60;info&#x60; checks do not block. A check which does not apply to the pool is absent.  Required privilege: - resource: pool, action: rolling-update
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.PoolsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        PoolsApi apiInstance = new PoolsApi(defaultClient);
+        String id = "355ee47d-ff4c-4924-3db2-fd86ae629676"; // String | 
+        try {
+            ApiResponse<List<PoolRollingUpdatePrecheck>> response = apiInstance.getRollingUpdatePrecheckWithHttpInfo(id);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PoolsApi#getRollingUpdatePrecheck");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+
+### Return type
+
+ApiResponse<[**List&lt;PoolRollingUpdatePrecheck&gt;**](PoolRollingUpdatePrecheck.md)>
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Ok |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+
+
 ## getRollingUpdateRecovery
 
 > PoolRollingUpdateRecovery getRollingUpdateRecovery(id)
@@ -3743,6 +3913,184 @@ ApiResponse<Void>
 | **404** | Resource not found |  -  |
 
 
+## restoreRollingUpdateItem
+
+> CreateActionReturnTypeVoid restoreRollingUpdateItem(id, body, sync)
+
+
+
+Restore a single item a rolling pool update left unrestored, one of the &#x60;unrestoredItems&#x60; of its recovery: a host enabled, a pinned VM started, a VM migrated back to its home host, a setting enabled again. The other items are left as they are and the record of the update is kept: finalize the update to close it.  Refused while the update runs, if it did not leave the item unrestored, or if the item cannot be restored now (&#x60;restorable&#x60; is false). The task fails if the item is still unrestored afterwards.  Required privilege: - resource: pool, action: rolling-update
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.PoolsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        PoolsApi apiInstance = new PoolsApi(defaultClient);
+        String id = "355ee47d-ff4c-4924-3db2-fd86ae629676"; // String | 
+        PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId body = {"id":"b61a5c92-700e-4966-a13b-00633f03eea8","type":"host"}; // PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId | 
+        Boolean sync = true; // Boolean | 
+        try {
+            CreateActionReturnTypeVoid result = apiInstance.restoreRollingUpdateItem(id, body, sync);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PoolsApi#restoreRollingUpdateItem");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **body** | **PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId**|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Incorrect state |  -  |
+
+## restoreRollingUpdateItemWithHttpInfo
+
+> ApiResponse<CreateActionReturnTypeVoid> restoreRollingUpdateItemWithHttpInfo(id, body, sync)
+
+
+
+Restore a single item a rolling pool update left unrestored, one of the &#x60;unrestoredItems&#x60; of its recovery: a host enabled, a pinned VM started, a VM migrated back to its home host, a setting enabled again. The other items are left as they are and the record of the update is kept: finalize the update to close it.  Refused while the update runs, if it did not leave the item unrestored, or if the item cannot be restored now (&#x60;restorable&#x60; is false). The task fails if the item is still unrestored afterwards.  Required privilege: - resource: pool, action: rolling-update
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.PoolsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        PoolsApi apiInstance = new PoolsApi(defaultClient);
+        String id = "355ee47d-ff4c-4924-3db2-fd86ae629676"; // String | 
+        PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId body = {"id":"b61a5c92-700e-4966-a13b-00633f03eea8","type":"host"}; // PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId | 
+        Boolean sync = true; // Boolean | 
+        try {
+            ApiResponse<CreateActionReturnTypeVoid> response = apiInstance.restoreRollingUpdateItemWithHttpInfo(id, body, sync);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PoolsApi#restoreRollingUpdateItem");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **body** | **PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId**|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Incorrect state |  -  |
+
+
 ## resumeRollingUpdate
 
 > CreateActionReturnTypeVoid resumeRollingUpdate(id, sync, resumeRollingUpdateBody)
@@ -3927,7 +4275,7 @@ ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
 
 
 
-Required privilege: - resource: pool, action: rolling-reboot  Set &#x60;shutdownPinnedVms&#x60; to &#x60;true&#x60; to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an &#x60;incorrect state&#x60; error listing their UUIDs.
+Required privilege: - resource: pool, action: rolling-reboot  Set &#x60;shutdownPinnedVms&#x60; to &#x60;true&#x60; to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an &#x60;incorrect state&#x60; error listing their UUIDs.  A pool with a running HVM VM whose &#x60;hvm_serial&#x60; is refused by an updated host is refused with an &#x60;incorrect state&#x60; error listing these VMs, the refused values and the commands to remove them.
 
 ### Example
 
@@ -4014,7 +4362,7 @@ public class Example {
 
 
 
-Required privilege: - resource: pool, action: rolling-reboot  Set &#x60;shutdownPinnedVms&#x60; to &#x60;true&#x60; to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an &#x60;incorrect state&#x60; error listing their UUIDs.
+Required privilege: - resource: pool, action: rolling-reboot  Set &#x60;shutdownPinnedVms&#x60; to &#x60;true&#x60; to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an &#x60;incorrect state&#x60; error listing their UUIDs.  A pool with a running HVM VM whose &#x60;hvm_serial&#x60; is refused by an updated host is refused with an &#x60;incorrect state&#x60; error listing these VMs, the refused values and the commands to remove them.
 
 ### Example
 
@@ -4105,7 +4453,7 @@ ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
 
 
 
-Required privilege: - resource: pool, action: rolling-update  Set &#x60;shutdownPinnedVms&#x60; to &#x60;true&#x60; to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an &#x60;incorrect state&#x60; error listing their UUIDs.  A pool whose previous rolling pool update is still running is refused with an &#x60;incorrect state&#x60; error.  On a pool whose master runs XCP-ng or XenServer 8.4+, a master already up to date while another host is not means the pool was left partially updated, for example by an interrupted rolling pool update: set &#x60;acceptCurrentStateAsBaseline&#x60; to &#x60;true&#x60; to start from that state, otherwise the action fails with an &#x60;incorrect state&#x60; error listing the outdated hosts. Such a pool whose previous rolling pool update was left incomplete is refused with an &#x60;incorrect state&#x60; error as well. Older XenServer and Citrix Hypervisor pools are refused in neither case.
+Required privilege: - resource: pool, action: rolling-update  Set &#x60;shutdownPinnedVms&#x60; to &#x60;true&#x60; to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an &#x60;incorrect state&#x60; error listing their UUIDs.  A pool with a running HVM VM whose &#x60;hvm_serial&#x60; is refused by an updated host is refused with an &#x60;incorrect state&#x60; error listing these VMs, the refused values and the commands to remove them.  A pool whose previous rolling pool update is still running is refused with an &#x60;incorrect state&#x60; error.  On a pool whose master runs XCP-ng or XenServer 8.4+, a master already up to date while another host is not means the pool was left partially updated, for example by an interrupted rolling pool update: set &#x60;acceptCurrentStateAsBaseline&#x60; to &#x60;true&#x60; to start from that state, otherwise the action fails with an &#x60;incorrect state&#x60; error listing the outdated hosts. Such a pool whose previous rolling pool update was left incomplete is refused with an &#x60;incorrect state&#x60; error as well. Older XenServer and Citrix Hypervisor pools are refused in neither case.
 
 ### Example
 
@@ -4192,7 +4540,7 @@ public class Example {
 
 
 
-Required privilege: - resource: pool, action: rolling-update  Set &#x60;shutdownPinnedVms&#x60; to &#x60;true&#x60; to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an &#x60;incorrect state&#x60; error listing their UUIDs.  A pool whose previous rolling pool update is still running is refused with an &#x60;incorrect state&#x60; error.  On a pool whose master runs XCP-ng or XenServer 8.4+, a master already up to date while another host is not means the pool was left partially updated, for example by an interrupted rolling pool update: set &#x60;acceptCurrentStateAsBaseline&#x60; to &#x60;true&#x60; to start from that state, otherwise the action fails with an &#x60;incorrect state&#x60; error listing the outdated hosts. Such a pool whose previous rolling pool update was left incomplete is refused with an &#x60;incorrect state&#x60; error as well. Older XenServer and Citrix Hypervisor pools are refused in neither case.
+Required privilege: - resource: pool, action: rolling-update  Set &#x60;shutdownPinnedVms&#x60; to &#x60;true&#x60; to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an &#x60;incorrect state&#x60; error listing their UUIDs.  A pool with a running HVM VM whose &#x60;hvm_serial&#x60; is refused by an updated host is refused with an &#x60;incorrect state&#x60; error listing these VMs, the refused values and the commands to remove them.  A pool whose previous rolling pool update is still running is refused with an &#x60;incorrect state&#x60; error.  On a pool whose master runs XCP-ng or XenServer 8.4+, a master already up to date while another host is not means the pool was left partially updated, for example by an interrupted rolling pool update: set &#x60;acceptCurrentStateAsBaseline&#x60; to &#x60;true&#x60; to start from that state, otherwise the action fails with an &#x60;incorrect state&#x60; error listing the outdated hosts. Such a pool whose previous rolling pool update was left incomplete is refused with an &#x60;incorrect state&#x60; error as well. Older XenServer and Citrix Hypervisor pools are refused in neither case.
 
 ### Example
 

@@ -35,6 +35,13 @@ void main() {
       // TODO
     });
 
+    // The VM must be halted. Removable media (e.g. CDs) are ejected before the conversion.  The template keeps the same ID as the VM and is then available under `/vm-templates/{id}`.  Required privilege: - resource: vm, action: convert-to-template
+    //
+    //Future convertVmToTemplate(String id, { bool sync_ }) async
+    test('test convertVmToTemplate', () async {
+      // TODO
+    });
+
     // Required privilege: - resource: pool, action: create:vm - resource: vm-template, action: instantiate - resource: vdi, action: create (if vdis is passed) - resource: vdi, action: boot (if install.repository is passed) - resource: vif, action: create (if vifs is passed) - resource: host, action: allow-vm (if affinity is passed)
     //
     //Future<CreateActionReturnTypeIdUnbrandXoVm91Id93> createVm(String id, UnbrandCreateVmBody unbrandCreateVmBody, { bool sync_ }) async
@@ -95,6 +102,13 @@ void main() {
     //
     //Future deleteVmTemplateTag(String id, String tag) async
     test('test deleteVmTemplateTag', () async {
+      // TODO
+    });
+
+    // Eject CDs from the VM's CD drives. The VM must be halted or running.  - Without `vbdIds`: ejects the CD inserted in the VM. Does nothing if no CD is inserted, and fails listing the VBDs   that can be ejected if several CDs are inserted. - With `vbdIds`: ejects these VBDs, which must be CD drives of the VM, whatever the number of inserted CDs. An   already empty drive is ignored.  Required privilege: - resource: vm, action: eject-cd
+    //
+    //Future<CreateActionReturnTypeVoid> ejectCdVm(String id, { bool sync_, EjectCdVmRequest ejectCdVmRequest }) async
+    test('test ejectCdVm', () async {
       // TODO
     });
 

@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:xenorchestra_generated_sdk/src/model/branded_host.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -21,7 +22,7 @@ abstract class PoolRollingUpdateRecoveryPlanChange
             PoolRollingUpdateRecoveryPlanChangeBuilder> {
   /// UUIDs of hosts the run did not plan to update, or had finished, added by any resume
   @BuiltValueField(wireName: r'addedHostIds')
-  BuiltList<String> get addedHostIds;
+  BuiltList<BrandedHost> get addedHostIds;
 
   /// the last resume which added hosts
   @BuiltValueField(wireName: r'attempt')
@@ -60,7 +61,7 @@ class _$PoolRollingUpdateRecoveryPlanChangeSerializer
     yield r'addedHostIds';
     yield serializers.serialize(
       object.addedHostIds,
-      specifiedType: const FullType(BuiltList, [FullType(String)]),
+      specifiedType: const FullType(BuiltList, [FullType(BrandedHost)]),
     );
     yield r'attempt';
     yield serializers.serialize(
@@ -95,8 +96,8 @@ class _$PoolRollingUpdateRecoveryPlanChangeSerializer
         case r'addedHostIds':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(String)]),
-          ) as BuiltList<String>;
+            specifiedType: const FullType(BuiltList, [FullType(BrandedHost)]),
+          ) as BuiltList<BrandedHost>;
           result.addedHostIds.replace(valueDes);
           break;
         case r'attempt':

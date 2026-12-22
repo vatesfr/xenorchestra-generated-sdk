@@ -29,6 +29,7 @@ part 'unbrand_xo_vif.g.dart';
 /// * [lockingMode]
 /// * [otherConfig] - Construct a type with a set of properties K of type T
 /// * [rateLimit] - In kB/s
+/// * [trunks] - VLANs this VIF is restricted to, every VLAN when empty  Missing when the host has no VLAN filtering (xapi < 26.1.16)
 /// * [txChecksumming]
 /// * [type]
 /// * [uuid]
@@ -83,6 +84,10 @@ abstract class UnbrandXoVif
   /// In kB/s
   @BuiltValueField(wireName: r'rateLimit')
   double? get rateLimit;
+
+  /// VLANs this VIF is restricted to, every VLAN when empty  Missing when the host has no VLAN filtering (xapi < 26.1.16)
+  @BuiltValueField(wireName: r'trunks')
+  BuiltList<double>? get trunks;
 
   @BuiltValueField(wireName: r'txChecksumming')
   bool get txChecksumming;
@@ -192,6 +197,13 @@ class _$UnbrandXoVifSerializer implements PrimitiveSerializer<UnbrandXoVif> {
       yield serializers.serialize(
         object.rateLimit,
         specifiedType: const FullType(double),
+      );
+    }
+    if (object.trunks != null) {
+      yield r'trunks';
+      yield serializers.serialize(
+        object.trunks,
+        specifiedType: const FullType(BuiltList, [FullType(double)]),
       );
     }
     yield r'txChecksumming';
@@ -339,6 +351,15 @@ class _$UnbrandXoVifSerializer implements PrimitiveSerializer<UnbrandXoVif> {
           ) as double?;
           if (valueDes == null) continue;
           result.rateLimit = valueDes;
+          break;
+        case r'trunks':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType:
+                const FullType.nullable(BuiltList, [FullType(double)]),
+          ) as BuiltList<double>?;
+          if (valueDes == null) continue;
+          result.trunks.replace(valueDes);
           break;
         case r'txChecksumming':
           final valueDes = serializers.deserialize(

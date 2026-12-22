@@ -2,7 +2,7 @@
 
 Java client for the Xen Orchestra REST API.
 
-- API version: 0.43.1
+- API version: 0.45.1
 
 - Generator version: 7.26.0
 
@@ -142,6 +142,8 @@ Class | Method | HTTP request | Description
 *AuditApi* | [**pluginsAuditRecordsGetWithHttpInfo**](docs/AuditApi.md#pluginsAuditRecordsGetWithHttpInfo) | **GET** /plugins/audit/records | 
 *AuditApi* | [**pluginsAuditRecordsIdGet**](docs/AuditApi.md#pluginsAuditRecordsIdGet) | **GET** /plugins/audit/records/{id} | 
 *AuditApi* | [**pluginsAuditRecordsIdGetWithHttpInfo**](docs/AuditApi.md#pluginsAuditRecordsIdGetWithHttpInfo) | **GET** /plugins/audit/records/{id} | 
+*BackupArchivesApi* | [**deleteBackupArchives**](docs/BackupArchivesApi.md#deleteBackupArchives) | **POST** /backup-archives/actions/delete | 
+*BackupArchivesApi* | [**deleteBackupArchivesWithHttpInfo**](docs/BackupArchivesApi.md#deleteBackupArchivesWithHttpInfo) | **POST** /backup-archives/actions/delete | 
 *BackupArchivesApi* | [**downloadBackupArchiveDiskFiles**](docs/BackupArchivesApi.md#downloadBackupArchiveDiskFiles) | **GET** /backup-archives/{id}/disks/{diskId}/files.{format} | 
 *BackupArchivesApi* | [**downloadBackupArchiveDiskFilesWithHttpInfo**](docs/BackupArchivesApi.md#downloadBackupArchiveDiskFilesWithHttpInfo) | **GET** /backup-archives/{id}/disks/{diskId}/files.{format} | 
 *BackupArchivesApi* | [**downloadBackupArchivePartitionFiles**](docs/BackupArchivesApi.md#downloadBackupArchivePartitionFiles) | **GET** /backup-archives/{id}/disks/{diskId}/partitions/{partitionId}/files.{format} | 
@@ -156,6 +158,8 @@ Class | Method | HTTP request | Description
 *BackupArchivesApi* | [**getBackupArchivePartitionFilesWithHttpInfo**](docs/BackupArchivesApi.md#getBackupArchivePartitionFilesWithHttpInfo) | **GET** /backup-archives/{id}/disks/{diskId}/partitions/{partitionId}/files | 
 *BackupArchivesApi* | [**getBackupArchives**](docs/BackupArchivesApi.md#getBackupArchives) | **GET** /backup-archives | 
 *BackupArchivesApi* | [**getBackupArchivesWithHttpInfo**](docs/BackupArchivesApi.md#getBackupArchivesWithHttpInfo) | **GET** /backup-archives | 
+*BackupArchivesApi* | [**healthCheckBackupArchive**](docs/BackupArchivesApi.md#healthCheckBackupArchive) | **POST** /backup-archives/{id}/actions/health_check | 
+*BackupArchivesApi* | [**healthCheckBackupArchiveWithHttpInfo**](docs/BackupArchivesApi.md#healthCheckBackupArchiveWithHttpInfo) | **POST** /backup-archives/{id}/actions/health_check | 
 *BackupArchivesApi* | [**mountLiveDisk**](docs/BackupArchivesApi.md#mountLiveDisk) | **POST** /backup-archives/{id}/actions/mount_live_disk | 
 *BackupArchivesApi* | [**mountLiveDiskWithHttpInfo**](docs/BackupArchivesApi.md#mountLiveDiskWithHttpInfo) | **POST** /backup-archives/{id}/actions/mount_live_disk | 
 *BackupArchivesApi* | [**unmountLiveDisk**](docs/BackupArchivesApi.md#unmountLiveDisk) | **POST** /backup-archives/{id}/live_disks/{liveDiskId}/actions/unmount | 
@@ -406,6 +410,10 @@ Class | Method | HTTP request | Description
 *PgpusApi* | [**getPgpuWithHttpInfo**](docs/PgpusApi.md#getPgpuWithHttpInfo) | **GET** /pgpus/{id} | 
 *PgpusApi* | [**getPgpus**](docs/PgpusApi.md#getPgpus) | **GET** /pgpus | 
 *PgpusApi* | [**getPgpusWithHttpInfo**](docs/PgpusApi.md#getPgpusWithHttpInfo) | **GET** /pgpus | 
+*PifsApi* | [**deletePif**](docs/PifsApi.md#deletePif) | **DELETE** /pifs/{id} | 
+*PifsApi* | [**deletePifWithHttpInfo**](docs/PifsApi.md#deletePifWithHttpInfo) | **DELETE** /pifs/{id} | 
+*PifsApi* | [**forgetPif**](docs/PifsApi.md#forgetPif) | **POST** /pifs/{id}/actions/forget | 
+*PifsApi* | [**forgetPifWithHttpInfo**](docs/PifsApi.md#forgetPifWithHttpInfo) | **POST** /pifs/{id}/actions/forget | 
 *PifsApi* | [**getPif**](docs/PifsApi.md#getPif) | **GET** /pifs/{id} | 
 *PifsApi* | [**getPifWithHttpInfo**](docs/PifsApi.md#getPifWithHttpInfo) | **GET** /pifs/{id} | 
 *PifsApi* | [**getPifAlarms**](docs/PifsApi.md#getPifAlarms) | **GET** /pifs/{id}/alarms | 
@@ -464,6 +472,8 @@ Class | Method | HTTP request | Description
 *PoolsApi* | [**getPoolTasksWithHttpInfo**](docs/PoolsApi.md#getPoolTasksWithHttpInfo) | **GET** /pools/{id}/tasks | 
 *PoolsApi* | [**getPools**](docs/PoolsApi.md#getPools) | **GET** /pools | 
 *PoolsApi* | [**getPoolsWithHttpInfo**](docs/PoolsApi.md#getPoolsWithHttpInfo) | **GET** /pools | 
+*PoolsApi* | [**getRollingUpdatePrecheck**](docs/PoolsApi.md#getRollingUpdatePrecheck) | **GET** /pools/{id}/rolling_update_precheck | 
+*PoolsApi* | [**getRollingUpdatePrecheckWithHttpInfo**](docs/PoolsApi.md#getRollingUpdatePrecheckWithHttpInfo) | **GET** /pools/{id}/rolling_update_precheck | 
 *PoolsApi* | [**getRollingUpdateRecovery**](docs/PoolsApi.md#getRollingUpdateRecovery) | **GET** /pools/{id}/rolling_update_recovery | 
 *PoolsApi* | [**getRollingUpdateRecoveryWithHttpInfo**](docs/PoolsApi.md#getRollingUpdateRecoveryWithHttpInfo) | **GET** /pools/{id}/rolling_update_recovery | 
 *PoolsApi* | [**getStats**](docs/PoolsApi.md#getStats) | **GET** /pools/{id}/stats | 
@@ -476,12 +486,16 @@ Class | Method | HTTP request | Description
 *PoolsApi* | [**managementReconfigureWithHttpInfo**](docs/PoolsApi.md#managementReconfigureWithHttpInfo) | **POST** /pools/{id}/actions/management_reconfigure | 
 *PoolsApi* | [**putPoolTag**](docs/PoolsApi.md#putPoolTag) | **PUT** /pools/{id}/tags/{tag} | 
 *PoolsApi* | [**putPoolTagWithHttpInfo**](docs/PoolsApi.md#putPoolTagWithHttpInfo) | **PUT** /pools/{id}/tags/{tag} | 
+*PoolsApi* | [**restoreRollingUpdateItem**](docs/PoolsApi.md#restoreRollingUpdateItem) | **POST** /pools/{id}/actions/restore_rolling_update_item | 
+*PoolsApi* | [**restoreRollingUpdateItemWithHttpInfo**](docs/PoolsApi.md#restoreRollingUpdateItemWithHttpInfo) | **POST** /pools/{id}/actions/restore_rolling_update_item | 
 *PoolsApi* | [**resumeRollingUpdate**](docs/PoolsApi.md#resumeRollingUpdate) | **POST** /pools/{id}/actions/resume_rolling_update | 
 *PoolsApi* | [**resumeRollingUpdateWithHttpInfo**](docs/PoolsApi.md#resumeRollingUpdateWithHttpInfo) | **POST** /pools/{id}/actions/resume_rolling_update | 
 *PoolsApi* | [**rollingReboot**](docs/PoolsApi.md#rollingReboot) | **POST** /pools/{id}/actions/rolling_reboot | 
 *PoolsApi* | [**rollingRebootWithHttpInfo**](docs/PoolsApi.md#rollingRebootWithHttpInfo) | **POST** /pools/{id}/actions/rolling_reboot | 
 *PoolsApi* | [**rollingUpdate**](docs/PoolsApi.md#rollingUpdate) | **POST** /pools/{id}/actions/rolling_update | 
 *PoolsApi* | [**rollingUpdateWithHttpInfo**](docs/PoolsApi.md#rollingUpdateWithHttpInfo) | **POST** /pools/{id}/actions/rolling_update | 
+*ProxiesApi* | [**deleteProxy**](docs/ProxiesApi.md#deleteProxy) | **DELETE** /proxies/{id} | 
+*ProxiesApi* | [**deleteProxyWithHttpInfo**](docs/ProxiesApi.md#deleteProxyWithHttpInfo) | **DELETE** /proxies/{id} | 
 *ProxiesApi* | [**getProxies**](docs/ProxiesApi.md#getProxies) | **GET** /proxies | 
 *ProxiesApi* | [**getProxiesWithHttpInfo**](docs/ProxiesApi.md#getProxiesWithHttpInfo) | **GET** /proxies | 
 *ProxiesApi* | [**getProxy**](docs/ProxiesApi.md#getProxy) | **GET** /proxies/{id} | 
@@ -490,6 +504,10 @@ Class | Method | HTTP request | Description
 *ProxiesApi* | [**getProxyApplianceUpdaterStateWithHttpInfo**](docs/ProxiesApi.md#getProxyApplianceUpdaterStateWithHttpInfo) | **GET** /proxies/{id}/appliance_updater_state | 
 *ProxiesApi* | [**getProxyHealth**](docs/ProxiesApi.md#getProxyHealth) | **GET** /proxies/{id}/health | 
 *ProxiesApi* | [**getProxyHealthWithHttpInfo**](docs/ProxiesApi.md#getProxyHealthWithHttpInfo) | **GET** /proxies/{id}/health | 
+*ProxiesApi* | [**updateProxy**](docs/ProxiesApi.md#updateProxy) | **PATCH** /proxies/{id} | 
+*ProxiesApi* | [**updateProxyWithHttpInfo**](docs/ProxiesApi.md#updateProxyWithHttpInfo) | **PATCH** /proxies/{id} | 
+*ProxiesApi* | [**upgradeProxy**](docs/ProxiesApi.md#upgradeProxy) | **POST** /proxies/{id}/actions/upgrade | 
+*ProxiesApi* | [**upgradeProxyWithHttpInfo**](docs/ProxiesApi.md#upgradeProxyWithHttpInfo) | **POST** /proxies/{id}/actions/upgrade | 
 *RbacsApi* | [**attachAclV2Group**](docs/RbacsApi.md#attachAclV2Group) | **PUT** /acl-roles/{id}/groups/{groupId} | 
 *RbacsApi* | [**attachAclV2GroupWithHttpInfo**](docs/RbacsApi.md#attachAclV2GroupWithHttpInfo) | **PUT** /acl-roles/{id}/groups/{groupId} | 
 *RbacsApi* | [**attachAclV2User**](docs/RbacsApi.md#attachAclV2User) | **PUT** /acl-roles/{id}/users/{userId} | 
@@ -652,10 +670,18 @@ Class | Method | HTTP request | Description
 *TasksApi* | [**getVmTasksWithHttpInfo**](docs/TasksApi.md#getVmTasksWithHttpInfo) | **GET** /vms/{id}/tasks | 
 *TasksApi* | [**getVmTemplateTasks**](docs/TasksApi.md#getVmTemplateTasks) | **GET** /vm-templates/{id}/tasks | 
 *TasksApi* | [**getVmTemplateTasksWithHttpInfo**](docs/TasksApi.md#getVmTemplateTasksWithHttpInfo) | **GET** /vm-templates/{id}/tasks | 
+*UsersApi* | [**changeUserPassword**](docs/UsersApi.md#changeUserPassword) | **POST** /users/{id}/actions/change_password | 
+*UsersApi* | [**changeUserPasswordWithHttpInfo**](docs/UsersApi.md#changeUserPasswordWithHttpInfo) | **POST** /users/{id}/actions/change_password | 
 *UsersApi* | [**createUser**](docs/UsersApi.md#createUser) | **POST** /users | 
 *UsersApi* | [**createUserWithHttpInfo**](docs/UsersApi.md#createUserWithHttpInfo) | **POST** /users | 
+*UsersApi* | [**deleteAuthenticationToken**](docs/UsersApi.md#deleteAuthenticationToken) | **DELETE** /users/{id}/authentication_tokens/{authenticationTokenId} | 
+*UsersApi* | [**deleteAuthenticationTokenWithHttpInfo**](docs/UsersApi.md#deleteAuthenticationTokenWithHttpInfo) | **DELETE** /users/{id}/authentication_tokens/{authenticationTokenId} | 
 *UsersApi* | [**deleteUser**](docs/UsersApi.md#deleteUser) | **DELETE** /users/{id} | 
 *UsersApi* | [**deleteUserWithHttpInfo**](docs/UsersApi.md#deleteUserWithHttpInfo) | **DELETE** /users/{id} | 
+*UsersApi* | [**disableOtp**](docs/UsersApi.md#disableOtp) | **POST** /users/{id}/actions/disable_otp | 
+*UsersApi* | [**disableOtpWithHttpInfo**](docs/UsersApi.md#disableOtpWithHttpInfo) | **POST** /users/{id}/actions/disable_otp | 
+*UsersApi* | [**enableOtp**](docs/UsersApi.md#enableOtp) | **POST** /users/{id}/actions/enable_otp | 
+*UsersApi* | [**enableOtpWithHttpInfo**](docs/UsersApi.md#enableOtpWithHttpInfo) | **POST** /users/{id}/actions/enable_otp | 
 *UsersApi* | [**getAclRoleUsers**](docs/UsersApi.md#getAclRoleUsers) | **GET** /acl-roles/{id}/users | 
 *UsersApi* | [**getAclRoleUsersWithHttpInfo**](docs/UsersApi.md#getAclRoleUsersWithHttpInfo) | **GET** /acl-roles/{id}/users | 
 *UsersApi* | [**getAuthenticationTokens**](docs/UsersApi.md#getAuthenticationTokens) | **GET** /users/{id}/authentication_tokens | 
@@ -676,6 +702,8 @@ Class | Method | HTTP request | Description
 *UsersApi* | [**postAuthenticationTokensWithHttpInfo**](docs/UsersApi.md#postAuthenticationTokensWithHttpInfo) | **POST** /users/{id}/authentication_tokens | 
 *UsersApi* | [**postDeprecatedAuthenticationTokens**](docs/UsersApi.md#postDeprecatedAuthenticationTokens) | **POST** /users/authentication_tokens | 
 *UsersApi* | [**postDeprecatedAuthenticationTokensWithHttpInfo**](docs/UsersApi.md#postDeprecatedAuthenticationTokensWithHttpInfo) | **POST** /users/authentication_tokens | 
+*UsersApi* | [**updateAuthenticationToken**](docs/UsersApi.md#updateAuthenticationToken) | **PATCH** /users/{id}/authentication_tokens/{authenticationTokenId} | 
+*UsersApi* | [**updateAuthenticationTokenWithHttpInfo**](docs/UsersApi.md#updateAuthenticationTokenWithHttpInfo) | **PATCH** /users/{id}/authentication_tokens/{authenticationTokenId} | 
 *UsersApi* | [**updateUser**](docs/UsersApi.md#updateUser) | **PATCH** /users/{id} | 
 *UsersApi* | [**updateUserWithHttpInfo**](docs/UsersApi.md#updateUserWithHttpInfo) | **PATCH** /users/{id} | 
 *V2vApi* | [**getInventory**](docs/V2vApi.md#getInventory) | **POST** /v2v/inventory | 
@@ -758,10 +786,14 @@ Class | Method | HTTP request | Description
 *VdisApi* | [**srImportVdiFromUrlWithHttpInfo**](docs/VdisApi.md#srImportVdiFromUrlWithHttpInfo) | **POST** /srs/{id}/actions/import_vdi_from_url | 
 *VdisApi* | [**updateVdi**](docs/VdisApi.md#updateVdi) | **PATCH** /vdis/{id} | 
 *VdisApi* | [**updateVdiWithHttpInfo**](docs/VdisApi.md#updateVdiWithHttpInfo) | **PATCH** /vdis/{id} | 
+*VifsApi* | [**changeVifMac**](docs/VifsApi.md#changeVifMac) | **POST** /vifs/{id}/actions/change_mac | 
+*VifsApi* | [**changeVifMacWithHttpInfo**](docs/VifsApi.md#changeVifMacWithHttpInfo) | **POST** /vifs/{id}/actions/change_mac | 
 *VifsApi* | [**connectVif**](docs/VifsApi.md#connectVif) | **POST** /vifs/{id}/actions/connect | 
 *VifsApi* | [**connectVifWithHttpInfo**](docs/VifsApi.md#connectVifWithHttpInfo) | **POST** /vifs/{id}/actions/connect | 
 *VifsApi* | [**createVif**](docs/VifsApi.md#createVif) | **POST** /vifs | 
 *VifsApi* | [**createVifWithHttpInfo**](docs/VifsApi.md#createVifWithHttpInfo) | **POST** /vifs | 
+*VifsApi* | [**deleteVifTrunk**](docs/VifsApi.md#deleteVifTrunk) | **DELETE** /vifs/{id}/trunks/{vlan} | 
+*VifsApi* | [**deleteVifTrunkWithHttpInfo**](docs/VifsApi.md#deleteVifTrunkWithHttpInfo) | **DELETE** /vifs/{id}/trunks/{vlan} | 
 *VifsApi* | [**destroyVif**](docs/VifsApi.md#destroyVif) | **DELETE** /vifs/{id} | 
 *VifsApi* | [**destroyVifWithHttpInfo**](docs/VifsApi.md#destroyVifWithHttpInfo) | **DELETE** /vifs/{id} | 
 *VifsApi* | [**disconnectVif**](docs/VifsApi.md#disconnectVif) | **POST** /vifs/{id}/actions/disconnect | 
@@ -776,6 +808,8 @@ Class | Method | HTTP request | Description
 *VifsApi* | [**getVifTasksWithHttpInfo**](docs/VifsApi.md#getVifTasksWithHttpInfo) | **GET** /vifs/{id}/tasks | 
 *VifsApi* | [**getVifs**](docs/VifsApi.md#getVifs) | **GET** /vifs | 
 *VifsApi* | [**getVifsWithHttpInfo**](docs/VifsApi.md#getVifsWithHttpInfo) | **GET** /vifs | 
+*VifsApi* | [**putVifTrunk**](docs/VifsApi.md#putVifTrunk) | **PUT** /vifs/{id}/trunks/{vlan} | 
+*VifsApi* | [**putVifTrunkWithHttpInfo**](docs/VifsApi.md#putVifTrunkWithHttpInfo) | **PUT** /vifs/{id}/trunks/{vlan} | 
 *VifsApi* | [**updateVif**](docs/VifsApi.md#updateVif) | **PATCH** /vifs/{id} | 
 *VifsApi* | [**updateVifWithHttpInfo**](docs/VifsApi.md#updateVifWithHttpInfo) | **PATCH** /vifs/{id} | 
 *VmsApi* | [**addDataSource**](docs/VmsApi.md#addDataSource) | **PUT** /vms/{id}/stats/data_source/{data_source} | 
@@ -786,6 +820,8 @@ Class | Method | HTTP request | Description
 *VmsApi* | [**cleanShutdownVmWithHttpInfo**](docs/VmsApi.md#cleanShutdownVmWithHttpInfo) | **POST** /vms/{id}/actions/clean_shutdown | 
 *VmsApi* | [**cloneVm**](docs/VmsApi.md#cloneVm) | **POST** /vms/{id}/actions/clone | 
 *VmsApi* | [**cloneVmWithHttpInfo**](docs/VmsApi.md#cloneVmWithHttpInfo) | **POST** /vms/{id}/actions/clone | 
+*VmsApi* | [**convertVmToTemplate**](docs/VmsApi.md#convertVmToTemplate) | **POST** /vms/{id}/actions/convert_to_template | 
+*VmsApi* | [**convertVmToTemplateWithHttpInfo**](docs/VmsApi.md#convertVmToTemplateWithHttpInfo) | **POST** /vms/{id}/actions/convert_to_template | 
 *VmsApi* | [**createVm**](docs/VmsApi.md#createVm) | **POST** /pools/{id}/actions/create_vm | 
 *VmsApi* | [**createVmWithHttpInfo**](docs/VmsApi.md#createVmWithHttpInfo) | **POST** /pools/{id}/actions/create_vm | 
 *VmsApi* | [**deleteDataSource**](docs/VmsApi.md#deleteDataSource) | **DELETE** /vms/{id}/stats/data_source/{data_source} | 
@@ -804,6 +840,8 @@ Class | Method | HTTP request | Description
 *VmsApi* | [**deleteVmTemplateWithHttpInfo**](docs/VmsApi.md#deleteVmTemplateWithHttpInfo) | **DELETE** /vm-templates/{id} | 
 *VmsApi* | [**deleteVmTemplateTag**](docs/VmsApi.md#deleteVmTemplateTag) | **DELETE** /vm-templates/{id}/tags/{tag} | 
 *VmsApi* | [**deleteVmTemplateTagWithHttpInfo**](docs/VmsApi.md#deleteVmTemplateTagWithHttpInfo) | **DELETE** /vm-templates/{id}/tags/{tag} | 
+*VmsApi* | [**ejectCdVm**](docs/VmsApi.md#ejectCdVm) | **POST** /vms/{id}/actions/eject_cd | 
+*VmsApi* | [**ejectCdVmWithHttpInfo**](docs/VmsApi.md#ejectCdVmWithHttpInfo) | **POST** /vms/{id}/actions/eject_cd | 
 *VmsApi* | [**exportVm**](docs/VmsApi.md#exportVm) | **GET** /vms/{id}.{format} | 
 *VmsApi* | [**exportVmWithHttpInfo**](docs/VmsApi.md#exportVmWithHttpInfo) | **GET** /vms/{id}.{format} | 
 *VmsApi* | [**exportVmSnapshot**](docs/VmsApi.md#exportVmSnapshot) | **GET** /vm-snapshots/{id}.{format} | 
@@ -898,6 +936,12 @@ Class | Method | HTTP request | Description
 *VmsApi* | [**updateVmWithHttpInfo**](docs/VmsApi.md#updateVmWithHttpInfo) | **PATCH** /vms/{id} | 
 *VmsApi* | [**vmGetVmBackupJobs**](docs/VmsApi.md#vmGetVmBackupJobs) | **GET** /vms/{id}/backup-jobs | 
 *VmsApi* | [**vmGetVmBackupJobsWithHttpInfo**](docs/VmsApi.md#vmGetVmBackupJobsWithHttpInfo) | **GET** /vms/{id}/backup-jobs | 
+*XoConfigBackupArchivesApi* | [**getXoConfigBackupArchive**](docs/XoConfigBackupArchivesApi.md#getXoConfigBackupArchive) | **GET** /xo-config-backup-archives/{id} | 
+*XoConfigBackupArchivesApi* | [**getXoConfigBackupArchiveWithHttpInfo**](docs/XoConfigBackupArchivesApi.md#getXoConfigBackupArchiveWithHttpInfo) | **GET** /xo-config-backup-archives/{id} | 
+*XoConfigBackupArchivesApi* | [**getXoConfigBackupArchives**](docs/XoConfigBackupArchivesApi.md#getXoConfigBackupArchives) | **GET** /xo-config-backup-archives | 
+*XoConfigBackupArchivesApi* | [**getXoConfigBackupArchivesWithHttpInfo**](docs/XoConfigBackupArchivesApi.md#getXoConfigBackupArchivesWithHttpInfo) | **GET** /xo-config-backup-archives | 
+*XoConfigBackupArchivesApi* | [**restoreXoConfig**](docs/XoConfigBackupArchivesApi.md#restoreXoConfig) | **POST** /xo-config-backup-archives/{id}/actions/restore | 
+*XoConfigBackupArchivesApi* | [**restoreXoConfigWithHttpInfo**](docs/XoConfigBackupArchivesApi.md#restoreXoConfigWithHttpInfo) | **POST** /xo-config-backup-archives/{id}/actions/restore | 
 *XoaApi* | [**getDashboard**](docs/XoaApi.md#getDashboard) | **GET** /dashboard | 
 *XoaApi* | [**getDashboardWithHttpInfo**](docs/XoaApi.md#getDashboardWithHttpInfo) | **GET** /dashboard | 
 *XoaApi* | [**getGuiRoutes**](docs/XoaApi.md#getGuiRoutes) | **GET** /gui-routes | 
@@ -908,6 +952,7 @@ Class | Method | HTTP request | Description
 
 ## Documentation for Models
 
+ - [AbortTaskRequest](docs/AbortTaskRequest.md)
  - [AddHostRequest](docs/AddHostRequest.md)
  - [AddSubscriptionRequest](docs/AddSubscriptionRequest.md)
  - [AddSubscriptionRequestFields](docs/AddSubscriptionRequestFields.md)
@@ -918,9 +963,27 @@ Class | Method | HTTP request | Description
  - [BACKUPTYPE](docs/BACKUPTYPE.md)
  - [BONDMODE](docs/BONDMODE.md)
  - [BackupArchiveDiskMount](docs/BackupArchiveDiskMount.md)
+ - [BackupArchiveType](docs/BackupArchiveType.md)
  - [BaseCreateNetworkBody](docs/BaseCreateNetworkBody.md)
+ - [BrandedBlob](docs/BrandedBlob.md)
+ - [BrandedCertificate](docs/BrandedCertificate.md)
+ - [BrandedFeature](docs/BrandedFeature.md)
  - [BrandedHost](docs/BrandedHost.md)
+ - [BrandedHostCpu](docs/BrandedHostCpu.md)
+ - [BrandedHostCrashdump](docs/BrandedHostCrashdump.md)
+ - [BrandedHostMetrics](docs/BrandedHostMetrics.md)
+ - [BrandedHostPatch](docs/BrandedHostPatch.md)
+ - [BrandedPBD](docs/BrandedPBD.md)
+ - [BrandedPCI](docs/BrandedPCI.md)
+ - [BrandedPGPU](docs/BrandedPGPU.md)
  - [BrandedPIF](docs/BrandedPIF.md)
+ - [BrandedPUSB](docs/BrandedPUSB.md)
+ - [BrandedPool](docs/BrandedPool.md)
+ - [BrandedPoolUpdate](docs/BrandedPoolUpdate.md)
+ - [BrandedRepository](docs/BrandedRepository.md)
+ - [BrandedSR](docs/BrandedSR.md)
+ - [BrandedSchedule](docs/BrandedSchedule.md)
+ - [BrandedSecret](docs/BrandedSecret.md)
  - [BrandedTask](docs/BrandedTask.md)
  - [BrandedV2vCluster](docs/BrandedV2vCluster.md)
  - [BrandedV2vDatacenter](docs/BrandedV2vDatacenter.md)
@@ -931,7 +994,10 @@ Class | Method | HTTP request | Description
  - [BrandedV2vPortGroup](docs/BrandedV2vPortGroup.md)
  - [BrandedV2vVm](docs/BrandedV2vVm.md)
  - [BrandedVDI](docs/BrandedVDI.md)
+ - [BrandedVM](docs/BrandedVM.md)
  - [BrandedXoBackupDiskPartition](docs/BrandedXoBackupDiskPartition.md)
+ - [ChangeUserPasswordRequestBody](docs/ChangeUserPasswordRequestBody.md)
+ - [ChangeVifMacRequest](docs/ChangeVifMacRequest.md)
  - [CleanRebootHostRequest](docs/CleanRebootHostRequest.md)
  - [CleanShutdownHostRequest](docs/CleanShutdownHostRequest.md)
  - [CloneVmRequest](docs/CloneVmRequest.md)
@@ -946,7 +1012,9 @@ Class | Method | HTTP request | Description
  - [CreateActionReturnTypeIdString](docs/CreateActionReturnTypeIdString.md)
  - [CreateActionReturnTypeIdUnbrandXoNetwork91Id93](docs/CreateActionReturnTypeIdUnbrandXoNetwork91Id93.md)
  - [CreateActionReturnTypeIdUnbrandXoVdi91Id93](docs/CreateActionReturnTypeIdUnbrandXoVdi91Id93.md)
+ - [CreateActionReturnTypeIdUnbrandXoVif91Id93](docs/CreateActionReturnTypeIdUnbrandXoVif91Id93.md)
  - [CreateActionReturnTypeIdUnbrandXoVm91Id93](docs/CreateActionReturnTypeIdUnbrandXoVm91Id93.md)
+ - [CreateActionReturnTypeIdUnbrandXoVmTemplate91Id93](docs/CreateActionReturnTypeIdUnbrandXoVmTemplate91Id93.md)
  - [CreateActionReturnTypeIdXenApiVmAtUuid](docs/CreateActionReturnTypeIdXenApiVmAtUuid.md)
  - [CreateActionReturnTypeReclaimSpaceResult](docs/CreateActionReturnTypeReclaimSpaceResult.md)
  - [CreateActionReturnTypeRecordStringUnknown](docs/CreateActionReturnTypeRecordStringUnknown.md)
@@ -981,26 +1049,36 @@ Class | Method | HTTP request | Description
  - [DashboardBackupsInfoIssuesInner](docs/DashboardBackupsInfoIssuesInner.md)
  - [DashboardBackupsInfoJobs](docs/DashboardBackupsInfoJobs.md)
  - [DashboardBackupsInfoVmsProtection](docs/DashboardBackupsInfoVmsProtection.md)
+ - [DeleteBackupArchivesBody](docs/DeleteBackupArchivesBody.md)
+ - [DisableOtpRequest](docs/DisableOtpRequest.md)
  - [DisableRequest](docs/DisableRequest.md)
  - [DisableRequestAllOfAnyOf](docs/DisableRequestAllOfAnyOf.md)
  - [DisableRequestAllOfAnyOf1](docs/DisableRequestAllOfAnyOf1.md)
+ - [EjectCdVmRequest](docs/EjectCdVmRequest.md)
+ - [EnableOtpRequest](docs/EnableOtpRequest.md)
  - [ExcludeSUPPORTEDVDIFORMATQcow2](docs/ExcludeSUPPORTEDVDIFORMATQcow2.md)
  - [FinalizeRollingUpdateBody](docs/FinalizeRollingUpdateBody.md)
  - [GetBackupArchiveDiskFiles200ResponseInner](docs/GetBackupArchiveDiskFiles200ResponseInner.md)
  - [GetMissingPatches200Response](docs/GetMissingPatches200Response.md)
  - [GetProxyHealth200Response](docs/GetProxyHealth200Response.md)
  - [GethostSmt200Response](docs/GethostSmt200Response.md)
+ - [HOSTALLOWEDOPERATIONS](docs/HOSTALLOWEDOPERATIONS.md)
+ - [HOSTDISPLAY](docs/HOSTDISPLAY.md)
+ - [HOSTNUMAAFFINITYPOLICY](docs/HOSTNUMAAFFINITYPOLICY.md)
  - [HOSTPOWERSTATE](docs/HOSTPOWERSTATE.md)
  - [HasNoAuthorization](docs/HasNoAuthorization.md)
+ - [HealthCheckBody](docs/HealthCheckBody.md)
  - [IPCONFIGURATIONMODE](docs/IPCONFIGURATIONMODE.md)
  - [IPV6CONFIGURATIONMODE](docs/IPV6CONFIGURATIONMODE.md)
  - [ImportVdiFromUrlBody](docs/ImportVdiFromUrlBody.md)
  - [InsertBrowserIsoRequest](docs/InsertBrowserIsoRequest.md)
  - [InsertableXoServer](docs/InsertableXoServer.md)
+ - [InvalidHvmSerial](docs/InvalidHvmSerial.md)
  - [IsEmptyData](docs/IsEmptyData.md)
  - [IsMaybeExpiredDashboardBackupRepositoriesSizeInfo](docs/IsMaybeExpiredDashboardBackupRepositoriesSizeInfo.md)
  - [IsMaybeExpiredDashboardBackupsInfo](docs/IsMaybeExpiredDashboardBackupsInfo.md)
  - [IsMaybeExpiredIsEmptyData](docs/IsMaybeExpiredIsEmptyData.md)
+ - [LATESTSYNCEDUPDATESAPPLIEDSTATE](docs/LATESTSYNCEDUPDATESAPPLIEDSTATE.md)
  - [ManagementReconfigureRequest](docs/ManagementReconfigureRequest.md)
  - [ManagementReconfigureRequest1](docs/ManagementReconfigureRequest1.md)
  - [McpStatus](docs/McpStatus.md)
@@ -1015,7 +1093,9 @@ Class | Method | HTTP request | Description
  - [MountLiveDiskBody](docs/MountLiveDiskBody.md)
  - [MoveManagementIpRequest](docs/MoveManagementIpRequest.md)
  - [NonXapiListenerType](docs/NonXapiListenerType.md)
+ - [OPAQUEREFNULL](docs/OPAQUEREFNULL.md)
  - [PGPUDOM0ACCESS](docs/PGPUDOM0ACCESS.md)
+ - [POOLALLOWEDOPERATIONS](docs/POOLALLOWEDOPERATIONS.md)
  - [PRIMARYADDRESSTYPE](docs/PRIMARYADDRESSTYPE.md)
  - [PartialOmitUnbrandXoMetadataBackupJobIdOrTypeOrUserId](docs/PartialOmitUnbrandXoMetadataBackupJobIdOrTypeOrUserId.md)
  - [PartialOmitUnbrandXoMirrorBackupJobIdOrType](docs/PartialOmitUnbrandXoMirrorBackupJobIdOrType.md)
@@ -1061,6 +1141,12 @@ Class | Method | HTTP request | Description
  - [PartialUnbrandAnyPrivilegeVariantVmSnapshot](docs/PartialUnbrandAnyPrivilegeVariantVmSnapshot.md)
  - [PartialUnbrandAnyPrivilegeVariantVmTemplate](docs/PartialUnbrandAnyPrivilegeVariantVmTemplate.md)
  - [PartialUnbrandAnyPrivilegeVariantVtpm](docs/PartialUnbrandAnyPrivilegeVariantVtpm.md)
+ - [PartialUnbrandAnyXoBackupArchive](docs/PartialUnbrandAnyXoBackupArchive.md)
+ - [PartialUnbrandAnyXoBackupArchiveVariantXoConfigBackup](docs/PartialUnbrandAnyXoBackupArchiveVariantXoConfigBackup.md)
+ - [PartialUnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup](docs/PartialUnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup.md)
+ - [PartialUnbrandAnyXoBackupArchiveVariantXoVmBackup](docs/PartialUnbrandAnyXoBackupArchiveVariantXoVmBackup.md)
+ - [PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupDisksInner](docs/PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupDisksInner.md)
+ - [PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupVm](docs/PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupVm.md)
  - [PartialUnbrandAnyXoBackupJob](docs/PartialUnbrandAnyXoBackupJob.md)
  - [PartialUnbrandAnyXoBackupJobVariantBackup](docs/PartialUnbrandAnyXoBackupJobVariantBackup.md)
  - [PartialUnbrandAnyXoBackupJobVariantBackupSettings](docs/PartialUnbrandAnyXoBackupJobVariantBackupSettings.md)
@@ -1086,6 +1172,7 @@ Class | Method | HTTP request | Description
  - [PartialUnbrandXoBrowserMediaSessionVariantEjecting](docs/PartialUnbrandXoBrowserMediaSessionVariantEjecting.md)
  - [PartialUnbrandXoBrowserMediaSessionVariantInserted](docs/PartialUnbrandXoBrowserMediaSessionVariantInserted.md)
  - [PartialUnbrandXoBrowserMediaSessionVariantInserting](docs/PartialUnbrandXoBrowserMediaSessionVariantInserting.md)
+ - [PartialUnbrandXoConfigBackupArchive](docs/PartialUnbrandXoConfigBackupArchive.md)
  - [PartialUnbrandXoGroup](docs/PartialUnbrandXoGroup.md)
  - [PartialUnbrandXoHost](docs/PartialUnbrandXoHost.md)
  - [PartialUnbrandXoHostCertificatesInner](docs/PartialUnbrandXoHostCertificatesInner.md)
@@ -1142,13 +1229,13 @@ Class | Method | HTTP request | Description
  - [PartialUnbrandXoTask](docs/PartialUnbrandXoTask.md)
  - [PartialUnbrandXoTaskProperties](docs/PartialUnbrandXoTaskProperties.md)
  - [PartialUnbrandXoUser](docs/PartialUnbrandXoUser.md)
+ - [PartialUnbrandXoUserPreferences](docs/PartialUnbrandXoUserPreferences.md)
+ - [PartialUnbrandXoUserPreferencesSshKeysInner](docs/PartialUnbrandXoUserPreferencesSshKeysInner.md)
+ - [PartialUnbrandXoUserPreferencesXsCredentials](docs/PartialUnbrandXoUserPreferencesXsCredentials.md)
  - [PartialUnbrandXoVbd](docs/PartialUnbrandXoVbd.md)
  - [PartialUnbrandXoVdi](docs/PartialUnbrandXoVdi.md)
  - [PartialUnbrandXoVdiSnapshot](docs/PartialUnbrandXoVdiSnapshot.md)
  - [PartialUnbrandXoVm](docs/PartialUnbrandXoVm.md)
- - [PartialUnbrandXoVmBackupArchive](docs/PartialUnbrandXoVmBackupArchive.md)
- - [PartialUnbrandXoVmBackupArchiveDisksInner](docs/PartialUnbrandXoVmBackupArchiveDisksInner.md)
- - [PartialUnbrandXoVmBackupArchiveVm](docs/PartialUnbrandXoVmBackupArchiveVm.md)
  - [PartialUnbrandXoVmBackupJob](docs/PartialUnbrandXoVmBackupJob.md)
  - [PartialUnbrandXoVmController](docs/PartialUnbrandXoVmController.md)
  - [PartialUnbrandXoVmControllerCPUs](docs/PartialUnbrandXoVmControllerCPUs.md)
@@ -1168,10 +1255,11 @@ Class | Method | HTTP request | Description
  - [PartialUnbrandedXoPif](docs/PartialUnbrandedXoPif.md)
  - [PartialUnbrandedXoVif](docs/PartialUnbrandedXoVif.md)
  - [PickCreateVdiParams91093ExcludeKeyofCreateVdiParams91093SROrOtherConfig](docs/PickCreateVdiParams91093ExcludeKeyofCreateVdiParams91093SROrOtherConfig.md)
- - [PickCreateVifParams91093ExcludeKeyofCreateVifParams91093NetworkOrVMOrOtherConfigOrQosAlgorithmParams](docs/PickCreateVifParams91093ExcludeKeyofCreateVifParams91093NetworkOrVMOrOtherConfigOrQosAlgorithmParams.md)
- - [PickEditVifPropsExcludeKeyofEditVifPropsIpv4AllowedOrIpv6Allowed](docs/PickEditVifPropsExcludeKeyofEditVifPropsIpv4AllowedOrIpv6Allowed.md)
+ - [PickCreateVifParams91093ExcludeKeyofCreateVifParams91093NetworkOrVMOrOtherConfigOrQosAlgorithmParamsOrTrunks](docs/PickCreateVifParams91093ExcludeKeyofCreateVifParams91093NetworkOrVMOrOtherConfigOrQosAlgorithmParamsOrTrunks.md)
+ - [PickEditVifPropsExcludeKeyofEditVifPropsIpv4AllowedOrIpv6AllowedOrTrunks](docs/PickEditVifPropsExcludeKeyofEditVifPropsIpv4AllowedOrIpv6AllowedOrTrunks.md)
  - [PickParametersXapi91SRCreate9391093ExcludeKeyofParametersXapi91SRCreate9391093HostOrTypeOrPhysicalSizeOrShared](docs/PickParametersXapi91SRCreate9391093ExcludeKeyofParametersXapi91SRCreate9391093HostOrTypeOrPhysicalSizeOrShared.md)
  - [PickParametersXapi91SRCreate9391093ExcludeKeyofParametersXapi91SRCreate9391093HostOrTypeOrPhysicalSizeOrSharedDeviceConfig](docs/PickParametersXapi91SRCreate9391093ExcludeKeyofParametersXapi91SRCreate9391093HostOrTypeOrPhysicalSizeOrSharedDeviceConfig.md)
+ - [PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId](docs/PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId.md)
  - [PickUnbrandParametersXapi91VBDCreate9391093ExcludeKeyofUnbrandParametersXapi91VBDCreate9391093VMOrVDI](docs/PickUnbrandParametersXapi91VBDCreate9391093ExcludeKeyofUnbrandParametersXapi91VBDCreate9391093VMOrVDI.md)
  - [PickUnbrandVmDashboardAtQuickInfoExcludeKeyofUnbrandVmDashboardAtQuickInfoCreation](docs/PickUnbrandVmDashboardAtQuickInfoExcludeKeyofUnbrandVmDashboardAtQuickInfoCreation.md)
  - [PickUnbrandVmDashboardAtQuickInfoExcludeKeyofUnbrandVmDashboardAtQuickInfoCreationCPUs](docs/PickUnbrandVmDashboardAtQuickInfoExcludeKeyofUnbrandVmDashboardAtQuickInfoCreationCPUs.md)
@@ -1180,6 +1268,7 @@ Class | Method | HTTP request | Description
  - [PickUnbrandXoMetadataBackupJobExcludeKeyofUnbrandXoMetadataBackupJobIdOrUserId](docs/PickUnbrandXoMetadataBackupJobExcludeKeyofUnbrandXoMetadataBackupJobIdOrUserId.md)
  - [PickUnbrandXoMirrorBackupJobExcludeKeyofUnbrandXoMirrorBackupJobId](docs/PickUnbrandXoMirrorBackupJobExcludeKeyofUnbrandXoMirrorBackupJobId.md)
  - [PickUnbrandXoVmBackupJobExcludeKeyofUnbrandXoVmBackupJobId](docs/PickUnbrandXoVmBackupJobExcludeKeyofUnbrandXoVmBackupJobId.md)
+ - [PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp](docs/PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp.md)
  - [PingResponse](docs/PingResponse.md)
  - [PluginTestRequestBody](docs/PluginTestRequestBody.md)
  - [PluginsAuditRecordsGet200ResponseInner](docs/PluginsAuditRecordsGet200ResponseInner.md)
@@ -1208,6 +1297,13 @@ Class | Method | HTTP request | Description
  - [PoolDashboardVmsStatus](docs/PoolDashboardVmsStatus.md)
  - [PoolDashboardVmsTopFiveUsage](docs/PoolDashboardVmsTopFiveUsage.md)
  - [PoolDashboardVmsTopFiveUsageRamInner](docs/PoolDashboardVmsTopFiveUsageRamInner.md)
+ - [PoolRollingUpdatePrecheck](docs/PoolRollingUpdatePrecheck.md)
+ - [PoolRollingUpdatePrecheckObject](docs/PoolRollingUpdatePrecheckObject.md)
+ - [PoolRollingUpdatePrecheckObjectVariantHost](docs/PoolRollingUpdatePrecheckObjectVariantHost.md)
+ - [PoolRollingUpdatePrecheckObjectVariantJob](docs/PoolRollingUpdatePrecheckObjectVariantJob.md)
+ - [PoolRollingUpdatePrecheckObjectVariantPool](docs/PoolRollingUpdatePrecheckObjectVariantPool.md)
+ - [PoolRollingUpdatePrecheckObjectVariantSchedule](docs/PoolRollingUpdatePrecheckObjectVariantSchedule.md)
+ - [PoolRollingUpdatePrecheckObjectVariantVM](docs/PoolRollingUpdatePrecheckObjectVariantVM.md)
  - [PoolRollingUpdateRecovery](docs/PoolRollingUpdateRecovery.md)
  - [PoolRollingUpdateRecoveryBlocked](docs/PoolRollingUpdateRecoveryBlocked.md)
  - [PoolRollingUpdateRecoveryError](docs/PoolRollingUpdateRecoveryError.md)
@@ -1216,6 +1312,7 @@ Class | Method | HTTP request | Description
  - [PoolRollingUpdateRecoveryPlanChange](docs/PoolRollingUpdateRecoveryPlanChange.md)
  - [PoolRollingUpdateRecoveryRun](docs/PoolRollingUpdateRecoveryRun.md)
  - [PoolRollingUpdateRecoveryStep](docs/PoolRollingUpdateRecoveryStep.md)
+ - [PoolRollingUpdateRecoveryUnrestoredItem](docs/PoolRollingUpdateRecoveryUnrestoredItem.md)
  - [PoolRollingUpdateRecoveryVmConflict](docs/PoolRollingUpdateRecoveryVmConflict.md)
  - [PostDeprecatedAuthenticationTokens201Response](docs/PostDeprecatedAuthenticationTokens201Response.md)
  - [PostDeprecatedAuthenticationTokensRequest](docs/PostDeprecatedAuthenticationTokensRequest.md)
@@ -1240,7 +1337,9 @@ Class | Method | HTTP request | Description
  - [RollingPoolActionBody](docs/RollingPoolActionBody.md)
  - [RollingPoolUpdateBody](docs/RollingPoolUpdateBody.md)
  - [SUPPORTEDVDIEXPORTFORMAT](docs/SUPPORTEDVDIEXPORTFORMAT.md)
+ - [SUPPORTEDVDIFORMAT](docs/SUPPORTEDVDIFORMAT.md)
  - [SendObjectsPartialUnbrandAnyPrivilege](docs/SendObjectsPartialUnbrandAnyPrivilege.md)
+ - [SendObjectsPartialUnbrandAnyXoBackupArchive](docs/SendObjectsPartialUnbrandAnyXoBackupArchive.md)
  - [SendObjectsPartialUnbrandAnyXoBackupJob](docs/SendObjectsPartialUnbrandAnyXoBackupJob.md)
  - [SendObjectsPartialUnbrandExcludeXoAclRoleIsTemplateTrue](docs/SendObjectsPartialUnbrandExcludeXoAclRoleIsTemplateTrue.md)
  - [SendObjectsPartialUnbrandXoAclRole](docs/SendObjectsPartialUnbrandXoAclRole.md)
@@ -1248,6 +1347,7 @@ Class | Method | HTTP request | Description
  - [SendObjectsPartialUnbrandXoBackupLog](docs/SendObjectsPartialUnbrandXoBackupLog.md)
  - [SendObjectsPartialUnbrandXoBackupRepository](docs/SendObjectsPartialUnbrandXoBackupRepository.md)
  - [SendObjectsPartialUnbrandXoBrowserMediaSession](docs/SendObjectsPartialUnbrandXoBrowserMediaSession.md)
+ - [SendObjectsPartialUnbrandXoConfigBackupArchive](docs/SendObjectsPartialUnbrandXoConfigBackupArchive.md)
  - [SendObjectsPartialUnbrandXoGroup](docs/SendObjectsPartialUnbrandXoGroup.md)
  - [SendObjectsPartialUnbrandXoHost](docs/SendObjectsPartialUnbrandXoHost.md)
  - [SendObjectsPartialUnbrandXoMessage](docs/SendObjectsPartialUnbrandXoMessage.md)
@@ -1271,7 +1371,6 @@ Class | Method | HTTP request | Description
  - [SendObjectsPartialUnbrandXoVdi](docs/SendObjectsPartialUnbrandXoVdi.md)
  - [SendObjectsPartialUnbrandXoVdiSnapshot](docs/SendObjectsPartialUnbrandXoVdiSnapshot.md)
  - [SendObjectsPartialUnbrandXoVm](docs/SendObjectsPartialUnbrandXoVm.md)
- - [SendObjectsPartialUnbrandXoVmBackupArchive](docs/SendObjectsPartialUnbrandXoVmBackupArchive.md)
  - [SendObjectsPartialUnbrandXoVmBackupJob](docs/SendObjectsPartialUnbrandXoVmBackupJob.md)
  - [SendObjectsPartialUnbrandXoVmController](docs/SendObjectsPartialUnbrandXoVmController.md)
  - [SendObjectsPartialUnbrandXoVmSnapshot](docs/SendObjectsPartialUnbrandXoVmSnapshot.md)
@@ -1324,6 +1423,9 @@ Class | Method | HTTP request | Description
  - [SrSizeInfo](docs/SrSizeInfo.md)
  - [SrSizeInfoSize](docs/SrSizeInfoSize.md)
  - [StartVmRequest](docs/StartVmRequest.md)
+ - [TELEMETRYFREQUENCY](docs/TELEMETRYFREQUENCY.md)
+ - [UPDATEGUIDANCES](docs/UPDATEGUIDANCES.md)
+ - [UPDATESYNCFREQUENCY](docs/UPDATESYNCFREQUENCY.md)
  - [UnbrandAnyPrivilege](docs/UnbrandAnyPrivilege.md)
  - [UnbrandAnyPrivilegeVariantAclPrivilege](docs/UnbrandAnyPrivilegeVariantAclPrivilege.md)
  - [UnbrandAnyPrivilegeVariantAclRole](docs/UnbrandAnyPrivilegeVariantAclRole.md)
@@ -1363,6 +1465,10 @@ Class | Method | HTTP request | Description
  - [UnbrandAnyPrivilegeVariantVmSnapshot](docs/UnbrandAnyPrivilegeVariantVmSnapshot.md)
  - [UnbrandAnyPrivilegeVariantVmTemplate](docs/UnbrandAnyPrivilegeVariantVmTemplate.md)
  - [UnbrandAnyPrivilegeVariantVtpm](docs/UnbrandAnyPrivilegeVariantVtpm.md)
+ - [UnbrandAnyXoBackupArchive](docs/UnbrandAnyXoBackupArchive.md)
+ - [UnbrandAnyXoBackupArchiveVariantXoConfigBackup](docs/UnbrandAnyXoBackupArchiveVariantXoConfigBackup.md)
+ - [UnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup](docs/UnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup.md)
+ - [UnbrandAnyXoBackupArchiveVariantXoVmBackup](docs/UnbrandAnyXoBackupArchiveVariantXoVmBackup.md)
  - [UnbrandAnyXoBackupJob](docs/UnbrandAnyXoBackupJob.md)
  - [UnbrandCreateBondedNetworkBody](docs/UnbrandCreateBondedNetworkBody.md)
  - [UnbrandCreateNetworkBody](docs/UnbrandCreateNetworkBody.md)
@@ -1418,45 +1524,45 @@ Class | Method | HTTP request | Description
  - [UnbrandSafeOmitAnyPrivilegeIdVariantVmSnapshot](docs/UnbrandSafeOmitAnyPrivilegeIdVariantVmSnapshot.md)
  - [UnbrandSafeOmitAnyPrivilegeIdVariantVmTemplate](docs/UnbrandSafeOmitAnyPrivilegeIdVariantVmTemplate.md)
  - [UnbrandSafeOmitAnyPrivilegeIdVariantVtpm](docs/UnbrandSafeOmitAnyPrivilegeIdVariantVtpm.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclPrivilege](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclPrivilege.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclRole](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclRole.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAlarm](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAlarm.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchive](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchive.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupJob](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupJob.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupLog](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupLog.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepository](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepository.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGpuGroup](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGpuGroup.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGroup](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGroup.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHost](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHost.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantMessage](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantMessage.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantNetwork](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantNetwork.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPbd](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPbd.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPci](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPci.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLog](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLog.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSchedule](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSchedule.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantServer](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantServer.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSm](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSm.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSr](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSr.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantTask](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantTask.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUser](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUser.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVbd](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVbd.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdi](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdi.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiSnapshot](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiSnapshot.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiUnmanaged](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiUnmanaged.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpu](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpu.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpuType](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpuType.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVif](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVif.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVm](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVm.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmController](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmController.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmSnapshot](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmSnapshot.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmTemplate](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmTemplate.md)
- - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVtpm](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVtpm.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclPrivilege](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclPrivilege.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclRole](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclRole.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAlarm](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAlarm.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupArchive](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupArchive.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupJob](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupJob.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupLog](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupLog.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupRepository](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupRepository.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGpuGroup](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGpuGroup.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGroup](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGroup.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantHost](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantHost.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantMessage](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantMessage.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantNetwork](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantNetwork.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPbd](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPbd.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPci](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPci.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPgpu](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPgpu.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPif](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPif.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPlugin](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPlugin.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPool](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPool.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantProxy](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantProxy.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantRestoreLog](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantRestoreLog.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSchedule](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSchedule.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantServer](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantServer.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSm](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSm.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSr](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSr.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantTask](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantTask.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantUser](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantUser.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVbd](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVbd.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdi](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdi.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiSnapshot](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiSnapshot.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiUnmanaged](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiUnmanaged.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpu](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpu.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpuType](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpuType.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVif](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVif.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVm](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVm.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmController](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmController.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmSnapshot](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmSnapshot.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmTemplate](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmTemplate.md)
+ - [UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVtpm](docs/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVtpm.md)
  - [UnbrandUnbrandedXoMetadataBackupJob](docs/UnbrandUnbrandedXoMetadataBackupJob.md)
  - [UnbrandUnbrandedXoMirrorBackupJob](docs/UnbrandUnbrandedXoMirrorBackupJob.md)
  - [UnbrandUnbrandedXoVmBackupJob](docs/UnbrandUnbrandedXoVmBackupJob.md)
@@ -1478,6 +1584,7 @@ Class | Method | HTTP request | Description
  - [UnbrandXoBrowserMediaSessionVariantEjecting](docs/UnbrandXoBrowserMediaSessionVariantEjecting.md)
  - [UnbrandXoBrowserMediaSessionVariantInserted](docs/UnbrandXoBrowserMediaSessionVariantInserted.md)
  - [UnbrandXoBrowserMediaSessionVariantInserting](docs/UnbrandXoBrowserMediaSessionVariantInserting.md)
+ - [UnbrandXoConfigBackupArchive](docs/UnbrandXoConfigBackupArchive.md)
  - [UnbrandXoGroup](docs/UnbrandXoGroup.md)
  - [UnbrandXoHost](docs/UnbrandXoHost.md)
  - [UnbrandXoMessage](docs/UnbrandXoMessage.md)
@@ -1525,7 +1632,6 @@ Class | Method | HTTP request | Description
  - [UnbrandXoVdiSnapshot](docs/UnbrandXoVdiSnapshot.md)
  - [UnbrandXoVif](docs/UnbrandXoVif.md)
  - [UnbrandXoVm](docs/UnbrandXoVm.md)
- - [UnbrandXoVmBackupArchive](docs/UnbrandXoVmBackupArchive.md)
  - [UnbrandXoVmController](docs/UnbrandXoVmController.md)
  - [UnbrandXoVmSnapshot](docs/UnbrandXoVmSnapshot.md)
  - [UnbrandXoVmTemplate](docs/UnbrandXoVmTemplate.md)
@@ -1533,9 +1639,11 @@ Class | Method | HTTP request | Description
  - [UnbrandedVmDashboardBackupsInfo](docs/UnbrandedVmDashboardBackupsInfo.md)
  - [UnbrandedVmDashboardQuickInfo](docs/UnbrandedVmDashboardQuickInfo.md)
  - [UpdateAclV2RoleRequest](docs/UpdateAclV2RoleRequest.md)
+ - [UpdateAuthenticationTokenRequest](docs/UpdateAuthenticationTokenRequest.md)
  - [UpdateBackupJobBody](docs/UpdateBackupJobBody.md)
  - [UpdateGroupRequestBody](docs/UpdateGroupRequestBody.md)
  - [UpdatePluginRequestBody](docs/UpdatePluginRequestBody.md)
+ - [UpdateProxyRequestBody](docs/UpdateProxyRequestBody.md)
  - [UpdateScheduleBody](docs/UpdateScheduleBody.md)
  - [UpdateUserRequestBody](docs/UpdateUserRequestBody.md)
  - [UpdateVdiRequestBody](docs/UpdateVdiRequestBody.md)
@@ -1544,6 +1652,7 @@ Class | Method | HTTP request | Description
  - [UpdateVmRequestBodyCoresPerSocket](docs/UpdateVmRequestBodyCoresPerSocket.md)
  - [UpdateVmRequestBodyCpusStaticMax](docs/UpdateVmRequestBodyCpusStaticMax.md)
  - [UpdateVmRequestBodyCreation](docs/UpdateVmRequestBodyCreation.md)
+ - [UpgradeProxyRequest](docs/UpgradeProxyRequest.md)
  - [V2VDISKMODE](docs/V2VDISKMODE.md)
  - [V2VFIRMWARE](docs/V2VFIRMWARE.md)
  - [V2VVMPOWERSTATE](docs/V2VVMPOWERSTATE.md)
@@ -1599,6 +1708,10 @@ Class | Method | HTTP request | Description
  - [WithHrefPartialUnbrandAnyPrivilegeVariantVmSnapshot](docs/WithHrefPartialUnbrandAnyPrivilegeVariantVmSnapshot.md)
  - [WithHrefPartialUnbrandAnyPrivilegeVariantVmTemplate](docs/WithHrefPartialUnbrandAnyPrivilegeVariantVmTemplate.md)
  - [WithHrefPartialUnbrandAnyPrivilegeVariantVtpm](docs/WithHrefPartialUnbrandAnyPrivilegeVariantVtpm.md)
+ - [WithHrefPartialUnbrandAnyXoBackupArchive](docs/WithHrefPartialUnbrandAnyXoBackupArchive.md)
+ - [WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoConfigBackup](docs/WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoConfigBackup.md)
+ - [WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup](docs/WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup.md)
+ - [WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoVmBackup](docs/WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoVmBackup.md)
  - [WithHrefPartialUnbrandAnyXoBackupJob](docs/WithHrefPartialUnbrandAnyXoBackupJob.md)
  - [WithHrefPartialUnbrandAnyXoBackupJobVariantBackup](docs/WithHrefPartialUnbrandAnyXoBackupJobVariantBackup.md)
  - [WithHrefPartialUnbrandAnyXoBackupJobVariantMetadataBackup](docs/WithHrefPartialUnbrandAnyXoBackupJobVariantMetadataBackup.md)
@@ -1613,6 +1726,7 @@ Class | Method | HTTP request | Description
  - [WithHrefPartialUnbrandXoBrowserMediaSessionVariantEjecting](docs/WithHrefPartialUnbrandXoBrowserMediaSessionVariantEjecting.md)
  - [WithHrefPartialUnbrandXoBrowserMediaSessionVariantInserted](docs/WithHrefPartialUnbrandXoBrowserMediaSessionVariantInserted.md)
  - [WithHrefPartialUnbrandXoBrowserMediaSessionVariantInserting](docs/WithHrefPartialUnbrandXoBrowserMediaSessionVariantInserting.md)
+ - [WithHrefPartialUnbrandXoConfigBackupArchive](docs/WithHrefPartialUnbrandXoConfigBackupArchive.md)
  - [WithHrefPartialUnbrandXoGroup](docs/WithHrefPartialUnbrandXoGroup.md)
  - [WithHrefPartialUnbrandXoHost](docs/WithHrefPartialUnbrandXoHost.md)
  - [WithHrefPartialUnbrandXoMessage](docs/WithHrefPartialUnbrandXoMessage.md)
@@ -1657,7 +1771,6 @@ Class | Method | HTTP request | Description
  - [WithHrefPartialUnbrandXoVdi](docs/WithHrefPartialUnbrandXoVdi.md)
  - [WithHrefPartialUnbrandXoVdiSnapshot](docs/WithHrefPartialUnbrandXoVdiSnapshot.md)
  - [WithHrefPartialUnbrandXoVm](docs/WithHrefPartialUnbrandXoVm.md)
- - [WithHrefPartialUnbrandXoVmBackupArchive](docs/WithHrefPartialUnbrandXoVmBackupArchive.md)
  - [WithHrefPartialUnbrandXoVmBackupJob](docs/WithHrefPartialUnbrandXoVmBackupJob.md)
  - [WithHrefPartialUnbrandXoVmController](docs/WithHrefPartialUnbrandXoVmController.md)
  - [WithHrefPartialUnbrandXoVmSnapshot](docs/WithHrefPartialUnbrandXoVmSnapshot.md)
@@ -1678,6 +1791,12 @@ Class | Method | HTTP request | Description
  - [XapiVmStatsRawXvds](docs/XapiVmStatsRawXvds.md)
  - [XcpPatches](docs/XcpPatches.md)
  - [XcpPatchesChangelog](docs/XcpPatchesChangelog.md)
+ - [XenApiHost](docs/XenApiHost.md)
+ - [XenApiHostControlDomain](docs/XenApiHostControlDomain.md)
+ - [XenApiHostCrashDumpSr](docs/XenApiHostCrashDumpSr.md)
+ - [XenApiPool](docs/XenApiPool.md)
+ - [XenApiPoolRedoLogVdi](docs/XenApiPoolRedoLogVdi.md)
+ - [XenApiPoolRepositoryProxyPassword](docs/XenApiPoolRepositoryProxyPassword.md)
  - [XoAuditPluginConfiguration](docs/XoAuditPluginConfiguration.md)
  - [XoAuditPluginConfigurationSchema](docs/XoAuditPluginConfigurationSchema.md)
  - [XoAuditPluginConfigurationSchemaProperties](docs/XoAuditPluginConfigurationSchemaProperties.md)

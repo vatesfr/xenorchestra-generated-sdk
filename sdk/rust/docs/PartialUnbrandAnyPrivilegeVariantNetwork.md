@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**action** | Option<**Action**> |  (enum: update, *, create, delete, read, update:tags, update:other_config) | [optional]
+**action** | Option<**Action**> |  (enum: update, *, create, delete, read, update:tags, allow-vif, update:other_config) | [optional]
 **effect** | Option<**Effect**> |  (enum: allow, deny) | [optional]
 **id** | Option<**String**> |  | [optional]
 **resource** | Option<**Resource**> |  (enum: network) | [optional]

@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **lastname** | **str** |  | [optional] 
 **name** | **str** |  | [optional] 
 **permission** | **str** |  | 
-**preferences** | **object** | Construct a type with a set of properties K of type T | 
+**preferences** | [**PartialUnbrandXoUserPreferences**](PartialUnbrandXoUserPreferences.md) |  | 
 **pw_hash** | **str** |  | [optional] 
 **username** | **str** |  | [optional] 
 

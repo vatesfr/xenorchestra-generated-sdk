@@ -19,12 +19,12 @@ void main() {
     });
 
     // Construct a type with a set of properties K of type T
-    // JsonObject haltedPinnedVms
+    // BuiltMap<String, BrandedHost> haltedPinnedVms
     test('to test the property `haltedPinnedVms`', () async {
       // TODO
     });
 
-    // BuiltList<String> hostOrder
+    // BuiltList<BrandedHost> hostOrder
     test('to test the property `hostOrder`', () async {
       // TODO
     });
@@ -56,7 +56,7 @@ void main() {
       // TODO
     });
 
-    // String poolId
+    // BrandedPool poolId
     test('to test the property `poolId`', () async {
       // TODO
     });
@@ -83,8 +83,14 @@ void main() {
       // TODO
     });
 
-    // String taskId
+    // BrandedTask taskId
     test('to test the property `taskId`', () async {
+      // TODO
+    });
+
+    // empty while the run is live, absent when the current state of the pool could not be read
+    // BuiltList<PoolRollingUpdateRecoveryUnrestoredItem> unrestoredItems
+    test('to test the property `unrestoredItems`', () async {
       // TODO
     });
 

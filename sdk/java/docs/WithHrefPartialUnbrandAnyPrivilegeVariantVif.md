@@ -29,10 +29,13 @@
 | UPDATE_OTHER_CONFIG | &quot;update:other_config&quot; |
 | CONNECT | &quot;connect&quot; |
 | DISCONNECT | &quot;disconnect&quot; |
+| CHANGE_MAC | &quot;change-mac&quot; |
 | UPDATE_ALLOWED_IPV4_ADDRESSES | &quot;update:allowedIpv4Addresses&quot; |
 | UPDATE_ALLOWED_IPV6_ADDRESSES | &quot;update:allowedIpv6Addresses&quot; |
 | UPDATE_LOCKING_MODE | &quot;update:lockingMode&quot; |
+| UPDATE_NETWORK_ID | &quot;update:networkId&quot; |
 | UPDATE_RATE_LIMIT | &quot;update:rateLimit&quot; |
+| UPDATE_TRUNKS | &quot;update:trunks&quot; |
 | UPDATE_TX_CHECKSUMMING | &quot;update:txChecksumming&quot; |
 | UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 

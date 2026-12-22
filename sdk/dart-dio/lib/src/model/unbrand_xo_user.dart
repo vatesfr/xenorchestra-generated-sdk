@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_user_preferences.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -21,7 +22,7 @@ part 'unbrand_xo_user.g.dart';
 /// * [lastname]
 /// * [name]
 /// * [permission]
-/// * [preferences] - Construct a type with a set of properties K of type T
+/// * [preferences]
 /// * [pwHash]
 /// * [username]
 @BuiltValue()
@@ -54,9 +55,8 @@ abstract class UnbrandXoUser
   UnbrandXoUserPermissionEnum get permission;
   // enum permissionEnum {  none,  admin,  };
 
-  /// Construct a type with a set of properties K of type T
   @BuiltValueField(wireName: r'preferences')
-  JsonObject get preferences;
+  PartialUnbrandXoUserPreferences get preferences;
 
   @BuiltValueField(wireName: r'pw_hash')
   String? get pwHash;
@@ -140,7 +140,7 @@ class _$UnbrandXoUserSerializer implements PrimitiveSerializer<UnbrandXoUser> {
     yield r'preferences';
     yield serializers.serialize(
       object.preferences,
-      specifiedType: const FullType(JsonObject),
+      specifiedType: const FullType(PartialUnbrandXoUserPreferences),
     );
     if (object.pwHash != null) {
       yield r'pw_hash';
@@ -244,9 +244,9 @@ class _$UnbrandXoUserSerializer implements PrimitiveSerializer<UnbrandXoUser> {
         case r'preferences':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(JsonObject),
-          ) as JsonObject;
-          result.preferences = valueDes;
+            specifiedType: const FullType(PartialUnbrandXoUserPreferences),
+          ) as PartialUnbrandXoUserPreferences;
+          result.preferences.replace(valueDes);
           break;
         case r'pw_hash':
           final valueDes = serializers.deserialize(

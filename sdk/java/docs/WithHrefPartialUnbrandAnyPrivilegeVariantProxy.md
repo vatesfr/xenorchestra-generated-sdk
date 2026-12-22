@@ -21,8 +21,12 @@
 
 | Name | Value |
 |---- | -----|
+| UPDATE | &quot;update&quot; |
 | STAR | &quot;*&quot; |
+| DELETE | &quot;delete&quot; |
 | READ | &quot;read&quot; |
+| UPDATE_NAME | &quot;update:name&quot; |
+| UPGRADE | &quot;upgrade&quot; |
 | UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 

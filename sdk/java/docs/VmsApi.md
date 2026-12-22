@@ -12,6 +12,8 @@ All URIs are relative to */rest/v0*
 | [**cleanShutdownVmWithHttpInfo**](VmsApi.md#cleanShutdownVmWithHttpInfo) | **POST** /vms/{id}/actions/clean_shutdown |  |
 | [**cloneVm**](VmsApi.md#cloneVm) | **POST** /vms/{id}/actions/clone |  |
 | [**cloneVmWithHttpInfo**](VmsApi.md#cloneVmWithHttpInfo) | **POST** /vms/{id}/actions/clone |  |
+| [**convertVmToTemplate**](VmsApi.md#convertVmToTemplate) | **POST** /vms/{id}/actions/convert_to_template |  |
+| [**convertVmToTemplateWithHttpInfo**](VmsApi.md#convertVmToTemplateWithHttpInfo) | **POST** /vms/{id}/actions/convert_to_template |  |
 | [**createVm**](VmsApi.md#createVm) | **POST** /pools/{id}/actions/create_vm |  |
 | [**createVmWithHttpInfo**](VmsApi.md#createVmWithHttpInfo) | **POST** /pools/{id}/actions/create_vm |  |
 | [**deleteDataSource**](VmsApi.md#deleteDataSource) | **DELETE** /vms/{id}/stats/data_source/{data_source} |  |
@@ -30,6 +32,8 @@ All URIs are relative to */rest/v0*
 | [**deleteVmTemplateWithHttpInfo**](VmsApi.md#deleteVmTemplateWithHttpInfo) | **DELETE** /vm-templates/{id} |  |
 | [**deleteVmTemplateTag**](VmsApi.md#deleteVmTemplateTag) | **DELETE** /vm-templates/{id}/tags/{tag} |  |
 | [**deleteVmTemplateTagWithHttpInfo**](VmsApi.md#deleteVmTemplateTagWithHttpInfo) | **DELETE** /vm-templates/{id}/tags/{tag} |  |
+| [**ejectCdVm**](VmsApi.md#ejectCdVm) | **POST** /vms/{id}/actions/eject_cd |  |
+| [**ejectCdVmWithHttpInfo**](VmsApi.md#ejectCdVmWithHttpInfo) | **POST** /vms/{id}/actions/eject_cd |  |
 | [**exportVm**](VmsApi.md#exportVm) | **GET** /vms/{id}.{format} |  |
 | [**exportVmWithHttpInfo**](VmsApi.md#exportVmWithHttpInfo) | **GET** /vms/{id}.{format} |  |
 | [**exportVmSnapshot**](VmsApi.md#exportVmSnapshot) | **GET** /vm-snapshots/{id}.{format} |  |
@@ -818,6 +822,180 @@ ApiResponse<Void>
 | **403** | Forbidden |  -  |
 | **404** | Resource not found |  -  |
 | **422** | Invalid parameters |  -  |
+| **500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+
+## convertVmToTemplate
+
+> void convertVmToTemplate(id, sync)
+
+
+
+The VM must be halted. Removable media (e.g. CDs) are ejected before the conversion.  The template keeps the same ID as the VM and is then available under &#x60;/vm-templates/{id}&#x60;.  Required privilege: - resource: vm, action: convert-to-template
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.VmsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        VmsApi apiInstance = new VmsApi(defaultClient);
+        String id = "f07ab729-c0e8-721c-45ec-f11276377030"; // String | 
+        Boolean sync = true; // Boolean | 
+        try {
+            apiInstance.convertVmToTemplate(id, sync);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling VmsApi#convertVmToTemplate");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Template created |  -  |
+| **202** | Action executed asynchronously |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Incorrect state |  -  |
+| **500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+## convertVmToTemplateWithHttpInfo
+
+> ApiResponse<Void> convertVmToTemplateWithHttpInfo(id, sync)
+
+
+
+The VM must be halted. Removable media (e.g. CDs) are ejected before the conversion.  The template keeps the same ID as the VM and is then available under &#x60;/vm-templates/{id}&#x60;.  Required privilege: - resource: vm, action: convert-to-template
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.VmsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        VmsApi apiInstance = new VmsApi(defaultClient);
+        String id = "f07ab729-c0e8-721c-45ec-f11276377030"; // String | 
+        Boolean sync = true; // Boolean | 
+        try {
+            ApiResponse<Void> response = apiInstance.convertVmToTemplateWithHttpInfo(id, sync);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling VmsApi#convertVmToTemplate");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Template created |  -  |
+| **202** | Action executed asynchronously |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Incorrect state |  -  |
 | **500** | Internal server error, XenServer/XCP-ng error |  -  |
 
 
@@ -2337,6 +2515,188 @@ ApiResponse<Void>
 | **401** | Authentication required |  -  |
 | **403** | Forbidden |  -  |
 | **404** | Resource not found |  -  |
+
+
+## ejectCdVm
+
+> CreateActionReturnTypeVoid ejectCdVm(id, sync, ejectCdVmRequest)
+
+
+
+Eject CDs from the VM&#39;s CD drives. The VM must be halted or running.  - Without &#x60;vbdIds&#x60;: ejects the CD inserted in the VM. Does nothing if no CD is inserted, and fails listing the VBDs   that can be ejected if several CDs are inserted. - With &#x60;vbdIds&#x60;: ejects these VBDs, which must be CD drives of the VM, whatever the number of inserted CDs. An   already empty drive is ignored.  Required privilege: - resource: vm, action: eject-cd
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.VmsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        VmsApi apiInstance = new VmsApi(defaultClient);
+        String id = "f07ab729-c0e8-721c-45ec-f11276377030"; // String | 
+        Boolean sync = true; // Boolean | 
+        EjectCdVmRequest ejectCdVmRequest = new EjectCdVmRequest(); // EjectCdVmRequest | 
+        try {
+            CreateActionReturnTypeVoid result = apiInstance.ejectCdVm(id, sync, ejectCdVmRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling VmsApi#ejectCdVm");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **sync** | **Boolean**|  | [optional] |
+| **ejectCdVmRequest** | [**EjectCdVmRequest**](EjectCdVmRequest.md)|  | [optional] |
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Incorrect state |  -  |
+| **422** | Invalid parameters |  -  |
+| **500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+## ejectCdVmWithHttpInfo
+
+> ApiResponse<CreateActionReturnTypeVoid> ejectCdVmWithHttpInfo(id, sync, ejectCdVmRequest)
+
+
+
+Eject CDs from the VM&#39;s CD drives. The VM must be halted or running.  - Without &#x60;vbdIds&#x60;: ejects the CD inserted in the VM. Does nothing if no CD is inserted, and fails listing the VBDs   that can be ejected if several CDs are inserted. - With &#x60;vbdIds&#x60;: ejects these VBDs, which must be CD drives of the VM, whatever the number of inserted CDs. An   already empty drive is ignored.  Required privilege: - resource: vm, action: eject-cd
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.VmsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        VmsApi apiInstance = new VmsApi(defaultClient);
+        String id = "f07ab729-c0e8-721c-45ec-f11276377030"; // String | 
+        Boolean sync = true; // Boolean | 
+        EjectCdVmRequest ejectCdVmRequest = new EjectCdVmRequest(); // EjectCdVmRequest | 
+        try {
+            ApiResponse<CreateActionReturnTypeVoid> response = apiInstance.ejectCdVmWithHttpInfo(id, sync, ejectCdVmRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling VmsApi#ejectCdVm");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **sync** | **Boolean**|  | [optional] |
+| **ejectCdVmRequest** | [**EjectCdVmRequest**](EjectCdVmRequest.md)|  | [optional] |
+
+### Return type
+
+ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Incorrect state |  -  |
+| **422** | Invalid parameters |  -  |
+| **500** | Internal server error, XenServer/XCP-ng error |  -  |
 
 
 ## exportVm

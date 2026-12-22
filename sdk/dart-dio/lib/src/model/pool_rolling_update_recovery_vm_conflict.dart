@@ -3,6 +3,8 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:xenorchestra_generated_sdk/src/model/branded_host.dart';
+import 'package:xenorchestra_generated_sdk/src/model/branded_vm.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -12,7 +14,7 @@ part 'pool_rolling_update_recovery_vm_conflict.g.dart';
 /// a VM the last migrate back of the run could not bring to its original host
 ///
 /// Properties:
-/// * [hostId] - UUID of the host the VM was running on before the run
+/// * [hostId]
 /// * [message] - XAPI error of the last migration, `migration-failed` only
 /// * [reason] - `stopped` and `deleted`: left to the operator; `migration-failed`: retried by a resume
 /// * [vmId]
@@ -22,9 +24,8 @@ abstract class PoolRollingUpdateRecoveryVmConflict
     implements
         Built<PoolRollingUpdateRecoveryVmConflict,
             PoolRollingUpdateRecoveryVmConflictBuilder> {
-  /// UUID of the host the VM was running on before the run
   @BuiltValueField(wireName: r'hostId')
-  String get hostId;
+  BrandedHost get hostId;
 
   /// XAPI error of the last migration, `migration-failed` only
   @BuiltValueField(wireName: r'message')
@@ -36,7 +37,7 @@ abstract class PoolRollingUpdateRecoveryVmConflict
   // enum reasonEnum {  stopped,  deleted,  migration-failed,  };
 
   @BuiltValueField(wireName: r'vmId')
-  String get vmId;
+  BrandedVM get vmId;
 
   /// unknown for a VM deleted before the run could read it
   @BuiltValueField(wireName: r'vmName')
@@ -75,7 +76,7 @@ class _$PoolRollingUpdateRecoveryVmConflictSerializer
     yield r'hostId';
     yield serializers.serialize(
       object.hostId,
-      specifiedType: const FullType(String),
+      specifiedType: const FullType(BrandedHost),
     );
     if (object.message != null) {
       yield r'message';
@@ -93,7 +94,7 @@ class _$PoolRollingUpdateRecoveryVmConflictSerializer
     yield r'vmId';
     yield serializers.serialize(
       object.vmId,
-      specifiedType: const FullType(String),
+      specifiedType: const FullType(BrandedVM),
     );
     if (object.vmName != null) {
       yield r'vmName';
@@ -130,9 +131,9 @@ class _$PoolRollingUpdateRecoveryVmConflictSerializer
         case r'hostId':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
-          result.hostId = valueDes;
+            specifiedType: const FullType(BrandedHost),
+          ) as BrandedHost;
+          result.hostId.replace(valueDes);
           break;
         case r'message':
           final valueDes = serializers.deserialize(
@@ -153,9 +154,9 @@ class _$PoolRollingUpdateRecoveryVmConflictSerializer
         case r'vmId':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
-          result.vmId = valueDes;
+            specifiedType: const FullType(BrandedVM),
+          ) as BrandedVM;
+          result.vmId.replace(valueDes);
           break;
         case r'vmName':
           final valueDes = serializers.deserialize(

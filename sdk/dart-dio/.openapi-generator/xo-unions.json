@@ -656,6 +656,72 @@
     ]
   },
   {
+    "type": "PartialUnbrandAnyXoBackupArchive",
+    "field": "type",
+    "required": false,
+    "commonRequired": [],
+    "commonFields": {},
+    "variants": [
+      {
+        "name": "XoConfigBackup",
+        "value": "xo-config-backup",
+        "type": "PartialUnbrandAnyXoBackupArchiveVariantXoConfigBackup",
+        "required": null,
+        "fields": {
+          "backupRepository": "string",
+          "data": "string",
+          "id": "string",
+          "jobId": "string",
+          "jobName": "string",
+          "scheduleId": "string",
+          "scheduleName": "string",
+          "timestamp": "number",
+          "type": "string"
+        }
+      },
+      {
+        "name": "XoVmBackup",
+        "value": "xo-vm-backup",
+        "type": "PartialUnbrandAnyXoBackupArchiveVariantXoVmBackup",
+        "required": null,
+        "fields": {
+          "backupRepository": "string",
+          "differencingVhds": "number",
+          "disks": "array",
+          "dynamicVhds": "number",
+          "id": "string",
+          "isImmutable": "boolean",
+          "jobId": "string",
+          "mode": "string",
+          "scheduleId": "string",
+          "size": "number",
+          "sizeOnDisk": "number",
+          "tags": "array",
+          "timestamp": "number",
+          "type": "string",
+          "vm": "object",
+          "withMemory": "boolean"
+        }
+      },
+      {
+        "name": "XoPoolMetadataBackup",
+        "value": "xo-pool-metadata-backup",
+        "type": "PartialUnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup",
+        "required": null,
+        "fields": {
+          "backupRepository": "string",
+          "id": "string",
+          "jobId": "string",
+          "jobName": "string",
+          "scheduleId": "string",
+          "scheduleName": "string",
+          "timestamp": "number",
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
     "type": "PartialUnbrandXoBrowserMediaSession",
     "field": "status",
     "required": false,
@@ -1149,6 +1215,81 @@
           "testable": "boolean",
           "unloadable": "boolean",
           "version": "string"
+        }
+      }
+    ]
+  },
+  {
+    "type": "PoolRollingUpdatePrecheckObject",
+    "field": "type",
+    "required": true,
+    "commonRequired": [],
+    "commonFields": {},
+    "variants": [
+      {
+        "name": "Host",
+        "value": "host",
+        "type": "PoolRollingUpdatePrecheckObjectVariantHost",
+        "required": [
+          "id",
+          "type"
+        ],
+        "fields": {
+          "reason": "string",
+          "type": "string"
+        }
+      },
+      {
+        "name": "Job",
+        "value": "job",
+        "type": "PoolRollingUpdatePrecheckObjectVariantJob",
+        "required": [
+          "id",
+          "type"
+        ],
+        "fields": {
+          "id": "string",
+          "reason": "string",
+          "type": "string"
+        }
+      },
+      {
+        "name": "Pool",
+        "value": "pool",
+        "type": "PoolRollingUpdatePrecheckObjectVariantPool",
+        "required": [
+          "id",
+          "type"
+        ],
+        "fields": {
+          "reason": "string",
+          "type": "string"
+        }
+      },
+      {
+        "name": "Schedule",
+        "value": "schedule",
+        "type": "PoolRollingUpdatePrecheckObjectVariantSchedule",
+        "required": [
+          "id",
+          "type"
+        ],
+        "fields": {
+          "reason": "string",
+          "type": "string"
+        }
+      },
+      {
+        "name": "VM",
+        "value": "VM",
+        "type": "PoolRollingUpdatePrecheckObjectVariantVM",
+        "required": [
+          "id",
+          "type"
+        ],
+        "fields": {
+          "reason": "string",
+          "type": "string"
         }
       }
     ]
@@ -2646,6 +2787,102 @@
     ]
   },
   {
+    "type": "UnbrandAnyXoBackupArchive",
+    "field": "type",
+    "required": true,
+    "commonRequired": [],
+    "commonFields": {},
+    "variants": [
+      {
+        "name": "XoConfigBackup",
+        "value": "xo-config-backup",
+        "type": "UnbrandAnyXoBackupArchiveVariantXoConfigBackup",
+        "required": [
+          "backupRepository",
+          "jobId",
+          "scheduleId",
+          "timestamp",
+          "id",
+          "data",
+          "type"
+        ],
+        "fields": {
+          "backupRepository": "string",
+          "data": "string",
+          "id": "string",
+          "jobId": "string",
+          "jobName": "string",
+          "scheduleId": "string",
+          "scheduleName": "string",
+          "timestamp": "number",
+          "type": "string"
+        }
+      },
+      {
+        "name": "XoVmBackup",
+        "value": "xo-vm-backup",
+        "type": "UnbrandAnyXoBackupArchiveVariantXoVmBackup",
+        "required": [
+          "id",
+          "type",
+          "backupRepository",
+          "disks",
+          "jobId",
+          "mode",
+          "scheduleId",
+          "size",
+          "timestamp",
+          "vm",
+          "withMemory",
+          "tags"
+        ],
+        "fields": {
+          "backupRepository": "string",
+          "differencingVhds": "number",
+          "disks": "array",
+          "dynamicVhds": "number",
+          "id": "string",
+          "isImmutable": "boolean",
+          "jobId": "string",
+          "mode": "string",
+          "scheduleId": "string",
+          "size": "number",
+          "sizeOnDisk": "number",
+          "tags": "array",
+          "timestamp": "number",
+          "type": "string",
+          "vm": "object",
+          "withMemory": "boolean"
+        }
+      },
+      {
+        "name": "XoPoolMetadataBackup",
+        "value": "xo-pool-metadata-backup",
+        "type": "UnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup",
+        "required": [
+          "backupRepository",
+          "jobId",
+          "scheduleId",
+          "timestamp",
+          "id",
+          "pool",
+          "poolMaster",
+          "type"
+        ],
+        "fields": {
+          "backupRepository": "string",
+          "id": "string",
+          "jobId": "string",
+          "jobName": "string",
+          "scheduleId": "string",
+          "scheduleName": "string",
+          "timestamp": "number",
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
     "type": "UnbrandSafeOmitAnyPrivilegeId",
     "field": "resource",
     "required": true,
@@ -3339,7 +3576,7 @@
     ]
   },
   {
-    "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId",
+    "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull",
     "field": "resource",
     "required": false,
     "commonRequired": [],
@@ -3348,7 +3585,7 @@
       {
         "name": "AclPrivilege",
         "value": "acl-privilege",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclPrivilege",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclPrivilege",
         "required": null,
         "fields": {
           "action": "string",
@@ -3360,7 +3597,7 @@
       {
         "name": "AclRole",
         "value": "acl-role",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclRole",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclRole",
         "required": null,
         "fields": {
           "action": "string",
@@ -3372,7 +3609,7 @@
       {
         "name": "Alarm",
         "value": "alarm",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAlarm",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAlarm",
         "required": null,
         "fields": {
           "action": "string",
@@ -3384,7 +3621,7 @@
       {
         "name": "BackupArchive",
         "value": "backup-archive",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchive",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupArchive",
         "required": null,
         "fields": {
           "action": "string",
@@ -3396,7 +3633,7 @@
       {
         "name": "BackupJob",
         "value": "backup-job",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupJob",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupJob",
         "required": null,
         "fields": {
           "action": "string",
@@ -3408,7 +3645,7 @@
       {
         "name": "BackupLog",
         "value": "backup-log",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupLog",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupLog",
         "required": null,
         "fields": {
           "action": "string",
@@ -3420,7 +3657,7 @@
       {
         "name": "BackupRepository",
         "value": "backup-repository",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepository",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupRepository",
         "required": null,
         "fields": {
           "action": "string",
@@ -3432,7 +3669,7 @@
       {
         "name": "Group",
         "value": "group",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGroup",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGroup",
         "required": null,
         "fields": {
           "action": "string",
@@ -3444,7 +3681,7 @@
       {
         "name": "GpuGroup",
         "value": "gpuGroup",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGpuGroup",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGpuGroup",
         "required": null,
         "fields": {
           "action": "string",
@@ -3456,7 +3693,7 @@
       {
         "name": "Host",
         "value": "host",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHost",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantHost",
         "required": null,
         "fields": {
           "action": "string",
@@ -3468,7 +3705,7 @@
       {
         "name": "Message",
         "value": "message",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantMessage",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantMessage",
         "required": null,
         "fields": {
           "action": "string",
@@ -3480,7 +3717,7 @@
       {
         "name": "Network",
         "value": "network",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantNetwork",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantNetwork",
         "required": null,
         "fields": {
           "action": "string",
@@ -3492,7 +3729,7 @@
       {
         "name": "Pbd",
         "value": "pbd",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPbd",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPbd",
         "required": null,
         "fields": {
           "action": "string",
@@ -3504,7 +3741,7 @@
       {
         "name": "Pci",
         "value": "pci",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPci",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPci",
         "required": null,
         "fields": {
           "action": "string",
@@ -3516,7 +3753,7 @@
       {
         "name": "Pgpu",
         "value": "pgpu",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPgpu",
         "required": null,
         "fields": {
           "action": "string",
@@ -3528,7 +3765,7 @@
       {
         "name": "Pif",
         "value": "pif",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPif",
         "required": null,
         "fields": {
           "action": "string",
@@ -3540,7 +3777,7 @@
       {
         "name": "Plugin",
         "value": "plugin",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPlugin",
         "required": null,
         "fields": {
           "action": "string",
@@ -3552,7 +3789,7 @@
       {
         "name": "Pool",
         "value": "pool",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPool",
         "required": null,
         "fields": {
           "action": "string",
@@ -3564,7 +3801,7 @@
       {
         "name": "Proxy",
         "value": "proxy",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantProxy",
         "required": null,
         "fields": {
           "action": "string",
@@ -3576,7 +3813,7 @@
       {
         "name": "RestoreLog",
         "value": "restore-log",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLog",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantRestoreLog",
         "required": null,
         "fields": {
           "action": "string",
@@ -3588,7 +3825,7 @@
       {
         "name": "Schedule",
         "value": "schedule",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSchedule",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSchedule",
         "required": null,
         "fields": {
           "action": "string",
@@ -3600,7 +3837,7 @@
       {
         "name": "Server",
         "value": "server",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantServer",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantServer",
         "required": null,
         "fields": {
           "action": "string",
@@ -3612,7 +3849,7 @@
       {
         "name": "Sm",
         "value": "sm",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSm",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSm",
         "required": null,
         "fields": {
           "action": "string",
@@ -3624,7 +3861,7 @@
       {
         "name": "Sr",
         "value": "sr",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSr",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSr",
         "required": null,
         "fields": {
           "action": "string",
@@ -3636,7 +3873,7 @@
       {
         "name": "Task",
         "value": "task",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantTask",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantTask",
         "required": null,
         "fields": {
           "action": "string",
@@ -3648,7 +3885,7 @@
       {
         "name": "User",
         "value": "user",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUser",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantUser",
         "required": null,
         "fields": {
           "action": "string",
@@ -3660,7 +3897,7 @@
       {
         "name": "Vbd",
         "value": "vbd",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVbd",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVbd",
         "required": null,
         "fields": {
           "action": "string",
@@ -3672,7 +3909,7 @@
       {
         "name": "VdiSnapshot",
         "value": "vdi-snapshot",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiSnapshot",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiSnapshot",
         "required": null,
         "fields": {
           "action": "string",
@@ -3684,7 +3921,7 @@
       {
         "name": "VdiUnmanaged",
         "value": "vdi-unmanaged",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiUnmanaged",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiUnmanaged",
         "required": null,
         "fields": {
           "action": "string",
@@ -3696,7 +3933,7 @@
       {
         "name": "Vdi",
         "value": "vdi",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdi",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdi",
         "required": null,
         "fields": {
           "action": "string",
@@ -3708,7 +3945,7 @@
       {
         "name": "Vgpu",
         "value": "vgpu",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpu",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpu",
         "required": null,
         "fields": {
           "action": "string",
@@ -3720,7 +3957,7 @@
       {
         "name": "VgpuType",
         "value": "vgpuType",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpuType",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpuType",
         "required": null,
         "fields": {
           "action": "string",
@@ -3732,7 +3969,7 @@
       {
         "name": "Vif",
         "value": "vif",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVif",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVif",
         "required": null,
         "fields": {
           "action": "string",
@@ -3744,7 +3981,7 @@
       {
         "name": "VmController",
         "value": "vm-controller",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmController",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmController",
         "required": null,
         "fields": {
           "action": "string",
@@ -3756,7 +3993,7 @@
       {
         "name": "VmSnapshot",
         "value": "vm-snapshot",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmSnapshot",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmSnapshot",
         "required": null,
         "fields": {
           "action": "string",
@@ -3768,7 +4005,7 @@
       {
         "name": "VmTemplate",
         "value": "vm-template",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmTemplate",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmTemplate",
         "required": null,
         "fields": {
           "action": "string",
@@ -3780,7 +4017,7 @@
       {
         "name": "Vm",
         "value": "vm",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVm",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVm",
         "required": null,
         "fields": {
           "action": "string",
@@ -3792,7 +4029,7 @@
       {
         "name": "Vtpm",
         "value": "vtpm",
-        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVtpm",
+        "type": "UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVtpm",
         "required": null,
         "fields": {
           "action": "string",
@@ -5232,6 +5469,85 @@
           "resource": "string",
           "roleId": "string",
           "selector": "string"
+        }
+      }
+    ]
+  },
+  {
+    "type": "WithHrefPartialUnbrandAnyXoBackupArchive",
+    "field": "type",
+    "required": false,
+    "commonRequired": [
+      "href"
+    ],
+    "commonFields": {
+      "href": "string"
+    },
+    "variants": [
+      {
+        "name": "XoConfigBackup",
+        "value": "xo-config-backup",
+        "type": "WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoConfigBackup",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "backupRepository": "string",
+          "data": "string",
+          "href": "string",
+          "id": "string",
+          "jobId": "string",
+          "jobName": "string",
+          "scheduleId": "string",
+          "scheduleName": "string",
+          "timestamp": "number",
+          "type": "string"
+        }
+      },
+      {
+        "name": "XoVmBackup",
+        "value": "xo-vm-backup",
+        "type": "WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoVmBackup",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "backupRepository": "string",
+          "differencingVhds": "number",
+          "disks": "array",
+          "dynamicVhds": "number",
+          "href": "string",
+          "id": "string",
+          "isImmutable": "boolean",
+          "jobId": "string",
+          "mode": "string",
+          "scheduleId": "string",
+          "size": "number",
+          "sizeOnDisk": "number",
+          "tags": "array",
+          "timestamp": "number",
+          "type": "string",
+          "vm": "object",
+          "withMemory": "boolean"
+        }
+      },
+      {
+        "name": "XoPoolMetadataBackup",
+        "value": "xo-pool-metadata-backup",
+        "type": "WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup",
+        "required": [
+          "href"
+        ],
+        "fields": {
+          "backupRepository": "string",
+          "href": "string",
+          "id": "string",
+          "jobId": "string",
+          "jobName": "string",
+          "scheduleId": "string",
+          "scheduleName": "string",
+          "timestamp": "number",
+          "type": "string"
         }
       }
     ]

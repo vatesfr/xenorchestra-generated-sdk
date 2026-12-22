@@ -3155,7 +3155,7 @@ ApiResponse<[**SendObjectsPartialUnbrandAnyPrivilege**](SendObjectsPartialUnbran
 
 ## updateAclV2Privilege
 
-> void updateAclV2Privilege(id, unbrandSafeOmitPartialAnyPrivilegeIdOrRoleId)
+> void updateAclV2Privilege(id, unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull)
 
 
 
@@ -3190,9 +3190,9 @@ public class Example {
 
         RbacsApi apiInstance = new RbacsApi(defaultClient);
         String id = "784bd959-08de-4b26-b575-92ded5aef872"; // String | 
-        UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId unbrandSafeOmitPartialAnyPrivilegeIdOrRoleId = new UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId(); // UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId | 
+        UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull = new UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull(); // UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull | 
         try {
-            apiInstance.updateAclV2Privilege(id, unbrandSafeOmitPartialAnyPrivilegeIdOrRoleId);
+            apiInstance.updateAclV2Privilege(id, unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull);
         } catch (ApiException e) {
             System.err.println("Exception when calling RbacsApi#updateAclV2Privilege");
             System.err.println("Status code: " + e.getCode());
@@ -3210,7 +3210,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**|  | |
-| **unbrandSafeOmitPartialAnyPrivilegeIdOrRoleId** | [**UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId**](UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId.md)|  | |
+| **unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull** | [**UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull**](UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull.md)|  | |
 
 ### Return type
 
@@ -3238,7 +3238,7 @@ null (empty response body)
 
 ## updateAclV2PrivilegeWithHttpInfo
 
-> ApiResponse<Void> updateAclV2PrivilegeWithHttpInfo(id, unbrandSafeOmitPartialAnyPrivilegeIdOrRoleId)
+> ApiResponse<Void> updateAclV2PrivilegeWithHttpInfo(id, unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull)
 
 
 
@@ -3274,9 +3274,9 @@ public class Example {
 
         RbacsApi apiInstance = new RbacsApi(defaultClient);
         String id = "784bd959-08de-4b26-b575-92ded5aef872"; // String | 
-        UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId unbrandSafeOmitPartialAnyPrivilegeIdOrRoleId = new UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId(); // UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId | 
+        UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull = new UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull(); // UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull | 
         try {
-            ApiResponse<Void> response = apiInstance.updateAclV2PrivilegeWithHttpInfo(id, unbrandSafeOmitPartialAnyPrivilegeIdOrRoleId);
+            ApiResponse<Void> response = apiInstance.updateAclV2PrivilegeWithHttpInfo(id, unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
         } catch (ApiException e) {
@@ -3296,7 +3296,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**|  | |
-| **unbrandSafeOmitPartialAnyPrivilegeIdOrRoleId** | [**UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId**](UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId.md)|  | |
+| **unbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull** | [**UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull**](UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull.md)|  | |
 
 ### Return type
 

@@ -1,6 +1,6 @@
 use xenorchestra_generated_sdk::{
     apis::{configuration::Configuration, users_api},
-    models::{CreateUserRequest, UpdateUserRequestBody},
+    models::{CreateUserRequest, PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp, UpdateUserRequestBody},
 };
 
 fn configuration() -> Configuration {
@@ -24,7 +24,12 @@ async fn creates_updates_reads_and_deletes_a_user() {
 
     let mut update = UpdateUserRequestBody::new();
     update.name = Some("sdk-updated-user".to_owned());
-    update.preferences = Some(serde_json::json!({"theme": "dark"}));
+    let mut preferences = PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp::new();
+    preferences.default_home_filters = Some(std::collections::HashMap::from([(
+        "VM".to_owned(),
+        "power_state:running".to_owned(),
+    )]));
+    update.preferences = Some(Box::new(preferences));
     users_api::update_user(&configuration, &created.id, update)
         .await
         .expect("PATCH /users/{id} should serialize optional fields");

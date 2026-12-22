@@ -14,6 +14,8 @@ class _$XoV2vDisk extends XoV2vDisk {
   @override
   final BrandedV2vDatastore datastoreId;
   @override
+  final String? datastoreUrl;
+  @override
   final bool isEncrypted;
   @override
   final bool isRdm;
@@ -31,6 +33,7 @@ class _$XoV2vDisk extends XoV2vDisk {
       {required this.capacity,
       required this.chainPaths,
       required this.datastoreId,
+      this.datastoreUrl,
       required this.isEncrypted,
       required this.isRdm,
       required this.key,
@@ -51,6 +54,7 @@ class _$XoV2vDisk extends XoV2vDisk {
         capacity == other.capacity &&
         chainPaths == other.chainPaths &&
         datastoreId == other.datastoreId &&
+        datastoreUrl == other.datastoreUrl &&
         isEncrypted == other.isEncrypted &&
         isRdm == other.isRdm &&
         key == other.key &&
@@ -64,6 +68,7 @@ class _$XoV2vDisk extends XoV2vDisk {
     _$hash = $jc(_$hash, capacity.hashCode);
     _$hash = $jc(_$hash, chainPaths.hashCode);
     _$hash = $jc(_$hash, datastoreId.hashCode);
+    _$hash = $jc(_$hash, datastoreUrl.hashCode);
     _$hash = $jc(_$hash, isEncrypted.hashCode);
     _$hash = $jc(_$hash, isRdm.hashCode);
     _$hash = $jc(_$hash, key.hashCode);
@@ -79,6 +84,7 @@ class _$XoV2vDisk extends XoV2vDisk {
           ..add('capacity', capacity)
           ..add('chainPaths', chainPaths)
           ..add('datastoreId', datastoreId)
+          ..add('datastoreUrl', datastoreUrl)
           ..add('isEncrypted', isEncrypted)
           ..add('isRdm', isRdm)
           ..add('key', key)
@@ -106,6 +112,10 @@ class XoV2vDiskBuilder implements Builder<XoV2vDisk, XoV2vDiskBuilder> {
       _$this._datastoreId ??= BrandedV2vDatastoreBuilder();
   set datastoreId(BrandedV2vDatastoreBuilder? datastoreId) =>
       _$this._datastoreId = datastoreId;
+
+  String? _datastoreUrl;
+  String? get datastoreUrl => _$this._datastoreUrl;
+  set datastoreUrl(String? datastoreUrl) => _$this._datastoreUrl = datastoreUrl;
 
   bool? _isEncrypted;
   bool? get isEncrypted => _$this._isEncrypted;
@@ -137,6 +147,7 @@ class XoV2vDiskBuilder implements Builder<XoV2vDisk, XoV2vDiskBuilder> {
       _capacity = $v.capacity;
       _chainPaths = $v.chainPaths.toBuilder();
       _datastoreId = $v.datastoreId.toBuilder();
+      _datastoreUrl = $v.datastoreUrl;
       _isEncrypted = $v.isEncrypted;
       _isRdm = $v.isRdm;
       _key = $v.key.toBuilder();
@@ -169,6 +180,7 @@ class XoV2vDiskBuilder implements Builder<XoV2vDisk, XoV2vDiskBuilder> {
                 capacity, r'XoV2vDisk', 'capacity'),
             chainPaths: chainPaths.build(),
             datastoreId: datastoreId.build(),
+            datastoreUrl: datastoreUrl,
             isEncrypted: BuiltValueNullFieldError.checkNotNull(
                 isEncrypted, r'XoV2vDisk', 'isEncrypted'),
             isRdm: BuiltValueNullFieldError.checkNotNull(

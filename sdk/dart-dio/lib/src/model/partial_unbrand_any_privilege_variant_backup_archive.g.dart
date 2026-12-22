@@ -13,11 +13,18 @@ const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_star =
     const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._('star');
 const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
+    _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_delete =
+    const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._('delete');
+const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_read =
     const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._('read');
 const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_mount =
     const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._('mount');
+const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
+    _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_healthCheck =
+    const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._(
+        'healthCheck');
 const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_unknownDefaultOpenApi =
     const PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._(
@@ -31,10 +38,14 @@ PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
       return _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_export_;
     case 'star':
       return _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_star;
+    case 'delete':
+      return _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_delete;
     case 'read':
       return _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_read;
     case 'mount':
       return _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_mount;
+    case 'healthCheck':
+      return _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_healthCheck;
     case 'unknownDefaultOpenApi':
       return _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_unknownDefaultOpenApi;
     default:
@@ -47,8 +58,10 @@ final BuiltSet<PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum>
         PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum>(const <PartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum>[
   _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_export_,
   _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_star,
+  _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_delete,
   _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_read,
   _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_mount,
+  _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_healthCheck,
   _$partialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_unknownDefaultOpenApi,
 ]);
 

@@ -7,6 +7,13 @@ void main() {
   final instance = XenorchestraGeneratedSdk().getBackupArchivesApi();
 
   group(BackupArchivesApi, () {
+    // Delete one or more backup archives, of any type.  Other archives of the same chains remain restorable.  For an administrator, an archive that no longer exists counts as deleted, so the same request can be sent again after a failure. Other users get a 404 for it.  Required privilege on each archive: - resource: backup-archive, action: delete
+    //
+    //Future<CreateActionReturnTypeVoid> deleteBackupArchives(DeleteBackupArchivesBody deleteBackupArchivesBody, { bool sync_ }) async
+    test('test deleteBackupArchives', () async {
+      // TODO
+    });
+
     // Downloads the selected files from a bare disk (no partition table) of a backup archive as a tgz or zip archive. Symbolic links are not supported: a path going through one is refused, and the links found while walking a directory are skipped.  Required privileges: - resource: backup-archive, action: mount - resource: backup-archive, action: read - resource: backup-archive, action: export
     //
     //Future<String> downloadBackupArchiveDiskFiles(String id, String diskId, String format, BuiltList<String> paths) async
@@ -23,7 +30,7 @@ void main() {
 
     // Required privilege: - resource: backup-archive, action: read
     //
-    //Future<UnbrandXoVmBackupArchive> getBackupArchive(String id) async
+    //Future<UnbrandAnyXoBackupArchive> getBackupArchive(String id) async
     test('test getBackupArchive', () async {
       // TODO
     });
@@ -49,10 +56,17 @@ void main() {
       // TODO
     });
 
-    // Returns all backup archives that match the following privilege: - resource: backup-archive, action: read  You can use the alias \"*\" in \"backup-repository\" to select all backup repositories.
+    // Returns all backup archives that match the following privilege: - resource: backup-archive, action: read  You can use the alias \"*\" in \"backup-repository\" to select all backup repositories.  Archives of every type (`xo-vm-backup`, `xo-config-backup` and `xo-pool-metadata-backup`) are returned unless \"type\" restricts them. Only the requested types are read from the backup repositories.  The fields depend on the type, and \"filter\" drops every archive that does not have the field it tests: - all types: `id`, `type`, `backupRepository`, `jobId`, `scheduleId`, `timestamp`   (e.g. `timestamp:>1735689600000`, `jobId:<job id>`) - `xo-vm-backup` only: `vm`, `disks`, `mode`, `size`, `withMemory`, `isImmutable`   (e.g. `disks:length:>0` for archives with at least one disk, `mode:delta`, `vm:uuid:<VM uuid>`) - `xo-config-backup` and `xo-pool-metadata-backup` only: `jobName`, `scheduleName` - `xo-pool-metadata-backup` only: `pool`, `poolMaster` (e.g. `pool:uuid:<pool uuid>`)
     //
-    //Future<BuiltList<JsonObject>> getBackupArchives({ BuiltList<String> backupRepository, String fields, bool ndjson, bool markdown, String filter, double limit }) async
+    //Future<BuiltList<JsonObject>> getBackupArchives({ BuiltList<String> backupRepository, BuiltList<BackupArchiveType> type, String fields, bool ndjson, bool markdown, String filter, double limit }) async
     test('test getBackupArchives', () async {
+      // TODO
+    });
+
+    // Required privileges: - resource: backup-archive, action: health-check - resource: backup-archive, action: read - resource: sr, action: import:vm (on `srId`)  Runs a health check on this archive: the VM is restored on the given SR, started, and the check waits for it to report its guest tools (and the result of its health check script, if the VM has the `xo-backup-health-check-xenstore` tag). The restored VM is destroyed afterwards.
+    //
+    //Future<CreateActionReturnTypeVoid> healthCheckBackupArchive(String id, HealthCheckBody healthCheckBody, { bool sync_ }) async
+    test('test healthCheckBackupArchive', () async {
       // TODO
     });
 

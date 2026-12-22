@@ -33,6 +33,9 @@ const PartialUnbrandAnyPrivilegeVariantUserActionEnum
     const PartialUnbrandAnyPrivilegeVariantUserActionEnum._(
         'updateColonLastname');
 const PartialUnbrandAnyPrivilegeVariantUserActionEnum
+    _$partialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonOtp =
+    const PartialUnbrandAnyPrivilegeVariantUserActionEnum._('updateColonOtp');
+const PartialUnbrandAnyPrivilegeVariantUserActionEnum
     _$partialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonPassword =
     const PartialUnbrandAnyPrivilegeVariantUserActionEnum._(
         'updateColonPassword');
@@ -72,6 +75,8 @@ PartialUnbrandAnyPrivilegeVariantUserActionEnum
       return _$partialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonFirstname;
     case 'updateColonLastname':
       return _$partialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonLastname;
+    case 'updateColonOtp':
+      return _$partialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonOtp;
     case 'updateColonPassword':
       return _$partialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonPassword;
     case 'updateColonPermission':
@@ -98,6 +103,7 @@ final BuiltSet<PartialUnbrandAnyPrivilegeVariantUserActionEnum>
   _$partialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonName,
   _$partialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonFirstname,
   _$partialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonLastname,
+  _$partialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonOtp,
   _$partialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonPassword,
   _$partialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonPermission,
   _$partialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonPreferences,

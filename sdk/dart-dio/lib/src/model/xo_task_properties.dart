@@ -35,7 +35,7 @@ abstract class XoTaskProperties
 
   @BuiltValueField(wireName: r'objectType')
   XoTaskPropertiesObjectTypeEnum? get objectType;
-  // enum objectTypeEnum {  pool,  VBD,  host,  VIF,  VTPM,  VM-snapshot,  SR,  VM,  VM-template,  VDI,  message,  vgpu,  gpuGroup,  network,  PBD,  PCI,  PGPU,  PIF,  VDI-snapshot,  VDI-unmanaged,  vgpuType,  VM-controller,  SM,  backup,  backup-archive,  backup-job,  backup-log,  backup-repository,  browser-media,  group,  plugin,  proxy,  restore,  restore-log,  schedule,  server,  task,  user,  acl-privilege,  acl-role,  };
+  // enum objectTypeEnum {  pool,  VBD,  host,  VIF,  VTPM,  VM-snapshot,  SR,  VM,  VM-template,  VDI,  message,  vgpu,  gpuGroup,  network,  PBD,  PCI,  PGPU,  PIF,  VDI-snapshot,  VDI-unmanaged,  vgpuType,  VM-controller,  SM,  backup,  backup-archive,  backup-job,  backup-log,  backup-repository,  browser-media,  group,  plugin,  proxy,  restore,  restore-log,  schedule,  server,  task,  user,  xo-config-backup-archive,  acl-privilege,  acl-role,  };
 
   /// Construct a type with a set of properties K of type T
   @BuiltValueField(wireName: r'params')
@@ -368,6 +368,9 @@ class XoTaskPropertiesObjectTypeEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'user')
   static const XoTaskPropertiesObjectTypeEnum user =
       _$xoTaskPropertiesObjectTypeEnum_user;
+  @BuiltValueEnumConst(wireName: r'xo-config-backup-archive')
+  static const XoTaskPropertiesObjectTypeEnum xoConfigBackupArchive =
+      _$xoTaskPropertiesObjectTypeEnum_xoConfigBackupArchive;
   @BuiltValueEnumConst(wireName: r'acl-privilege')
   static const XoTaskPropertiesObjectTypeEnum aclPrivilege =
       _$xoTaskPropertiesObjectTypeEnum_aclPrivilege;
@@ -467,6 +470,8 @@ class XoTaskPropertiesObjectTypeEnum extends EnumClass {
         return task;
       case r'user':
         return user;
+      case r'xo-config-backup-archive':
+        return xoConfigBackupArchive;
       case r'acl-privilege':
         return aclPrivilege;
       case r'acl-role':
@@ -515,6 +520,8 @@ class XoTaskPropertiesObjectTypeEnum extends EnumClass {
     if (identical(this, server)) return r'server';
     if (identical(this, task)) return r'task';
     if (identical(this, user)) return r'user';
+    if (identical(this, xoConfigBackupArchive))
+      return r'xo-config-backup-archive';
     if (identical(this, aclPrivilege)) return r'acl-privilege';
     if (identical(this, aclRole)) return r'acl-role';
     if (identical(this, unknownDefaultOpenApi))

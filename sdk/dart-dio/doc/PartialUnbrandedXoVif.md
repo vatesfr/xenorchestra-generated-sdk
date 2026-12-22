@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **lockingMode** | [**VIFLOCKINGMODE**](VIFLOCKINGMODE.md) |  | [optional] 
 **otherConfig** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | [optional] 
 **rateLimit** | **double** | In kB/s | [optional] 
+**trunks** | **BuiltList&lt;double&gt;** | VLANs this VIF is restricted to, every VLAN when empty  Missing when the host has no VLAN filtering (xapi < 26.1.16) | [optional] 
 **txChecksumming** | **bool** |  | [optional] 
 **type** | **String** |  | [optional] 
 **uuid** | **String** |  | [optional] 

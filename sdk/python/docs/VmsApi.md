@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**clean_reboot_vm**](VmsApi.md#clean_reboot_vm) | **POST** /vms/{id}/actions/clean_reboot | 
 [**clean_shutdown_vm**](VmsApi.md#clean_shutdown_vm) | **POST** /vms/{id}/actions/clean_shutdown | 
 [**clone_vm**](VmsApi.md#clone_vm) | **POST** /vms/{id}/actions/clone | 
+[**convert_vm_to_template**](VmsApi.md#convert_vm_to_template) | **POST** /vms/{id}/actions/convert_to_template | 
 [**create_vm**](VmsApi.md#create_vm) | **POST** /pools/{id}/actions/create_vm | 
 [**delete_data_source**](VmsApi.md#delete_data_source) | **DELETE** /vms/{id}/stats/data_source/{data_source} | 
 [**delete_vm**](VmsApi.md#delete_vm) | **DELETE** /vms/{id} | 
@@ -17,6 +18,7 @@ Method | HTTP request | Description
 [**delete_vm_tag**](VmsApi.md#delete_vm_tag) | **DELETE** /vms/{id}/tags/{tag} | 
 [**delete_vm_template**](VmsApi.md#delete_vm_template) | **DELETE** /vm-templates/{id} | 
 [**delete_vm_template_tag**](VmsApi.md#delete_vm_template_tag) | **DELETE** /vm-templates/{id}/tags/{tag} | 
+[**eject_cd_vm**](VmsApi.md#eject_cd_vm) | **POST** /vms/{id}/actions/eject_cd | 
 [**export_vm**](VmsApi.md#export_vm) | **GET** /vms/{id}.{format} | 
 [**export_vm_snapshot**](VmsApi.md#export_vm_snapshot) | **GET** /vm-snapshots/{id}.{format} | 
 [**export_vm_template**](VmsApi.md#export_vm_template) | **GET** /vm-templates/{id}.{format} | 
@@ -463,6 +465,100 @@ void (empty response body)
 **403** | Forbidden |  -  |
 **404** | Resource not found |  -  |
 **422** | Invalid parameters |  -  |
+**500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **convert_vm_to_template**
+> convert_vm_to_template(id, sync=sync)
+
+The VM must be halted. Removable media (e.g. CDs) are ejected before the conversion.
+
+The template keeps the same ID as the VM and is then available under `/vm-templates/{id}`.
+
+Required privilege:
+- resource: vm, action: convert-to-template
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.VmsApi(api_client)
+    id = 'f07ab729-c0e8-721c-45ec-f11276377030' # str | 
+    sync = True # bool |  (optional)
+
+    try:
+        api_instance.convert_vm_to_template(id, sync=sync)
+    except Exception as e:
+        print("Exception when calling VmsApi->convert_vm_to_template: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **sync** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Template created |  -  |
+**202** | Action executed asynchronously |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+**409** | Incorrect state |  -  |
 **500** | Internal server error, XenServer/XCP-ng error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -1262,6 +1358,110 @@ void (empty response body)
 **401** | Authentication required |  -  |
 **403** | Forbidden |  -  |
 **404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **eject_cd_vm**
+> CreateActionReturnTypeVoid eject_cd_vm(id, sync=sync, eject_cd_vm_request=eject_cd_vm_request)
+
+Eject CDs from the VM's CD drives. The VM must be halted or running.
+
+- Without `vbdIds`: ejects the CD inserted in the VM. Does nothing if no CD is inserted, and fails listing the VBDs
+  that can be ejected if several CDs are inserted.
+- With `vbdIds`: ejects these VBDs, which must be CD drives of the VM, whatever the number of inserted CDs. An
+  already empty drive is ignored.
+
+Required privilege:
+- resource: vm, action: eject-cd
+
+### Example
+
+* Basic Authentication (basic):
+* Api Key Authentication (token):
+
+```python
+import xenorchestra_client
+from xenorchestra_client.models.create_action_return_type_void import CreateActionReturnTypeVoid
+from xenorchestra_client.models.eject_cd_vm_request import EjectCdVmRequest
+from xenorchestra_client.rest import ApiException
+from pprint import pprint
+
+# Set the absolute URL of your Xen Orchestra REST API
+# See configuration.py for a list of all supported configuration parameters.
+configuration = xenorchestra_client.Configuration(
+    host = "https://xoa.example/rest/v0"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure HTTP basic authorization: basic
+configuration = xenorchestra_client.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: token
+configuration.api_key['token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with xenorchestra_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = xenorchestra_client.VmsApi(api_client)
+    id = 'f07ab729-c0e8-721c-45ec-f11276377030' # str | 
+    sync = True # bool |  (optional)
+    eject_cd_vm_request = {"vbdIds":["5f9a4c0b-3548-6171-4396-699a0e56cc60"]} # EjectCdVmRequest |  (optional)
+
+    try:
+        api_response = api_instance.eject_cd_vm(id, sync=sync, eject_cd_vm_request=eject_cd_vm_request)
+        print("The response of VmsApi->eject_cd_vm:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling VmsApi->eject_cd_vm: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **sync** | **bool**|  | [optional] 
+ **eject_cd_vm_request** | [**EjectCdVmRequest**](EjectCdVmRequest.md)|  | [optional] 
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Action executed asynchronously |  -  |
+**204** | No content |  -  |
+**400** | Bad request |  -  |
+**401** | Authentication required |  -  |
+**403** | Forbidden |  -  |
+**404** | Resource not found |  -  |
+**409** | Incorrect state |  -  |
+**422** | Invalid parameters |  -  |
+**500** | Internal server error, XenServer/XCP-ng error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

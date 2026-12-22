@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **network_id** | **String** |  | 
 **other_config** | Option<**std::collections::HashMap<String, String>**> |  | [optional]
 **qos_algorithm_params** | Option<**std::collections::HashMap<String, String>**> |  | [optional]
+**trunks** | Option<**Vec<i32>**> |  | [optional]
 **vm_id** | **String** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

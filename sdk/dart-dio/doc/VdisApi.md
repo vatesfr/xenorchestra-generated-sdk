@@ -1418,7 +1418,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **srImportVdi**
-> CreateAclV2Privilege201Response srImportVdi(id, body, nameLabel, nameDescription, raw)
+> CreateAclV2Privilege201Response srImportVdi(id, body, nameLabel, nameDescription, raw, format)
 
 
 
@@ -1441,9 +1441,10 @@ final MultipartFile body = BINARY_DATA_HERE; // MultipartFile |
 final String nameLabel = VDI_foo_import; // String | 
 final String nameDescription = VDI imported by the REST API; // String | 
 final bool raw = true; // bool | 
+final SUPPORTEDVDIFORMAT format = ; // SUPPORTEDVDIFORMAT | 
 
 try {
-    final response = api.srImportVdi(id, body, nameLabel, nameDescription, raw);
+    final response = api.srImportVdi(id, body, nameLabel, nameDescription, raw, format);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling VdisApi->srImportVdi: $e\n');
@@ -1459,6 +1460,7 @@ Name | Type | Description  | Notes
  **nameLabel** | **String**|  | [optional] 
  **nameDescription** | **String**|  | [optional] 
  **raw** | **bool**|  | [optional] 
+ **format** | [**SUPPORTEDVDIFORMAT**](.md)|  | [optional] 
 
 ### Return type
 

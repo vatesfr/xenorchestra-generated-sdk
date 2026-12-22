@@ -48,13 +48,13 @@ final BuiltSet<PoolRollingUpdateRecoveryVmConflictReasonEnum>
 class _$PoolRollingUpdateRecoveryVmConflict
     extends PoolRollingUpdateRecoveryVmConflict {
   @override
-  final String hostId;
+  final BrandedHost hostId;
   @override
   final String? message;
   @override
   final PoolRollingUpdateRecoveryVmConflictReasonEnum reason;
   @override
-  final String vmId;
+  final BrandedVM vmId;
   @override
   final String? vmName;
 
@@ -120,9 +120,9 @@ class PoolRollingUpdateRecoveryVmConflictBuilder
             PoolRollingUpdateRecoveryVmConflictBuilder> {
   _$PoolRollingUpdateRecoveryVmConflict? _$v;
 
-  String? _hostId;
-  String? get hostId => _$this._hostId;
-  set hostId(String? hostId) => _$this._hostId = hostId;
+  BrandedHostBuilder? _hostId;
+  BrandedHostBuilder get hostId => _$this._hostId ??= BrandedHostBuilder();
+  set hostId(BrandedHostBuilder? hostId) => _$this._hostId = hostId;
 
   String? _message;
   String? get message => _$this._message;
@@ -133,9 +133,9 @@ class PoolRollingUpdateRecoveryVmConflictBuilder
   set reason(PoolRollingUpdateRecoveryVmConflictReasonEnum? reason) =>
       _$this._reason = reason;
 
-  String? _vmId;
-  String? get vmId => _$this._vmId;
-  set vmId(String? vmId) => _$this._vmId = vmId;
+  BrandedVMBuilder? _vmId;
+  BrandedVMBuilder get vmId => _$this._vmId ??= BrandedVMBuilder();
+  set vmId(BrandedVMBuilder? vmId) => _$this._vmId = vmId;
 
   String? _vmName;
   String? get vmName => _$this._vmName;
@@ -148,10 +148,10 @@ class PoolRollingUpdateRecoveryVmConflictBuilder
   PoolRollingUpdateRecoveryVmConflictBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _hostId = $v.hostId;
+      _hostId = $v.hostId.toBuilder();
       _message = $v.message;
       _reason = $v.reason;
-      _vmId = $v.vmId;
+      _vmId = $v.vmId.toBuilder();
       _vmName = $v.vmName;
       _$v = null;
     }
@@ -173,17 +173,31 @@ class PoolRollingUpdateRecoveryVmConflictBuilder
   PoolRollingUpdateRecoveryVmConflict build() => _build();
 
   _$PoolRollingUpdateRecoveryVmConflict _build() {
-    final _$result = _$v ??
-        _$PoolRollingUpdateRecoveryVmConflict._(
-          hostId: BuiltValueNullFieldError.checkNotNull(
-              hostId, r'PoolRollingUpdateRecoveryVmConflict', 'hostId'),
-          message: message,
-          reason: BuiltValueNullFieldError.checkNotNull(
-              reason, r'PoolRollingUpdateRecoveryVmConflict', 'reason'),
-          vmId: BuiltValueNullFieldError.checkNotNull(
-              vmId, r'PoolRollingUpdateRecoveryVmConflict', 'vmId'),
-          vmName: vmName,
-        );
+    _$PoolRollingUpdateRecoveryVmConflict _$result;
+    try {
+      _$result = _$v ??
+          _$PoolRollingUpdateRecoveryVmConflict._(
+            hostId: hostId.build(),
+            message: message,
+            reason: BuiltValueNullFieldError.checkNotNull(
+                reason, r'PoolRollingUpdateRecoveryVmConflict', 'reason'),
+            vmId: vmId.build(),
+            vmName: vmName,
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'hostId';
+        hostId.build();
+
+        _$failedField = 'vmId';
+        vmId.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(r'PoolRollingUpdateRecoveryVmConflict',
+            _$failedField, e.toString());
+      }
+      rethrow;
+    }
     replace(_$result);
     return _$result;
   }

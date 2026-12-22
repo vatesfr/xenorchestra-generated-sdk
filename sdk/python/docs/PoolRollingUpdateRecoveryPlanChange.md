@@ -6,7 +6,7 @@ hosts resumes added to the plan of the run: patches released since it started, o
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**added_host_ids** | **List[str]** | UUIDs of hosts the run did not plan to update, or had finished, added by any resume | 
+**added_host_ids** | [**List[BrandedHost]**](BrandedHost.md) | UUIDs of hosts the run did not plan to update, or had finished, added by any resume | 
 **attempt** | **float** | the last resume which added hosts | 
 
 ## Example

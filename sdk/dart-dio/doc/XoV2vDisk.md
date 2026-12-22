@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **capacity** | **double** |  | 
 **chainPaths** | **BuiltList&lt;String&gt;** |  | 
 **datastoreId** | [**BrandedV2vDatastore**](BrandedV2vDatastore.md) |  | 
+**datastoreUrl** | **String** |  | [optional] 
 **isEncrypted** | **bool** |  | 
 **isRdm** | **bool** |  | 
 **key** | [**BrandedV2vDisk**](BrandedV2vDisk.md) |  | 

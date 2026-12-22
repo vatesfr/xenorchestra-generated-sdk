@@ -26,7 +26,7 @@ abstract class WithHrefPartialUnbrandAnyPrivilegeVariantPif
             WithHrefPartialUnbrandAnyPrivilegeVariantPifBuilder> {
   @BuiltValueField(wireName: r'action')
   WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum? get action;
-  // enum actionEnum {  update,  *,  read,  update:dns,  update:gateway,  update:ip,  update:management,  update:mode,  update:netmask,  };
+  // enum actionEnum {  forget,  update,  *,  delete,  read,  update:dns,  update:gateway,  update:ip,  update:management,  update:mode,  update:netmask,  };
 
   @BuiltValueField(wireName: r'effect')
   WithHrefPartialUnbrandAnyPrivilegeVariantPifEffectEnum? get effect;
@@ -246,12 +246,18 @@ class _$WithHrefPartialUnbrandAnyPrivilegeVariantPifSerializer
 }
 
 class WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum extends EnumClass {
+  @BuiltValueEnumConst(wireName: r'forget')
+  static const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum forget =
+      _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_forget;
   @BuiltValueEnumConst(wireName: r'update')
   static const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum update =
       _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_update;
   @BuiltValueEnumConst(wireName: r'*')
   static const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum star =
       _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_star;
+  @BuiltValueEnumConst(wireName: r'delete')
+  static const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum delete =
+      _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_delete;
   @BuiltValueEnumConst(wireName: r'read')
   static const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum read =
       _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_read;
@@ -302,10 +308,14 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum extends EnumClass {
   static WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum fromValue(
       String value) {
     switch (value) {
+      case r'forget':
+        return forget;
       case r'update':
         return update;
       case r'*':
         return star;
+      case r'delete':
+        return delete;
       case r'read':
         return read;
       case r'update:dns':
@@ -326,8 +336,10 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum extends EnumClass {
   }
 
   String get value {
+    if (identical(this, forget)) return r'forget';
     if (identical(this, update)) return r'update';
     if (identical(this, star)) return r'*';
+    if (identical(this, delete)) return r'delete';
     if (identical(this, read)) return r'read';
     if (identical(this, updateColonDns)) return r'update:dns';
     if (identical(this, updateColonGateway)) return r'update:gateway';

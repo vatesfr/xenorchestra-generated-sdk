@@ -7,11 +7,17 @@ part of 'unbrand_any_privilege_variant_pif.dart';
 // **************************************************************************
 
 const UnbrandAnyPrivilegeVariantPifActionEnum
+    _$unbrandAnyPrivilegeVariantPifActionEnum_forget =
+    const UnbrandAnyPrivilegeVariantPifActionEnum._('forget');
+const UnbrandAnyPrivilegeVariantPifActionEnum
     _$unbrandAnyPrivilegeVariantPifActionEnum_update =
     const UnbrandAnyPrivilegeVariantPifActionEnum._('update');
 const UnbrandAnyPrivilegeVariantPifActionEnum
     _$unbrandAnyPrivilegeVariantPifActionEnum_star =
     const UnbrandAnyPrivilegeVariantPifActionEnum._('star');
+const UnbrandAnyPrivilegeVariantPifActionEnum
+    _$unbrandAnyPrivilegeVariantPifActionEnum_delete =
+    const UnbrandAnyPrivilegeVariantPifActionEnum._('delete');
 const UnbrandAnyPrivilegeVariantPifActionEnum
     _$unbrandAnyPrivilegeVariantPifActionEnum_read =
     const UnbrandAnyPrivilegeVariantPifActionEnum._('read');
@@ -40,10 +46,14 @@ const UnbrandAnyPrivilegeVariantPifActionEnum
 UnbrandAnyPrivilegeVariantPifActionEnum
     _$unbrandAnyPrivilegeVariantPifActionEnumValueOf(String name) {
   switch (name) {
+    case 'forget':
+      return _$unbrandAnyPrivilegeVariantPifActionEnum_forget;
     case 'update':
       return _$unbrandAnyPrivilegeVariantPifActionEnum_update;
     case 'star':
       return _$unbrandAnyPrivilegeVariantPifActionEnum_star;
+    case 'delete':
+      return _$unbrandAnyPrivilegeVariantPifActionEnum_delete;
     case 'read':
       return _$unbrandAnyPrivilegeVariantPifActionEnum_read;
     case 'updateColonDns':
@@ -68,8 +78,10 @@ UnbrandAnyPrivilegeVariantPifActionEnum
 final BuiltSet<UnbrandAnyPrivilegeVariantPifActionEnum>
     _$unbrandAnyPrivilegeVariantPifActionEnumValues = BuiltSet<
         UnbrandAnyPrivilegeVariantPifActionEnum>(const <UnbrandAnyPrivilegeVariantPifActionEnum>[
+  _$unbrandAnyPrivilegeVariantPifActionEnum_forget,
   _$unbrandAnyPrivilegeVariantPifActionEnum_update,
   _$unbrandAnyPrivilegeVariantPifActionEnum_star,
+  _$unbrandAnyPrivilegeVariantPifActionEnum_delete,
   _$unbrandAnyPrivilegeVariantPifActionEnum_read,
   _$unbrandAnyPrivilegeVariantPifActionEnum_updateColonDns,
   _$unbrandAnyPrivilegeVariantPifActionEnum_updateColonGateway,

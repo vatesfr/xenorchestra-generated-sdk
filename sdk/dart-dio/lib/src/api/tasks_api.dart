@@ -11,6 +11,7 @@ import 'package:dio/dio.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
 import 'package:xenorchestra_generated_sdk/src/api_util.dart';
+import 'package:xenorchestra_generated_sdk/src/model/abort_task_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_void.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_task.dart';
 
@@ -22,11 +23,12 @@ class TasksApi {
   const TasksApi(this._dio, this._serializers);
 
   /// abortTask
-  /// Required privilege: - resource: task, action: abort
+  /// Required privilege: - resource: task, action: abort  Asks the task to stop. A backup job then runs its cleanup (removal of the snapshots, clean of the backup directory and merge of the backups) before it ends.  With &#x60;skipCleanup&#x60;, the cleanup is stopped too, so the job ends as soon as possible: the steps that have started complete, the next ones are not run, and a merge of VHD files stops between two blocks and is resumed by the next run. A merge of VHD directories already running completes, as the backup it merges cannot be read before. The VM is restarted and unblocked, and the remote unlocked. Snapshots, merges and files may be left, the next run of the job cleans them. It can be sent after a first abort of the task.  In a backup worker, the default, a worker that sends nothing for &#x60;backups.workerKillDelay&#x60; after the skip of the cleanup is killed: the restart of a VM shut down for an offline backup and the restore of its blocked operations may then not complete, and the lock of the remote stays until it is stale (up to 3 minutes on S3).  A backup job run by a proxy is aborted on the proxy, and with backup workers on the proxy, the default, its worker is killed after the &#x60;backups.workerKillDelay&#x60; of the proxy. On a proxy too old to abort a backup, the abort fails with &#x60;forbiddenOperation&#x60;, whose reason is &#x60;the proxy … is too old to abort a backup, upgrade it&#x60;, and the job goes on.
   ///
   /// Parameters:
   /// * [id]
   /// * [sync_]
+  /// * [abortTaskRequest]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -39,6 +41,7 @@ class TasksApi {
   Future<Response<CreateActionReturnTypeVoid>> abortTask({
     required String id,
     bool? sync_,
+    AbortTaskRequest? abortTaskRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -69,6 +72,7 @@ class TasksApi {
         ],
         ...?extra,
       },
+      contentType: 'application/json',
       validateStatus: validateStatus,
     );
 
@@ -78,8 +82,29 @@ class TasksApi {
             encodeQueryParameter(_serializers, sync_, const FullType(bool)),
     };
 
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(AbortTaskRequest);
+      _bodyData = abortTaskRequest == null
+          ? null
+          : _serializers.serialize(abortTaskRequest, specifiedType: _type);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
     final _response = await _dio.request<Object>(
       _path,
+      data: _bodyData,
       options: _options,
       queryParameters: _queryParameters,
       cancelToken: cancelToken,

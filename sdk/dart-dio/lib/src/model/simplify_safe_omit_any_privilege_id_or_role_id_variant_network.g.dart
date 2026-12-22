@@ -31,6 +31,10 @@ const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum._(
         'updateColonTags');
 const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum
+    _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum_allowVif =
+    const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum._(
+        'allowVif');
+const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum_updateColonOtherConfig =
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum._(
         'updateColonOtherConfig');
@@ -55,6 +59,8 @@ SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum_read;
     case 'updateColonTags':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum_updateColonTags;
+    case 'allowVif':
+      return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum_allowVif;
     case 'updateColonOtherConfig':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum_updateColonOtherConfig;
     case 'unknownDefaultOpenApi':
@@ -74,6 +80,7 @@ final BuiltSet<SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum>
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum_delete,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum_read,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum_updateColonTags,
+  _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum_allowVif,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum_updateColonOtherConfig,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum_unknownDefaultOpenApi,
 ]);

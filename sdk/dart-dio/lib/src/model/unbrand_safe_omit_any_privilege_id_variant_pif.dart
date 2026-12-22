@@ -24,7 +24,7 @@ abstract class UnbrandSafeOmitAnyPrivilegeIdVariantPif
             UnbrandSafeOmitAnyPrivilegeIdVariantPifBuilder> {
   @BuiltValueField(wireName: r'action')
   UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum get action;
-  // enum actionEnum {  update,  *,  read,  update:dns,  update:gateway,  update:ip,  update:management,  update:mode,  update:netmask,  };
+  // enum actionEnum {  forget,  update,  *,  delete,  read,  update:dns,  update:gateway,  update:ip,  update:management,  update:mode,  update:netmask,  };
 
   @BuiltValueField(wireName: r'effect')
   UnbrandSafeOmitAnyPrivilegeIdVariantPifEffectEnum get effect;
@@ -194,12 +194,18 @@ class _$UnbrandSafeOmitAnyPrivilegeIdVariantPifSerializer
 }
 
 class UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum extends EnumClass {
+  @BuiltValueEnumConst(wireName: r'forget')
+  static const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum forget =
+      _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_forget;
   @BuiltValueEnumConst(wireName: r'update')
   static const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum update =
       _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_update;
   @BuiltValueEnumConst(wireName: r'*')
   static const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum star =
       _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_star;
+  @BuiltValueEnumConst(wireName: r'delete')
+  static const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum delete =
+      _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_delete;
   @BuiltValueEnumConst(wireName: r'read')
   static const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum read =
       _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_read;
@@ -248,10 +254,14 @@ class UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum extends EnumClass {
   static UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum fromValue(
       String value) {
     switch (value) {
+      case r'forget':
+        return forget;
       case r'update':
         return update;
       case r'*':
         return star;
+      case r'delete':
+        return delete;
       case r'read':
         return read;
       case r'update:dns':
@@ -272,8 +282,10 @@ class UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum extends EnumClass {
   }
 
   String get value {
+    if (identical(this, forget)) return r'forget';
     if (identical(this, update)) return r'update';
     if (identical(this, star)) return r'*';
+    if (identical(this, delete)) return r'delete';
     if (identical(this, read)) return r'read';
     if (identical(this, updateColonDns)) return r'update:dns';
     if (identical(this, updateColonGateway)) return r'update:gateway';

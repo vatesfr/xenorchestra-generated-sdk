@@ -23,7 +23,7 @@ abstract class SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetwork
             SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkBuilder> {
   @BuiltValueField(wireName: r'action')
   SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum get action;
-  // enum actionEnum {  update,  *,  create,  delete,  read,  update:tags,  update:other_config,  };
+  // enum actionEnum {  update,  *,  create,  delete,  read,  update:tags,  allow-vif,  update:other_config,  };
 
   @BuiltValueField(wireName: r'effect')
   SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkEffectEnum get effect;
@@ -211,6 +211,10 @@ class SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum
   static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum
       updateColonTags =
       _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum_updateColonTags;
+  @BuiltValueEnumConst(wireName: r'allow-vif')
+  static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum
+      allowVif =
+      _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum_allowVif;
   @BuiltValueEnumConst(wireName: r'update:other_config')
   static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum
       updateColonOtherConfig =
@@ -254,6 +258,8 @@ class SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum
         return read;
       case r'update:tags':
         return updateColonTags;
+      case r'allow-vif':
+        return allowVif;
       case r'update:other_config':
         return updateColonOtherConfig;
       default:
@@ -269,6 +275,7 @@ class SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum
     if (identical(this, delete)) return r'delete';
     if (identical(this, read)) return r'read';
     if (identical(this, updateColonTags)) return r'update:tags';
+    if (identical(this, allowVif)) return r'allow-vif';
     if (identical(this, updateColonOtherConfig)) return r'update:other_config';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';

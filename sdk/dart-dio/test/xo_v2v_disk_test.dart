@@ -22,6 +22,11 @@ void main() {
       // TODO
     });
 
+    // String datastoreUrl
+    test('to test the property `datastoreUrl`', () async {
+      // TODO
+    });
+
     // bool isEncrypted
     test('to test the property `isEncrypted`', () async {
       // TODO

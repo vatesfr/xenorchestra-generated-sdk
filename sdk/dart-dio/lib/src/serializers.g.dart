@@ -7,6 +7,7 @@ part of 'serializers.dart';
 // **************************************************************************
 
 Serializers _$serializers = (Serializers().toBuilder()
+      ..add(AbortTaskRequest.serializer)
       ..add(AddHostRequest.serializer)
       ..add(AddSubscriptionRequest.serializer)
       ..add(AwaitedReturnTypeXoAppAtReclaimSpaceInner.serializer)
@@ -16,11 +17,46 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(BACKUPTYPE.serializer)
       ..add(BONDMODE.serializer)
       ..add(BackupArchiveDiskMount.serializer)
+      ..add(BackupArchiveType.serializer)
       ..add(BaseCreateNetworkBody.serializer)
+      ..add(BrandedBlob.serializer)
+      ..add(BrandedBlobUndefinedEnum.serializer)
+      ..add(BrandedCertificate.serializer)
+      ..add(BrandedCertificateUndefinedEnum.serializer)
+      ..add(BrandedFeature.serializer)
+      ..add(BrandedFeatureUndefinedEnum.serializer)
       ..add(BrandedHost.serializer)
+      ..add(BrandedHostCpu.serializer)
+      ..add(BrandedHostCpuUndefinedEnum.serializer)
+      ..add(BrandedHostCrashdump.serializer)
+      ..add(BrandedHostCrashdumpUndefinedEnum.serializer)
+      ..add(BrandedHostMetrics.serializer)
+      ..add(BrandedHostMetricsUndefinedEnum.serializer)
+      ..add(BrandedHostPatch.serializer)
+      ..add(BrandedHostPatchUndefinedEnum.serializer)
       ..add(BrandedHostUndefinedEnum.serializer)
+      ..add(BrandedPBD.serializer)
+      ..add(BrandedPBDUndefinedEnum.serializer)
+      ..add(BrandedPCI.serializer)
+      ..add(BrandedPCIUndefinedEnum.serializer)
+      ..add(BrandedPGPU.serializer)
+      ..add(BrandedPGPUUndefinedEnum.serializer)
       ..add(BrandedPIF.serializer)
       ..add(BrandedPIFUndefinedEnum.serializer)
+      ..add(BrandedPUSB.serializer)
+      ..add(BrandedPUSBUndefinedEnum.serializer)
+      ..add(BrandedPool.serializer)
+      ..add(BrandedPoolUndefinedEnum.serializer)
+      ..add(BrandedPoolUpdate.serializer)
+      ..add(BrandedPoolUpdateUndefinedEnum.serializer)
+      ..add(BrandedRepository.serializer)
+      ..add(BrandedRepositoryUndefinedEnum.serializer)
+      ..add(BrandedSR.serializer)
+      ..add(BrandedSRUndefinedEnum.serializer)
+      ..add(BrandedSchedule.serializer)
+      ..add(BrandedScheduleUndefinedEnum.serializer)
+      ..add(BrandedSecret.serializer)
+      ..add(BrandedSecretUndefinedEnum.serializer)
       ..add(BrandedTask.serializer)
       ..add(BrandedTaskUndefinedEnum.serializer)
       ..add(BrandedV2vCluster.serializer)
@@ -41,8 +77,12 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(BrandedV2vVmUndefinedEnum.serializer)
       ..add(BrandedVDI.serializer)
       ..add(BrandedVDIUndefinedEnum.serializer)
+      ..add(BrandedVM.serializer)
+      ..add(BrandedVMUndefinedEnum.serializer)
       ..add(BrandedXoBackupDiskPartition.serializer)
       ..add(BrandedXoBackupDiskPartitionUndefinedEnum.serializer)
+      ..add(ChangeUserPasswordRequestBody.serializer)
+      ..add(ChangeVifMacRequest.serializer)
       ..add(CleanRebootHostRequest.serializer)
       ..add(CleanShutdownHostRequest.serializer)
       ..add(CloneVmRequest.serializer)
@@ -58,7 +98,9 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(CreateActionReturnTypeIdString.serializer)
       ..add(CreateActionReturnTypeIdUnbrandXoNetwork91Id93.serializer)
       ..add(CreateActionReturnTypeIdUnbrandXoVdi91Id93.serializer)
+      ..add(CreateActionReturnTypeIdUnbrandXoVif91Id93.serializer)
       ..add(CreateActionReturnTypeIdUnbrandXoVm91Id93.serializer)
+      ..add(CreateActionReturnTypeIdUnbrandXoVmTemplate91Id93.serializer)
       ..add(CreateActionReturnTypeIdXenApiVmAtUuid.serializer)
       ..add(CreateActionReturnTypeReclaimSpaceResult.serializer)
       ..add(CreateActionReturnTypeRecordStringUnknown.serializer)
@@ -96,23 +138,34 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(DashboardBackupsInfoIssuesInnerLogsEnum.serializer)
       ..add(DashboardBackupsInfoJobs.serializer)
       ..add(DashboardBackupsInfoVmsProtection.serializer)
+      ..add(DeleteBackupArchivesBody.serializer)
+      ..add(DisableOtpRequest.serializer)
       ..add(DisableRequest.serializer)
+      ..add(EjectCdVmRequest.serializer)
+      ..add(EnableOtpRequest.serializer)
       ..add(ExcludeSUPPORTEDVDIFORMATQcow2.serializer)
       ..add(FinalizeRollingUpdateBody.serializer)
       ..add(GetBackupArchiveDiskFiles200ResponseInner.serializer)
       ..add(GetProxyHealth200Response.serializer)
       ..add(GethostSmt200Response.serializer)
+      ..add(HOSTALLOWEDOPERATIONS.serializer)
+      ..add(HOSTDISPLAY.serializer)
+      ..add(HOSTNUMAAFFINITYPOLICY.serializer)
       ..add(HOSTPOWERSTATE.serializer)
       ..add(HasNoAuthorization.serializer)
+      ..add(HealthCheckBody.serializer)
       ..add(IPCONFIGURATIONMODE.serializer)
       ..add(IPV6CONFIGURATIONMODE.serializer)
       ..add(ImportVdiFromUrlBody.serializer)
       ..add(InsertBrowserIsoRequest.serializer)
       ..add(InsertableXoServer.serializer)
+      ..add(InvalidHvmSerial.serializer)
+      ..add(InvalidHvmSerialFieldEnum.serializer)
       ..add(IsEmptyData.serializer)
       ..add(IsMaybeExpiredDashboardBackupRepositoriesSizeInfo.serializer)
       ..add(IsMaybeExpiredDashboardBackupsInfo.serializer)
       ..add(IsMaybeExpiredIsEmptyData.serializer)
+      ..add(LATESTSYNCEDUPDATESAPPLIEDSTATE.serializer)
       ..add(ManagementReconfigureRequest.serializer)
       ..add(ManagementReconfigureRequest1.serializer)
       ..add(McpStatus.serializer)
@@ -127,7 +180,9 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(MountLiveDiskBody.serializer)
       ..add(MoveManagementIpRequest.serializer)
       ..add(NonXapiListenerType.serializer)
+      ..add(OPAQUEREFNULL.serializer)
       ..add(PGPUDOM0ACCESS.serializer)
+      ..add(POOLALLOWEDOPERATIONS.serializer)
       ..add(PRIMARYADDRESSTYPE.serializer)
       ..add(PartialOmitUnbrandXoMetadataBackupJobIdOrTypeOrUserId.serializer)
       ..add(PartialOmitUnbrandXoMirrorBackupJobIdOrType.serializer)
@@ -298,6 +353,22 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(PartialUnbrandAnyPrivilegeVariantVtpmActionEnum.serializer)
       ..add(PartialUnbrandAnyPrivilegeVariantVtpmEffectEnum.serializer)
       ..add(PartialUnbrandAnyPrivilegeVariantVtpmResourceEnum.serializer)
+      ..add(PartialUnbrandAnyXoBackupArchive.serializer)
+      ..add(PartialUnbrandAnyXoBackupArchiveVariantXoConfigBackup.serializer)
+      ..add(PartialUnbrandAnyXoBackupArchiveVariantXoConfigBackupTypeEnum
+          .serializer)
+      ..add(PartialUnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup
+          .serializer)
+      ..add(PartialUnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackupTypeEnum
+          .serializer)
+      ..add(PartialUnbrandAnyXoBackupArchiveVariantXoVmBackup.serializer)
+      ..add(PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupDisksInner
+          .serializer)
+      ..add(
+          PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupModeEnum.serializer)
+      ..add(
+          PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupTypeEnum.serializer)
+      ..add(PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupVm.serializer)
       ..add(PartialUnbrandAnyXoBackupJob.serializer)
       ..add(PartialUnbrandAnyXoBackupJobVariantBackup.serializer)
       ..add(PartialUnbrandAnyXoBackupJobVariantBackupCompressionEnum.serializer)
@@ -360,6 +431,8 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(PartialUnbrandXoBrowserMediaSessionVariantInserting.serializer)
       ..add(PartialUnbrandXoBrowserMediaSessionVariantInsertingStatusEnum
           .serializer)
+      ..add(PartialUnbrandXoConfigBackupArchive.serializer)
+      ..add(PartialUnbrandXoConfigBackupArchiveTypeEnum.serializer)
       ..add(PartialUnbrandXoGroup.serializer)
       ..add(PartialUnbrandXoHost.serializer)
       ..add(PartialUnbrandXoHostCertificatesInner.serializer)
@@ -455,6 +528,9 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(PartialUnbrandXoTaskStatusEnum.serializer)
       ..add(PartialUnbrandXoUser.serializer)
       ..add(PartialUnbrandXoUserPermissionEnum.serializer)
+      ..add(PartialUnbrandXoUserPreferences.serializer)
+      ..add(PartialUnbrandXoUserPreferencesSshKeysInner.serializer)
+      ..add(PartialUnbrandXoUserPreferencesXsCredentials.serializer)
       ..add(PartialUnbrandXoVbd.serializer)
       ..add(PartialUnbrandXoVbdTypeEnum.serializer)
       ..add(PartialUnbrandXoVdi.serializer)
@@ -462,11 +538,6 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(PartialUnbrandXoVdiSnapshotTypeEnum.serializer)
       ..add(PartialUnbrandXoVdiTypeEnum.serializer)
       ..add(PartialUnbrandXoVm.serializer)
-      ..add(PartialUnbrandXoVmBackupArchive.serializer)
-      ..add(PartialUnbrandXoVmBackupArchiveDisksInner.serializer)
-      ..add(PartialUnbrandXoVmBackupArchiveModeEnum.serializer)
-      ..add(PartialUnbrandXoVmBackupArchiveTypeEnum.serializer)
-      ..add(PartialUnbrandXoVmBackupArchiveVm.serializer)
       ..add(PartialUnbrandXoVmBackupJob.serializer)
       ..add(PartialUnbrandXoVmBackupJobCompressionEnum.serializer)
       ..add(PartialUnbrandXoVmBackupJobModeEnum.serializer)
@@ -504,10 +575,11 @@ Serializers _$serializers = (Serializers().toBuilder()
           PickCreateVdiParams91093ExcludeKeyofCreateVdiParams91093SROrOtherConfig
               .serializer)
       ..add(
-          PickCreateVifParams91093ExcludeKeyofCreateVifParams91093NetworkOrVMOrOtherConfigOrQosAlgorithmParams
+          PickCreateVifParams91093ExcludeKeyofCreateVifParams91093NetworkOrVMOrOtherConfigOrQosAlgorithmParamsOrTrunks
               .serializer)
-      ..add(PickEditVifPropsExcludeKeyofEditVifPropsIpv4AllowedOrIpv6Allowed
-          .serializer)
+      ..add(
+          PickEditVifPropsExcludeKeyofEditVifPropsIpv4AllowedOrIpv6AllowedOrTrunks
+              .serializer)
       ..add(
           PickParametersXapi91SRCreate9391093ExcludeKeyofParametersXapi91SRCreate9391093HostOrTypeOrPhysicalSizeOrShared
               .serializer)
@@ -517,6 +589,9 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(
           PickParametersXapi91SRCreate9391093ExcludeKeyofParametersXapi91SRCreate9391093HostOrTypeOrPhysicalSizeOrSharedDeviceConfig
               .serializer)
+      ..add(PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId.serializer)
+      ..add(PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrIdTypeEnum
+          .serializer)
       ..add(
           PickUnbrandParametersXapi91VBDCreate9391093ExcludeKeyofUnbrandParametersXapi91VBDCreate9391093VMOrVDI
               .serializer)
@@ -555,6 +630,8 @@ Serializers _$serializers = (Serializers().toBuilder()
           .serializer)
       ..add(PickUnbrandXoVmBackupJobExcludeKeyofUnbrandXoVmBackupJobIdTypeEnum
           .serializer)
+      ..add(
+          PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp.serializer)
       ..add(PingResponse.serializer)
       ..add(PingResponseResultEnum.serializer)
       ..add(PluginTestRequestBody.serializer)
@@ -595,6 +672,20 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(PoolDashboardVmsStatus.serializer)
       ..add(PoolDashboardVmsTopFiveUsage.serializer)
       ..add(PoolDashboardVmsTopFiveUsageRamInner.serializer)
+      ..add(PoolRollingUpdatePrecheck.serializer)
+      ..add(PoolRollingUpdatePrecheckLiftedByEnum.serializer)
+      ..add(PoolRollingUpdatePrecheckObject.serializer)
+      ..add(PoolRollingUpdatePrecheckObjectVariantHost.serializer)
+      ..add(PoolRollingUpdatePrecheckObjectVariantHostTypeEnum.serializer)
+      ..add(PoolRollingUpdatePrecheckObjectVariantJob.serializer)
+      ..add(PoolRollingUpdatePrecheckObjectVariantJobTypeEnum.serializer)
+      ..add(PoolRollingUpdatePrecheckObjectVariantPool.serializer)
+      ..add(PoolRollingUpdatePrecheckObjectVariantPoolTypeEnum.serializer)
+      ..add(PoolRollingUpdatePrecheckObjectVariantSchedule.serializer)
+      ..add(PoolRollingUpdatePrecheckObjectVariantScheduleTypeEnum.serializer)
+      ..add(PoolRollingUpdatePrecheckObjectVariantVM.serializer)
+      ..add(PoolRollingUpdatePrecheckObjectVariantVMTypeEnum.serializer)
+      ..add(PoolRollingUpdatePrecheckResultEnum.serializer)
       ..add(PoolRollingUpdateRecovery.serializer)
       ..add(PoolRollingUpdateRecoveryBlocked.serializer)
       ..add(PoolRollingUpdateRecoveryBlockedStatusEnum.serializer)
@@ -612,6 +703,8 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(PoolRollingUpdateRecoveryRunVariantEnum.serializer)
       ..add(PoolRollingUpdateRecoveryStep.serializer)
       ..add(PoolRollingUpdateRecoveryStepStatusEnum.serializer)
+      ..add(PoolRollingUpdateRecoveryUnrestoredItem.serializer)
+      ..add(PoolRollingUpdateRecoveryUnrestoredItemTypeEnum.serializer)
       ..add(PoolRollingUpdateRecoveryVmConflict.serializer)
       ..add(PoolRollingUpdateRecoveryVmConflictReasonEnum.serializer)
       ..add(PostDeprecatedAuthenticationTokens201Response.serializer)
@@ -638,6 +731,7 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(RollingPoolActionBody.serializer)
       ..add(RollingPoolUpdateBody.serializer)
       ..add(SUPPORTEDVDIEXPORTFORMAT.serializer)
+      ..add(SUPPORTEDVDIFORMAT.serializer)
       ..add(SimplifySafeOmitAnyPrivilegeIdOrRoleId.serializer)
       ..add(
           SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAclPrivilege.serializer)
@@ -922,6 +1016,9 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(SrSizeInfo.serializer)
       ..add(SrSizeInfoSize.serializer)
       ..add(StartVmRequest.serializer)
+      ..add(TELEMETRYFREQUENCY.serializer)
+      ..add(UPDATEGUIDANCES.serializer)
+      ..add(UPDATESYNCFREQUENCY.serializer)
       ..add(UnbrandAnyPrivilege.serializer)
       ..add(UnbrandAnyPrivilegeVariantAclPrivilege.serializer)
       ..add(UnbrandAnyPrivilegeVariantAclPrivilegeActionEnum.serializer)
@@ -1075,6 +1172,15 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(UnbrandAnyPrivilegeVariantVtpmActionEnum.serializer)
       ..add(UnbrandAnyPrivilegeVariantVtpmEffectEnum.serializer)
       ..add(UnbrandAnyPrivilegeVariantVtpmResourceEnum.serializer)
+      ..add(UnbrandAnyXoBackupArchive.serializer)
+      ..add(UnbrandAnyXoBackupArchiveVariantXoConfigBackup.serializer)
+      ..add(UnbrandAnyXoBackupArchiveVariantXoConfigBackupTypeEnum.serializer)
+      ..add(UnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup.serializer)
+      ..add(UnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackupTypeEnum
+          .serializer)
+      ..add(UnbrandAnyXoBackupArchiveVariantXoVmBackup.serializer)
+      ..add(UnbrandAnyXoBackupArchiveVariantXoVmBackupModeEnum.serializer)
+      ..add(UnbrandAnyXoBackupArchiveVariantXoVmBackupTypeEnum.serializer)
       ..add(UnbrandAnyXoBackupJob.serializer)
       ..add(UnbrandCreateBondedNetworkBody.serializer)
       ..add(UnbrandCreateNetworkBody.serializer)
@@ -1272,339 +1378,465 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(UnbrandSafeOmitAnyPrivilegeIdVariantVtpmActionEnum.serializer)
       ..add(UnbrandSafeOmitAnyPrivilegeIdVariantVtpmEffectEnum.serializer)
       ..add(UnbrandSafeOmitAnyPrivilegeIdVariantVtpmResourceEnum.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclPrivilege
-          .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclPrivilegeActionEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclPrivilegeEffectEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclPrivilege
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclPrivilegeResourceEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclPrivilegeActionEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclRole.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclRoleActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclRoleEffectEnum
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclRoleResourceEnum
-              .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAlarm.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAlarmActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAlarmEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAlarmResourceEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchive
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclPrivilegeEffectEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveEffectEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclPrivilegeResourceEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchiveResourceEnum
-              .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupJob
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupJobActionEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclRole
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupJobEffectEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclRoleActionEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupJobResourceEnum
-              .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupLog
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupLogActionEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclRoleEffectEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupLogEffectEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclRoleResourceEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupLogResourceEnum
-              .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepository
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryActionEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAlarm
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryEffectEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAlarmActionEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepositoryResourceEnum
-              .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGpuGroup
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGpuGroupActionEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAlarmEffectEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGpuGroupEffectEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAlarmResourceEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGpuGroupResourceEnum
-              .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGroup.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGroupActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGroupEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGroupResourceEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHost.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHostResourceEnum
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantMessage.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantMessageActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantMessageEffectEnum
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantMessageResourceEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupArchive
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantNetwork.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantNetworkActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantNetworkEffectEnum
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantNetworkResourceEnum
-              .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPbd.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPbdActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPbdEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPbdResourceEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPci.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPciActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPciEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPciResourceEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpuActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpuEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpuResourceEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPifResourceEnum
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPluginActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPluginEffectEnum
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPluginResourceEnum
-              .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPoolActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPoolEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPoolResourceEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxyEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxyResourceEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLog
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLogActionEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupArchiveActionEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLogEffectEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupArchiveEffectEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLogResourceEnum
-              .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSchedule
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantScheduleActionEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupArchiveResourceEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantScheduleEffectEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupJob
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantScheduleResourceEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupJobActionEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantServer.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantServerActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantServerEffectEnum
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantServerResourceEnum
-              .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSm.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSmActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSmEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSmResourceEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSr.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSrResourceEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantTask.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantTaskActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantTaskEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantTaskResourceEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUser.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUserResourceEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVbd.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVbdActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVbdEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVbdResourceEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdi.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiResourceEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiSnapshot
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiSnapshotActionEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupJobEffectEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiSnapshotEffectEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupJobResourceEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiSnapshotResourceEnum
-              .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiUnmanaged
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiUnmanagedActionEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupLog
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiUnmanagedEffectEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupLogActionEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiUnmanagedResourceEnum
-              .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpu.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpuActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpuEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpuResourceEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpuType
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpuTypeActionEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupLogEffectEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpuTypeEffectEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupLogResourceEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpuTypeResourceEnum
-              .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVif.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVifActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVifEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVifResourceEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVm.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmController
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmControllerActionEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupRepository
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmControllerEffectEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupRepositoryActionEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmControllerResourceEnum
-              .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmResourceEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmSnapshot
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmSnapshotActionEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupRepositoryEffectEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmSnapshotEffectEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupRepositoryResourceEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmSnapshotResourceEnum
-              .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmTemplate
-          .serializer)
-      ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmTemplateActionEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGpuGroup
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmTemplateEffectEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGpuGroupActionEnum
               .serializer)
       ..add(
-          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmTemplateResourceEnum
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGpuGroupEffectEnum
               .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVtpm.serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVtpmActionEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVtpmEffectEnum
-          .serializer)
-      ..add(UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVtpmResourceEnum
-          .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGpuGroupResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGroup
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGroupActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGroupEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGroupResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantHost
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantHostActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantHostEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantHostResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantMessage
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantMessageActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantMessageEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantMessageResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantNetwork
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantNetworkActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantNetworkEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantNetworkResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPbd
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPbdActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPbdEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPbdResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPci
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPciActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPciEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPciResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPgpu
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPgpuActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPgpuEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPgpuResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPif
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPifActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPifEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPifResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPlugin
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPluginActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPluginEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPluginResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPool
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPoolActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPoolEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPoolResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantProxy
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantProxyActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantProxyEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantProxyResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantRestoreLog
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantRestoreLogActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantRestoreLogEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantRestoreLogResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSchedule
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantScheduleActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantScheduleEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantScheduleResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantServer
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantServerActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantServerEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantServerResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSm
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSmActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSmEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSmResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSr
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSrActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSrEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSrResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantTask
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantTaskActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantTaskEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantTaskResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantUser
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantUserActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantUserEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantUserResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVbd
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVbdActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVbdEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVbdResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdi
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiSnapshot
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiSnapshotActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiSnapshotEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiSnapshotResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiUnmanaged
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiUnmanagedActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiUnmanagedEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiUnmanagedResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpu
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpuActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpuEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpuResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpuType
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpuTypeActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpuTypeEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpuTypeResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVif
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVifActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVifEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVifResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVm
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmController
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmControllerActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmControllerEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmControllerResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmSnapshot
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmSnapshotActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmSnapshotEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmSnapshotResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmTemplate
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmTemplateActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmTemplateEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmTemplateResourceEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVtpm
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVtpmActionEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVtpmEffectEnum
+              .serializer)
+      ..add(
+          UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVtpmResourceEnum
+              .serializer)
       ..add(UnbrandUnbrandedXoMetadataBackupJob.serializer)
       ..add(UnbrandUnbrandedXoMetadataBackupJobTypeEnum.serializer)
       ..add(UnbrandUnbrandedXoMirrorBackupJob.serializer)
@@ -1639,6 +1871,8 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(UnbrandXoBrowserMediaSessionVariantInsertedStatusEnum.serializer)
       ..add(UnbrandXoBrowserMediaSessionVariantInserting.serializer)
       ..add(UnbrandXoBrowserMediaSessionVariantInsertingStatusEnum.serializer)
+      ..add(UnbrandXoConfigBackupArchive.serializer)
+      ..add(UnbrandXoConfigBackupArchiveTypeEnum.serializer)
       ..add(UnbrandXoGroup.serializer)
       ..add(UnbrandXoHost.serializer)
       ..add(UnbrandXoHostTypeEnum.serializer)
@@ -1728,9 +1962,6 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(UnbrandXoVif.serializer)
       ..add(UnbrandXoVifTypeEnum.serializer)
       ..add(UnbrandXoVm.serializer)
-      ..add(UnbrandXoVmBackupArchive.serializer)
-      ..add(UnbrandXoVmBackupArchiveModeEnum.serializer)
-      ..add(UnbrandXoVmBackupArchiveTypeEnum.serializer)
       ..add(UnbrandXoVmController.serializer)
       ..add(UnbrandXoVmControllerHighAvailabilityEnum.serializer)
       ..add(UnbrandXoVmControllerTypeEnum.serializer)
@@ -1747,9 +1978,11 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(UnbrandedVmDashboardBackupsInfoVmProtectionEnum.serializer)
       ..add(UnbrandedVmDashboardQuickInfo.serializer)
       ..add(UpdateAclV2RoleRequest.serializer)
+      ..add(UpdateAuthenticationTokenRequest.serializer)
       ..add(UpdateBackupJobBody.serializer)
       ..add(UpdateGroupRequestBody.serializer)
       ..add(UpdatePluginRequestBody.serializer)
+      ..add(UpdateProxyRequestBody.serializer)
       ..add(UpdateScheduleBody.serializer)
       ..add(UpdateUserRequestBody.serializer)
       ..add(UpdateUserRequestBodyPermissionEnum.serializer)
@@ -1764,6 +1997,7 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(UpdateVmRequestBodyVgaEnum.serializer)
       ..add(UpdateVmRequestBodyVideoramEnum.serializer)
       ..add(UpdateVmRequestBodyVirtualizationModeEnum.serializer)
+      ..add(UpgradeProxyRequest.serializer)
       ..add(V2VDISKMODE.serializer)
       ..add(V2VFIRMWARE.serializer)
       ..add(V2VVMPOWERSTATE.serializer)
@@ -2002,6 +2236,23 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(WithHrefPartialUnbrandAnyPrivilegeVariantVtpmEffectEnum.serializer)
       ..add(
           WithHrefPartialUnbrandAnyPrivilegeVariantVtpmResourceEnum.serializer)
+      ..add(WithHrefPartialUnbrandAnyXoBackupArchive.serializer)
+      ..add(WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoConfigBackup
+          .serializer)
+      ..add(
+          WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoConfigBackupTypeEnum
+              .serializer)
+      ..add(WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup
+          .serializer)
+      ..add(
+          WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackupTypeEnum
+              .serializer)
+      ..add(
+          WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoVmBackup.serializer)
+      ..add(WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoVmBackupModeEnum
+          .serializer)
+      ..add(WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoVmBackupTypeEnum
+          .serializer)
       ..add(WithHrefPartialUnbrandAnyXoBackupJob.serializer)
       ..add(WithHrefPartialUnbrandAnyXoBackupJobVariantBackup.serializer)
       ..add(WithHrefPartialUnbrandAnyXoBackupJobVariantBackupCompressionEnum
@@ -2046,6 +2297,8 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(
           WithHrefPartialUnbrandXoBrowserMediaSessionVariantInsertingStatusEnum
               .serializer)
+      ..add(WithHrefPartialUnbrandXoConfigBackupArchive.serializer)
+      ..add(WithHrefPartialUnbrandXoConfigBackupArchiveTypeEnum.serializer)
       ..add(WithHrefPartialUnbrandXoGroup.serializer)
       ..add(WithHrefPartialUnbrandXoHost.serializer)
       ..add(WithHrefPartialUnbrandXoHostTypeEnum.serializer)
@@ -2141,9 +2394,6 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(WithHrefPartialUnbrandXoVdiSnapshotTypeEnum.serializer)
       ..add(WithHrefPartialUnbrandXoVdiTypeEnum.serializer)
       ..add(WithHrefPartialUnbrandXoVm.serializer)
-      ..add(WithHrefPartialUnbrandXoVmBackupArchive.serializer)
-      ..add(WithHrefPartialUnbrandXoVmBackupArchiveModeEnum.serializer)
-      ..add(WithHrefPartialUnbrandXoVmBackupArchiveTypeEnum.serializer)
       ..add(WithHrefPartialUnbrandXoVmBackupJob.serializer)
       ..add(WithHrefPartialUnbrandXoVmBackupJobCompressionEnum.serializer)
       ..add(WithHrefPartialUnbrandXoVmBackupJobModeEnum.serializer)
@@ -2179,6 +2429,12 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(XapiVmStatsRawXvds.serializer)
       ..add(XcpPatches.serializer)
       ..add(XcpPatchesChangelog.serializer)
+      ..add(XenApiHost.serializer)
+      ..add(XenApiHostControlDomain.serializer)
+      ..add(XenApiHostCrashDumpSr.serializer)
+      ..add(XenApiPool.serializer)
+      ..add(XenApiPoolRedoLogVdi.serializer)
+      ..add(XenApiPoolRepositoryProxyPassword.serializer)
       ..add(XoAuditPluginConfiguration.serializer)
       ..add(XoAuditPluginConfigurationSchema.serializer)
       ..add(XoAuditPluginConfigurationSchemaProperties.serializer)
@@ -2882,6 +3138,87 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(XoaDashboardVmsStatus.serializer)
       ..add(XsPatches.serializer)
       ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(BrandedHost)]),
+          () => ListBuilder<BrandedHost>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(BrandedPBD)]),
+          () => ListBuilder<BrandedPBD>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(BrandedPCI)]),
+          () => ListBuilder<BrandedPCI>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(BrandedPGPU)]),
+          () => ListBuilder<BrandedPGPU>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(BrandedPIF)]),
+          () => ListBuilder<BrandedPIF>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(BrandedPUSB)]),
+          () => ListBuilder<BrandedPUSB>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(HOSTALLOWEDOPERATIONS)]),
+          () => ListBuilder<HOSTALLOWEDOPERATIONS>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap,
+              const [const FullType(String), const FullType(BrandedBlob)]),
+          () => MapBuilder<String, BrandedBlob>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(BrandedCertificate)]),
+          () => ListBuilder<BrandedCertificate>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(BrandedHostCrashdump)]),
+          () => ListBuilder<BrandedHostCrashdump>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(BrandedFeature)]),
+          () => ListBuilder<BrandedFeature>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(BrandedHostCpu)]),
+          () => ListBuilder<BrandedHostCpu>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(BrandedHostPatch)]),
+          () => ListBuilder<BrandedHostPatch>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(UPDATEGUIDANCES)]),
+          () => ListBuilder<UPDATEGUIDANCES>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(UPDATEGUIDANCES)]),
+          () => ListBuilder<UPDATEGUIDANCES>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(UPDATEGUIDANCES)]),
+          () => ListBuilder<UPDATEGUIDANCES>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(BrandedVM)]),
+          () => ListBuilder<BrandedVM>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(BrandedPoolUpdate)]),
+          () => ListBuilder<BrandedPoolUpdate>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(BrandedPoolUpdate)]),
+          () => ListBuilder<BrandedPoolUpdate>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(double)]),
+          () => ListBuilder<double>())
+      ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(BrandedPIF)]),
           () => ListBuilder<BrandedPIF>())
       ..addBuilderFactory(
@@ -2925,121 +3262,156 @@ Serializers _$serializers = (Serializers().toBuilder()
               const [const FullType(DashboardBackupsInfoIssuesInnerLogsEnum)]),
           () => ListBuilder<DashboardBackupsInfoIssuesInnerLogsEnum>())
       ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
-          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+          const FullType(
+              BuiltList, const [const FullType(POOLALLOWEDOPERATIONS)]),
+          () => ListBuilder<POOLALLOWEDOPERATIONS>())
       ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
-          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+          const FullType(BuiltMap,
+              const [const FullType(String), const FullType(BrandedBlob)]),
+          () => MapBuilder<String, BrandedBlob>())
       ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
-          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
       ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
-          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+          const FullType(BuiltList, const [const FullType(BrandedVDI)]),
+          () => ListBuilder<BrandedVDI>())
       ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(XoTask)]),
-          () => ListBuilder<XoTask>())
+          const FullType(BuiltList, const [const FullType(BrandedRepository)]),
+          () => ListBuilder<BrandedRepository>())
       ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
-          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(XoTask)]),
-          () => ListBuilder<XoTask>())
-      ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
-          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(XoTask)]),
-          () => ListBuilder<XoTask>())
-      ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
-          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
-      ..addBuilderFactory(
-          const FullType(BuiltMap, const [
-            const FullType(String),
-            const FullType.nullable(JsonObject)
-          ]),
-          () => MapBuilder<String, JsonObject?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(XoTask)]),
-          () => ListBuilder<XoTask>())
-      ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
-          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
-      ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
-          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
-      ..addBuilderFactory(
-          const FullType(BuiltMap, const [
-            const FullType(String),
-            const FullType.nullable(JsonObject)
-          ]),
-          () => MapBuilder<String, JsonObject?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(XoTask)]),
-          () => ListBuilder<XoTask>())
-      ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
-          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
-      ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
-          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
-      ..addBuilderFactory(
-          const FullType(BuiltMap, const [
-            const FullType(String),
-            const FullType.nullable(JsonObject)
-          ]),
-          () => MapBuilder<String, JsonObject?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(XoTask)]),
-          () => ListBuilder<XoTask>())
-      ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
-          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
-      ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
-          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
-      ..addBuilderFactory(
-          const FullType(BuiltMap, const [
-            const FullType(String),
-            const FullType.nullable(JsonObject)
-          ]),
-          () => MapBuilder<String, JsonObject?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(XoTask)]),
-          () => ListBuilder<XoTask>())
-      ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
-          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
-            const FullType(PartialUnbrandXoVmBackupArchiveDisksInner)
+            const FullType(
+                PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupDisksInner)
           ]),
-          () => ListBuilder<PartialUnbrandXoVmBackupArchiveDisksInner>())
+          () => ListBuilder<
+              PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupDisksInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
-            const FullType(PartialUnbrandXoVmBackupArchiveDisksInner)
+            const FullType(
+                PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupDisksInner)
           ]),
-          () => ListBuilder<PartialUnbrandXoVmBackupArchiveDisksInner>())
+          () => ListBuilder<
+              PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupDisksInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
-            const FullType(PartialUnbrandXoVmBackupArchiveDisksInner)
+            const FullType(
+                PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupDisksInner)
           ]),
-          () => ListBuilder<PartialUnbrandXoVmBackupArchiveDisksInner>())
+          () => ListBuilder<
+              PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupDisksInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
+          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
+          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
+          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
+          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(XoTask)]),
+          () => ListBuilder<XoTask>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
+          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(XoTask)]),
+          () => ListBuilder<XoTask>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
+          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(XoTask)]),
+          () => ListBuilder<XoTask>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
+          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(XoTask)]),
+          () => ListBuilder<XoTask>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
+          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
+          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(XoTask)]),
+          () => ListBuilder<XoTask>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
+          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
+          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(XoTask)]),
+          () => ListBuilder<XoTask>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
+          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
+          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(XoTask)]),
+          () => ListBuilder<XoTask>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PartialUnbrandXoBackupLogInfosInner)]),
+          () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType(PartialUnbrandXoVmTemplateTemplateInfoDisksInner)
@@ -3075,6 +3447,10 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltList,
               const [const FullType(PoolDashboardSrsTopFiveUsageInner)]),
           () => ListBuilder<PoolDashboardSrsTopFiveUsageInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PoolRollingUpdatePrecheckObject)]),
+          () => ListBuilder<PoolRollingUpdatePrecheckObject>())
       ..addBuilderFactory(
           const FullType(BuiltList,
               const [const FullType(SimplifySafeOmitAnyPrivilegeIdOrRoleId)]),
@@ -3665,24 +4041,6 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())
       ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
           const FullType(BuiltList,
               const [const FullType(PartialUnbrandXoHostCertificatesInner)]),
           () => ListBuilder<PartialUnbrandXoHostCertificatesInner>())
@@ -4099,6 +4457,42 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(double)]),
+          () => ListBuilder<double>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(double)]),
+          () => ListBuilder<double>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(double)]),
+          () => ListBuilder<double>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(int)]),
+          () => ListBuilder<int>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())
@@ -4107,23 +4501,6 @@ Serializers _$serializers = (Serializers().toBuilder()
             const FullType(XoLoadBalancerPluginConfigurationPlansInner)
           ]),
           () => ListBuilder<XoLoadBalancerPluginConfigurationPlansInner>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
-          const FullType(BuiltMap, const [
-            const FullType(String),
-            const FullType(PoolRollingUpdateRecoveryHost)
-          ]),
-          () => MapBuilder<String, PoolRollingUpdateRecoveryHost>())
-      ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PoolRollingUpdateRecoveryOperatorChange)]),
-          () => ListBuilder<PoolRollingUpdateRecoveryOperatorChange>())
-      ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PoolRollingUpdateRecoveryVmConflict)]),
-          () => ListBuilder<PoolRollingUpdateRecoveryVmConflict>())
       ..addBuilderFactory(
           const FullType(
               BuiltList, const [const FullType(UnbrandCreateVmBodyVdisInner)]),
@@ -4638,6 +5015,31 @@ Serializers _$serializers = (Serializers().toBuilder()
           ]),
           () => MapBuilder<String, BuiltList<double?>>())
       ..addBuilderFactory(
+          const FullType(BuiltMap,
+              const [const FullType(String), const FullType(BrandedHost)]),
+          () => MapBuilder<String, BrandedHost>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(BrandedHost)]),
+          () => ListBuilder<BrandedHost>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType(PoolRollingUpdateRecoveryHost)
+          ]),
+          () => MapBuilder<String, PoolRollingUpdateRecoveryHost>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PoolRollingUpdateRecoveryOperatorChange)]),
+          () => ListBuilder<PoolRollingUpdateRecoveryOperatorChange>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PoolRollingUpdateRecoveryUnrestoredItem)]),
+          () => ListBuilder<PoolRollingUpdateRecoveryUnrestoredItem>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PoolRollingUpdateRecoveryVmConflict)]),
+          () => ListBuilder<PoolRollingUpdateRecoveryVmConflict>())
+      ..addBuilderFactory(
           const FullType(BuiltMap, const [
             const FullType(String),
             const FullType(BuiltList, const [const FullType.nullable(double)])
@@ -4743,6 +5145,38 @@ Serializers _$serializers = (Serializers().toBuilder()
               BuiltMap, const [const FullType(String), const FullType(String)]),
           () => MapBuilder<String, String>())
       ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType(BuiltMap,
+                const [const FullType(String), const FullType(String)])
+          ]),
+          () => MapBuilder<String, BuiltMap<String, String>>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(PartialUnbrandXoUserPreferencesSshKeysInner)
+          ]),
+          () => ListBuilder<PartialUnbrandXoUserPreferencesSshKeysInner>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltMap, const [const FullType(String), const FullType(String)]),
+          () => MapBuilder<String, String>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType(BuiltMap,
+                const [const FullType(String), const FullType(String)])
+          ]),
+          () => MapBuilder<String, BuiltMap<String, String>>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(PartialUnbrandXoUserPreferencesSshKeysInner)
+          ]),
+          () => ListBuilder<PartialUnbrandXoUserPreferencesSshKeysInner>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltMap, const [const FullType(String), const FullType(String)]),
+          () => MapBuilder<String, String>())
+      ..addBuilderFactory(
           const FullType(
               BuiltMap, const [const FullType(String), const FullType(String)]),
           () => MapBuilder<String, String>())
@@ -4754,6 +5188,9 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(
               BuiltMap, const [const FullType(String), const FullType(String)]),
           () => MapBuilder<String, String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(int)]),
+          () => ListBuilder<int>())
       ..addBuilderFactory(
           const FullType(BuiltMap, const [
             const FullType(String),

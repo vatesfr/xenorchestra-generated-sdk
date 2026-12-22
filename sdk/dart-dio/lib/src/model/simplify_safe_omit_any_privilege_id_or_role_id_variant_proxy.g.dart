@@ -7,13 +7,29 @@ part of 'simplify_safe_omit_any_privilege_id_or_role_id_variant_proxy.dart';
 // **************************************************************************
 
 const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
+    _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_update =
+    const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum._(
+        'update');
+const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_star =
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum._(
         'star');
 const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
+    _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_delete =
+    const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum._(
+        'delete');
+const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_read =
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum._(
         'read');
+const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
+    _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_updateColonName =
+    const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum._(
+        'updateColonName');
+const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
+    _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_upgrade =
+    const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum._(
+        'upgrade');
 const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_unknownDefaultOpenApi =
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum._(
@@ -23,10 +39,18 @@ SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnumValueOf(
         String name) {
   switch (name) {
+    case 'update':
+      return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_update;
     case 'star':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_star;
+    case 'delete':
+      return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_delete;
     case 'read':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_read;
+    case 'updateColonName':
+      return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_updateColonName;
+    case 'upgrade':
+      return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_upgrade;
     case 'unknownDefaultOpenApi':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_unknownDefaultOpenApi;
     default:
@@ -38,8 +62,12 @@ final BuiltSet<SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum>
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnumValues =
     BuiltSet<
         SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum>(const <SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum>[
+  _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_update,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_star,
+  _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_delete,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_read,
+  _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_updateColonName,
+  _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_upgrade,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_unknownDefaultOpenApi,
 ]);
 

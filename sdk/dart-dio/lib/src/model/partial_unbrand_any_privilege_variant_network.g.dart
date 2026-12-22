@@ -26,6 +26,9 @@ const PartialUnbrandAnyPrivilegeVariantNetworkActionEnum
     const PartialUnbrandAnyPrivilegeVariantNetworkActionEnum._(
         'updateColonTags');
 const PartialUnbrandAnyPrivilegeVariantNetworkActionEnum
+    _$partialUnbrandAnyPrivilegeVariantNetworkActionEnum_allowVif =
+    const PartialUnbrandAnyPrivilegeVariantNetworkActionEnum._('allowVif');
+const PartialUnbrandAnyPrivilegeVariantNetworkActionEnum
     _$partialUnbrandAnyPrivilegeVariantNetworkActionEnum_updateColonOtherConfig =
     const PartialUnbrandAnyPrivilegeVariantNetworkActionEnum._(
         'updateColonOtherConfig');
@@ -49,6 +52,8 @@ PartialUnbrandAnyPrivilegeVariantNetworkActionEnum
       return _$partialUnbrandAnyPrivilegeVariantNetworkActionEnum_read;
     case 'updateColonTags':
       return _$partialUnbrandAnyPrivilegeVariantNetworkActionEnum_updateColonTags;
+    case 'allowVif':
+      return _$partialUnbrandAnyPrivilegeVariantNetworkActionEnum_allowVif;
     case 'updateColonOtherConfig':
       return _$partialUnbrandAnyPrivilegeVariantNetworkActionEnum_updateColonOtherConfig;
     case 'unknownDefaultOpenApi':
@@ -67,6 +72,7 @@ final BuiltSet<PartialUnbrandAnyPrivilegeVariantNetworkActionEnum>
   _$partialUnbrandAnyPrivilegeVariantNetworkActionEnum_delete,
   _$partialUnbrandAnyPrivilegeVariantNetworkActionEnum_read,
   _$partialUnbrandAnyPrivilegeVariantNetworkActionEnum_updateColonTags,
+  _$partialUnbrandAnyPrivilegeVariantNetworkActionEnum_allowVif,
   _$partialUnbrandAnyPrivilegeVariantNetworkActionEnum_updateColonOtherConfig,
   _$partialUnbrandAnyPrivilegeVariantNetworkActionEnum_unknownDefaultOpenApi,
 ]);

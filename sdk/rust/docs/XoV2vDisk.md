@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **capacity** | **f64** |  | 
 **chain_paths** | **Vec<String>** |  | 
 **datastore_id** | [**models::BrandedV2vDatastore**](BrandedV2vDatastore.md) |  | 
+**datastore_url** | Option<**String**> |  | [optional]
 **is_encrypted** | **bool** |  | 
 **is_rdm** | **bool** |  | 
 **key** | [**models::BrandedV2vDisk**](BrandedV2vDisk.md) |  | 

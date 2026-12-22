@@ -9,6 +9,8 @@ All URIs are relative to */rest/v0*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**deletePif**](PifsApi.md#deletepif) | **DELETE** /pifs/{id} | 
+[**forgetPif**](PifsApi.md#forgetpif) | **POST** /pifs/{id}/actions/forget | 
 [**getPif**](PifsApi.md#getpif) | **GET** /pifs/{id} | 
 [**getPifAlarms**](PifsApi.md#getpifalarms) | **GET** /pifs/{id}/alarms | 
 [**getPifMessages**](PifsApi.md#getpifmessages) | **GET** /pifs/{id}/messages | 
@@ -16,6 +18,107 @@ Method | HTTP request | Description
 [**getPifs**](PifsApi.md#getpifs) | **GET** /pifs | 
 [**hostScanPifs**](PifsApi.md#hostscanpifs) | **POST** /hosts/{id}/actions/scan_pifs | 
 
+
+# **deletePif**
+> deletePif(id)
+
+
+
+Delete a virtual PIF and the VLAN, bond or tunnel it belongs to. Physical PIFs and the management interface cannot be deleted.  Required privilege: - resource: pif, action: delete
+
+### Example
+```dart
+import 'package:xenorchestra_generated_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraGeneratedSdk().getPifsApi();
+final String id = d9e42451-3794-089f-de81-4ee0e6137bee; // String | 
+
+try {
+    api.deletePif(id);
+} on DioException catch (e) {
+    print('Exception when calling PifsApi->deletePif: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **forgetPif**
+> CreateActionReturnTypeVoid forgetPif(id, sync_)
+
+
+
+Forget a physical PIF. It comes back after a PIF scan of its host. Virtual PIFs and the management interface cannot be forgotten.  Required privilege: - resource: pif, action: forget
+
+### Example
+```dart
+import 'package:xenorchestra_generated_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraGeneratedSdk().getPifsApi();
+final String id = d9e42451-3794-089f-de81-4ee0e6137bee; // String | 
+final bool sync_ = true; // bool | 
+
+try {
+    final response = api.forgetPif(id, sync_);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling PifsApi->forgetPif: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **sync_** | **bool**|  | [optional] 
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getPif**
 > UnbrandXoPif getPif(id)

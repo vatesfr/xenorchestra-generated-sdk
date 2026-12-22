@@ -7,11 +7,17 @@ part of 'unbrand_safe_omit_any_privilege_id_variant_pif.dart';
 // **************************************************************************
 
 const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_forget =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum._('forget');
+const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_update =
     const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum._('update');
 const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_star =
     const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum._('star');
+const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_delete =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum._('delete');
 const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_read =
     const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum._('read');
@@ -45,10 +51,14 @@ const UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum
 UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnumValueOf(String name) {
   switch (name) {
+    case 'forget':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_forget;
     case 'update':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_update;
     case 'star':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_star;
+    case 'delete':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_delete;
     case 'read':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_read;
     case 'updateColonDns':
@@ -73,8 +83,10 @@ UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum
 final BuiltSet<UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum>
     _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnumValues = BuiltSet<
         UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum>(const <UnbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum>[
+  _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_forget,
   _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_update,
   _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_star,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_delete,
   _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_read,
   _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonDns,
   _$unbrandSafeOmitAnyPrivilegeIdVariantPifActionEnum_updateColonGateway,

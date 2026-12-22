@@ -19,12 +19,14 @@ Method | HTTP request | Description
 [**get_pool_missing_patches**](PoolsApi.md#get_pool_missing_patches) | **GET** /pools/{id}/missing_patches | 
 [**get_pool_tasks**](PoolsApi.md#get_pool_tasks) | **GET** /pools/{id}/tasks | 
 [**get_pools**](PoolsApi.md#get_pools) | **GET** /pools | 
+[**get_rolling_update_precheck**](PoolsApi.md#get_rolling_update_precheck) | **GET** /pools/{id}/rolling_update_precheck | 
 [**get_rolling_update_recovery**](PoolsApi.md#get_rolling_update_recovery) | **GET** /pools/{id}/rolling_update_recovery | 
 [**get_stats**](PoolsApi.md#get_stats) | **GET** /pools/{id}/stats | 
 [**import_vm**](PoolsApi.md#import_vm) | **POST** /pools/{id}/vms | 
 [**import_vms_from_vmware**](PoolsApi.md#import_vms_from_vmware) | **POST** /pools/{id}/actions/import_vms_from_vmware | 
 [**management_reconfigure**](PoolsApi.md#management_reconfigure) | **POST** /pools/{id}/actions/management_reconfigure | 
 [**put_pool_tag**](PoolsApi.md#put_pool_tag) | **PUT** /pools/{id}/tags/{tag} | 
+[**restore_rolling_update_item**](PoolsApi.md#restore_rolling_update_item) | **POST** /pools/{id}/actions/restore_rolling_update_item | 
 [**resume_rolling_update**](PoolsApi.md#resume_rolling_update) | **POST** /pools/{id}/actions/resume_rolling_update | 
 [**rolling_reboot**](PoolsApi.md#rolling_reboot) | **POST** /pools/{id}/actions/rolling_reboot | 
 [**rolling_update**](PoolsApi.md#rolling_update) | **POST** /pools/{id}/actions/rolling_update | 
@@ -515,6 +517,36 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## get_rolling_update_precheck
+
+> Vec<models::PoolRollingUpdatePrecheck> get_rolling_update_precheck(id)
+
+
+Returns every check a rolling pool update of the pool would go through, without changing anything: hosts running and enabled, running backup jobs, VMs which cannot migrate, pool partially updated, health and pending packages of XOSTOR, and what the update pauses (HA, load balancer, backup schedules). A check is `blocking` when the start would refuse the pool: `liftedBy` then names the option of the start which lifts it, if any. `info` checks do not block. A check which does not apply to the pool is absent.  Required privilege: - resource: pool, action: rolling-update
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+[**Vec<models::PoolRollingUpdatePrecheck>**](PoolRollingUpdatePrecheck.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## get_rolling_update_recovery
 
 > models::PoolRollingUpdateRecovery get_rolling_update_recovery(id)
@@ -703,6 +735,38 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## restore_rolling_update_item
+
+> models::CreateActionReturnTypeVoid restore_rolling_update_item(id, body, sync)
+
+
+Restore a single item a rolling pool update left unrestored, one of the `unrestoredItems` of its recovery: a host enabled, a pinned VM started, a VM migrated back to its home host, a setting enabled again. The other items are left as they are and the record of the update is kept: finalize the update to close it.  Refused while the update runs, if it did not leave the item unrestored, or if the item cannot be restored now (`restorable` is false). The task fails if the item is still unrestored afterwards.  Required privilege: - resource: pool, action: rolling-update
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**body** | **models::PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId** |  | [required] |
+**sync** | Option<**bool**> |  |  |
+
+### Return type
+
+[**models::CreateActionReturnTypeVoid**](CreateActionReturnType_void_.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## resume_rolling_update
 
 > models::CreateActionReturnTypeVoid resume_rolling_update(id, sync, resume_rolling_update_body)
@@ -740,7 +804,7 @@ Name | Type | Description  | Required | Notes
 > models::CreateActionReturnTypeVoid rolling_reboot(id, sync, rolling_pool_action_body)
 
 
-Required privilege: - resource: pool, action: rolling-reboot  Set `shutdownPinnedVms` to `true` to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an `incorrect state` error listing their UUIDs.
+Required privilege: - resource: pool, action: rolling-reboot  Set `shutdownPinnedVms` to `true` to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an `incorrect state` error listing their UUIDs.  A pool with a running HVM VM whose `hvm_serial` is refused by an updated host is refused with an `incorrect state` error listing these VMs, the refused values and the commands to remove them.
 
 ### Parameters
 
@@ -772,7 +836,7 @@ Name | Type | Description  | Required | Notes
 > models::CreateActionReturnTypeVoid rolling_update(id, sync, rolling_pool_update_body)
 
 
-Required privilege: - resource: pool, action: rolling-update  Set `shutdownPinnedVms` to `true` to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an `incorrect state` error listing their UUIDs.  A pool whose previous rolling pool update is still running is refused with an `incorrect state` error.  On a pool whose master runs XCP-ng or XenServer 8.4+, a master already up to date while another host is not means the pool was left partially updated, for example by an interrupted rolling pool update: set `acceptCurrentStateAsBaseline` to `true` to start from that state, otherwise the action fails with an `incorrect state` error listing the outdated hosts. Such a pool whose previous rolling pool update was left incomplete is refused with an `incorrect state` error as well. Older XenServer and Citrix Hypervisor pools are refused in neither case.
+Required privilege: - resource: pool, action: rolling-update  Set `shutdownPinnedVms` to `true` to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an `incorrect state` error listing their UUIDs.  A pool with a running HVM VM whose `hvm_serial` is refused by an updated host is refused with an `incorrect state` error listing these VMs, the refused values and the commands to remove them.  A pool whose previous rolling pool update is still running is refused with an `incorrect state` error.  On a pool whose master runs XCP-ng or XenServer 8.4+, a master already up to date while another host is not means the pool was left partially updated, for example by an interrupted rolling pool update: set `acceptCurrentStateAsBaseline` to `true` to start from that state, otherwise the action fails with an `incorrect state` error listing the outdated hosts. Such a pool whose previous rolling pool update was left incomplete is refused with an `incorrect state` error as well. Older XenServer and Citrix Hypervisor pools are refused in neither case.
 
 ### Parameters
 

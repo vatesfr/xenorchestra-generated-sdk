@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **xo5** | **str** |  | [optional] 
 **xo6** | **str** |  | [optional] 
+**xo6_allow_non_admin_users** | **bool** |  | 
 
 ## Example
 

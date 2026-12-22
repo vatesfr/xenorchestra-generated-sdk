@@ -60,6 +60,8 @@ class _$UnbrandXoVif extends UnbrandXoVif {
   @override
   final double? rateLimit;
   @override
+  final BuiltList<double>? trunks;
+  @override
   final bool txChecksumming;
   @override
   final UnbrandXoVifTypeEnum type;
@@ -85,6 +87,7 @@ class _$UnbrandXoVif extends UnbrandXoVif {
       required this.lockingMode,
       required this.otherConfig,
       this.rateLimit,
+      this.trunks,
       required this.txChecksumming,
       required this.type,
       required this.uuid})
@@ -115,6 +118,7 @@ class _$UnbrandXoVif extends UnbrandXoVif {
         lockingMode == other.lockingMode &&
         otherConfig == other.otherConfig &&
         rateLimit == other.rateLimit &&
+        trunks == other.trunks &&
         txChecksumming == other.txChecksumming &&
         type == other.type &&
         uuid == other.uuid;
@@ -138,6 +142,7 @@ class _$UnbrandXoVif extends UnbrandXoVif {
     _$hash = $jc(_$hash, lockingMode.hashCode);
     _$hash = $jc(_$hash, otherConfig.hashCode);
     _$hash = $jc(_$hash, rateLimit.hashCode);
+    _$hash = $jc(_$hash, trunks.hashCode);
     _$hash = $jc(_$hash, txChecksumming.hashCode);
     _$hash = $jc(_$hash, type.hashCode);
     _$hash = $jc(_$hash, uuid.hashCode);
@@ -163,6 +168,7 @@ class _$UnbrandXoVif extends UnbrandXoVif {
           ..add('lockingMode', lockingMode)
           ..add('otherConfig', otherConfig)
           ..add('rateLimit', rateLimit)
+          ..add('trunks', trunks)
           ..add('txChecksumming', txChecksumming)
           ..add('type', type)
           ..add('uuid', uuid))
@@ -240,6 +246,10 @@ class UnbrandXoVifBuilder
   double? get rateLimit => _$this._rateLimit;
   set rateLimit(double? rateLimit) => _$this._rateLimit = rateLimit;
 
+  ListBuilder<double>? _trunks;
+  ListBuilder<double> get trunks => _$this._trunks ??= ListBuilder<double>();
+  set trunks(ListBuilder<double>? trunks) => _$this._trunks = trunks;
+
   bool? _txChecksumming;
   bool? get txChecksumming => _$this._txChecksumming;
   set txChecksumming(bool? txChecksumming) =>
@@ -275,6 +285,7 @@ class UnbrandXoVifBuilder
       _lockingMode = $v.lockingMode;
       _otherConfig = $v.otherConfig;
       _rateLimit = $v.rateLimit;
+      _trunks = $v.trunks?.toBuilder();
       _txChecksumming = $v.txChecksumming;
       _type = $v.type;
       _uuid = $v.uuid;
@@ -328,6 +339,7 @@ class UnbrandXoVifBuilder
             otherConfig: BuiltValueNullFieldError.checkNotNull(
                 otherConfig, r'UnbrandXoVif', 'otherConfig'),
             rateLimit: rateLimit,
+            trunks: _trunks?.build(),
             txChecksumming: BuiltValueNullFieldError.checkNotNull(
                 txChecksumming, r'UnbrandXoVif', 'txChecksumming'),
             type: BuiltValueNullFieldError.checkNotNull(
@@ -342,6 +354,9 @@ class UnbrandXoVifBuilder
         allowedIpv4Addresses.build();
         _$failedField = 'allowedIpv6Addresses';
         allowedIpv6Addresses.build();
+
+        _$failedField = 'trunks';
+        _trunks?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'UnbrandXoVif', _$failedField, e.toString());

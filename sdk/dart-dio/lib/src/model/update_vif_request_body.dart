@@ -14,6 +14,8 @@ part 'update_vif_request_body.g.dart';
 /// Properties:
 /// * [allowedIpv4Addresses]
 /// * [allowedIpv6Addresses]
+/// * [networkId]
+/// * [trunks]
 @BuiltValue()
 abstract class UpdateVifRequestBody
     implements Built<UpdateVifRequestBody, UpdateVifRequestBodyBuilder> {
@@ -22,6 +24,12 @@ abstract class UpdateVifRequestBody
 
   @BuiltValueField(wireName: r'allowedIpv6Addresses')
   BuiltList<String>? get allowedIpv6Addresses;
+
+  @BuiltValueField(wireName: r'networkId')
+  String? get networkId;
+
+  @BuiltValueField(wireName: r'trunks')
+  BuiltList<int>? get trunks;
 
   UpdateVifRequestBody._();
 
@@ -66,6 +74,20 @@ class _$UpdateVifRequestBodySerializer
         specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
+    if (object.networkId != null) {
+      yield r'networkId';
+      yield serializers.serialize(
+        object.networkId,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.trunks != null) {
+      yield r'trunks';
+      yield serializers.serialize(
+        object.trunks,
+        specifiedType: const FullType(BuiltList, [FullType(int)]),
+      );
+    }
   }
 
   @override
@@ -108,6 +130,22 @@ class _$UpdateVifRequestBodySerializer
           ) as BuiltList<String>?;
           if (valueDes == null) continue;
           result.allowedIpv6Addresses.replace(valueDes);
+          break;
+        case r'networkId':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.networkId = valueDes;
+          break;
+        case r'trunks':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(int)]),
+          ) as BuiltList<int>?;
+          if (valueDes == null) continue;
+          result.trunks.replace(valueDes);
           break;
         default:
           unhandled.add(key);

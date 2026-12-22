@@ -5,7 +5,7 @@ info:
     url: https://vates.fr
   description: REST API to manage your XOA
   title: '@xen-orchestra/rest-api'
-  version: 0.43.1
+  version: 0.45.1
 servers:
 - url: /rest/v0
 paths:
@@ -236,7 +236,7 @@ paths:
               resource: alarm
               selector: id:784bd959-08de-4b26-b575-92ded5aef872
             schema:
-              $ref: "#/components/schemas/Unbrand_SafeOmit_Partial_AnyPrivilege_.id-or-roleId__"
+              $ref: "#/components/schemas/Unbrand_SafeOmit_Partial_AnyPrivilege_.id-or-roleId-or-selector_-and-_selector_63_-AnyPrivilege-at-selector-or-null__"
         required: true
       responses:
         "204":
@@ -1181,6 +1181,17 @@ paths:
         - resource: backup-archive, action: read
 
         You can use the alias "*" in "backup-repository" to select all backup repositories.
+
+        Archives of every type (`xo-vm-backup`, `xo-config-backup` and `xo-pool-metadata-backup`) are returned
+        unless "type" restricts them. Only the requested types are read from the backup repositories.
+
+        The fields depend on the type, and "filter" drops every archive that does not have the field it tests:
+        - all types: `id`, `type`, `backupRepository`, `jobId`, `scheduleId`, `timestamp`
+          (e.g. `timestamp:>1735689600000`, `jobId:<job id>`)
+        - `xo-vm-backup` only: `vm`, `disks`, `mode`, `size`, `withMemory`, `isImmutable`
+          (e.g. `disks:length:>0` for archives with at least one disk, `mode:delta`, `vm:uuid:<VM uuid>`)
+        - `xo-config-backup` and `xo-pool-metadata-backup` only: `jobName`, `scheduleName`
+        - `xo-pool-metadata-backup` only: `pool`, `poolMaster` (e.g. `pool:uuid:<pool uuid>`)
       operationId: GetBackupArchives
       parameters:
       - example:
@@ -1195,7 +1206,19 @@ paths:
             type: string
           type: array
         style: form
-      - example: "id,backupRepository,disks"
+      - example:
+        - xo-vm-backup
+        - xo-config-backup
+        explode: true
+        in: query
+        name: type
+        required: false
+        schema:
+          items:
+            $ref: "#/components/schemas/BackupArchiveType"
+          type: array
+        style: form
+      - example: "id,type,backupRepository,timestamp"
         explode: true
         in: query
         name: fields
@@ -1217,7 +1240,7 @@ paths:
         schema:
           type: boolean
         style: form
-      - example: disks:length:>0
+      - example: timestamp:>1735689600000
         explode: true
         in: query
         name: filter
@@ -1241,29 +1264,37 @@ paths:
               examples:
                 Example 1:
                   value:
-                  - /rest/v0/backup-archives/231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
-                  - /rest/v0/backup-archives/1af95910-01b4-4e87-9c2f-d895cafe0776/xo-vm-backups/7cf6150f-a978-09e6-6b41-0d1d41967bdc/20250918T132942Z.json
+                  - /rest/v0/backup-archives/231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
+                  - /rest/v0/backup-archives/1af95910-01b4-4e87-9c2f-d895cafe0776//xo-vm-backups/7cf6150f-a978-09e6-6b41-0d1d41967bdc/20250918T132942Z.json
                 Example 2:
                   value:
                   - backupRepository: 231264c3-af43-4ec0-a3be-394c5b1fdbfc
                     disks:
                     - id: /xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/f1f3c902-dcaa-4ec6-943e-6162c9d85fb2/20250801T080832Z.vhd
+                      isDifferencing: true
                       name: debian 12 hub disk
+                      sizeOnDisk: 52428800
                       uuid: cbe1e3ba-8e5c-4c79-9e4d-708144518d50
                     - id: /xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/870e6142-d4e4-4622-bd19-6b101c8da3cc/20250801T080832Z.vhd
+                      isDifferencing: true
                       name: XO CloudConfigDrive
+                      sizeOnDisk: 1048576
                       uuid: bea8193d-80ba-4a72-94e4-901f03ffc225
-                    href: /rest/v0/backup-archives/231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
-                    id: 231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
+                    href: /rest/v0/backup-archives/231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
+                    id: 231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
+                    sizeOnDisk: 53477376
                   - backupRepository: 1af95910-01b4-4e87-9c2f-d895cafe0776
                     disks:
                     - id: /xo-vm-backups/803c2676-c309-721e-7123-e6c3de854c32/vdis/ce91bf34-099c-4241-a608-3373f101c02b/7384cf5a-3202-4a21-bfd0-8da467449fa6/20250916T144850Z.vhd
+                      isDifferencing: false
                       name: AlmaLinux 9_ivopu
+                      sizeOnDisk: 100000
                       uuid: 73ed06ed-fdc8-43ef-a1c4-253e9005fbe0
-                    href: /rest/v0/backup-archives/1af95910-01b4-4e87-9c2f-d895cafe0776/xo-vm-backups/7cf6150f-a978-09e6-6b41-0d1d41967bdc/20250918T132942Z.json
-                    id: 1af95910-01b4-4e87-9c2f-d895cafe0776/xo-vm-backups/7cf6150f-a978-09e6-6b41-0d1d41967bdc/20250918T132942Z.json
+                    href: /rest/v0/backup-archives/1af95910-01b4-4e87-9c2f-d895cafe0776//xo-vm-backups/7cf6150f-a978-09e6-6b41-0d1d41967bdc/20250918T132942Z.json
+                    id: 1af95910-01b4-4e87-9c2f-d895cafe0776//xo-vm-backups/7cf6150f-a978-09e6-6b41-0d1d41967bdc/20250918T132942Z.json
+                    sizeOnDisk: 100000
               schema:
-                $ref: "#/components/schemas/SendObjects_Partial_Unbrand_XoVmBackupArchive___"
+                $ref: "#/components/schemas/SendObjects_Partial_Unbrand_AnyXoBackupArchive___"
           description: Ok
         "400":
           description: Bad request
@@ -1279,6 +1310,68 @@ paths:
       x-mcp-exposure: allow
       x-accepts:
       - application/json
+  /backup-archives/actions/delete:
+    post:
+      description: |-
+        Delete one or more backup archives, of any type.
+
+        Other archives of the same chains remain restorable.
+
+        For an administrator, an archive that no longer exists counts as deleted, so the same request can be sent
+        again after a failure. Other users get a 404 for it.
+
+        Required privilege on each archive:
+        - resource: backup-archive, action: delete
+      operationId: DeleteBackupArchives
+      parameters:
+      - explode: true
+        in: query
+        name: sync
+        required: false
+        schema:
+          type: boolean
+        style: form
+      requestBody:
+        content:
+          application/json:
+            example:
+              ids:
+              - 231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
+            schema:
+              $ref: "#/components/schemas/DeleteBackupArchivesBody"
+        required: true
+      responses:
+        "202":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                    taskId: 0m7kl0j9l
+              schema:
+                $ref: "#/components/schemas/CreateActionReturnType_void_"
+          description: Action executed asynchronously
+        "204":
+          description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+        "422":
+          description: Invalid parameters
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - backup-archives
+      x-mcp-exposure: confirm
+      x-content-type: application/json
+      x-accepts:
+      - application/json
   /backup-archives/{id}:
     get:
       description: |-
@@ -1286,7 +1379,7 @@ paths:
         - resource: backup-archive, action: read
       operationId: GetBackupArchive
       parameters:
-      - example: 231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
+      - example: 231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
         explode: false
         in: path
         name: id
@@ -1305,14 +1398,17 @@ paths:
                     differencingVhds: 1
                     disks:
                     - id: /xo-vm-backups/7cf6150f-a978-09e6-6b41-0d1d41967bdc/vdis/f2599aa4-7bb4-434b-bf71-cf0ebe1e06a4/007e4f3e-6315-4779-aab5-461b519836f3/20250918T132942Z.alias.vhd
+                      isDifferencing: true
                       name: min-alpine-mra_alegi
+                      sizeOnDisk: 1048576
                       uuid: c922ef3c-9d76-4482-87f8-a4da5849ee45
                     dynamicVhds: 0
-                    id: 1af95910-01b4-4e87-9c2f-d895cafe0776/xo-vm-backups/7cf6150f-a978-09e6-6b41-0d1d41967bdc/20250918T132942Z.json
+                    id: 1af95910-01b4-4e87-9c2f-d895cafe0776//xo-vm-backups/7cf6150f-a978-09e6-6b41-0d1d41967bdc/20250918T132942Z.json
                     jobId: f2599aa4-7bb4-434b-bf71-cf0ebe1e06a4
                     mode: delta
                     scheduleId: 8db1c2da-2635-436f-8f78-62079fea3aa6
-                    size: 0
+                    size: 2058370
+                    sizeOnDisk: 1048576
                     timestamp: 1758202182963
                     type: xo-vm-backup
                     vm:
@@ -1323,7 +1419,7 @@ paths:
                       uuid: 7cf6150f-a978-09e6-6b41-0d1d41967bdc
                     withMemory: false
               schema:
-                $ref: "#/components/schemas/Unbrand_XoVmBackupArchive_"
+                $ref: "#/components/schemas/Unbrand_AnyXoBackupArchive_"
           description: Ok
         "400":
           description: Bad request
@@ -1341,6 +1437,74 @@ paths:
       x-mcp-exposure: allow
       x-accepts:
       - application/json
+  /backup-archives/{id}/actions/health_check:
+    post:
+      description: |-
+        Required privileges:
+        - resource: backup-archive, action: health-check
+        - resource: backup-archive, action: read
+        - resource: sr, action: import:vm (on `srId`)
+
+        Runs a health check on this archive: the VM is restored on the given SR, started, and the check
+        waits for it to report its guest tools (and the result of its health check script, if the VM has
+        the `xo-backup-health-check-xenstore` tag). The restored VM is destroyed afterwards.
+      operationId: HealthCheckBackupArchive
+      parameters:
+      - example: 231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: true
+        in: query
+        name: sync
+        required: false
+        schema:
+          type: boolean
+        style: form
+      requestBody:
+        content:
+          application/json:
+            example:
+              srId: c4284e12-37c9-7967-b9e8-83ef229c3e03
+            schema:
+              $ref: "#/components/schemas/HealthCheckBody"
+        required: true
+      responses:
+        "202":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                    taskId: 0m7kl0j9l
+              schema:
+                $ref: "#/components/schemas/CreateActionReturnType_void_"
+          description: Action executed asynchronously
+        "204":
+          description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Feature unauthorized
+        "404":
+          description: Resource not found
+        "422":
+          description: Invalid parameters
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - backup-archives
+      x-mcp-exposure: confirm
+      x-content-type: application/json
+      x-accepts:
+      - application/json
   /backup-archives/{id}/actions/mount_live_disk:
     post:
       description: |-
@@ -1353,7 +1517,7 @@ paths:
         The returned `id` is the `liveDiskId` to pass to `POST {id}/live_disks/{liveDiskId}/actions/unmount`.
       operationId: MountLiveDisk
       parameters:
-      - example: 231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
+      - example: 231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
         explode: false
         in: path
         name: id
@@ -1434,7 +1598,7 @@ paths:
         - resource: backup-archive, action: read
       operationId: GetBackupArchiveDiskFiles
       parameters:
-      - example: 231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
+      - example: 231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
         explode: false
         in: path
         name: id
@@ -1507,7 +1671,7 @@ paths:
         - resource: backup-archive, action: export
       operationId: DownloadBackupArchiveDiskFiles
       parameters:
-      - example: 231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
+      - example: 231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
         explode: false
         in: path
         name: id
@@ -1579,7 +1743,7 @@ paths:
         - resource: backup-archive, action: read
       operationId: GetBackupArchiveDiskPartitions
       parameters:
-      - example: 231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
+      - example: 231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
         explode: false
         in: path
         name: id
@@ -1645,7 +1809,7 @@ paths:
         - resource: backup-archive, action: read
       operationId: GetBackupArchivePartitionFiles
       parameters:
-      - example: 231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
+      - example: 231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
         explode: false
         in: path
         name: id
@@ -1726,7 +1890,7 @@ paths:
         - resource: backup-archive, action: export
       operationId: DownloadBackupArchivePartitionFiles
       parameters:
-      - example: 231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
+      - example: 231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
         explode: false
         in: path
         name: id
@@ -1805,7 +1969,7 @@ paths:
         iSCSI target is stopped.
       operationId: UnmountLiveDisk
       parameters:
-      - example: 231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
+      - example: 231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json
         explode: false
         in: path
         name: id
@@ -2435,6 +2599,7 @@ paths:
       - basic: []
       tags:
       - backup-repositories
+      x-mcp-exposure: confirm
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -2536,6 +2701,7 @@ paths:
       - basic: []
       tags:
       - backup-repositories
+      x-mcp-exposure: confirm
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -3636,6 +3802,9 @@ paths:
 
         - **remove**: Triggered when an object has been removed.
           Data: the removed object.
+
+        Events are filtered according to the privileges of the user: when what they can see in a subscribed collection
+        changes, the connection is closed, and the client must reconnect and fetch the collections again.
       operationId: OpenSseConnection
       parameters: []
       responses:
@@ -4374,6 +4543,7 @@ paths:
                   value:
                     xo5: /
                     xo6: /v6
+                    xo6AllowNonAdminUsers: false
               schema:
                 $ref: "#/components/schemas/XoGuiRoutes"
           description: Ok
@@ -12839,6 +13009,7 @@ paths:
       security: []
       tags:
       - mcp
+      x-mcp-exposure: deny
       x-accepts:
       - application/json
   /messages:
@@ -14123,6 +14294,44 @@ paths:
       x-accepts:
       - application/json
   /pifs/{id}:
+    delete:
+      description: |-
+        Delete a virtual PIF and the VLAN, bond or tunnel it belongs to.
+        Physical PIFs and the management interface cannot be deleted.
+
+        Required privilege:
+        - resource: pif, action: delete
+      operationId: DeletePif
+      parameters:
+      - example: d9e42451-3794-089f-de81-4ee0e6137bee
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "204":
+          description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+        "409":
+          description: Incorrect state
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - pifs
+      x-mcp-exposure: confirm
+      x-accepts:
+      - application/json
     get:
       description: |-
         Required privilege:
@@ -14190,6 +14399,62 @@ paths:
       tags:
       - pifs
       x-mcp-exposure: allow
+      x-accepts:
+      - application/json
+  /pifs/{id}/actions/forget:
+    post:
+      description: |-
+        Forget a physical PIF. It comes back after a PIF scan of its host.
+        Virtual PIFs and the management interface cannot be forgotten.
+
+        Required privilege:
+        - resource: pif, action: forget
+      operationId: ForgetPif
+      parameters:
+      - example: d9e42451-3794-089f-de81-4ee0e6137bee
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: true
+        in: query
+        name: sync
+        required: false
+        schema:
+          type: boolean
+        style: form
+      responses:
+        "202":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                    taskId: 0m7kl0j9l
+              schema:
+                $ref: "#/components/schemas/CreateActionReturnType_void_"
+          description: Action executed asynchronously
+        "204":
+          description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+        "409":
+          description: Incorrect state
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - pifs
+      x-mcp-exposure: confirm
       x-accepts:
       - application/json
   /pifs/{id}/alarms:
@@ -15867,6 +16132,7 @@ paths:
       - basic: []
       tags:
       - pools
+      x-mcp-exposure: confirm
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -16458,6 +16724,76 @@ paths:
       x-content-type: application/json
       x-accepts:
       - application/json
+  /pools/{id}/actions/restore_rolling_update_item:
+    post:
+      description: |-
+        Restore a single item a rolling pool update left unrestored, one of the `unrestoredItems` of its recovery: a
+        host enabled, a pinned VM started, a VM migrated back to its home host, a setting enabled again. The other
+        items are left as they are and the record of the update is kept: finalize the update to close it.
+
+        Refused while the update runs, if it did not leave the item unrestored, or if the item cannot be restored now
+        (`restorable` is false). The task fails if the item is still unrestored afterwards.
+
+        Required privilege:
+        - resource: pool, action: rolling-update
+      operationId: RestoreRollingUpdateItem
+      parameters:
+      - example: 355ee47d-ff4c-4924-3db2-fd86ae629676
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: true
+        in: query
+        name: sync
+        required: false
+        schema:
+          type: boolean
+        style: form
+      requestBody:
+        content:
+          application/json:
+            example:
+              id: b61a5c92-700e-4966-a13b-00633f03eea8
+              type: host
+            schema:
+              $ref: "#/components/schemas/RestoreRollingUpdateItemBody"
+        required: true
+      responses:
+        "202":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                    taskId: 0m7kl0j9l
+              schema:
+                $ref: "#/components/schemas/CreateActionReturnType_void_"
+          description: Action executed asynchronously
+        "204":
+          description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+        "409":
+          description: Incorrect state
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - pools
+      x-mcp-exposure: confirm
+      x-content-type: application/json
+      x-accepts:
+      - application/json
   /pools/{id}/actions/resume_rolling_update:
     post:
       description: |-
@@ -16547,6 +16883,9 @@ paths:
         Set `shutdownPinnedVms` to `true` to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF)
         before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail
         with an `incorrect state` error listing their UUIDs.
+
+        A pool with a running HVM VM whose `hvm_serial` is refused by an updated host is refused with an `incorrect state`
+        error listing these VMs, the refused values and the commands to remove them.
       operationId: RollingReboot
       parameters:
       - example: 355ee47d-ff4c-4924-3db2-fd86ae629677
@@ -16614,6 +16953,9 @@ paths:
         Set `shutdownPinnedVms` to `true` to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF)
         before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail
         with an `incorrect state` error listing their UUIDs.
+
+        A pool with a running HVM VM whose `hvm_serial` is refused by an updated host is refused with an `incorrect state`
+        error listing these VMs, the refused values and the commands to remove them.
 
         A pool whose previous rolling pool update is still running is refused with an `incorrect state` error.
 
@@ -17123,6 +17465,110 @@ paths:
       x-mcp-exposure: allow
       x-accepts:
       - application/json
+  /pools/{id}/rolling_update_precheck:
+    get:
+      description: |-
+        Returns every check a rolling pool update of the pool would go through,
+        without changing anything: hosts running and enabled, running backup
+        jobs, VMs which cannot migrate, pool partially updated, health and pending
+        packages of XOSTOR, and what the update pauses (HA, load balancer, backup
+        schedules). A check is `blocking` when the start would refuse the pool:
+        `liftedBy` then names the option of the start which lifts it, if any.
+        `info` checks do not block. A check which does not apply to the pool is
+        absent.
+
+        Required privilege:
+        - resource: pool, action: rolling-update
+      operationId: GetRollingUpdatePrecheck
+      parameters:
+      - example: 355ee47d-ff4c-4924-3db2-fd86ae629676
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                  - id: license
+                    objects: []
+                    result: passed
+                  - id: runningRollingOperation
+                    objects: []
+                    result: passed
+                  - id: rollingUpdateRecovery
+                    objects: []
+                    result: passed
+                  - id: runningBackups
+                    liftedBy: bypassBackupCheck
+                    objects:
+                    - id: 1a4bd0b5-5e6c-4b1f-9b0e-3a2a1f1c2d3e
+                      reason: running
+                      type: job
+                    result: blocking
+                  - id: hostsRunning
+                    objects: []
+                    result: passed
+                  - id: hostsEnabled
+                    objects: []
+                    result: passed
+                  - id: pinnedVms
+                    liftedBy: shutdownPinnedVms
+                    objects:
+                    - id: 613f541c-4bed-fc77-7ca8-2db6b68f079c
+                      reason: VM_HAS_PCI_ATTACHED
+                      type: VM
+                    result: blocking
+                  - id: vmsNotMigratable
+                    objects: []
+                    result: passed
+                  - id: vmsInvalidHvmSerial
+                    objects: []
+                    result: passed
+                  - id: pausedHa
+                    objects: []
+                    result: passed
+                  - id: missingPatchesListing
+                    objects: []
+                    result: passed
+                  - id: partiallyUpdatedPool
+                    objects: []
+                    result: passed
+                  - id: pausedLoadBalancer
+                    objects:
+                    - id: 355ee47d-ff4c-4924-3db2-fd86ae629676
+                      type: pool
+                    result: info
+                  - id: pausedSchedules
+                    objects: []
+                    result: passed
+              schema:
+                items:
+                  $ref: "#/components/schemas/PoolRollingUpdatePrecheck"
+                type: array
+          description: Ok
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - pools
+      x-mcp-exposure: allow
+      x-accepts:
+      - application/json
   /pools/{id}/rolling_update_recovery:
     get:
       description: |-
@@ -17173,6 +17619,12 @@ paths:
                           evacuate:
                             startedAt: 2026-08-31T14:12:50.000Z
                             status: running
+                          linstor:
+                            finishedAt: 2026-08-31T14:02:19.000Z
+                            startedAt: 2026-08-31T14:02:12.000Z
+                            status: observed-succeeded
+                          linstorHealth:
+                            status: pending
                           reboot:
                             status: pending
                           restoreVms:
@@ -17189,6 +17641,14 @@ paths:
                           evacuate:
                             finishedAt: 2026-08-31T14:04:01.000Z
                             startedAt: 2026-08-31T14:02:20.000Z
+                            status: observed-succeeded
+                          linstor:
+                            finishedAt: 2026-08-31T14:02:19.000Z
+                            startedAt: 2026-08-31T14:02:12.000Z
+                            status: observed-succeeded
+                          linstorHealth:
+                            finishedAt: 2026-08-31T14:12:49.000Z
+                            startedAt: 2026-08-31T14:12:44.000Z
                             status: observed-succeeded
                           reboot:
                             finishedAt: 2026-08-31T14:12:44.000Z
@@ -17213,6 +17673,22 @@ paths:
                     startedAt: 2026-08-31T14:02:11.000Z
                     status: interrupted
                     taskId: 0mf2gtitq
+                    unrestoredItems:
+                    - id: 355ee47d-ff4c-4924-3db2-fd86ae629676
+                      restorable: true
+                      type: ha
+                    - id: 2f2e4a2b-9f0c-4d5c-8a0e-4c7f2a1f9b11
+                      name: Nightly backup
+                      restorable: true
+                      type: schedule
+                    - id: 46522969-d891-4c48-a839-316b767b7b7b
+                      name: xcp-ng-host-2
+                      restorable: true
+                      type: host
+                    - id: 883b6265-6d54-c48b-6a24-4b0e6d88801f
+                      name: Firewall
+                      restorable: true
+                      type: haltedPinnedVm
                     updatedAt: 2026-08-31T14:20:03.000Z
                     variant: xcp
                     vmConflicts:
@@ -19549,6 +20025,46 @@ paths:
       x-accepts:
       - application/json
   /proxies/{id}:
+    delete:
+      description: |-
+        Deletes a proxy
+
+        Destroys the VM of the proxy, if it has one, with its disks and snapshots, then removes the proxy from Xen Orchestra.
+
+        Required privileges:
+        - resource: proxy, action: delete
+        - resource: vm, action: delete (on the VM of the proxy, if it has one)
+      operationId: DeleteProxy
+      parameters:
+      - example: e625ea0c-a876-405a-b838-109d762efe88
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "204":
+          description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+        "500":
+          description: "Internal server error, XenServer/XCP-ng error"
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - proxies
+      x-mcp-exposure: confirm
+      x-accepts:
+      - application/json
     get:
       description: |-
         Required privilege:
@@ -19594,6 +20110,135 @@ paths:
       tags:
       - proxies
       x-mcp-exposure: allow
+      x-accepts:
+      - application/json
+    patch:
+      description: |-
+        Updates a proxy
+
+        Set `address` or `vmUuid` to `null` to remove it. The proxy must keep at least one of them.
+
+        Only an administrator can change `address` or `vmUuid`
+
+        Required privileges:
+        - resource: proxy, action: update:name (if name is passed)
+      operationId: UpdateProxy
+      parameters:
+      - example: e625ea0c-a876-405a-b838-109d762efe88
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              name: My proxy
+            schema:
+              $ref: "#/components/schemas/UpdateProxyRequestBody"
+        required: true
+      responses:
+        "204":
+          description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+        "409":
+          description: Resource already exists
+        "422":
+          description: Invalid parameters
+        "500":
+          description: "Internal server error, XenServer/XCP-ng error"
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - proxies
+      x-mcp-exposure: confirm
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /proxies/{id}/actions/upgrade:
+    post:
+      description: |-
+        Upgrades the proxy appliance
+
+        - `force` (default `false`): upgrade by rebooting the proxy VM instead of using the proxy API. Requires the proxy
+          VM to be known by XO, otherwise the upgrade is refused with an `incorrect state` error. No privilege on the VM is
+          checked: the `upgrade` action is enough to reboot it.
+        - `ignoreRunningJobs` (defaults to the value of `force`): when `false`, the upgrade is refused with an
+          `incorrect state` error if backup jobs are running on the proxy.
+
+        Required privilege:
+        - resource: proxy, action: upgrade
+      operationId: UpgradeProxy
+      parameters:
+      - example: e625ea0c-a876-405a-b838-109d762efe88
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: true
+        in: query
+        name: sync
+        required: false
+        schema:
+          type: boolean
+        style: form
+      requestBody:
+        content:
+          application/json:
+            example:
+              force: false
+              ignoreRunningJobs: false
+            schema:
+              $ref: "#/components/schemas/UpgradeProxy_request"
+        required: false
+      responses:
+        "202":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                    taskId: 0m7kl0j9l
+              schema:
+                $ref: "#/components/schemas/CreateActionReturnType_void_"
+          description: Action executed asynchronously
+        "204":
+          description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+        "409":
+          description: Incorrect state
+        "500":
+          description: "Internal server error, XenServer/XCP-ng error"
+        "502":
+          description: Proxy unreachable
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - proxies
+      x-mcp-exposure: confirm
+      x-content-type: application/json
       x-accepts:
       - application/json
   /proxies/{id}/appliance_updater_state:
@@ -21790,13 +22435,20 @@ paths:
         schema:
           type: string
         style: form
-      - example: true
+      - deprecated: true
         explode: true
         in: query
         name: raw
         required: false
         schema:
           type: boolean
+        style: form
+      - explode: true
+        in: query
+        name: format
+        required: false
+        schema:
+          $ref: "#/components/schemas/SUPPORTED_VDI_FORMAT"
         style: form
       requestBody:
         content:
@@ -21824,6 +22476,8 @@ paths:
           description: Forbidden
         "404":
           description: Resource not found
+        "422":
+          description: Invalid parameters
       security:
       - token: []
       - basic: []
@@ -22076,6 +22730,24 @@ paths:
       description: |-
         Required privilege:
         - resource: task, action: abort
+
+        Asks the task to stop. A backup job then runs its cleanup (removal of the snapshots, clean of the backup
+        directory and merge of the backups) before it ends.
+
+        With `skipCleanup`, the cleanup is stopped too, so the job ends as soon as possible: the steps that have started
+        complete, the next ones are not run, and a merge of VHD files stops between two blocks and is resumed by the next
+        run. A merge of VHD directories already running completes, as the backup it merges cannot be read before. The VM
+        is restarted and unblocked, and the remote unlocked. Snapshots, merges and files may be left, the next run of the
+        job cleans them. It can be sent after a first abort of the task.
+
+        In a backup worker, the default, a worker that sends nothing for `backups.workerKillDelay` after the skip of the
+        cleanup is killed: the restart of a VM shut down for an offline backup and the restore of its blocked operations
+        may then not complete, and the lock of the remote stays until it is stale (up to 3 minutes on S3).
+
+        A backup job run by a proxy is aborted on the proxy, and with backup workers on the proxy, the default, its worker
+        is killed after the `backups.workerKillDelay` of the proxy. On a proxy too old to abort a backup, the abort fails
+        with `forbiddenOperation`, whose reason is `the proxy … is too old to abort a backup, upgrade it`, and the job goes
+        on.
       operationId: AbortTask
       parameters:
       - example: 0mdd1basu
@@ -22093,6 +22765,14 @@ paths:
         schema:
           type: boolean
         style: form
+      requestBody:
+        content:
+          application/json:
+            example:
+              skipCleanup: true
+            schema:
+              $ref: "#/components/schemas/AbortTask_request"
+        required: false
       responses:
         "202":
           content:
@@ -22120,6 +22800,7 @@ paths:
       tags:
       - tasks
       x-mcp-exposure: confirm
+      x-content-type: application/json
       x-accepts:
       - application/json
   /users:
@@ -22362,7 +23043,7 @@ paths:
                     name: admin@admin.net
                     permission: admin
                     preferences: {}
-                    pw_hash: '***obfuscated***'
+                    pw_hash: obfuscated-q3oi6d9X8uenGvdLnHk2
                     username: ada.lovelace
               schema:
                 $ref: "#/components/schemas/Unbrand_XoUser_"
@@ -22387,15 +23068,20 @@ paths:
       description: |-
         You cannot change your own `permission` (even with the right privilege)
 
+        `preferences` replaces all the existing preferences, except OTP, which is kept unchanged and must not be sent.
+        use the `enable_otp` and `disable_otp` actions to manage it.
+        Obfuscated values (e.g. `xsCredentials.apikey`) can be sent back as is to keep them unchanged
+
         Required privileges:
         - resource: user, action: update (grants all fields)
         - resource: user, action: update:firstname (if firstname is passed)
         - resource: user, action: update:lastname (if lastname is passed)
         - resource: user, action: update:name (if name is passed)
-        - resource: user, action: update:password (if password is passed)
         - resource: user, action: update:permission (if permission is passed)
         - resource: user, action: update:preferences (if preferences is passed)
         - resource: user, action: update:username (if username is passed)
+
+        To change a password, use `POST /users/{id}/actions/change_password`
       operationId: UpdateUser
       parameters:
       - example: 722d17b9-699b-49d2-8193-be1ac573d3de
@@ -22411,9 +23097,11 @@ paths:
           application/json:
             example:
               name: updated user name
-              password: newP4ssword
               permission: admin
-              preferences: {}
+              preferences:
+                sshKeys:
+                - key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI...
+                  title: laptop
             schema:
               $ref: "#/components/schemas/UpdateUserRequestBody"
         required: true
@@ -22523,6 +23211,201 @@ paths:
       - rbacs
       - users
       x-mcp-exposure: allow
+      x-accepts:
+      - application/json
+  /users/{id}/actions/change_password:
+    post:
+      description: |-
+        Changing your own password requires no privilege, but `oldPassword` is required.
+
+        Changing the password of another user does not require `oldPassword`.
+
+        A wrong `oldPassword` counts as a failed sign-in attempt and is throttled like one.
+
+        All the authentication tokens of the user are deleted, API tokens included.
+        When changing your own password, the token used by the current request (cookie) is kept;
+        with basic authentication, no token is kept.
+
+        Required privilege:
+        - resource: user, action: update:password (if not self)
+
+        Not run through `createAction`: the change is immediate and does not need a task.
+        MCP exposure is `deny` so that passwords never go through an MCP client.
+      operationId: ChangeUserPassword
+      parameters:
+      - example: me
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              newPassword: newP4ssword
+              oldPassword: oldP4ssword
+            schema:
+              $ref: "#/components/schemas/ChangeUserPasswordRequestBody"
+        required: true
+      responses:
+        "204":
+          description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+        "422":
+          description: Invalid parameters
+        "429":
+          description: Too many requests
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - users
+      x-mcp-exposure: deny
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /users/{id}/actions/disable_otp:
+    post:
+      description: |-
+        Only possible if OTP is enabled
+
+        `otp` is required to disable your own OTP: it must be a valid TOTP code, to prove you still have access to it.
+        It is ignored when disabling the OTP of another user
+
+        Required privilege:
+        - resource: user, action: update:otp (if not self)
+      operationId: DisableOtp
+      parameters:
+      - example: 722d17b9-699b-49d2-8193-be1ac573d3de
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: true
+        in: query
+        name: sync
+        required: false
+        schema:
+          type: boolean
+        style: form
+      requestBody:
+        content:
+          application/json:
+            example:
+              otp: "123456"
+            schema:
+              $ref: "#/components/schemas/DisableOtp_request"
+        required: false
+      responses:
+        "202":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                    taskId: 0m7kl0j9l
+              schema:
+                $ref: "#/components/schemas/CreateActionReturnType_void_"
+          description: Action executed asynchronously
+        "204":
+          description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+        "409":
+          description: Incorrect state
+        "422":
+          description: Invalid parameters
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - users
+      x-mcp-exposure: deny
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /users/{id}/actions/enable_otp:
+    post:
+      description: |-
+        You can only enable OTP for yourself, and only if it is not already enabled (disable it first to change it)
+
+        `otp` must be a valid TOTP code generated from `secret`, to make sure it has been saved in an authenticator app.
+        `secret` must be a base32 string and should be at least 128 bits long (RFC 4226)
+      operationId: EnableOtp
+      parameters:
+      - example: me
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: true
+        in: query
+        name: sync
+        required: false
+        schema:
+          type: boolean
+        style: form
+      requestBody:
+        content:
+          application/json:
+            example:
+              otp: "123456"
+              secret: BPHVIHDE6VXIXYTP2JA53RIOC54GS2RE
+            schema:
+              $ref: "#/components/schemas/EnableOtp_request"
+        required: true
+      responses:
+        "202":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                    taskId: 0m7kl0j9l
+              schema:
+                $ref: "#/components/schemas/CreateActionReturnType_void_"
+          description: Action executed asynchronously
+        "204":
+          description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "409":
+          description: Incorrect state
+        "422":
+          description: Invalid parameters
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - users
+      x-mcp-exposure: deny
+      x-content-type: application/json
       x-accepts:
       - application/json
   /users/{id}/authentication_tokens:
@@ -22653,6 +23536,102 @@ paths:
           description: Forbidden
         "500":
           description: "Internal server error, XenServer/XCP-ng error"
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - users
+      x-mcp-exposure: confirm
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /users/{id}/authentication_tokens/{authenticationTokenId}:
+    delete:
+      description: |-
+        You can only delete your own authentication tokens, unless you are an administrator
+
+        Deleting the token used by the current request signs it out.
+      operationId: DeleteAuthenticationToken
+      parameters:
+      - example: me
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - example: N6Wp0SlQ3SI9s3aCXp4RkyN0pmEbFKnTqxFKGzWTY5k
+        explode: false
+        in: path
+        name: authenticationTokenId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "204":
+          description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - users
+      x-mcp-exposure: confirm
+      x-accepts:
+      - application/json
+    patch:
+      description: |-
+        You can only update the description of your own authentication tokens
+
+        Pass `null` as description to remove it
+      operationId: UpdateAuthenticationToken
+      parameters:
+      - example: me
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - example: N6Wp0SlQ3SI9s3aCXp4RkyN0pmEbFKnTqxFKGzWTY5k
+        explode: false
+        in: path
+        name: authenticationTokenId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              description: token for CLI usage
+            schema:
+              $ref: "#/components/schemas/UpdateAuthenticationToken_request"
+        required: true
+      responses:
+        "204":
+          description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+        "422":
+          description: Invalid parameters
       security:
       - token: []
       - basic: []
@@ -22928,6 +23907,7 @@ paths:
                         - web-01/web-01.vmdk
                         - web-01/web-01-000001.vmdk
                         datastoreId: datastore-15
+                        datastoreUrl: /vmfs/volumes/5f2a8c1e-3b7d9a40-6c12-0050569a3c11
                         isEncrypted: false
                         isRdm: false
                         key: scsi0:0
@@ -25153,6 +26133,9 @@ paths:
       - application/json
     post:
       description: |-
+        `trunks` restricts the VIF to these 802.1Q VLANs (VLAN filtering, XCP-ng 8.3 with xapi 26.1.16 or
+        later), only on a network without VLAN. Untagged traffic counts as VLAN 0: include 0 to keep it.
+
         Required privilege:
         - resource: vif, action: create
       operationId: CreateVif
@@ -25167,6 +26150,10 @@ paths:
               qos_algorithm_params:
                 kbps: "42"
               qos_algorithm_type: ratelimit
+              trunks:
+              - 0
+              - 10
+              - 20
               vmId: 613f541c-4bed-fc77-7ca8-2db6b68f079c
             schema:
               $ref: "#/components/schemas/CreateVifBody"
@@ -25274,6 +26261,7 @@ paths:
                     id: f028c5d4-578a-332c-394e-087aaca32dd3
                     lockingMode: network_default
                     other_config: {}
+                    trunks: []
                     txChecksumming: true
                     type: VIF
                     uuid: f028c5d4-578a-332c-394e-087aaca32dd3
@@ -25298,12 +26286,20 @@ paths:
       - application/json
     patch:
       description: |-
-        Partial update of a VIF: only the fields present in the body are modified.
+        Partial update of a VIF: only the fields present in the body are modified, except when moving it to another network.
         Setting the allowed IPs to a non-empty list switches the locking mode to `locked`.
         `rateLimit` is expressed in kB/s (kilobytes per second).
+        `trunks` restricts a VIF on a network without VLAN to these 802.1Q VLANs (VLAN filtering, XCP-ng 8.3
+        with xapi 26.1.16 or later); `[]` lets every VLAN through again. Untagged traffic counts as VLAN 0: a VIF
+        restricted to other VLANs loses it, include 0 to keep it.
+        Changing `networkId` moves the VIF to another network of the same pool, without changing its ID.
+        Unless provided in the body, its allowed IPs are then cleared and, without any allowed IP left,
+        its locking mode is reset to `network_default`.
 
         Required privilege per field provided in the body:
         - resource: vif, action: update:&lt;field&gt;
+        - resource: vif, action: update:allowedIpv4Addresses, update:allowedIpv6Addresses and update:lockingMode (if a networkId is specified)
+        - resource: network, action: allow-vif (on the target network, if a networkId is specified)
       operationId: UpdateVif
       parameters:
       - example: f028c5d4-578a-332c-394e-087aaca32dd3
@@ -25321,13 +26317,90 @@ paths:
               allowedIpv4Addresses:
               - 192.168.0.42
               lockingMode: locked
+              networkId: 9fe12ca3-d75d-cfb0-492e-cfd2bc6c568f
               rateLimit: 1000
+              trunks:
+              - 0
+              - 10
+              - 20
             schema:
               $ref: "#/components/schemas/UpdateVifRequestBody"
         required: true
       responses:
         "204":
           description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+        "422":
+          description: Invalid parameters
+        "500":
+          description: "Internal server error, XenServer/XCP-ng error"
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - vifs
+      x-mcp-exposure: confirm
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /vifs/{id}/actions/change_mac:
+    post:
+      description: |-
+        Change the MAC address of a VIF.
+        XAPI cannot modify a MAC address: the VIF is destroyed and recreated with the same settings,
+        which briefly cuts the VM connection on this interface.
+
+        Required privileges:
+        - resource: vif, action: change-mac
+        - resource: network, action: allow-vif (on the VIF's network)
+      operationId: ChangeVifMac
+      parameters:
+      - example: f07ab729-c0e8-721c-45ec-f11276377030
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: true
+        in: query
+        name: sync
+        required: false
+        schema:
+          type: boolean
+        style: form
+      requestBody:
+        content:
+          application/json:
+            example:
+              MAC: aa:bb:cc:dd:ee:ff
+            schema:
+              $ref: "#/components/schemas/ChangeVifMac_request"
+        required: true
+      responses:
+        "200":
+          description: Ok
+        "202":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                    taskId: 0m7kl0j9l
+                Example 2:
+                  value:
+                    id: f028c5d4-578a-332c-394e-087aaca32dd3
+              schema:
+                $ref: "#/components/schemas/CreateActionReturnType__id-Unbrand_XoVif__91_id_93___"
+          description: Action executed asynchronously
         "400":
           description: Bad request
         "401":
@@ -25740,6 +26813,98 @@ paths:
       - tasks
       - vifs
       x-mcp-exposure: allow
+      x-accepts:
+      - application/json
+  /vifs/{id}/trunks/{vlan}:
+    delete:
+      description: |-
+        Removes an 802.1Q VLAN from the ones this VIF is restricted to. Removing the last one lets every
+        VLAN through again.
+
+        Required privilege:
+        - resource: vif, action: update:trunks
+      operationId: DeleteVifTrunk
+      parameters:
+      - example: f028c5d4-578a-332c-394e-087aaca32dd3
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: vlan
+        required: true
+        schema:
+          $ref: "#/components/schemas/VlanTag"
+        style: simple
+      responses:
+        "204":
+          description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+        "422":
+          description: Invalid parameters
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - vifs
+      x-mcp-exposure: confirm
+      x-accepts:
+      - application/json
+    put:
+      description: |-
+        Adds an 802.1Q VLAN to the ones this VIF is restricted to (VLAN filtering, XCP-ng 8.3 with xapi
+        26.1.16 or later). Only a VIF on a network without VLAN can be restricted.
+        Untagged traffic counts as VLAN 0: adding a first VLAN other than 0 cuts it, add 0 to keep it.
+
+        Required privilege:
+        - resource: vif, action: update:trunks
+      operationId: PutVifTrunk
+      parameters:
+      - example: f028c5d4-578a-332c-394e-087aaca32dd3
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: vlan
+        required: true
+        schema:
+          $ref: "#/components/schemas/VlanTag"
+        style: simple
+      responses:
+        "204":
+          description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+        "422":
+          description: Invalid parameters
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - vifs
+      x-mcp-exposure: confirm
       x-accepts:
       - application/json
   /vm-controllers:
@@ -28234,6 +29399,7 @@ paths:
       - basic: []
       tags:
       - vms
+      x-mcp-exposure: confirm
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -28461,6 +29627,139 @@ paths:
           description: Forbidden
         "404":
           description: Resource not found
+        "422":
+          description: Invalid parameters
+        "500":
+          description: "Internal server error, XenServer/XCP-ng error"
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - vms
+      x-mcp-exposure: confirm
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /vms/{id}/actions/convert_to_template:
+    post:
+      description: |-
+        The VM must be halted. Removable media (e.g. CDs) are ejected before the conversion.
+
+        The template keeps the same ID as the VM and is then available under `/vm-templates/{id}`.
+
+        Required privilege:
+        - resource: vm, action: convert-to-template
+      operationId: ConvertVmToTemplate
+      parameters:
+      - example: f07ab729-c0e8-721c-45ec-f11276377030
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: true
+        in: query
+        name: sync
+        required: false
+        schema:
+          type: boolean
+        style: form
+      responses:
+        "201":
+          description: Template created
+        "202":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                    taskId: 0m7kl0j9l
+              schema:
+                $ref: "#/components/schemas/CreateActionReturnType__id-Unbrand_XoVmTemplate__91_id_93___"
+          description: Action executed asynchronously
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+        "409":
+          description: Incorrect state
+        "500":
+          description: "Internal server error, XenServer/XCP-ng error"
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - vms
+      x-mcp-exposure: confirm
+      x-accepts:
+      - application/json
+  /vms/{id}/actions/eject_cd:
+    post:
+      description: |-
+        Eject CDs from the VM's CD drives. The VM must be halted or running.
+
+        - Without `vbdIds`: ejects the CD inserted in the VM. Does nothing if no CD is inserted, and fails listing the VBDs
+          that can be ejected if several CDs are inserted.
+        - With `vbdIds`: ejects these VBDs, which must be CD drives of the VM, whatever the number of inserted CDs. An
+          already empty drive is ignored.
+
+        Required privilege:
+        - resource: vm, action: eject-cd
+      operationId: EjectCdVm
+      parameters:
+      - example: f07ab729-c0e8-721c-45ec-f11276377030
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: true
+        in: query
+        name: sync
+        required: false
+        schema:
+          type: boolean
+        style: form
+      requestBody:
+        content:
+          application/json:
+            example:
+              vbdIds:
+              - 5f9a4c0b-3548-6171-4396-699a0e56cc60
+            schema:
+              $ref: "#/components/schemas/EjectCdVm_request"
+        required: false
+      responses:
+        "202":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                    taskId: 0m7kl0j9l
+              schema:
+                $ref: "#/components/schemas/CreateActionReturnType_void_"
+          description: Action executed asynchronously
+        "204":
+          description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+        "409":
+          description: Incorrect state
         "422":
           description: Invalid parameters
         "500":
@@ -29365,15 +30664,18 @@ paths:
                       backupArchives:
                       - backupRepository: 1af95910-01b4-4e87-9c2f-d895cafe0776
                         id: 1af95910-01b4-4e87-9c2f-d895cafe0776//xo-vm-backups/613f541c-4bed-fc77-7ca8-2db6b68f079c/20251102T230026Z.json
-                        size: 0
+                        size: 1058370
+                        sizeOnDisk: 48576
                         timestamp: 1762124426346
                       - backupRepository: 1af95910-01b4-4e87-9c2f-d895cafe0776
                         id: 1af95910-01b4-4e87-9c2f-d895cafe0776//xo-vm-backups/613f541c-4bed-fc77-7ca8-2db6b68f079c/20251101T230026Z.json
-                        size: 0
+                        size: 2058370
+                        sizeOnDisk: 1048576
                         timestamp: 1762038026319
                       - backupRepository: 1af95910-01b4-4e87-9c2f-d895cafe0776
                         id: 1af95910-01b4-4e87-9c2f-d895cafe0776//xo-vm-backups/613f541c-4bed-fc77-7ca8-2db6b68f079c/20251031T230025Z.json
-                        size: 0
+                        size: 3058370
+                        sizeOnDisk: 2048576
                         timestamp: 1761951625256
                       lastRun:
                       - backupJobId: 399f368a-a550-4cdf-9c5b-84b68912b748
@@ -31180,6 +32482,200 @@ paths:
       x-mcp-exposure: allow
       x-accepts:
       - application/json
+  /xo-config-backup-archives:
+    get:
+      description: |-
+        Restricted to administrators.
+
+        Returns the XO configuration archives found on all the backup repositories. The archives of a
+        backup repository that cannot be listed are omitted.
+      operationId: GetXoConfigBackupArchives
+      parameters:
+      - example: "id,backupRepository,timestamp"
+        explode: true
+        in: query
+        name: fields
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: ndjson
+        required: false
+        schema:
+          type: boolean
+        style: form
+      - explode: true
+        in: query
+        name: markdown
+        required: false
+        schema:
+          type: boolean
+        style: form
+      - example: timestamp:>1754000000000
+        explode: true
+        in: query
+        name: filter
+        required: false
+        schema:
+          type: string
+        style: form
+      - example: 42
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: double
+          type: number
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                  - /rest/v0/xo-config-backup-archives/231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-config-backups/8db1c2da-2635-436f-8f78-62079fea3aa6/20250801T080832Z
+                  - /rest/v0/xo-config-backup-archives/1af95910-01b4-4e87-9c2f-d895cafe0776/xo-config-backups/8db1c2da-2635-436f-8f78-62079fea3aa6/20250918T132942Z
+                Example 2:
+                  value:
+                  - backupRepository: 231264c3-af43-4ec0-a3be-394c5b1fdbfc
+                    href: /rest/v0/xo-config-backup-archives/231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-config-backups/8db1c2da-2635-436f-8f78-62079fea3aa6/20250801T080832Z
+                    id: 231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-config-backups/8db1c2da-2635-436f-8f78-62079fea3aa6/20250801T080832Z
+                    timestamp: 1754035712000
+                  - backupRepository: 1af95910-01b4-4e87-9c2f-d895cafe0776
+                    href: /rest/v0/xo-config-backup-archives/1af95910-01b4-4e87-9c2f-d895cafe0776/xo-config-backups/8db1c2da-2635-436f-8f78-62079fea3aa6/20250918T132942Z
+                    id: 1af95910-01b4-4e87-9c2f-d895cafe0776/xo-config-backups/8db1c2da-2635-436f-8f78-62079fea3aa6/20250918T132942Z
+                    timestamp: 1758202182000
+              schema:
+                $ref: "#/components/schemas/SendObjects_Partial_Unbrand_XoConfigBackupArchive___"
+          description: Ok
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - xo-config-backup-archives
+      x-mcp-exposure: allow
+      x-accepts:
+      - application/json
+  /xo-config-backup-archives/{id}:
+    get:
+      description: Restricted to administrators.
+      operationId: GetXoConfigBackupArchive
+      parameters:
+      - example: 1af95910-01b4-4e87-9c2f-d895cafe0776/xo-config-backups/8db1c2da-2635-436f-8f78-62079fea3aa6/20250918T132942Z
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                    backupRepository: 1af95910-01b4-4e87-9c2f-d895cafe0776
+                    data: data.json
+                    id: 1af95910-01b4-4e87-9c2f-d895cafe0776/xo-config-backups/8db1c2da-2635-436f-8f78-62079fea3aa6/20250918T132942Z
+                    jobId: f2599aa4-7bb4-434b-bf71-cf0ebe1e06a4
+                    jobName: XO config backup
+                    scheduleId: 8db1c2da-2635-436f-8f78-62079fea3aa6
+                    scheduleName: daily
+                    timestamp: 1758202182000
+                    type: xo-config-backup
+              schema:
+                $ref: "#/components/schemas/Unbrand_XoConfigBackupArchive_"
+          description: Ok
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - xo-config-backup-archives
+      x-mcp-exposure: allow
+      x-accepts:
+      - application/json
+  /xo-config-backup-archives/{id}/actions/restore:
+    post:
+      description: |-
+        Restricted to administrators.
+
+        Import the configuration saved in this archive (users, groups, servers, backup repositories,
+        jobs, settings…) into this Xen Orchestra. The import is a merge: each entry of the archive
+        overwrites the current entry that has the same id, and the entries created after the backup are
+        kept. Back up the current configuration first if needed.
+
+        A current user that has the same `email` or `username` as a user of the archive but another id
+        is deleted. If it is the user of this request, its session ends and the task of an asynchronous
+        call may no longer be readable: prefer `sync=true`.
+
+        The import is not atomic: if a section of the archive cannot be imported, the request fails and
+        the sections imported before it stay applied.
+      operationId: RestoreXoConfig
+      parameters:
+      - example: 1af95910-01b4-4e87-9c2f-d895cafe0776/xo-config-backups/8db1c2da-2635-436f-8f78-62079fea3aa6/20250918T132942Z
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: true
+        in: query
+        name: sync
+        required: false
+        schema:
+          type: boolean
+        style: form
+      responses:
+        "202":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                    taskId: 0m7kl0j9l
+              schema:
+                $ref: "#/components/schemas/CreateActionReturnType_void_"
+          description: Action executed asynchronously
+        "204":
+          description: No content
+        "400":
+          description: Bad request
+        "401":
+          description: Authentication required
+        "403":
+          description: Forbidden
+        "404":
+          description: Resource not found
+      security:
+      - token: []
+      - basic: []
+      tags:
+      - xo-config-backup-archives
+      x-mcp-exposure: confirm
+      x-accepts:
+      - application/json
 components:
   examples: {}
   headers: {}
@@ -31249,6 +32745,12 @@ components:
       - srUuid
       - vdiUuid
       type: object
+    BackupArchiveType:
+      enum:
+      - xo-config-backup
+      - xo-vm-backup
+      - xo-pool-metadata-backup
+      type: string
     BaseCreateNetworkBody:
       example:
         description: description
@@ -31276,6 +32778,56 @@ components:
       type: object
     BenchmarkRepositoryResult:
       $ref: "#/components/schemas/Awaited_ReturnType_XoApp-at-testRemote__"
+    Branded_Certificate_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - Certificate
+            nullable: false
+            type: string
+        type: object
+    Branded_Feature_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - Feature
+            nullable: false
+            type: string
+        type: object
+    Branded_PBD_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - PBD
+            nullable: false
+            type: string
+        type: object
+    Branded_PCI_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - PCI
+            nullable: false
+            type: string
+        type: object
+    Branded_PGPU_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - PGPU
+            nullable: false
+            type: string
+        type: object
     Branded_PIF_:
       allOf:
       - type: string
@@ -31288,6 +32840,36 @@ components:
         type: object
       example:
         undefined: PIF
+    Branded_PUSB_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - PUSB
+            nullable: false
+            type: string
+        type: object
+    Branded_Repository_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - Repository
+            nullable: false
+            type: string
+        type: object
+    Branded_SR_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - SR
+            nullable: false
+            type: string
+        type: object
     Branded_VDI_:
       allOf:
       - type: string
@@ -31300,6 +32882,28 @@ components:
         type: object
       example:
         undefined: VDI
+    Branded_VM_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - VM
+            nullable: false
+            type: string
+        type: object
+      example:
+        undefined: VM
+    Branded_blob_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - blob
+            nullable: false
+            type: string
+        type: object
     Branded_host_:
       allOf:
       - type: string
@@ -31312,6 +32916,88 @@ components:
         type: object
       example:
         undefined: host
+    Branded_host_cpu_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - host_cpu
+            nullable: false
+            type: string
+        type: object
+    Branded_host_crashdump_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - host_crashdump
+            nullable: false
+            type: string
+        type: object
+    Branded_host_metrics_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - host_metrics
+            nullable: false
+            type: string
+        type: object
+    Branded_host_patch_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - host_patch
+            nullable: false
+            type: string
+        type: object
+    Branded_pool_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - pool
+            nullable: false
+            type: string
+        type: object
+      example:
+        undefined: pool
+    Branded_pool_update_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - pool_update
+            nullable: false
+            type: string
+        type: object
+    Branded_schedule_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - schedule
+            nullable: false
+            type: string
+        type: object
+    Branded_secret_:
+      allOf:
+      - type: string
+      - properties:
+          undefined:
+            enum:
+            - secret
+            nullable: false
+            type: string
+        type: object
     Branded_task_:
       allOf:
       - type: string
@@ -31432,6 +33118,22 @@ components:
         type: object
       example:
         undefined: xo-backup-disk-partition
+    ChangeUserPasswordRequestBody:
+      additionalProperties: false
+      example:
+        newPassword: newPassword
+        oldPassword: oldPassword
+      properties:
+        newPassword:
+          minLength: 1
+          type: string
+        oldPassword:
+          description: Required when changing your own password
+          minLength: 1
+          type: string
+      required:
+      - newPassword
+      type: object
     CreateActionReturnType_BackupArchiveDiskMount_:
       anyOf:
       - $ref: "#/components/schemas/CreateActionReturnType_BackupArchiveDiskMount__anyOf"
@@ -31481,6 +33183,14 @@ components:
       - $ref: "#/components/schemas/CreateActionReturnType_BackupArchiveDiskMount__anyOf"
       - $ref: "#/components/schemas/CreateAclV2Privilege_201_response"
     CreateActionReturnType__id-Unbrand_XoVdi__91_id_93___:
+      anyOf:
+      - $ref: "#/components/schemas/CreateActionReturnType_BackupArchiveDiskMount__anyOf"
+      - $ref: "#/components/schemas/CreateAclV2Privilege_201_response"
+    CreateActionReturnType__id-Unbrand_XoVif__91_id_93___:
+      anyOf:
+      - $ref: "#/components/schemas/CreateActionReturnType_BackupArchiveDiskMount__anyOf"
+      - $ref: "#/components/schemas/CreateAclV2Privilege_201_response"
+    CreateActionReturnType__id-Unbrand_XoVmTemplate__91_id_93___:
       anyOf:
       - $ref: "#/components/schemas/CreateActionReturnType_BackupArchiveDiskMount__anyOf"
       - $ref: "#/components/schemas/CreateAclV2Privilege_201_response"
@@ -31637,7 +33347,7 @@ components:
         sm_config: {}
     CreateVifBody:
       allOf:
-      - $ref: "#/components/schemas/Omit_CreateVifParams_91_0_93_.network-or-VM-or-other_config-or-qos_algorithm_params_"
+      - $ref: "#/components/schemas/Omit_CreateVifParams_91_0_93_.network-or-VM-or-other_config-or-qos_algorithm_params-or-trunks_"
       - properties:
           MAC:
             type: string
@@ -31655,6 +33365,10 @@ components:
               type: string
             properties: {}
             type: object
+          trunks:
+            items:
+              $ref: "#/components/schemas/VlanTag"
+            type: array
           vmId:
             type: string
         required:
@@ -31668,6 +33382,9 @@ components:
           key: other_config
         qos_algorithm_params:
           key: qos_algorithm_params
+        trunks:
+        - null
+        - null
         vmId: vmId
     CreateVmBackupJobBody:
       allOf:
@@ -31710,6 +33427,29 @@ components:
       - jobs
       - vmsProtection
       type: object
+    DeleteBackupArchivesBody:
+      additionalProperties: false
+      example:
+        ids:
+        - ids
+        - ids
+        immediate: false
+      properties:
+        ids:
+          description: IDs of the backup archives to delete.
+          items:
+            type: string
+          minItems: 1
+          type: array
+        immediate:
+          default: false
+          description: |-
+            Merge right away the disks of the deleted incremental VM archives that newer archives still use, to free
+            their space. Otherwise the next backup run of the VM merges them. Ignored for the other archives.
+          type: boolean
+      required:
+      - ids
+      type: object
     Exclude_SUPPORTED_VDI_FORMAT.qcow2_:
       description: Exclude from T those types that are assignable to U
       enum:
@@ -31726,6 +33466,32 @@ components:
             are abandoned and listed in the task, nothing is restored nor changed in the pool. Defaults to false.
           type: boolean
       type: object
+    HOST_ALLOWED_OPERATIONS:
+      enum:
+      - provision
+      - shutdown
+      - enable
+      - evacuate
+      - reboot
+      - apply_updates
+      - power_on
+      - vm_migrate
+      - vm_resume
+      - vm_start
+      type: string
+    HOST_DISPLAY:
+      enum:
+      - disabled
+      - enabled
+      - disable_on_reboot
+      - enable_on_reboot
+      type: string
+    HOST_NUMA_AFFINITY_POLICY:
+      enum:
+      - any
+      - best_effort
+      - default_policy
+      type: string
     HOST_POWER_STATE:
       enum:
       - Halted
@@ -31739,6 +33505,18 @@ components:
           type: boolean
       required:
       - hasAuthorization
+      type: object
+    HealthCheckBody:
+      additionalProperties: false
+      example:
+        srId: srId
+      properties:
+        srId:
+          description: SR on which the archive is restored for the duration of the
+            check.
+          type: string
+      required:
+      - srId
       type: object
     IPV6_CONFIGURATION_MODE:
       enum:
@@ -31798,6 +33576,28 @@ components:
       - host
       - password
       - username
+      type: object
+    InvalidHvmSerial:
+      description: an `hvm_serial` refused by an updated host
+      properties:
+        commands:
+          description: to run on a host of the pool to remove every refused value
+            of the VM
+          items:
+            type: string
+          type: array
+        field:
+          description: where the value comes from
+          enum:
+          - platform
+          - other_config
+          type: string
+        value:
+          type: string
+      required:
+      - commands
+      - field
+      - value
       type: object
     IsEmptyData:
       properties:
@@ -31869,6 +33669,12 @@ components:
             nullable: false
             type: boolean
         type: object
+    LATEST_SYNCED_UPDATES_APPLIED_STATE:
+      enum:
+      - unknown
+      - "no"
+      - "yes"
+      type: string
     McpStatus:
       example:
         enabled: true
@@ -31969,12 +33775,17 @@ components:
       - authentication_token
       - backup-log
       type: string
+    OPAQUE_REF_NULL:
+      enum:
+      - OpaqueRef:NULL
+      nullable: false
+      type: string
     Omit_CreateVdiParams_91_0_93_.SR-or-other_config_:
       $ref: "#/components/schemas/Pick_CreateVdiParams_91_0_93_.Exclude_keyofCreateVdiParams_91_0_93_.SR-or-other_config__"
-    Omit_CreateVifParams_91_0_93_.network-or-VM-or-other_config-or-qos_algorithm_params_:
-      $ref: "#/components/schemas/Pick_CreateVifParams_91_0_93_.Exclude_keyofCreateVifParams_91_0_93_.network-or-VM-or-other_config-or-qos_algorithm_params__"
-    Omit_EditVifProps.ipv4Allowed-or-ipv6Allowed_:
-      $ref: "#/components/schemas/Pick_EditVifProps.Exclude_keyofEditVifProps.ipv4Allowed-or-ipv6Allowed__"
+    Omit_CreateVifParams_91_0_93_.network-or-VM-or-other_config-or-qos_algorithm_params-or-trunks_:
+      $ref: "#/components/schemas/Pick_CreateVifParams_91_0_93_.Exclude_keyofCreateVifParams_91_0_93_.network-or-VM-or-other_config-or-qos_algorithm_params-or-trunks__"
+    Omit_EditVifProps.ipv4Allowed-or-ipv6Allowed-or-trunks_:
+      $ref: "#/components/schemas/Pick_EditVifProps.Exclude_keyofEditVifProps.ipv4Allowed-or-ipv6Allowed-or-trunks__"
     Omit_Parameters_Xapi_91_SR_create_93___91_0_93_.host-or-type-or-physical_size-or-shared_:
       $ref: "#/components/schemas/Pick_Parameters_Xapi_91_SR_create_93___91_0_93_.Exclude_keyofParameters_Xapi_91_SR_create_93___91_0_93_.host-or-type-or-physical_size-or-shared__"
     Omit_UnbrandXoMetadataBackupJob.id-or-userId_:
@@ -31987,12 +33798,31 @@ components:
       $ref: "#/components/schemas/Pick_Unbrand_Parameters_Xapi_91_VBD_create_93___91_0_93__.Exclude_keyofUnbrand_Parameters_Xapi_91_VBD_create_93___91_0_93__.VM-or-VDI__"
     Omit_Unbrand_VmDashboard-at-quickInfo_.creation_:
       $ref: "#/components/schemas/Pick_Unbrand_VmDashboard-at-quickInfo_.Exclude_keyofUnbrand_VmDashboard-at-quickInfo_.creation__"
+    Omit_XoUser-at-preferences.otp_:
+      $ref: "#/components/schemas/Pick_XoUser-at-preferences.Exclude_keyofXoUser-at-preferences.otp__"
     PGPU_DOM0_ACCESS:
       enum:
       - disabled
       - enabled
       - disable_on_reboot
       - enable_on_reboot
+      type: string
+    POOL_ALLOWED_OPERATIONS:
+      enum:
+      - apply_updates
+      - cert_refresh
+      - cluster_create
+      - configure_repositories
+      - copy_primary_host_certs
+      - designate_new_master
+      - eject
+      - exchange_ca_certificates_on_join
+      - exchange_certificates_on_join
+      - get_updates
+      - ha_disable
+      - ha_enable
+      - sync_updates
+      - tls_verification_enable
       type: string
     PRIMARY_ADDRESS_TYPE:
       enum:
@@ -32088,8 +33918,10 @@ components:
           enum:
           - export
           - '*'
+          - delete
           - read
           - mount
+          - health-check
           type: string
         effect:
           enum:
@@ -32323,6 +34155,7 @@ components:
           - delete
           - read
           - update:tags
+          - allow-vif
           - update:other_config
           type: string
         effect:
@@ -32416,8 +34249,10 @@ components:
       properties:
         action:
           enum:
+          - forget
           - update
           - '*'
+          - delete
           - read
           - update:dns
           - update:gateway
@@ -32507,8 +34342,12 @@ components:
       properties:
         action:
           enum:
+          - update
           - '*'
+          - delete
           - read
+          - update:name
+          - upgrade
           type: string
         effect:
           enum:
@@ -32696,6 +34535,7 @@ components:
           - update:name
           - update:firstname
           - update:lastname
+          - update:otp
           - update:password
           - update:permission
           - update:preferences
@@ -32886,10 +34726,13 @@ components:
           - update:other_config
           - connect
           - disconnect
+          - change-mac
           - update:allowedIpv4Addresses
           - update:allowedIpv6Addresses
           - update:lockingMode
+          - update:networkId
           - update:rateLimit
+          - update:trunks
           - update:txChecksumming
           type: string
         effect:
@@ -32930,6 +34773,8 @@ components:
           - shutdown:clean
           - update:tags
           - migrate-send
+          - convert-to-template
+          - eject-cd
           - reboot:hard
           - revert-snapshot
           - shutdown:hard
@@ -33088,6 +34933,107 @@ components:
           type: string
         selector:
           type: string
+      type: object
+    PartialUnbrandAnyXoBackupArchiveVariantXoConfigBackup:
+      properties:
+        backupRepository:
+          type: string
+        data:
+          type: string
+        id:
+          type: string
+        jobId:
+          type: string
+        jobName:
+          type: string
+        scheduleId:
+          type: string
+        scheduleName:
+          type: string
+        timestamp:
+          format: double
+          type: number
+        type:
+          enum:
+          - xo-config-backup
+          type: string
+      type: object
+    PartialUnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup:
+      properties:
+        backupRepository:
+          type: string
+        id:
+          type: string
+        jobId:
+          type: string
+        jobName:
+          type: string
+        pool:
+          $ref: "#/components/schemas/XenApiPool"
+        poolMaster:
+          $ref: "#/components/schemas/XenApiHost"
+        scheduleId:
+          type: string
+        scheduleName:
+          type: string
+        timestamp:
+          format: double
+          type: number
+        type:
+          enum:
+          - xo-pool-metadata-backup
+          type: string
+      type: object
+    PartialUnbrandAnyXoBackupArchiveVariantXoVmBackup:
+      properties:
+        backupRepository:
+          type: string
+        differencingVhds:
+          format: double
+          type: number
+        disks:
+          items:
+            $ref: "#/components/schemas/PartialUnbrandAnyXoBackupArchiveVariantXoVmBackup_disks_inner"
+          type: array
+        dynamicVhds:
+          format: double
+          type: number
+        id:
+          type: string
+        isImmutable:
+          type: boolean
+        jobId:
+          type: string
+        mode:
+          enum:
+          - full
+          - delta
+          type: string
+        scheduleId:
+          type: string
+        size:
+          description: Transferred size
+          format: double
+          type: number
+        sizeOnDisk:
+          description: "Space used on the backup repository, if known"
+          format: double
+          type: number
+        tags:
+          items:
+            type: string
+          type: array
+        timestamp:
+          format: double
+          type: number
+        type:
+          enum:
+          - xo-vm-backup
+          type: string
+        vm:
+          $ref: "#/components/schemas/PartialUnbrandAnyXoBackupArchiveVariantXoVmBackup_vm"
+        withMemory:
+          type: boolean
       type: object
     PartialUnbrandAnyXoBackupJobVariantBackup:
       properties:
@@ -34437,6 +36383,11 @@ components:
       - $ref: "#/components/schemas/PartialUnbrandAnyPrivilegeVariantVmTemplate"
       - $ref: "#/components/schemas/PartialUnbrandAnyPrivilegeVariantVm"
       - $ref: "#/components/schemas/PartialUnbrandAnyPrivilegeVariantVtpm"
+    Partial_Unbrand_AnyXoBackupArchive__:
+      anyOf:
+      - $ref: "#/components/schemas/PartialUnbrandAnyXoBackupArchiveVariantXoConfigBackup"
+      - $ref: "#/components/schemas/PartialUnbrandAnyXoBackupArchiveVariantXoVmBackup"
+      - $ref: "#/components/schemas/PartialUnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup"
     Partial_Unbrand_Exclude_XoAclRole._isTemplate-true____:
       description: Make all properties in T optional
       properties:
@@ -34567,6 +36518,31 @@ components:
       - $ref: "#/components/schemas/PartialUnbrandXoBrowserMediaSessionVariantInserting"
       - $ref: "#/components/schemas/PartialUnbrandXoBrowserMediaSessionVariantInserted"
       - $ref: "#/components/schemas/PartialUnbrandXoBrowserMediaSessionVariantEjecting"
+    Partial_Unbrand_XoConfigBackupArchive__:
+      description: Make all properties in T optional
+      properties:
+        backupRepository:
+          type: string
+        data:
+          type: string
+        id:
+          type: string
+        jobId:
+          type: string
+        jobName:
+          type: string
+        scheduleId:
+          type: string
+        scheduleName:
+          type: string
+        timestamp:
+          format: double
+          type: number
+        type:
+          enum:
+          - xo-config-backup
+          type: string
+      type: object
     Partial_Unbrand_XoGroup__:
       description: Make all properties in T optional
       properties:
@@ -35335,10 +37311,7 @@ components:
           - admin
           type: string
         preferences:
-          description: Construct a type with a set of properties K of type T
-          example: {}
-          properties: {}
-          type: object
+          $ref: "#/components/schemas/Partial_Unbrand_XoUser___preferences"
         pw_hash:
           type: string
         username:
@@ -35511,49 +37484,6 @@ components:
           type: number
         uuid:
           type: string
-      type: object
-    Partial_Unbrand_XoVmBackupArchive__:
-      description: Make all properties in T optional
-      properties:
-        backupRepository:
-          type: string
-        differencingVhds:
-          format: double
-          type: number
-        disks:
-          items:
-            $ref: "#/components/schemas/Partial_Unbrand_XoVmBackupArchive___disks_inner"
-          type: array
-        dynamicVhds:
-          format: double
-          type: number
-        id:
-          type: string
-        isImmutable:
-          type: boolean
-        jobId:
-          type: string
-        mode:
-          enum:
-          - full
-          - delta
-          type: string
-        scheduleId:
-          type: string
-        size:
-          format: double
-          type: number
-        timestamp:
-          format: double
-          type: number
-        type:
-          enum:
-          - xo-vm-backup
-          type: string
-        vm:
-          $ref: "#/components/schemas/Partial_Unbrand_XoVmBackupArchive___vm"
-        withMemory:
-          type: boolean
       type: object
     Partial_Unbrand_XoVmController__:
       description: Make all properties in T optional
@@ -36508,6 +38438,15 @@ components:
           description: In kB/s
           format: double
           type: number
+        trunks:
+          description: |-
+            VLANs this VIF is restricted to, every VLAN when empty
+
+            Missing when the host has no VLAN filtering (xapi < 26.1.16)
+          items:
+            format: double
+            type: number
+          type: array
         txChecksumming:
           type: boolean
         type:
@@ -36545,8 +38484,8 @@ components:
       required:
       - virtual_size
       type: object
-    Pick_CreateVifParams_91_0_93_.Exclude_keyofCreateVifParams_91_0_93_.network-or-VM-or-other_config-or-qos_algorithm_params__:
-      description: "From T, pick a set of properties whose keys are in the union K"
+    ? Pick_CreateVifParams_91_0_93_.Exclude_keyofCreateVifParams_91_0_93_.network-or-VM-or-other_config-or-qos_algorithm_params-or-trunks__
+    : description: "From T, pick a set of properties whose keys are in the union K"
       properties:
         MTU:
           format: double
@@ -36568,7 +38507,7 @@ components:
         qos_algorithm_type:
           type: string
       type: object
-    Pick_EditVifProps.Exclude_keyofEditVifProps.ipv4Allowed-or-ipv6Allowed__:
+    Pick_EditVifProps.Exclude_keyofEditVifProps.ipv4Allowed-or-ipv6Allowed-or-trunks__:
       description: "From T, pick a set of properties whose keys are in the union K"
       properties:
         lockingMode:
@@ -36603,6 +38542,30 @@ components:
       required:
       - device_config
       - name_label
+      type: object
+    Pick_PoolRollingUpdateRecoveryUnrestoredItem.type-or-id_:
+      description: "From T, pick a set of properties whose keys are in the union K"
+      properties:
+        id:
+          description: "pool, schedule, host or VM UUID, `load-balancer` for the load\
+            \ balancer"
+          type: string
+        type:
+          description: "`vm`: running away from its original host; `haltedPinnedVm`:\
+            \ shut down by the run, still halted"
+          enum:
+          - schedule
+          - host
+          - vm
+          - ha
+          - autoPowerOn
+          - wlb
+          - loadBalancer
+          - haltedPinnedVm
+          type: string
+      required:
+      - id
+      - type
       type: object
     Pick_UnbrandXoMetadataBackupJob.Exclude_keyofUnbrandXoMetadataBackupJob.id-or-userId__:
       description: "From T, pick a set of properties whose keys are in the union K"
@@ -36772,6 +38735,43 @@ components:
       - uuid
       - virtualizationMode
       type: object
+    Pick_XoUser-at-preferences.Exclude_keyofXoUser-at-preferences.otp__:
+      description: "From T, pick a set of properties whose keys are in the union K"
+      example:
+        defaultHomeFilters:
+          key: defaultHomeFilters
+        filters:
+          key:
+            key: filters
+        sshKeys:
+        - key: key
+          title: title
+        - key: key
+          title: title
+        xsCredentials:
+          apikey: apikey
+          username: username
+      properties:
+        defaultHomeFilters:
+          additionalProperties:
+            type: string
+          properties: {}
+          type: object
+        filters:
+          additionalProperties:
+            additionalProperties:
+              type: string
+            properties: {}
+            type: object
+          properties: {}
+          type: object
+        sshKeys:
+          items:
+            $ref: "#/components/schemas/Partial_Unbrand_XoUser___preferences_sshKeys_inner"
+          type: array
+        xsCredentials:
+          $ref: "#/components/schemas/Partial_Unbrand_XoUser___preferences_xsCredentials"
+      type: object
     PingResponse:
       example:
         result: pong
@@ -36821,6 +38821,141 @@ components:
       - srs
       - vms
       type: object
+    PoolRollingUpdatePrecheck:
+      description: One check of the precheck of a rolling pool update. A check which
+        does not apply to the pool is absent
+      example:
+        id: id
+        liftedBy: acceptCurrentStateAsBaseline
+        objects:
+        - id:
+            undefined: host
+          reason: reason
+          type: host
+        - id:
+            undefined: host
+          reason: reason
+          type: host
+        result: passed
+      properties:
+        id:
+          description: stable identifier of the check
+          type: string
+        liftedBy:
+          description: option of the start which lifts a blocking check
+          enum:
+          - acceptCurrentStateAsBaseline
+          - bypassBackupCheck
+          - rebootVm
+          - shutdownPinnedVms
+          type: string
+        objects:
+          description: "what the check concerns, empty when it passes"
+          items:
+            $ref: "#/components/schemas/PoolRollingUpdatePrecheckObject"
+          type: array
+        result:
+          description: "`blocking`: the start refuses the pool, unless called with\
+            \ the option `liftedBy`. `info`: the start goes on"
+          enum:
+          - passed
+          - blocking
+          - info
+          type: string
+      required:
+      - id
+      - objects
+      - result
+      type: object
+    PoolRollingUpdatePrecheckObject:
+      anyOf:
+      - $ref: "#/components/schemas/PoolRollingUpdatePrecheckObjectVariantHost"
+      - $ref: "#/components/schemas/PoolRollingUpdatePrecheckObjectVariantJob"
+      - $ref: "#/components/schemas/PoolRollingUpdatePrecheckObjectVariantPool"
+      - $ref: "#/components/schemas/PoolRollingUpdatePrecheckObjectVariantSchedule"
+      - $ref: "#/components/schemas/PoolRollingUpdatePrecheckObjectVariantVM"
+    PoolRollingUpdatePrecheckObjectVariantHost:
+      example:
+        id:
+          undefined: host
+        reason: reason
+        type: host
+      properties:
+        id:
+          $ref: "#/components/schemas/Branded_host_"
+        reason:
+          type: string
+        type:
+          enum:
+          - host
+          nullable: false
+          type: string
+      required:
+      - id
+      - type
+      type: object
+    PoolRollingUpdatePrecheckObjectVariantJob:
+      properties:
+        id:
+          type: string
+        reason:
+          type: string
+        type:
+          enum:
+          - job
+          nullable: false
+          type: string
+      required:
+      - id
+      - type
+      type: object
+    PoolRollingUpdatePrecheckObjectVariantPool:
+      properties:
+        id:
+          $ref: "#/components/schemas/Branded_pool_"
+        reason:
+          type: string
+        type:
+          enum:
+          - pool
+          nullable: false
+          type: string
+      required:
+      - id
+      - type
+      type: object
+    PoolRollingUpdatePrecheckObjectVariantSchedule:
+      properties:
+        id:
+          $ref: "#/components/schemas/Branded_schedule_"
+        reason:
+          type: string
+        type:
+          enum:
+          - schedule
+          nullable: false
+          type: string
+      required:
+      - id
+      - type
+      type: object
+    PoolRollingUpdatePrecheckObjectVariantVM:
+      properties:
+        hvmSerial:
+          $ref: "#/components/schemas/InvalidHvmSerial"
+        id:
+          $ref: "#/components/schemas/Branded_VM_"
+        reason:
+          type: string
+        type:
+          enum:
+          - VM
+          nullable: false
+          type: string
+      required:
+      - id
+      - type
+      type: object
     PoolRollingUpdateRecovery:
       anyOf:
       - $ref: "#/components/schemas/PoolRollingUpdateRecoveryRun"
@@ -36832,7 +38967,7 @@ components:
         blockedReason:
           type: string
         poolId:
-          type: string
+          $ref: "#/components/schemas/Branded_pool_"
         runId:
           type: string
         status:
@@ -36868,6 +39003,14 @@ components:
             startedAt: startedAt
             status: pending
           evacuate:
+            finishedAt: finishedAt
+            startedAt: startedAt
+            status: pending
+          linstor:
+            finishedAt: finishedAt
+            startedAt: startedAt
+            status: pending
+          linstorHealth:
             finishedAt: finishedAt
             startedAt: startedAt
             status: pending
@@ -36957,15 +39100,15 @@ components:
         \ it started, or hosts new to the pool"
       example:
         addedHostIds:
-        - addedHostIds
-        - addedHostIds
+        - undefined: host
+        - undefined: host
         attempt: 6.027456183070403
       properties:
         addedHostIds:
           description: "UUIDs of hosts the run did not plan to update, or had finished,\
             \ added by any resume"
           items:
-            type: string
+            $ref: "#/components/schemas/Branded_host_"
           type: array
         attempt:
           description: the last resume which added hosts
@@ -36979,10 +39122,12 @@ components:
       example:
         attempt: 0.8008281904610115
         finishedAt: finishedAt
-        haltedPinnedVms: {}
+        haltedPinnedVms:
+          key:
+            undefined: host
         hostOrder:
-        - hostOrder
-        - hostOrder
+        - undefined: host
+        - undefined: host
         hosts:
           key:
             lastError: ""
@@ -36993,6 +39138,14 @@ components:
                 startedAt: startedAt
                 status: pending
               evacuate:
+                finishedAt: finishedAt
+                startedAt: startedAt
+                status: pending
+              linstor:
+                finishedAt: finishedAt
+                startedAt: startedAt
+                status: pending
+              linstorHealth:
                 finishedAt: finishedAt
                 startedAt: startedAt
                 status: pending
@@ -37023,27 +39176,42 @@ components:
           type: ha
         planChange:
           addedHostIds:
-          - addedHostIds
-          - addedHostIds
+          - undefined: host
+          - undefined: host
           attempt: 6.027456183070403
-        poolId: poolId
+        poolId:
+          undefined: pool
         resumable: true
         runId: runId
         startedAt: startedAt
         status: preparing
-        taskId: taskId
+        taskId:
+          undefined: task
+        unrestoredItems:
+        - id: id
+          name: name
+          restorable: true
+          type: ha
+        - id: id
+          name: name
+          restorable: true
+          type: ha
         updatedAt: updatedAt
         variant: xcp
         vmConflicts:
-        - hostId: hostId
+        - hostId:
+            undefined: host
           message: message
           reason: stopped
-          vmId: vmId
+          vmId:
+            undefined: VM
           vmName: vmName
-        - hostId: hostId
+        - hostId:
+            undefined: host
           message: message
           reason: stopped
-          vmId: vmId
+          vmId:
+            undefined: VM
           vmName: vmName
       properties:
         attempt:
@@ -37054,13 +39222,14 @@ components:
         finishedAt:
           type: string
         haltedPinnedVms:
+          additionalProperties:
+            $ref: "#/components/schemas/Branded_host_"
           description: Construct a type with a set of properties K of type T
-          example: {}
           properties: {}
           type: object
         hostOrder:
           items:
-            type: string
+            $ref: "#/components/schemas/Branded_host_"
           type: array
         hosts:
           additionalProperties:
@@ -37083,7 +39252,7 @@ components:
         planChange:
           $ref: "#/components/schemas/PoolRollingUpdateRecoveryPlanChange"
         poolId:
-          type: string
+          $ref: "#/components/schemas/Branded_pool_"
         resumable:
           description: "whether a resume would be accepted: run failed, interrupted\
             \ or awaiting the acceptance of operator changes"
@@ -37106,7 +39275,13 @@ components:
           - awaiting-acceptance
           type: string
         taskId:
-          type: string
+          $ref: "#/components/schemas/Branded_task_"
+        unrestoredItems:
+          description: "empty while the run is live, absent when the current state\
+            \ of the pool could not be read"
+          items:
+            $ref: "#/components/schemas/PoolRollingUpdateRecoveryUnrestoredItem"
+          type: array
         updatedAt:
           type: string
         variant:
@@ -37151,19 +39326,60 @@ components:
       required:
       - status
       type: object
+    PoolRollingUpdateRecoveryUnrestoredItem:
+      description: "what a run which is over changed and left unrestored, compared\
+        \ with the current state of the pool"
+      example:
+        id: id
+        name: name
+        restorable: true
+        type: ha
+      properties:
+        id:
+          description: "pool, schedule, host or VM UUID, `load-balancer` for the load\
+            \ balancer"
+          type: string
+        name:
+          description: "schedules, hosts and VMs only"
+          type: string
+        restorable:
+          description: |-
+            whether it can be restored now. `false` for a host updated but not rebooted, which stays disabled until a
+            resume finishes it, for the VMs of such a host, for a VM to start on a host which left the pool, and for HA
+            when its heartbeat SRs are unknown
+          type: boolean
+        type:
+          description: "`vm`: running away from its original host; `haltedPinnedVm`:\
+            \ shut down by the run, still halted"
+          enum:
+          - ha
+          - autoPowerOn
+          - wlb
+          - loadBalancer
+          - schedule
+          - host
+          - vm
+          - haltedPinnedVm
+          type: string
+      required:
+      - id
+      - restorable
+      - type
+      type: object
     PoolRollingUpdateRecoveryVmConflict:
       description: a VM the last migrate back of the run could not bring to its original
         host
       example:
-        hostId: hostId
+        hostId:
+          undefined: host
         message: message
         reason: stopped
-        vmId: vmId
+        vmId:
+          undefined: VM
         vmName: vmName
       properties:
         hostId:
-          description: UUID of the host the VM was running on before the run
-          type: string
+          $ref: "#/components/schemas/Branded_host_"
         message:
           description: "XAPI error of the last migration, `migration-failed` only"
           type: string
@@ -37176,7 +39392,7 @@ components:
           - migration-failed
           type: string
         vmId:
-          type: string
+          $ref: "#/components/schemas/Branded_VM_"
         vmName:
           description: unknown for a VM deleted before the run could read it
           type: string
@@ -37208,6 +39424,14 @@ components:
           finishedAt: finishedAt
           startedAt: startedAt
           status: pending
+        linstor:
+          finishedAt: finishedAt
+          startedAt: startedAt
+          status: pending
+        linstorHealth:
+          finishedAt: finishedAt
+          startedAt: startedAt
+          status: pending
         reboot:
           finishedAt: finishedAt
           startedAt: startedAt
@@ -37225,6 +39449,10 @@ components:
           $ref: "#/components/schemas/PoolRollingUpdateRecoveryStep"
         evacuate:
           $ref: "#/components/schemas/PoolRollingUpdateRecoveryStep"
+        linstor:
+          $ref: "#/components/schemas/PoolRollingUpdateRecoveryStep"
+        linstorHealth:
+          $ref: "#/components/schemas/PoolRollingUpdateRecoveryStep"
         reboot:
           $ref: "#/components/schemas/PoolRollingUpdateRecoveryStep"
         restoreVms:
@@ -37234,6 +39462,8 @@ components:
       required:
       - enable
       - evacuate
+      - linstor
+      - linstorHealth
       - reboot
       - restoreVms
       - update
@@ -37242,9 +39472,21 @@ components:
       description: Construct a type with a set of properties K of type T
       properties: {}
       type: object
+    Record_XoHost-at-id.PoolRollingUpdateRecoveryHost_:
+      additionalProperties:
+        $ref: "#/components/schemas/PoolRollingUpdateRecoveryHost"
+      description: Construct a type with a set of properties K of type T
+      properties: {}
+      type: object
     Record_XoHost-at-id.XapiHostStats-or-_error-Record_string.unknown___:
       additionalProperties:
         $ref: "#/components/schemas/Record_XoHost_at_id_XapiHostStats_or__error_Record_string_unknown____value"
+      description: Construct a type with a set of properties K of type T
+      properties: {}
+      type: object
+    Record_XoVm-at-id.XoHost-at-id_:
+      additionalProperties:
+        $ref: "#/components/schemas/Branded_host_"
       description: Construct a type with a set of properties K of type T
       properties: {}
       type: object
@@ -37259,12 +39501,6 @@ components:
       properties: {}
       type: object
     Record_string.POOL_ALLOWED_OPERATIONS_:
-      description: Construct a type with a set of properties K of type T
-      properties: {}
-      type: object
-    Record_string.PoolRollingUpdateRecoveryHost_:
-      additionalProperties:
-        $ref: "#/components/schemas/PoolRollingUpdateRecoveryHost"
       description: Construct a type with a set of properties K of type T
       properties: {}
       type: object
@@ -37283,6 +39519,12 @@ components:
       properties: {}
       type: object
     Record_string.VM_OPERATIONS_:
+      description: Construct a type with a set of properties K of type T
+      properties: {}
+      type: object
+    Record_string.XenApiBlob_91__36_ref_93__:
+      additionalProperties:
+        $ref: "#/components/schemas/Branded_blob_"
       description: Construct a type with a set of properties K of type T
       properties: {}
       type: object
@@ -37319,6 +39561,8 @@ components:
       description: Construct a type with a set of properties K of type T
       properties: {}
       type: object
+    RestoreRollingUpdateItemBody:
+      $ref: "#/components/schemas/Pick_PoolRollingUpdateRecoveryUnrestoredItem.type-or-id_"
     ResumeRollingUpdateBody:
       example:
         acceptOperatorChanges: true
@@ -37400,6 +39644,12 @@ components:
       - qcow2
       - vmdk
       type: string
+    SUPPORTED_VDI_FORMAT:
+      enum:
+      - raw
+      - vhd
+      - qcow2
+      type: string
     SendObjects_Partial_UnbrandAnyXoBackupJob__:
       anyOf:
       - items:
@@ -37447,6 +39697,16 @@ components:
         type: array
       - items:
           $ref: "#/components/schemas/WithHref_Partial_Unbrand_AnyPrivilege___"
+        type: array
+      - $ref: "#/components/schemas/NdjsonStream"
+      - type: string
+    SendObjects_Partial_Unbrand_AnyXoBackupArchive___:
+      anyOf:
+      - items:
+          type: string
+        type: array
+      - items:
+          $ref: "#/components/schemas/WithHref_Partial_Unbrand_AnyXoBackupArchive___"
         type: array
       - $ref: "#/components/schemas/NdjsonStream"
       - type: string
@@ -37507,6 +39767,16 @@ components:
         type: array
       - items:
           $ref: "#/components/schemas/WithHref_Partial_Unbrand_XoBrowserMediaSession___"
+        type: array
+      - $ref: "#/components/schemas/NdjsonStream"
+      - type: string
+    SendObjects_Partial_Unbrand_XoConfigBackupArchive___:
+      anyOf:
+      - items:
+          type: string
+        type: array
+      - items:
+          $ref: "#/components/schemas/WithHref_Partial_Unbrand_XoConfigBackupArchive___"
         type: array
       - $ref: "#/components/schemas/NdjsonStream"
       - type: string
@@ -37710,16 +39980,6 @@ components:
         type: array
       - $ref: "#/components/schemas/NdjsonStream"
       - type: string
-    SendObjects_Partial_Unbrand_XoVmBackupArchive___:
-      anyOf:
-      - items:
-          type: string
-        type: array
-      - items:
-          $ref: "#/components/schemas/WithHref_Partial_Unbrand_XoVmBackupArchive___"
-        type: array
-      - $ref: "#/components/schemas/NdjsonStream"
-      - type: string
     SendObjects_Partial_Unbrand_XoVmController___:
       anyOf:
       - items:
@@ -37892,8 +40152,10 @@ components:
           enum:
           - export
           - '*'
+          - delete
           - read
           - mount
+          - health-check
           type: string
         effect:
           enum:
@@ -38135,6 +40397,7 @@ components:
           - delete
           - read
           - update:tags
+          - allow-vif
           - update:other_config
           type: string
         effect:
@@ -38232,8 +40495,10 @@ components:
       properties:
         action:
           enum:
+          - forget
           - update
           - '*'
+          - delete
           - read
           - update:dns
           - update:gateway
@@ -38326,8 +40591,12 @@ components:
       properties:
         action:
           enum:
+          - update
           - '*'
+          - delete
           - read
+          - update:name
+          - upgrade
           type: string
         effect:
           enum:
@@ -38522,6 +40791,7 @@ components:
           - update:name
           - update:firstname
           - update:lastname
+          - update:otp
           - update:password
           - update:permission
           - update:preferences
@@ -38719,10 +40989,13 @@ components:
           - update:other_config
           - connect
           - disconnect
+          - change-mac
           - update:allowedIpv4Addresses
           - update:allowedIpv6Addresses
           - update:lockingMode
+          - update:networkId
           - update:rateLimit
+          - update:trunks
           - update:txChecksumming
           type: string
         effect:
@@ -38764,6 +41037,8 @@ components:
           - shutdown:clean
           - update:tags
           - migrate-send
+          - convert-to-template
+          - eject-cd
           - reboot:hard
           - revert-snapshot
           - shutdown:hard
@@ -38988,6 +41263,27 @@ components:
         nullable: true
         type: number
       type: array
+    TELEMETRY_FREQUENCY:
+      enum:
+      - daily
+      - monthly
+      - weekly
+      type: string
+    UPDATE_GUIDANCES:
+      enum:
+      - reboot_host
+      - reboot_host_on_kernel_livepatch_failure
+      - reboot_host_on_livepatch_failure
+      - reboot_host_on_xen_livepatch_failure
+      - restart_device_model
+      - restart_toolstack
+      - restart_vm
+      type: string
+    UPDATE_SYNC_FREQUENCY:
+      enum:
+      - daily
+      - weekly
+      type: string
     UnbrandAnyPrivilegeVariantAclPrivilege:
       example:
         action: update
@@ -39105,8 +41401,10 @@ components:
           enum:
           - export
           - '*'
+          - delete
           - read
           - mount
+          - health-check
           type: string
         effect:
           enum:
@@ -39396,6 +41694,7 @@ components:
           - delete
           - read
           - update:tags
+          - allow-vif
           - update:other_config
           type: string
         effect:
@@ -39517,8 +41816,10 @@ components:
       properties:
         action:
           enum:
+          - forget
           - update
           - '*'
+          - delete
           - read
           - update:dns
           - update:gateway
@@ -39629,8 +41930,12 @@ components:
       properties:
         action:
           enum:
+          - update
           - '*'
+          - delete
           - read
+          - update:name
+          - upgrade
           type: string
         effect:
           enum:
@@ -39867,6 +42172,7 @@ components:
           - update:name
           - update:firstname
           - update:lastname
+          - update:otp
           - update:password
           - update:permission
           - update:preferences
@@ -40106,10 +42412,13 @@ components:
           - update:other_config
           - connect
           - disconnect
+          - change-mac
           - update:allowedIpv4Addresses
           - update:allowedIpv6Addresses
           - update:lockingMode
+          - update:networkId
           - update:rateLimit
+          - update:trunks
           - update:txChecksumming
           type: string
         effect:
@@ -40157,6 +42466,8 @@ components:
           - shutdown:clean
           - update:tags
           - migrate-send
+          - convert-to-template
+          - eject-cd
           - reboot:hard
           - revert-snapshot
           - shutdown:hard
@@ -40351,6 +42662,150 @@ components:
       - resource
       - roleId
       type: object
+    UnbrandAnyXoBackupArchiveVariantXoConfigBackup:
+      example:
+        backupRepository: backupRepository
+        data: data
+        id: id
+        jobId: jobId
+        jobName: jobName
+        scheduleId: scheduleId
+        scheduleName: scheduleName
+        timestamp: 0.8008281904610115
+        type: xo-config-backup
+      properties:
+        backupRepository:
+          type: string
+        data:
+          type: string
+        id:
+          type: string
+        jobId:
+          type: string
+        jobName:
+          type: string
+        scheduleId:
+          type: string
+        scheduleName:
+          type: string
+        timestamp:
+          format: double
+          type: number
+        type:
+          enum:
+          - xo-config-backup
+          nullable: false
+          type: string
+      required:
+      - backupRepository
+      - data
+      - id
+      - jobId
+      - scheduleId
+      - timestamp
+      - type
+      type: object
+    UnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup:
+      properties:
+        backupRepository:
+          type: string
+        id:
+          type: string
+        jobId:
+          type: string
+        jobName:
+          type: string
+        pool:
+          $ref: "#/components/schemas/XenApiPool"
+        poolMaster:
+          $ref: "#/components/schemas/XenApiHost"
+        scheduleId:
+          type: string
+        scheduleName:
+          type: string
+        timestamp:
+          format: double
+          type: number
+        type:
+          enum:
+          - xo-pool-metadata-backup
+          nullable: false
+          type: string
+      required:
+      - backupRepository
+      - id
+      - jobId
+      - pool
+      - poolMaster
+      - scheduleId
+      - timestamp
+      - type
+      type: object
+    UnbrandAnyXoBackupArchiveVariantXoVmBackup:
+      properties:
+        backupRepository:
+          type: string
+        differencingVhds:
+          format: double
+          type: number
+        disks:
+          items:
+            $ref: "#/components/schemas/PartialUnbrandAnyXoBackupArchiveVariantXoVmBackup_disks_inner"
+          type: array
+        dynamicVhds:
+          format: double
+          type: number
+        id:
+          type: string
+        isImmutable:
+          type: boolean
+        jobId:
+          type: string
+        mode:
+          enum:
+          - full
+          - delta
+          type: string
+        scheduleId:
+          type: string
+        size:
+          description: Transferred size
+          format: double
+          type: number
+        sizeOnDisk:
+          description: "Space used on the backup repository, if known"
+          format: double
+          type: number
+        tags:
+          items:
+            type: string
+          type: array
+        timestamp:
+          format: double
+          type: number
+        type:
+          enum:
+          - xo-vm-backup
+          nullable: false
+          type: string
+        vm:
+          $ref: "#/components/schemas/PartialUnbrandAnyXoBackupArchiveVariantXoVmBackup_vm"
+        withMemory:
+          type: boolean
+      required:
+      - backupRepository
+      - disks
+      - id
+      - jobId
+      - mode
+      - scheduleId
+      - size
+      - tags
+      - timestamp
+      - type
+      - vm
+      - withMemory
+      type: object
     UnbrandAnyXoBackupJob:
       anyOf:
       - $ref: "#/components/schemas/Unbrand_UnbrandedXoVmBackupJob_"
@@ -40490,8 +42945,10 @@ components:
           enum:
           - export
           - '*'
+          - delete
           - read
           - mount
+          - health-check
           type: string
         effect:
           enum:
@@ -40757,6 +43214,7 @@ components:
           - delete
           - read
           - update:tags
+          - allow-vif
           - update:other_config
           type: string
         effect:
@@ -40866,8 +43324,10 @@ components:
       properties:
         action:
           enum:
+          - forget
           - update
           - '*'
+          - delete
           - read
           - update:dns
           - update:gateway
@@ -40969,8 +43429,12 @@ components:
       properties:
         action:
           enum:
+          - update
           - '*'
+          - delete
           - read
+          - update:name
+          - upgrade
           type: string
         effect:
           enum:
@@ -41186,6 +43650,7 @@ components:
           - update:name
           - update:firstname
           - update:lastname
+          - update:otp
           - update:password
           - update:permission
           - update:preferences
@@ -41404,10 +43869,13 @@ components:
           - update:other_config
           - connect
           - disconnect
+          - change-mac
           - update:allowedIpv4Addresses
           - update:allowedIpv6Addresses
           - update:lockingMode
+          - update:networkId
           - update:rateLimit
+          - update:trunks
           - update:txChecksumming
           type: string
         effect:
@@ -41452,6 +43920,8 @@ components:
           - shutdown:clean
           - update:tags
           - migrate-send
+          - convert-to-template
+          - eject-cd
           - reboot:hard
           - revert-snapshot
           - shutdown:hard
@@ -41631,7 +44101,7 @@ components:
       - resource
       - roleId
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclPrivilege:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclPrivilege:
       properties:
         action:
           enum:
@@ -41655,9 +44125,10 @@ components:
           - acl-privilege
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclRole:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclRole:
       properties:
         action:
           enum:
@@ -41681,9 +44152,10 @@ components:
           - acl-role
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAlarm:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAlarm:
       properties:
         action:
           enum:
@@ -41700,16 +44172,19 @@ components:
           - alarm
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchive:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupArchive:
       properties:
         action:
           enum:
           - export
           - '*'
+          - delete
           - read
           - mount
+          - health-check
           type: string
         effect:
           enum:
@@ -41721,9 +44196,10 @@ components:
           - backup-archive
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupJob:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupJob:
       properties:
         action:
           enum:
@@ -41740,9 +44216,10 @@ components:
           - backup-job
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupLog:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupLog:
       properties:
         action:
           enum:
@@ -41759,9 +44236,10 @@ components:
           - backup-log
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepository:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupRepository:
       properties:
         action:
           enum:
@@ -41788,9 +44266,10 @@ components:
           - backup-repository
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGpuGroup:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGpuGroup:
       properties:
         action:
           enum:
@@ -41807,9 +44286,10 @@ components:
           - gpuGroup
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGroup:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGroup:
       properties:
         action:
           enum:
@@ -41831,9 +44311,10 @@ components:
           - group
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHost:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantHost:
       properties:
         action:
           enum:
@@ -41880,9 +44361,10 @@ components:
           - host
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantMessage:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantMessage:
       properties:
         action:
           enum:
@@ -41899,9 +44381,10 @@ components:
           - message
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantNetwork:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantNetwork:
       properties:
         action:
           enum:
@@ -41911,6 +44394,7 @@ components:
           - delete
           - read
           - update:tags
+          - allow-vif
           - update:other_config
           type: string
         effect:
@@ -41923,9 +44407,10 @@ components:
           - network
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPbd:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPbd:
       properties:
         action:
           enum:
@@ -41944,9 +44429,10 @@ components:
           - pbd
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPci:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPci:
       properties:
         action:
           enum:
@@ -41963,9 +44449,10 @@ components:
           - pci
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPgpu:
       properties:
         action:
           enum:
@@ -41982,14 +44469,17 @@ components:
           - pgpu
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPif:
       properties:
         action:
           enum:
+          - forget
           - update
           - '*'
+          - delete
           - read
           - update:dns
           - update:gateway
@@ -42008,9 +44498,10 @@ components:
           - pif
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPlugin:
       properties:
         action:
           enum:
@@ -42033,9 +44524,10 @@ components:
           - plugin
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPool:
       properties:
         action:
           enum:
@@ -42061,14 +44553,19 @@ components:
           - pool
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantProxy:
       properties:
         action:
           enum:
+          - update
           - '*'
+          - delete
           - read
+          - update:name
+          - upgrade
           type: string
         effect:
           enum:
@@ -42080,9 +44577,10 @@ components:
           - proxy
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLog:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantRestoreLog:
       properties:
         action:
           enum:
@@ -42099,9 +44597,10 @@ components:
           - restore-log
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSchedule:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSchedule:
       properties:
         action:
           enum:
@@ -42119,9 +44618,10 @@ components:
           - schedule
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantServer:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantServer:
       properties:
         action:
           enum:
@@ -42142,9 +44642,10 @@ components:
           - server
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSm:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSm:
       properties:
         action:
           enum:
@@ -42161,9 +44662,10 @@ components:
           - sm
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSr:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSr:
       properties:
         action:
           enum:
@@ -42193,9 +44695,10 @@ components:
           - sr
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantTask:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantTask:
       properties:
         action:
           enum:
@@ -42214,9 +44717,10 @@ components:
           - task
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUser:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantUser:
       properties:
         action:
           enum:
@@ -42228,6 +44732,7 @@ components:
           - update:name
           - update:firstname
           - update:lastname
+          - update:otp
           - update:password
           - update:permission
           - update:preferences
@@ -42243,9 +44748,10 @@ components:
           - user
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVbd:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVbd:
       properties:
         action:
           enum:
@@ -42266,9 +44772,10 @@ components:
           - vbd
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdi:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdi:
       properties:
         action:
           enum:
@@ -42296,9 +44803,10 @@ components:
           - vdi
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiSnapshot:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiSnapshot:
       properties:
         action:
           enum:
@@ -42319,9 +44827,10 @@ components:
           - vdi-snapshot
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiUnmanaged:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiUnmanaged:
       properties:
         action:
           enum:
@@ -42338,9 +44847,10 @@ components:
           - vdi-unmanaged
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpu:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpu:
       properties:
         action:
           enum:
@@ -42357,9 +44867,10 @@ components:
           - vgpu
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpuType:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpuType:
       properties:
         action:
           enum:
@@ -42376,9 +44887,10 @@ components:
           - vgpuType
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVif:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVif:
       properties:
         action:
           enum:
@@ -42390,10 +44902,13 @@ components:
           - update:other_config
           - connect
           - disconnect
+          - change-mac
           - update:allowedIpv4Addresses
           - update:allowedIpv6Addresses
           - update:lockingMode
+          - update:networkId
           - update:rateLimit
+          - update:trunks
           - update:txChecksumming
           type: string
         effect:
@@ -42406,9 +44921,10 @@ components:
           - vif
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVm:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVm:
       properties:
         action:
           enum:
@@ -42430,6 +44946,8 @@ components:
           - shutdown:clean
           - update:tags
           - migrate-send
+          - convert-to-template
+          - eject-cd
           - reboot:hard
           - revert-snapshot
           - shutdown:hard
@@ -42480,9 +44998,10 @@ components:
           - vm
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmController:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmController:
       properties:
         action:
           enum:
@@ -42501,9 +45020,10 @@ components:
           - vm-controller
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmSnapshot:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmSnapshot:
       properties:
         action:
           enum:
@@ -42524,9 +45044,10 @@ components:
           - vm-snapshot
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmTemplate:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmTemplate:
       properties:
         action:
           enum:
@@ -42548,9 +45069,10 @@ components:
           - vm-template
           type: string
         selector:
+          nullable: true
           type: string
       type: object
-    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVtpm:
+    UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVtpm:
       properties:
         action:
           enum:
@@ -42567,6 +45089,7 @@ components:
           - vtpm
           type: string
         selector:
+          nullable: true
           type: string
       type: object
     UnbrandXoBrowserMediaSessionVariantConnected:
@@ -43868,6 +46391,11 @@ components:
       - $ref: "#/components/schemas/UnbrandAnyPrivilegeVariantVmTemplate"
       - $ref: "#/components/schemas/UnbrandAnyPrivilegeVariantVm"
       - $ref: "#/components/schemas/UnbrandAnyPrivilegeVariantVtpm"
+    Unbrand_AnyXoBackupArchive_:
+      anyOf:
+      - $ref: "#/components/schemas/UnbrandAnyXoBackupArchiveVariantXoConfigBackup"
+      - $ref: "#/components/schemas/UnbrandAnyXoBackupArchiveVariantXoVmBackup"
+      - $ref: "#/components/schemas/UnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup"
     Unbrand_CreateBondedNetworkBody_:
       properties:
         bondMode:
@@ -44056,46 +46584,46 @@ components:
       - $ref: "#/components/schemas/UnbrandSafeOmitAnyPrivilegeIdVariantVmTemplate"
       - $ref: "#/components/schemas/UnbrandSafeOmitAnyPrivilegeIdVariantVm"
       - $ref: "#/components/schemas/UnbrandSafeOmitAnyPrivilegeIdVariantVtpm"
-    Unbrand_SafeOmit_Partial_AnyPrivilege_.id-or-roleId__:
+    Unbrand_SafeOmit_Partial_AnyPrivilege_.id-or-roleId-or-selector_-and-_selector_63_-AnyPrivilege-at-selector-or-null__:
       anyOf:
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclPrivilege"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclRole"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAlarm"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchive"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupJob"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupLog"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepository"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGroup"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGpuGroup"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHost"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantMessage"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantNetwork"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPbd"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPci"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLog"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSchedule"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantServer"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSm"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSr"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantTask"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUser"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVbd"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiSnapshot"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiUnmanaged"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdi"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpu"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpuType"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVif"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmController"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmSnapshot"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmTemplate"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVm"
-      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVtpm"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclPrivilege"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclRole"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAlarm"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupArchive"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupJob"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupLog"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupRepository"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGroup"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGpuGroup"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantHost"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantMessage"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantNetwork"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPbd"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPci"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPgpu"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPif"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPlugin"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPool"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantProxy"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantRestoreLog"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSchedule"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantServer"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSm"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSr"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantTask"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantUser"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVbd"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiSnapshot"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiUnmanaged"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdi"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpu"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpuType"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVif"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmController"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmSnapshot"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmTemplate"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVm"
+      - $ref: "#/components/schemas/UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVtpm"
     Unbrand_UnbrandedXoMetadataBackupJob_:
       example:
         id: id
@@ -44319,13 +46847,17 @@ components:
         backupRepository: backupRepository
         id: id
         size: 0.8008281904610115
-        timestamp: 6.027456183070403
+        sizeOnDisk: 6.027456183070403
+        timestamp: 1.4658129805029452
       properties:
         backupRepository:
           type: string
         id:
           type: string
         size:
+          format: double
+          type: number
+        sizeOnDisk:
           format: double
           type: number
         timestamp:
@@ -44341,7 +46873,7 @@ components:
       example:
         backupJobId: backupJobId
         status: status
-        timestamp: 1.4658129805029452
+        timestamp: 5.962133916683182
       properties:
         backupJobId:
           type: string
@@ -44632,6 +47164,49 @@ components:
       - $ref: "#/components/schemas/UnbrandXoBrowserMediaSessionVariantInserting"
       - $ref: "#/components/schemas/UnbrandXoBrowserMediaSessionVariantInserted"
       - $ref: "#/components/schemas/UnbrandXoBrowserMediaSessionVariantEjecting"
+    Unbrand_XoConfigBackupArchive_:
+      example:
+        backupRepository: backupRepository
+        data: data
+        id: id
+        jobId: jobId
+        jobName: jobName
+        scheduleId: scheduleId
+        scheduleName: scheduleName
+        timestamp: 0.8008281904610115
+        type: xo-config-backup
+      properties:
+        backupRepository:
+          type: string
+        data:
+          type: string
+        id:
+          type: string
+        jobId:
+          type: string
+        jobName:
+          type: string
+        scheduleId:
+          type: string
+        scheduleName:
+          type: string
+        timestamp:
+          format: double
+          type: number
+        type:
+          enum:
+          - xo-config-backup
+          nullable: false
+          type: string
+      required:
+      - backupRepository
+      - data
+      - id
+      - jobId
+      - scheduleId
+      - timestamp
+      - type
+      type: object
     Unbrand_XoGroup_:
       example:
         aclRoleIds:
@@ -46120,7 +48695,21 @@ components:
         lastname: lastname
         name: name
         permission: none
-        preferences: {}
+        preferences:
+          defaultHomeFilters:
+            key: defaultHomeFilters
+          filters:
+            key:
+              key: filters
+          otp: otp
+          sshKeys:
+          - key: key
+            title: title
+          - key: key
+            title: title
+          xsCredentials:
+            apikey: apikey
+            username: username
         pw_hash: pw_hash
         username: username
       properties:
@@ -46150,10 +48739,7 @@ components:
           - admin
           type: string
         preferences:
-          description: Construct a type with a set of properties K of type T
-          example: {}
-          properties: {}
-          type: object
+          $ref: "#/components/schemas/Partial_Unbrand_XoUser___preferences"
         pw_hash:
           type: string
         username:
@@ -46482,6 +49068,9 @@ components:
         lockingMode: disabled
         other_config: {}
         rateLimit: 6.027456183070403
+        trunks:
+        - 1.4658129805029452
+        - 1.4658129805029452
         txChecksumming: true
         type: VIF
         uuid: uuid
@@ -46527,6 +49116,15 @@ components:
           description: In kB/s
           format: double
           type: number
+        trunks:
+          description: |-
+            VLANs this VIF is restricted to, every VLAN when empty
+
+            Missing when the host has no VLAN filtering (xapi < 26.1.16)
+          items:
+            format: double
+            type: number
+          type: array
         txChecksumming:
           type: boolean
         type:
@@ -46554,88 +49152,6 @@ components:
       - txChecksumming
       - type
       - uuid
-      type: object
-    Unbrand_XoVmBackupArchive_:
-      example:
-        backupRepository: backupRepository
-        differencingVhds: 0.8008281904610115
-        disks:
-        - id: id
-          name: name
-          uuid: uuid
-        - id: id
-          name: name
-          uuid: uuid
-        dynamicVhds: 6.027456183070403
-        id: id
-        isImmutable: true
-        jobId: jobId
-        mode: full
-        scheduleId: scheduleId
-        size: 1.4658129805029452
-        timestamp: 5.962133916683182
-        type: xo-vm-backup
-        vm:
-          name_description: name_description
-          name_label: name_label
-          tags:
-          - tags
-          - tags
-          uuid: uuid
-        withMemory: true
-      properties:
-        backupRepository:
-          type: string
-        differencingVhds:
-          format: double
-          type: number
-        disks:
-          items:
-            $ref: "#/components/schemas/Partial_Unbrand_XoVmBackupArchive___disks_inner"
-          type: array
-        dynamicVhds:
-          format: double
-          type: number
-        id:
-          type: string
-        isImmutable:
-          type: boolean
-        jobId:
-          type: string
-        mode:
-          enum:
-          - full
-          - delta
-          type: string
-        scheduleId:
-          type: string
-        size:
-          format: double
-          type: number
-        timestamp:
-          format: double
-          type: number
-        type:
-          enum:
-          - xo-vm-backup
-          nullable: false
-          type: string
-        vm:
-          $ref: "#/components/schemas/Partial_Unbrand_XoVmBackupArchive___vm"
-        withMemory:
-          type: boolean
-      required:
-      - backupRepository
-      - disks
-      - id
-      - jobId
-      - mode
-      - scheduleId
-      - size
-      - timestamp
-      - type
-      - vm
-      - withMemory
       type: object
     Unbrand_XoVmController_:
       example:
@@ -48014,18 +50530,20 @@ components:
           - backupRepository: backupRepository
             id: id
             size: 0.8008281904610115
-            timestamp: 6.027456183070403
+            sizeOnDisk: 6.027456183070403
+            timestamp: 1.4658129805029452
           - backupRepository: backupRepository
             id: id
             size: 0.8008281904610115
-            timestamp: 6.027456183070403
+            sizeOnDisk: 6.027456183070403
+            timestamp: 1.4658129805029452
           lastRuns:
           - backupJobId: backupJobId
             status: status
-            timestamp: 1.4658129805029452
+            timestamp: 5.962133916683182
           - backupJobId: backupJobId
             status: status
-            timestamp: 1.4658129805029452
+            timestamp: 5.962133916683182
           replication: "{}"
           vmProtection: protected
         quickInfo:
@@ -48078,6 +50596,25 @@ components:
         autoload:
           type: boolean
       type: object
+    UpdateProxyRequestBody:
+      additionalProperties: false
+      example:
+        address: address
+        name: name
+        vmUuid: vmUuid
+      properties:
+        address:
+          minLength: 1
+          nullable: true
+          type: string
+        name:
+          minLength: 1
+          type: string
+        vmUuid:
+          minLength: 1
+          nullable: true
+          type: string
+      type: object
     UpdateScheduleBody:
       example:
         cron: cron
@@ -48100,9 +50637,21 @@ components:
         firstname: firstname
         lastname: lastname
         name: name
-        password: password
         permission: none
-        preferences: {}
+        preferences:
+          defaultHomeFilters:
+            key: defaultHomeFilters
+          filters:
+            key:
+              key: filters
+          sshKeys:
+          - key: key
+            title: title
+          - key: key
+            title: title
+          xsCredentials:
+            apikey: apikey
+            username: username
         username: username
       properties:
         firstname:
@@ -48111,18 +50660,13 @@ components:
           type: string
         name:
           type: string
-        password:
-          type: string
         permission:
           enum:
           - none
           - admin
           type: string
         preferences:
-          description: Construct a type with a set of properties K of type T
-          example: {}
-          properties: {}
-          type: object
+          $ref: "#/components/schemas/Pick_XoUser-at-preferences.Exclude_keyofXoUser-at-preferences.otp__"
         username:
           type: string
       type: object
@@ -48143,7 +50687,7 @@ components:
       type: object
     UpdateVifRequestBody:
       allOf:
-      - $ref: "#/components/schemas/Omit_EditVifProps.ipv4Allowed-or-ipv6Allowed_"
+      - $ref: "#/components/schemas/Omit_EditVifProps.ipv4Allowed-or-ipv6Allowed-or-trunks_"
       - properties:
           allowedIpv4Addresses:
             items:
@@ -48153,6 +50697,12 @@ components:
             items:
               type: string
             type: array
+          networkId:
+            type: string
+          trunks:
+            items:
+              $ref: "#/components/schemas/VlanTag"
+            type: array
         type: object
       example:
         allowedIpv4Addresses:
@@ -48161,6 +50711,10 @@ components:
         allowedIpv6Addresses:
         - allowedIpv6Addresses
         - allowedIpv6Addresses
+        networkId: networkId
+        trunks:
+        - null
+        - null
     UpdateVmBackupJobBody:
       $ref: "#/components/schemas/Partial_Omit_UnbrandXoVmBackupJob.id-or-type__"
     UpdateVmRequestBody:
@@ -48650,6 +51204,11 @@ components:
       - Running
       - Suspended
       type: string
+    VlanTag:
+      format: int32
+      maximum: 4094
+      minimum: 0
+      type: integer
     VmBackupJobScheduleSettings:
       additionalProperties: {}
       description: |-
@@ -48776,8 +51335,10 @@ components:
           enum:
           - export
           - '*'
+          - delete
           - read
           - mount
+          - health-check
           type: string
         effect:
           enum:
@@ -49043,6 +51604,7 @@ components:
           - delete
           - read
           - update:tags
+          - allow-vif
           - update:other_config
           type: string
         effect:
@@ -49152,8 +51714,10 @@ components:
       properties:
         action:
           enum:
+          - forget
           - update
           - '*'
+          - delete
           - read
           - update:dns
           - update:gateway
@@ -49255,8 +51819,12 @@ components:
       properties:
         action:
           enum:
+          - update
           - '*'
+          - delete
           - read
+          - update:name
+          - upgrade
           type: string
         effect:
           enum:
@@ -49472,6 +52040,7 @@ components:
           - update:name
           - update:firstname
           - update:lastname
+          - update:otp
           - update:password
           - update:permission
           - update:preferences
@@ -49690,10 +52259,13 @@ components:
           - update:other_config
           - connect
           - disconnect
+          - change-mac
           - update:allowedIpv4Addresses
           - update:allowedIpv6Addresses
           - update:lockingMode
+          - update:networkId
           - update:rateLimit
+          - update:trunks
           - update:txChecksumming
           type: string
         effect:
@@ -49738,6 +52310,8 @@ components:
           - shutdown:clean
           - update:tags
           - migrate-send
+          - convert-to-template
+          - eject-cd
           - reboot:hard
           - revert-snapshot
           - shutdown:hard
@@ -49914,6 +52488,119 @@ components:
           type: string
         selector:
           type: string
+      required:
+      - href
+      type: object
+    WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoConfigBackup:
+      properties:
+        backupRepository:
+          type: string
+        data:
+          type: string
+        href:
+          type: string
+        id:
+          type: string
+        jobId:
+          type: string
+        jobName:
+          type: string
+        scheduleId:
+          type: string
+        scheduleName:
+          type: string
+        timestamp:
+          format: double
+          type: number
+        type:
+          enum:
+          - xo-config-backup
+          type: string
+      required:
+      - href
+      type: object
+    WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup:
+      properties:
+        backupRepository:
+          type: string
+        href:
+          type: string
+        id:
+          type: string
+        jobId:
+          type: string
+        jobName:
+          type: string
+        pool:
+          $ref: "#/components/schemas/XenApiPool"
+        poolMaster:
+          $ref: "#/components/schemas/XenApiHost"
+        scheduleId:
+          type: string
+        scheduleName:
+          type: string
+        timestamp:
+          format: double
+          type: number
+        type:
+          enum:
+          - xo-pool-metadata-backup
+          type: string
+      required:
+      - href
+      type: object
+    WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoVmBackup:
+      properties:
+        backupRepository:
+          type: string
+        differencingVhds:
+          format: double
+          type: number
+        disks:
+          items:
+            $ref: "#/components/schemas/PartialUnbrandAnyXoBackupArchiveVariantXoVmBackup_disks_inner"
+          type: array
+        dynamicVhds:
+          format: double
+          type: number
+        href:
+          type: string
+        id:
+          type: string
+        isImmutable:
+          type: boolean
+        jobId:
+          type: string
+        mode:
+          enum:
+          - full
+          - delta
+          type: string
+        scheduleId:
+          type: string
+        size:
+          description: Transferred size
+          format: double
+          type: number
+        sizeOnDisk:
+          description: "Space used on the backup repository, if known"
+          format: double
+          type: number
+        tags:
+          items:
+            type: string
+          type: array
+        timestamp:
+          format: double
+          type: number
+        type:
+          enum:
+          - xo-vm-backup
+          type: string
+        vm:
+          $ref: "#/components/schemas/PartialUnbrandAnyXoBackupArchiveVariantXoVmBackup_vm"
+        withMemory:
+          type: boolean
       required:
       - href
       type: object
@@ -51116,6 +53803,11 @@ components:
       - $ref: "#/components/schemas/WithHrefPartialUnbrandAnyPrivilegeVariantVmTemplate"
       - $ref: "#/components/schemas/WithHrefPartialUnbrandAnyPrivilegeVariantVm"
       - $ref: "#/components/schemas/WithHrefPartialUnbrandAnyPrivilegeVariantVtpm"
+    WithHref_Partial_Unbrand_AnyXoBackupArchive___:
+      anyOf:
+      - $ref: "#/components/schemas/WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoConfigBackup"
+      - $ref: "#/components/schemas/WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoVmBackup"
+      - $ref: "#/components/schemas/WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup"
     WithHref_Partial_Unbrand_Exclude_XoAclRole._isTemplate-true_____:
       allOf:
       - $ref: "#/components/schemas/Partial_Unbrand_Exclude_XoAclRole._isTemplate-true____"
@@ -51167,6 +53859,15 @@ components:
       - $ref: "#/components/schemas/WithHrefPartialUnbrandXoBrowserMediaSessionVariantInserting"
       - $ref: "#/components/schemas/WithHrefPartialUnbrandXoBrowserMediaSessionVariantInserted"
       - $ref: "#/components/schemas/WithHrefPartialUnbrandXoBrowserMediaSessionVariantEjecting"
+    WithHref_Partial_Unbrand_XoConfigBackupArchive___:
+      allOf:
+      - $ref: "#/components/schemas/Partial_Unbrand_XoConfigBackupArchive__"
+      - properties:
+          href:
+            type: string
+        required:
+        - href
+        type: object
     WithHref_Partial_Unbrand_XoGroup___:
       allOf:
       - $ref: "#/components/schemas/Partial_Unbrand_XoGroup__"
@@ -51355,15 +54056,6 @@ components:
     WithHref_Partial_Unbrand_XoVdi___:
       allOf:
       - $ref: "#/components/schemas/Partial_Unbrand_XoVdi__"
-      - properties:
-          href:
-            type: string
-        required:
-        - href
-        type: object
-    WithHref_Partial_Unbrand_XoVmBackupArchive___:
-      allOf:
-      - $ref: "#/components/schemas/Partial_Unbrand_XoVmBackupArchive__"
       - properties:
           href:
             type: string
@@ -51912,6 +54604,504 @@ components:
       - url
       - version
       type: object
+    XenApiHost:
+      additionalProperties: false
+      properties:
+        $ref:
+          $ref: "#/components/schemas/Branded_host_"
+        API_version_major:
+          format: double
+          type: number
+        API_version_minor:
+          format: double
+          type: number
+        API_version_vendor:
+          type: string
+        API_version_vendor_implementation:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        PBDs:
+          items:
+            $ref: "#/components/schemas/Branded_PBD_"
+          type: array
+        PCIs:
+          items:
+            $ref: "#/components/schemas/Branded_PCI_"
+          type: array
+        PGPUs:
+          items:
+            $ref: "#/components/schemas/Branded_PGPU_"
+          type: array
+        PIFs:
+          items:
+            $ref: "#/components/schemas/Branded_PIF_"
+          type: array
+        PUSBs:
+          items:
+            $ref: "#/components/schemas/Branded_PUSB_"
+          type: array
+        address:
+          type: string
+        allowed_operations:
+          items:
+            $ref: "#/components/schemas/HOST_ALLOWED_OPERATIONS"
+          type: array
+        bios_strings:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        blobs:
+          additionalProperties:
+            $ref: "#/components/schemas/Branded_blob_"
+          description: Construct a type with a set of properties K of type T
+          properties: {}
+          type: object
+        capabilities:
+          items:
+            type: string
+          type: array
+        certificates:
+          items:
+            $ref: "#/components/schemas/Branded_Certificate_"
+          type: array
+        chipset_info:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        control_domain:
+          $ref: "#/components/schemas/XenApiHost_control_domain"
+        cpu_configuration:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        cpu_info:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        crash_dump_sr:
+          $ref: "#/components/schemas/XenApiHost_crash_dump_sr"
+        crashdumps:
+          items:
+            $ref: "#/components/schemas/Branded_host_crashdump_"
+          type: array
+        current_operations:
+          description: Construct a type with a set of properties K of type T
+          properties: {}
+          type: object
+        display:
+          $ref: "#/components/schemas/HOST_DISPLAY"
+        edition:
+          type: string
+        editions:
+          items:
+            type: string
+          type: array
+        enabled:
+          type: boolean
+        external_auth_configuration:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        external_auth_service_name:
+          type: string
+        external_auth_type:
+          type: string
+        features:
+          items:
+            $ref: "#/components/schemas/Branded_Feature_"
+          type: array
+        guest_VCPUs_params:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        ha_network_peers:
+          items:
+            type: string
+          type: array
+        ha_statefiles:
+          items:
+            type: string
+          type: array
+        host_CPUs:
+          items:
+            $ref: "#/components/schemas/Branded_host_cpu_"
+          type: array
+        hostname:
+          type: string
+        https_only:
+          type: boolean
+        iscsi_iqn:
+          type: string
+        last_software_update:
+          type: string
+        last_update_hash:
+          type: string
+        latest_synced_updates_applied:
+          $ref: "#/components/schemas/LATEST_SYNCED_UPDATES_APPLIED_STATE"
+        license_params:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        license_server:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        local_cache_sr:
+          $ref: "#/components/schemas/XenApiHost_crash_dump_sr"
+        logging:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        memory_overhead:
+          format: double
+          type: number
+        metrics:
+          $ref: "#/components/schemas/Branded_host_metrics_"
+        multipathing:
+          type: boolean
+        name_description:
+          type: string
+        name_label:
+          type: string
+        numa_affinity_policy:
+          $ref: "#/components/schemas/HOST_NUMA_AFFINITY_POLICY"
+        other_config:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        patches:
+          deprecated: true
+          items:
+            $ref: "#/components/schemas/Branded_host_patch_"
+          type: array
+        pending_guidances:
+          items:
+            $ref: "#/components/schemas/UPDATE_GUIDANCES"
+          type: array
+        pending_guidances_full:
+          items:
+            $ref: "#/components/schemas/UPDATE_GUIDANCES"
+          type: array
+        pending_guidances_recommended:
+          items:
+            $ref: "#/components/schemas/UPDATE_GUIDANCES"
+          type: array
+        power_on_config:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        power_on_mode:
+          type: string
+        resident_VMs:
+          items:
+            $ref: "#/components/schemas/Branded_VM_"
+          type: array
+        sched_policy:
+          type: string
+        software_version:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        ssl_legacy:
+          deprecated: true
+          type: boolean
+        supported_bootloaders:
+          items:
+            type: string
+          type: array
+        suspend_image_sr:
+          $ref: "#/components/schemas/XenApiHost_crash_dump_sr"
+        tags:
+          items:
+            type: string
+          type: array
+        tls_verification_enabled:
+          type: boolean
+        uefi_certificates:
+          deprecated: true
+          type: string
+        updates:
+          items:
+            $ref: "#/components/schemas/Branded_pool_update_"
+          type: array
+        updates_requiring_reboot:
+          items:
+            $ref: "#/components/schemas/Branded_pool_update_"
+          type: array
+        uuid:
+          type: string
+        virtual_hardware_platform_versions:
+          items:
+            format: double
+            type: number
+          type: array
+      required:
+      - $ref
+      - API_version_major
+      - API_version_minor
+      - API_version_vendor
+      - API_version_vendor_implementation
+      - PBDs
+      - PCIs
+      - PGPUs
+      - PIFs
+      - address
+      - allowed_operations
+      - bios_strings
+      - blobs
+      - capabilities
+      - chipset_info
+      - cpu_configuration
+      - cpu_info
+      - crash_dump_sr
+      - crashdumps
+      - current_operations
+      - display
+      - edition
+      - enabled
+      - external_auth_configuration
+      - external_auth_service_name
+      - external_auth_type
+      - guest_VCPUs_params
+      - ha_network_peers
+      - ha_statefiles
+      - host_CPUs
+      - hostname
+      - license_params
+      - license_server
+      - local_cache_sr
+      - logging
+      - memory_overhead
+      - metrics
+      - name_description
+      - name_label
+      - other_config
+      - power_on_config
+      - power_on_mode
+      - resident_VMs
+      - sched_policy
+      - software_version
+      - supported_bootloaders
+      - suspend_image_sr
+      - tags
+      - uuid
+      - virtual_hardware_platform_versions
+      type: object
+    XenApiPool:
+      additionalProperties: false
+      properties:
+        $ref:
+          $ref: "#/components/schemas/Branded_pool_"
+        allowed_operations:
+          items:
+            $ref: "#/components/schemas/POOL_ALLOWED_OPERATIONS"
+          type: array
+        blobs:
+          additionalProperties:
+            $ref: "#/components/schemas/Branded_blob_"
+          description: Construct a type with a set of properties K of type T
+          properties: {}
+          type: object
+        client_certificate_auth_enabled:
+          type: boolean
+        client_certificate_auth_name:
+          type: string
+        coordinator_bias:
+          type: boolean
+        cpu_info:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        crash_dump_SR:
+          $ref: "#/components/schemas/XenApiHost_crash_dump_sr"
+        current_operations:
+          description: Construct a type with a set of properties K of type T
+          properties: {}
+          type: object
+        custom_uefi_certificates:
+          type: string
+        default_SR:
+          $ref: "#/components/schemas/XenApiHost_crash_dump_sr"
+        ext_auth_max_threads:
+          format: double
+          type: number
+        guest_agent_config:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        gui_config:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        ha_allow_overcommit:
+          type: boolean
+        ha_cluster_stack:
+          type: string
+        ha_configuration:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        ha_enabled:
+          type: boolean
+        ha_host_failures_to_tolerate:
+          format: double
+          type: number
+        ha_overcommitted:
+          type: boolean
+        ha_plan_exists_for:
+          format: double
+          type: number
+        ha_reboot_vm_on_internal_shutdown:
+          type: boolean
+        ha_statefiles:
+          items:
+            type: string
+          type: array
+        health_check_config:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        igmp_snooping_enabled:
+          type: boolean
+        is_psr_pending:
+          type: boolean
+        last_update_sync:
+          type: string
+        live_patching_disabled:
+          type: boolean
+        local_auth_max_threads:
+          format: double
+          type: number
+        master:
+          $ref: "#/components/schemas/Branded_host_"
+        metadata_VDIs:
+          items:
+            $ref: "#/components/schemas/Branded_VDI_"
+          type: array
+        migration_compression:
+          type: boolean
+        name_description:
+          type: string
+        name_label:
+          type: string
+        other_config:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        policy_no_vendor_device:
+          type: boolean
+        redo_log_enabled:
+          type: boolean
+        redo_log_vdi:
+          $ref: "#/components/schemas/XenApiPool_redo_log_vdi"
+        repositories:
+          items:
+            $ref: "#/components/schemas/Branded_Repository_"
+          type: array
+        repository_proxy_password:
+          $ref: "#/components/schemas/XenApiPool_repository_proxy_password"
+        repository_proxy_url:
+          type: string
+        repository_proxy_username:
+          type: string
+        restrictions:
+          description: Construct a type with a set of properties K of type T
+          example: {}
+          properties: {}
+          type: object
+        suspend_image_SR:
+          $ref: "#/components/schemas/XenApiHost_crash_dump_sr"
+        tags:
+          items:
+            type: string
+          type: array
+        telemetry_frequency:
+          $ref: "#/components/schemas/TELEMETRY_FREQUENCY"
+        telemetry_next_collection:
+          type: string
+        telemetry_uuid:
+          $ref: "#/components/schemas/XenApiPool_repository_proxy_password"
+        tls_verification_enabled:
+          type: boolean
+        uefi_certificates:
+          type: string
+        update_sync_day:
+          format: double
+          type: number
+        update_sync_enabled:
+          type: boolean
+        update_sync_frequency:
+          $ref: "#/components/schemas/UPDATE_SYNC_FREQUENCY"
+        uuid:
+          type: string
+        vswitch_controller:
+          deprecated: true
+          type: string
+        wlb_enabled:
+          type: boolean
+        wlb_url:
+          type: string
+        wlb_username:
+          type: string
+        wlb_verify_cert:
+          deprecated: true
+          type: boolean
+      required:
+      - $ref
+      - allowed_operations
+      - blobs
+      - coordinator_bias
+      - cpu_info
+      - crash_dump_SR
+      - current_operations
+      - default_SR
+      - guest_agent_config
+      - gui_config
+      - ha_allow_overcommit
+      - ha_cluster_stack
+      - ha_configuration
+      - ha_enabled
+      - ha_host_failures_to_tolerate
+      - ha_overcommitted
+      - ha_plan_exists_for
+      - ha_statefiles
+      - health_check_config
+      - master
+      - metadata_VDIs
+      - name_description
+      - name_label
+      - other_config
+      - policy_no_vendor_device
+      - redo_log_enabled
+      - redo_log_vdi
+      - restrictions
+      - suspend_image_SR
+      - tags
+      - uuid
+      - wlb_enabled
+      - wlb_url
+      - wlb_username
+      type: object
     XoAuditPluginConfiguration:
       example:
         active: true
@@ -52428,11 +55618,16 @@ components:
       example:
         xo5: xo5
         xo6: xo6
+        xo6AllowNonAdminUsers: true
       properties:
         xo5:
           type: string
         xo6:
           type: string
+        xo6AllowNonAdminUsers:
+          type: boolean
+      required:
+      - xo6AllowNonAdminUsers
       type: object
     XoIpmiSensorsPluginConfiguration:
       properties:
@@ -53407,6 +56602,7 @@ components:
         - chainPaths
         datastoreId:
           undefined: v2v-datastore
+        datastoreUrl: datastoreUrl
         isEncrypted: true
         isRdm: true
         key:
@@ -53423,6 +56619,8 @@ components:
           type: array
         datastoreId:
           $ref: "#/components/schemas/Branded_v2v-datastore_"
+        datastoreUrl:
+          type: string
         isEncrypted:
           type: boolean
         isRdm:
@@ -53545,6 +56743,7 @@ components:
             - chainPaths
             datastoreId:
               undefined: v2v-datastore
+            datastoreUrl: datastoreUrl
             isEncrypted: true
             isRdm: true
             key:
@@ -53557,6 +56756,7 @@ components:
             - chainPaths
             datastoreId:
               undefined: v2v-datastore
+            datastoreUrl: datastoreUrl
             isEncrypted: true
             isRdm: true
             key:
@@ -53600,6 +56800,7 @@ components:
             - chainPaths
             datastoreId:
               undefined: v2v-datastore
+            datastoreUrl: datastoreUrl
             isEncrypted: true
             isRdm: true
             key:
@@ -53612,6 +56813,7 @@ components:
             - chainPaths
             datastoreId:
               undefined: v2v-datastore
+            datastoreUrl: datastoreUrl
             isEncrypted: true
             isRdm: true
             key:
@@ -53777,6 +56979,7 @@ components:
           - chainPaths
           datastoreId:
             undefined: v2v-datastore
+          datastoreUrl: datastoreUrl
           isEncrypted: true
           isRdm: true
           key:
@@ -53789,6 +56992,7 @@ components:
           - chainPaths
           datastoreId:
             undefined: v2v-datastore
+          datastoreUrl: datastoreUrl
           isEncrypted: true
           isRdm: true
           key:
@@ -54655,6 +57859,13 @@ components:
       required:
       - network
       type: object
+    UpgradeProxy_request:
+      properties:
+        force:
+          type: boolean
+        ignoreRunningJobs:
+          type: boolean
+      type: object
     GetProxyHealth_200_response:
       example:
         success: true
@@ -54664,6 +57875,12 @@ components:
           type: boolean
       required:
       - success
+      type: object
+    AbortTask_request:
+      properties:
+        skipCleanup:
+          description: Also stop the cleanup of the task. Defaults to false.
+          type: boolean
       type: object
     CreateUser_request:
       properties:
@@ -54722,6 +57939,29 @@ components:
       required:
       - token
       type: object
+    DisableOtp_request:
+      properties:
+        otp:
+          type: string
+      type: object
+    EnableOtp_request:
+      properties:
+        otp:
+          type: string
+        secret:
+          type: string
+      required:
+      - otp
+      - secret
+      type: object
+    UpdateAuthenticationToken_request:
+      properties:
+        description:
+          nullable: true
+          type: string
+      required:
+      - description
+      type: object
     CreateVbd_request:
       allOf:
       - $ref: "#/components/schemas/Omit_Unbrand_Parameters_Xapi_91_VBD_create_93___91_0_93__.VM-or-VDI_"
@@ -54740,6 +57980,13 @@ components:
           type: string
       required:
       - srId
+      type: object
+    ChangeVifMac_request:
+      properties:
+        MAC:
+          type: string
+      required:
+      - MAC
       type: object
     CloneVm_request_anyOf:
       properties:
@@ -54764,6 +58011,13 @@ components:
       anyOf:
       - $ref: "#/components/schemas/CloneVm_request_anyOf"
       - $ref: "#/components/schemas/CloneVm_request_anyOf_1"
+    EjectCdVm_request:
+      properties:
+        vbdIds:
+          items:
+            type: string
+          type: array
+      type: object
     InsertBrowserIso_request:
       properties:
         browserMediaId:
@@ -55048,6 +58302,42 @@ components:
       - format: double
         type: number
       - $ref: "#/components/schemas/IsEmptyData"
+    PartialUnbrandAnyXoBackupArchiveVariantXoVmBackup_disks_inner:
+      properties:
+        id:
+          type: string
+        isDifferencing:
+          type: boolean
+        name:
+          type: string
+        sizeOnDisk:
+          format: double
+          type: number
+        uuid:
+          type: string
+      required:
+      - id
+      - name
+      - uuid
+      type: object
+    PartialUnbrandAnyXoBackupArchiveVariantXoVmBackup_vm:
+      properties:
+        name_description:
+          type: string
+        name_label:
+          type: string
+        tags:
+          items:
+            type: string
+          type: array
+        uuid:
+          type: string
+      required:
+      - name_description
+      - name_label
+      - tags
+      - uuid
+      type: object
     PartialUnbrandAnyXoBackupJobVariantBackup_settings:
       allOf:
       - $ref: "#/components/schemas/XoVmBackupJobGeneralSettings"
@@ -55504,6 +58794,8 @@ components:
         objectType:
           enum:
           - backup
+          - backup-repository
+          - schedule
           - pool
           - VBD
           - host
@@ -55533,14 +58825,13 @@ components:
           - backup-archive
           - backup-job
           - backup-log
-          - backup-repository
           - browser-media
           - group
           - plugin
           - restore
           - restore-log
-          - schedule
           - server
+          - xo-config-backup-archive
           - acl-privilege
           - acl-role
           type: string
@@ -55557,47 +58848,70 @@ components:
         userId:
           type: string
       type: object
-    Partial_Unbrand_XoVmBackupArchive___disks_inner:
+    Partial_Unbrand_XoUser___preferences_sshKeys_inner:
       example:
-        id: id
-        name: name
-        uuid: uuid
+        key: key
+        title: title
       properties:
-        id:
+        key:
           type: string
-        name:
-          type: string
-        uuid:
+        title:
           type: string
       required:
-      - id
-      - name
-      - uuid
+      - key
+      - title
       type: object
-    Partial_Unbrand_XoVmBackupArchive___vm:
+    Partial_Unbrand_XoUser___preferences_xsCredentials:
       example:
-        name_description: name_description
-        name_label: name_label
-        tags:
-        - tags
-        - tags
-        uuid: uuid
+        apikey: apikey
+        username: username
       properties:
-        name_description:
+        apikey:
           type: string
-        name_label:
-          type: string
-        tags:
-          items:
-            type: string
-          type: array
-        uuid:
+        username:
           type: string
       required:
-      - name_description
-      - name_label
-      - tags
-      - uuid
+      - apikey
+      - username
+      type: object
+    Partial_Unbrand_XoUser___preferences:
+      example:
+        defaultHomeFilters:
+          key: defaultHomeFilters
+        filters:
+          key:
+            key: filters
+        otp: otp
+        sshKeys:
+        - key: key
+          title: title
+        - key: key
+          title: title
+        xsCredentials:
+          apikey: apikey
+          username: username
+      properties:
+        defaultHomeFilters:
+          additionalProperties:
+            type: string
+          properties: {}
+          type: object
+        filters:
+          additionalProperties:
+            additionalProperties:
+              type: string
+            properties: {}
+            type: object
+          properties: {}
+          type: object
+        otp:
+          type: string
+        sshKeys:
+          items:
+            $ref: "#/components/schemas/Partial_Unbrand_XoUser___preferences_sshKeys_inner"
+          type: array
+        xsCredentials:
+          $ref: "#/components/schemas/Partial_Unbrand_XoUser___preferences_xsCredentials"
       type: object
     Partial_Unbrand_XoVmController___CPUs:
       example:
@@ -56352,18 +59666,20 @@ components:
         - backupRepository: backupRepository
           id: id
           size: 0.8008281904610115
-          timestamp: 6.027456183070403
+          sizeOnDisk: 6.027456183070403
+          timestamp: 1.4658129805029452
         - backupRepository: backupRepository
           id: id
           size: 0.8008281904610115
-          timestamp: 6.027456183070403
+          sizeOnDisk: 6.027456183070403
+          timestamp: 1.4658129805029452
         lastRuns:
         - backupJobId: backupJobId
           status: status
-          timestamp: 1.4658129805029452
+          timestamp: 5.962133916683182
         - backupJobId: backupJobId
           status: status
-          timestamp: 1.4658129805029452
+          timestamp: 5.962133916683182
         replication: "{}"
         vmProtection: protected
       properties:
@@ -56515,6 +59831,22 @@ components:
       - date
       - description
       type: object
+    XenApiHost_control_domain:
+      anyOf:
+      - $ref: "#/components/schemas/Branded_VM_"
+      - $ref: "#/components/schemas/OPAQUE_REF_NULL"
+    XenApiHost_crash_dump_sr:
+      anyOf:
+      - $ref: "#/components/schemas/Branded_SR_"
+      - $ref: "#/components/schemas/OPAQUE_REF_NULL"
+    XenApiPool_redo_log_vdi:
+      anyOf:
+      - $ref: "#/components/schemas/Branded_VDI_"
+      - $ref: "#/components/schemas/OPAQUE_REF_NULL"
+    XenApiPool_repository_proxy_password:
+      anyOf:
+      - $ref: "#/components/schemas/Branded_secret_"
+      - $ref: "#/components/schemas/OPAQUE_REF_NULL"
     XoAuditPluginConfigurationSchema_properties_active:
       example:
         description: description
@@ -58413,6 +61745,7 @@ components:
           - server
           - task
           - user
+          - xo-config-backup-archive
           - acl-privilege
           - acl-role
           type: string

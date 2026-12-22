@@ -15,6 +15,10 @@ const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
         ._('star');
 const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
+    _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_delete =
+    const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
+        ._('delete');
+const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_read =
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
         ._('read');
@@ -22,6 +26,10 @@ const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_mount =
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
         ._('mount');
+const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
+    _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_healthCheck =
+    const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
+        ._('healthCheck');
 const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_unknownDefaultOpenApi =
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
@@ -35,10 +43,14 @@ SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_export_;
     case 'star':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_star;
+    case 'delete':
+      return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_delete;
     case 'read':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_read;
     case 'mount':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_mount;
+    case 'healthCheck':
+      return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_healthCheck;
     case 'unknownDefaultOpenApi':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_unknownDefaultOpenApi;
     default:
@@ -53,8 +65,10 @@ final BuiltSet<
         SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum>(const <SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum>[
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_export_,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_star,
+  _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_delete,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_read,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_mount,
+  _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_healthCheck,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantBackupArchiveActionEnum_unknownDefaultOpenApi,
 ]);
 

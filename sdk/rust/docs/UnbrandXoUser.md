@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **lastname** | Option<**String**> |  | [optional]
 **name** | Option<**String**> |  | [optional]
 **permission** | **Permission** |  (enum: none, admin) | 
-**preferences** | **serde_json::Value** | Construct a type with a set of properties K of type T | 
+**preferences** | [**models::PartialUnbrandXoUserPreferences**](PartialUnbrandXoUserPreferences.md) |  | 
 **pw_hash** | Option<**String**> |  | [optional]
 **username** | Option<**String**> |  | [optional]
 

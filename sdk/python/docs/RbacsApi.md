@@ -1677,7 +1677,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_acl_v2_privilege**
-> update_acl_v2_privilege(id, unbrand_safe_omit_partial_any_privilege_id_or_role_id)
+> update_acl_v2_privilege(id, unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null)
 
 Required privileges:
 - resource: acl-privilege, action: update (grants all fields)
@@ -1693,7 +1693,7 @@ Required privileges:
 
 ```python
 import xenorchestra_client
-from xenorchestra_client.models.unbrand_safe_omit_partial_any_privilege_id_or_role_id import UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId
+from xenorchestra_client.models.unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null import UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull
 from xenorchestra_client.rest import ApiException
 from pprint import pprint
 
@@ -1725,10 +1725,10 @@ with xenorchestra_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = xenorchestra_client.RbacsApi(api_client)
     id = '784bd959-08de-4b26-b575-92ded5aef872' # str | 
-    unbrand_safe_omit_partial_any_privilege_id_or_role_id = {"action":"read","effect":"allow","resource":"alarm","selector":"id:784bd959-08de-4b26-b575-92ded5aef872"} # UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId | 
+    unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null = {"action":"read","effect":"allow","resource":"alarm","selector":"id:784bd959-08de-4b26-b575-92ded5aef872"} # UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull | 
 
     try:
-        api_instance.update_acl_v2_privilege(id, unbrand_safe_omit_partial_any_privilege_id_or_role_id)
+        api_instance.update_acl_v2_privilege(id, unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null)
     except Exception as e:
         print("Exception when calling RbacsApi->update_acl_v2_privilege: %s\n" % e)
 ```
@@ -1741,7 +1741,7 @@ with xenorchestra_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  | 
- **unbrand_safe_omit_partial_any_privilege_id_or_role_id** | [**UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId**](UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId.md)|  | 
+ **unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null** | [**UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull**](UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull.md)|  | 
 
 ### Return type
 

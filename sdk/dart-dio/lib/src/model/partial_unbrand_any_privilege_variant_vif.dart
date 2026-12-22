@@ -25,7 +25,7 @@ abstract class PartialUnbrandAnyPrivilegeVariantVif
             PartialUnbrandAnyPrivilegeVariantVifBuilder> {
   @BuiltValueField(wireName: r'action')
   PartialUnbrandAnyPrivilegeVariantVifActionEnum? get action;
-  // enum actionEnum {  update,  *,  create,  delete,  read,  update:other_config,  connect,  disconnect,  update:allowedIpv4Addresses,  update:allowedIpv6Addresses,  update:lockingMode,  update:rateLimit,  update:txChecksumming,  };
+  // enum actionEnum {  update,  *,  create,  delete,  read,  update:other_config,  connect,  disconnect,  change-mac,  update:allowedIpv4Addresses,  update:allowedIpv6Addresses,  update:lockingMode,  update:networkId,  update:rateLimit,  update:trunks,  update:txChecksumming,  };
 
   @BuiltValueField(wireName: r'effect')
   PartialUnbrandAnyPrivilegeVariantVifEffectEnum? get effect;
@@ -250,6 +250,9 @@ class PartialUnbrandAnyPrivilegeVariantVifActionEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'disconnect')
   static const PartialUnbrandAnyPrivilegeVariantVifActionEnum disconnect =
       _$partialUnbrandAnyPrivilegeVariantVifActionEnum_disconnect;
+  @BuiltValueEnumConst(wireName: r'change-mac')
+  static const PartialUnbrandAnyPrivilegeVariantVifActionEnum changeMac =
+      _$partialUnbrandAnyPrivilegeVariantVifActionEnum_changeMac;
   @BuiltValueEnumConst(wireName: r'update:allowedIpv4Addresses')
   static const PartialUnbrandAnyPrivilegeVariantVifActionEnum
       updateColonAllowedIpv4Addresses =
@@ -262,10 +265,18 @@ class PartialUnbrandAnyPrivilegeVariantVifActionEnum extends EnumClass {
   static const PartialUnbrandAnyPrivilegeVariantVifActionEnum
       updateColonLockingMode =
       _$partialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonLockingMode;
+  @BuiltValueEnumConst(wireName: r'update:networkId')
+  static const PartialUnbrandAnyPrivilegeVariantVifActionEnum
+      updateColonNetworkId =
+      _$partialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonNetworkId;
   @BuiltValueEnumConst(wireName: r'update:rateLimit')
   static const PartialUnbrandAnyPrivilegeVariantVifActionEnum
       updateColonRateLimit =
       _$partialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonRateLimit;
+  @BuiltValueEnumConst(wireName: r'update:trunks')
+  static const PartialUnbrandAnyPrivilegeVariantVifActionEnum
+      updateColonTrunks =
+      _$partialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonTrunks;
   @BuiltValueEnumConst(wireName: r'update:txChecksumming')
   static const PartialUnbrandAnyPrivilegeVariantVifActionEnum
       updateColonTxChecksumming =
@@ -307,14 +318,20 @@ class PartialUnbrandAnyPrivilegeVariantVifActionEnum extends EnumClass {
         return connect;
       case r'disconnect':
         return disconnect;
+      case r'change-mac':
+        return changeMac;
       case r'update:allowedIpv4Addresses':
         return updateColonAllowedIpv4Addresses;
       case r'update:allowedIpv6Addresses':
         return updateColonAllowedIpv6Addresses;
       case r'update:lockingMode':
         return updateColonLockingMode;
+      case r'update:networkId':
+        return updateColonNetworkId;
       case r'update:rateLimit':
         return updateColonRateLimit;
+      case r'update:trunks':
+        return updateColonTrunks;
       case r'update:txChecksumming':
         return updateColonTxChecksumming;
       default:
@@ -331,12 +348,15 @@ class PartialUnbrandAnyPrivilegeVariantVifActionEnum extends EnumClass {
     if (identical(this, updateColonOtherConfig)) return r'update:other_config';
     if (identical(this, connect)) return r'connect';
     if (identical(this, disconnect)) return r'disconnect';
+    if (identical(this, changeMac)) return r'change-mac';
     if (identical(this, updateColonAllowedIpv4Addresses))
       return r'update:allowedIpv4Addresses';
     if (identical(this, updateColonAllowedIpv6Addresses))
       return r'update:allowedIpv6Addresses';
     if (identical(this, updateColonLockingMode)) return r'update:lockingMode';
+    if (identical(this, updateColonNetworkId)) return r'update:networkId';
     if (identical(this, updateColonRateLimit)) return r'update:rateLimit';
+    if (identical(this, updateColonTrunks)) return r'update:trunks';
     if (identical(this, updateColonTxChecksumming))
       return r'update:txChecksumming';
     if (identical(this, unknownDefaultOpenApi))

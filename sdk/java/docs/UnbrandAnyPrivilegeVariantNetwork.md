@@ -26,6 +26,7 @@
 | DELETE | &quot;delete&quot; |
 | READ | &quot;read&quot; |
 | UPDATE_TAGS | &quot;update:tags&quot; |
+| ALLOW_VIF | &quot;allow-vif&quot; |
 | UPDATE_OTHER_CONFIG | &quot;update:other_config&quot; |
 | UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 

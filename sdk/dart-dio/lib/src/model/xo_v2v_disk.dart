@@ -18,6 +18,7 @@ part 'xo_v2v_disk.g.dart';
 /// * [capacity]
 /// * [chainPaths]
 /// * [datastoreId]
+/// * [datastoreUrl]
 /// * [isEncrypted]
 /// * [isRdm]
 /// * [key]
@@ -33,6 +34,9 @@ abstract class XoV2vDisk implements Built<XoV2vDisk, XoV2vDiskBuilder> {
 
   @BuiltValueField(wireName: r'datastoreId')
   BrandedV2vDatastore get datastoreId;
+
+  @BuiltValueField(wireName: r'datastoreUrl')
+  String? get datastoreUrl;
 
   @BuiltValueField(wireName: r'isEncrypted')
   bool get isEncrypted;
@@ -88,6 +92,13 @@ class _$XoV2vDiskSerializer implements PrimitiveSerializer<XoV2vDisk> {
       object.datastoreId,
       specifiedType: const FullType(BrandedV2vDatastore),
     );
+    if (object.datastoreUrl != null) {
+      yield r'datastoreUrl';
+      yield serializers.serialize(
+        object.datastoreUrl,
+        specifiedType: const FullType(String),
+      );
+    }
     yield r'isEncrypted';
     yield serializers.serialize(
       object.isEncrypted,
@@ -158,6 +169,14 @@ class _$XoV2vDiskSerializer implements PrimitiveSerializer<XoV2vDisk> {
             specifiedType: const FullType(BrandedV2vDatastore),
           ) as BrandedV2vDatastore;
           result.datastoreId.replace(valueDes);
+          break;
+        case r'datastoreUrl':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.datastoreUrl = valueDes;
           break;
         case r'isEncrypted':
           final valueDes = serializers.deserialize(

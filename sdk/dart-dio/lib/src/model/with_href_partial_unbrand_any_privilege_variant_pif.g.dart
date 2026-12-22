@@ -7,11 +7,17 @@ part of 'with_href_partial_unbrand_any_privilege_variant_pif.dart';
 // **************************************************************************
 
 const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum
+    _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_forget =
+    const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum._('forget');
+const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_update =
     const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum._('update');
 const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_star =
     const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum._('star');
+const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum
+    _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_delete =
+    const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum._('delete');
 const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_read =
     const WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum._('read');
@@ -48,10 +54,14 @@ WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnumValueOf(
         String name) {
   switch (name) {
+    case 'forget':
+      return _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_forget;
     case 'update':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_update;
     case 'star':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_star;
+    case 'delete':
+      return _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_delete;
     case 'read':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_read;
     case 'updateColonDns':
@@ -76,8 +86,10 @@ WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum
 final BuiltSet<WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum>
     _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnumValues = BuiltSet<
         WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum>(const <WithHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum>[
+  _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_forget,
   _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_update,
   _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_star,
+  _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_delete,
   _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_read,
   _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonDns,
   _$withHrefPartialUnbrandAnyPrivilegeVariantPifActionEnum_updateColonGateway,

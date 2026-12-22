@@ -51,11 +51,11 @@ All URIs are relative to */rest/v0*
 
 ## abortTask
 
-> CreateActionReturnTypeVoid abortTask(id, sync)
+> CreateActionReturnTypeVoid abortTask(id, sync, abortTaskRequest)
 
 
 
-Required privilege: - resource: task, action: abort
+Required privilege: - resource: task, action: abort  Asks the task to stop. A backup job then runs its cleanup (removal of the snapshots, clean of the backup directory and merge of the backups) before it ends.  With &#x60;skipCleanup&#x60;, the cleanup is stopped too, so the job ends as soon as possible: the steps that have started complete, the next ones are not run, and a merge of VHD files stops between two blocks and is resumed by the next run. A merge of VHD directories already running completes, as the backup it merges cannot be read before. The VM is restarted and unblocked, and the remote unlocked. Snapshots, merges and files may be left, the next run of the job cleans them. It can be sent after a first abort of the task.  In a backup worker, the default, a worker that sends nothing for &#x60;backups.workerKillDelay&#x60; after the skip of the cleanup is killed: the restart of a VM shut down for an offline backup and the restore of its blocked operations may then not complete, and the lock of the remote stays until it is stale (up to 3 minutes on S3).  A backup job run by a proxy is aborted on the proxy, and with backup workers on the proxy, the default, its worker is killed after the &#x60;backups.workerKillDelay&#x60; of the proxy. On a proxy too old to abort a backup, the abort fails with &#x60;forbiddenOperation&#x60;, whose reason is &#x60;the proxy … is too old to abort a backup, upgrade it&#x60;, and the job goes on.
 
 ### Example
 
@@ -87,8 +87,9 @@ public class Example {
         TasksApi apiInstance = new TasksApi(defaultClient);
         String id = "0mdd1basu"; // String | 
         Boolean sync = true; // Boolean | 
+        AbortTaskRequest abortTaskRequest = new AbortTaskRequest(); // AbortTaskRequest | 
         try {
-            CreateActionReturnTypeVoid result = apiInstance.abortTask(id, sync);
+            CreateActionReturnTypeVoid result = apiInstance.abortTask(id, sync, abortTaskRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TasksApi#abortTask");
@@ -108,6 +109,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**|  | |
 | **sync** | **Boolean**|  | [optional] |
+| **abortTaskRequest** | [**AbortTaskRequest**](AbortTaskRequest.md)|  | [optional] |
 
 ### Return type
 
@@ -120,7 +122,7 @@ public class Example {
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 ### HTTP response details
@@ -135,11 +137,11 @@ public class Example {
 
 ## abortTaskWithHttpInfo
 
-> ApiResponse<CreateActionReturnTypeVoid> abortTaskWithHttpInfo(id, sync)
+> ApiResponse<CreateActionReturnTypeVoid> abortTaskWithHttpInfo(id, sync, abortTaskRequest)
 
 
 
-Required privilege: - resource: task, action: abort
+Required privilege: - resource: task, action: abort  Asks the task to stop. A backup job then runs its cleanup (removal of the snapshots, clean of the backup directory and merge of the backups) before it ends.  With &#x60;skipCleanup&#x60;, the cleanup is stopped too, so the job ends as soon as possible: the steps that have started complete, the next ones are not run, and a merge of VHD files stops between two blocks and is resumed by the next run. A merge of VHD directories already running completes, as the backup it merges cannot be read before. The VM is restarted and unblocked, and the remote unlocked. Snapshots, merges and files may be left, the next run of the job cleans them. It can be sent after a first abort of the task.  In a backup worker, the default, a worker that sends nothing for &#x60;backups.workerKillDelay&#x60; after the skip of the cleanup is killed: the restart of a VM shut down for an offline backup and the restore of its blocked operations may then not complete, and the lock of the remote stays until it is stale (up to 3 minutes on S3).  A backup job run by a proxy is aborted on the proxy, and with backup workers on the proxy, the default, its worker is killed after the &#x60;backups.workerKillDelay&#x60; of the proxy. On a proxy too old to abort a backup, the abort fails with &#x60;forbiddenOperation&#x60;, whose reason is &#x60;the proxy … is too old to abort a backup, upgrade it&#x60;, and the job goes on.
 
 ### Example
 
@@ -172,8 +174,9 @@ public class Example {
         TasksApi apiInstance = new TasksApi(defaultClient);
         String id = "0mdd1basu"; // String | 
         Boolean sync = true; // Boolean | 
+        AbortTaskRequest abortTaskRequest = new AbortTaskRequest(); // AbortTaskRequest | 
         try {
-            ApiResponse<CreateActionReturnTypeVoid> response = apiInstance.abortTaskWithHttpInfo(id, sync);
+            ApiResponse<CreateActionReturnTypeVoid> response = apiInstance.abortTaskWithHttpInfo(id, sync, abortTaskRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -195,6 +198,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**|  | |
 | **sync** | **Boolean**|  | [optional] |
+| **abortTaskRequest** | [**AbortTaskRequest**](AbortTaskRequest.md)|  | [optional] |
 
 ### Return type
 
@@ -207,7 +211,7 @@ ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 ### HTTP response details

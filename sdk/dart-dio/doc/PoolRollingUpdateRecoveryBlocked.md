@@ -9,7 +9,7 @@ import 'package:xenorchestra_generated_sdk/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **blockedReason** | **String** |  | 
-**poolId** | **String** |  | [optional] 
+**poolId** | [**BrandedPool**](BrandedPool.md) |  | [optional] 
 **runId** | **String** |  | [optional] 
 **status** | **String** |  | 
 
