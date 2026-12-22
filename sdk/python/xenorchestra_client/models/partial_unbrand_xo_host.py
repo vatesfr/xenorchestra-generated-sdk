@@ -34,9 +34,9 @@ class PartialUnbrandXoHost(BaseModel):
     Make all properties in T optional
     """ # noqa: E501
     pbds: Optional[List[StrictStr]] = Field(default=None, alias="$PBDs")
-    pcis: Optional[List[StrictStr]] = Field(default=None, alias="$PCIs")
-    pgpus: Optional[List[StrictStr]] = Field(default=None, alias="$PGPUs")
-    pifs: Optional[List[StrictStr]] = Field(default=None, alias="$PIFs")
+    dollar_pcis: Optional[List[StrictStr]] = Field(default=None, alias="$PCIs")
+    dollar_pgpus: Optional[List[StrictStr]] = Field(default=None, alias="$PGPUs")
+    dollar_pifs: Optional[List[StrictStr]] = Field(default=None, alias="$PIFs")
     pool: Optional[StrictStr] = Field(default=None, alias="$pool")
     pool_id: Optional[StrictStr] = Field(default=None, alias="$poolId")
     pcis: Optional[List[StrictStr]] = Field(default=None, alias="PCIs")

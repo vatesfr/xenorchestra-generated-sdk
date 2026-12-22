@@ -34,7 +34,7 @@ class UnbrandXoVmController(BaseModel):
     UnbrandXoVmController
     """ # noqa: E501
     vbds: List[StrictStr] = Field(alias="$VBDs")
-    vgpus: List[StrictStr] = Field(alias="$VGPUs")
+    dollar_vgpus: List[StrictStr] = Field(alias="$VGPUs")
     container: StrictStr = Field(alias="$container")
     pool: StrictStr = Field(alias="$pool")
     pool_id: StrictStr = Field(alias="$poolId")

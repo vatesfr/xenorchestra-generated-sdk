@@ -35,7 +35,7 @@ class WithHrefPartialUnbrandXoVmTemplate(BaseModel):
     WithHrefPartialUnbrandXoVmTemplate
     """ # noqa: E501
     vbds: Optional[List[StrictStr]] = Field(default=None, alias="$VBDs")
-    vgpus: Optional[List[StrictStr]] = Field(default=None, alias="$VGPUs")
+    dollar_vgpus: Optional[List[StrictStr]] = Field(default=None, alias="$VGPUs")
     container: Optional[StrictStr] = Field(default=None, alias="$container")
     pool: Optional[StrictStr] = Field(default=None, alias="$pool")
     pool_id: Optional[StrictStr] = Field(default=None, alias="$poolId")

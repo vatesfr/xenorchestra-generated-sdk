@@ -28,10 +28,10 @@ class UnbrandXoPgpu(BaseModel):
     """
     UnbrandXoPgpu
     """ # noqa: E501
-    host: StrictStr = Field(alias="$host")
+    dollar_host: StrictStr = Field(alias="$host")
     pool: StrictStr = Field(alias="$pool")
     pool_id: StrictStr = Field(alias="$poolId")
-    vgpus: List[StrictStr] = Field(alias="$vgpus")
+    dollar_vgpus: List[StrictStr] = Field(alias="$vgpus")
     xapi_ref: StrictStr = Field(alias="_xapiRef")
     dom0_access: PGPUDOM0ACCESS = Field(alias="dom0Access")
     enabled_vgpu_types: List[StrictStr] = Field(alias="enabledVgpuTypes")
