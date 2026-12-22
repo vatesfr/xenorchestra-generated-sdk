@@ -7,9 +7,9 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**$ref** | [**BrandedPool**](BrandedPool.md) |  |  |
+|**$ref** | **String** |  |  |
 |**allowedOperations** | **List&lt;POOLALLOWEDOPERATIONS&gt;** |  |  |
-|**blobs** | [**Map&lt;String, BrandedBlob&gt;**](BrandedBlob.md) | Construct a type with a set of properties K of type T |  |
+|**blobs** | **Map&lt;String, String&gt;** | Construct a type with a set of properties K of type T |  |
 |**clientCertificateAuthEnabled** | **Boolean** |  |  [optional] |
 |**clientCertificateAuthName** | **String** |  |  [optional] |
 |**coordinatorBias** | **Boolean** |  |  |
@@ -36,8 +36,8 @@
 |**lastUpdateSync** | **String** |  |  [optional] |
 |**livePatchingDisabled** | **Boolean** |  |  [optional] |
 |**localAuthMaxThreads** | **Double** |  |  [optional] |
-|**master** | [**BrandedHost**](BrandedHost.md) |  |  |
-|**metadataVDIs** | [**List&lt;BrandedVDI&gt;**](BrandedVDI.md) |  |  |
+|**master** | **String** |  |  |
+|**metadataVDIs** | **List&lt;String&gt;** |  |  |
 |**migrationCompression** | **Boolean** |  |  [optional] |
 |**nameDescription** | **String** |  |  |
 |**nameLabel** | **String** |  |  |
@@ -45,7 +45,7 @@
 |**policyNoVendorDevice** | **Boolean** |  |  |
 |**redoLogEnabled** | **Boolean** |  |  |
 |**redoLogVdi** | [**XenApiPoolRedoLogVdi**](XenApiPoolRedoLogVdi.md) |  |  |
-|**repositories** | [**List&lt;BrandedRepository&gt;**](BrandedRepository.md) |  |  [optional] |
+|**repositories** | **List&lt;String&gt;** |  |  [optional] |
 |**repositoryProxyPassword** | [**XenApiPoolRepositoryProxyPassword**](XenApiPoolRepositoryProxyPassword.md) |  |  [optional] |
 |**repositoryProxyUrl** | **String** |  |  [optional] |
 |**repositoryProxyUsername** | **String** |  |  [optional] |

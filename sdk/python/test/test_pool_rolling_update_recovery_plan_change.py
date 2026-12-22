@@ -36,14 +36,14 @@ class TestPoolRollingUpdateRecoveryPlanChange(unittest.TestCase):
         if include_optional:
             return PoolRollingUpdateRecoveryPlanChange(
                 added_host_ids = [
-                    null
+                    ''
                     ],
                 attempt = 1.337
             )
         else:
             return PoolRollingUpdateRecoveryPlanChange(
                 added_host_ids = [
-                    null
+                    ''
                     ],
                 attempt = 1.337,
         )

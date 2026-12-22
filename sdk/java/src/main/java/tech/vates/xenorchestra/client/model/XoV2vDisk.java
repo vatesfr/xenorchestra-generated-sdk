@@ -27,8 +27,6 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import tech.vates.xenorchestra.client.model.BrandedV2vDatastore;
-import tech.vates.xenorchestra.client.model.BrandedV2vDisk;
 import tech.vates.xenorchestra.client.model.V2VDISKMODE;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
@@ -60,7 +58,7 @@ public class XoV2vDisk {
 
   public static final String JSON_PROPERTY_DATASTORE_ID = "datastoreId";
   @javax.annotation.Nonnull
-  private BrandedV2vDatastore datastoreId;
+  private String datastoreId;
 
   public static final String JSON_PROPERTY_DATASTORE_URL = "datastoreUrl";
   @javax.annotation.Nullable
@@ -76,7 +74,7 @@ public class XoV2vDisk {
 
   public static final String JSON_PROPERTY_KEY = "key";
   @javax.annotation.Nonnull
-  private BrandedV2vDisk key;
+  private String key;
 
   public static final String JSON_PROPERTY_LABEL = "label";
   @javax.annotation.Nonnull
@@ -145,7 +143,7 @@ public class XoV2vDisk {
   }
 
 
-  public XoV2vDisk datastoreId(@javax.annotation.Nonnull BrandedV2vDatastore datastoreId) {
+  public XoV2vDisk datastoreId(@javax.annotation.Nonnull String datastoreId) {
     this.datastoreId = datastoreId;
     return this;
   }
@@ -157,14 +155,14 @@ public class XoV2vDisk {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_DATASTORE_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public BrandedV2vDatastore getDatastoreId() {
+  public String getDatastoreId() {
     return datastoreId;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_DATASTORE_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDatastoreId(@javax.annotation.Nonnull BrandedV2vDatastore datastoreId) {
+  public void setDatastoreId(@javax.annotation.Nonnull String datastoreId) {
     this.datastoreId = datastoreId;
   }
 
@@ -241,7 +239,7 @@ public class XoV2vDisk {
   }
 
 
-  public XoV2vDisk key(@javax.annotation.Nonnull BrandedV2vDisk key) {
+  public XoV2vDisk key(@javax.annotation.Nonnull String key) {
     this.key = key;
     return this;
   }
@@ -253,14 +251,14 @@ public class XoV2vDisk {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_KEY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public BrandedV2vDisk getKey() {
+  public String getKey() {
     return key;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_KEY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setKey(@javax.annotation.Nonnull BrandedV2vDisk key) {
+  public void setKey(@javax.annotation.Nonnull String key) {
     this.key = key;
   }
 
@@ -414,7 +412,7 @@ public class XoV2vDisk {
 
     // add `datastoreId` to the URL query string
     if (getDatastoreId() != null) {
-      joiner.add(getDatastoreId().toUrlQueryString(prefix + "datastoreId" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdatastoreId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDatastoreId()))));
     }
 
     // add `datastoreUrl` to the URL query string
@@ -434,7 +432,7 @@ public class XoV2vDisk {
 
     // add `key` to the URL query string
     if (getKey() != null) {
-      joiner.add(getKey().toUrlQueryString(prefix + "key" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%skey%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getKey()))));
     }
 
     // add `label` to the URL query string

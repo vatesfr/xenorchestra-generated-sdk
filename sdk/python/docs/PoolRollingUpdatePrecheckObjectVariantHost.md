@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**BrandedHost**](BrandedHost.md) |  | 
+**id** | **str** |  | 
 **reason** | **str** |  | [optional] 
 **type** | **str** |  | 
 

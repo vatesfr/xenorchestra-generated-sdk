@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct XoV2vPortGroup {
     #[serde(rename = "id")]
-    pub id: Box<models::BrandedV2vPortGroup>,
+    pub id: String,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "vlan", skip_serializing_if = "Option::is_none")]
@@ -22,9 +22,9 @@ pub struct XoV2vPortGroup {
 }
 
 impl XoV2vPortGroup {
-    pub fn new(id: models::BrandedV2vPortGroup, name: String) -> XoV2vPortGroup {
+    pub fn new(id: String, name: String) -> XoV2vPortGroup {
         XoV2vPortGroup {
-            id: Box::new(id),
+            id,
             name,
             vlan: None,
         }

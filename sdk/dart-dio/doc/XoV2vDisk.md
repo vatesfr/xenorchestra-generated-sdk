@@ -10,11 +10,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **capacity** | **double** |  | 
 **chainPaths** | **BuiltList&lt;String&gt;** |  | 
-**datastoreId** | [**BrandedV2vDatastore**](BrandedV2vDatastore.md) |  | 
+**datastoreId** | **String** |  | 
 **datastoreUrl** | **String** |  | [optional] 
 **isEncrypted** | **bool** |  | 
 **isRdm** | **bool** |  | 
-**key** | [**BrandedV2vDisk**](BrandedV2vDisk.md) |  | 
+**key** | **String** |  | 
 **label** | **String** |  | 
 **mode** | [**V2VDISKMODE**](V2VDISKMODE.md) |  | 
 

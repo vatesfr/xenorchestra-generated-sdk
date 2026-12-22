@@ -112,9 +112,9 @@ class _$PoolRollingUpdateRecoveryRun extends PoolRollingUpdateRecoveryRun {
   @override
   final String? finishedAt;
   @override
-  final BuiltMap<String, BrandedHost> haltedPinnedVms;
+  final BuiltMap<String, String> haltedPinnedVms;
   @override
-  final BuiltList<BrandedHost>? hostOrder;
+  final BuiltList<String>? hostOrder;
   @override
   final BuiltMap<String, PoolRollingUpdateRecoveryHost> hosts;
   @override
@@ -126,7 +126,7 @@ class _$PoolRollingUpdateRecoveryRun extends PoolRollingUpdateRecoveryRun {
   @override
   final PoolRollingUpdateRecoveryPlanChange? planChange;
   @override
-  final BrandedPool poolId;
+  final String poolId;
   @override
   final bool? resumable;
   @override
@@ -136,7 +136,7 @@ class _$PoolRollingUpdateRecoveryRun extends PoolRollingUpdateRecoveryRun {
   @override
   final PoolRollingUpdateRecoveryRunStatusEnum status;
   @override
-  final BrandedTask? taskId;
+  final String? taskId;
   @override
   final BuiltList<PoolRollingUpdateRecoveryUnrestoredItem>? unrestoredItems;
   @override
@@ -271,16 +271,16 @@ class PoolRollingUpdateRecoveryRunBuilder
   String? get finishedAt => _$this._finishedAt;
   set finishedAt(String? finishedAt) => _$this._finishedAt = finishedAt;
 
-  MapBuilder<String, BrandedHost>? _haltedPinnedVms;
-  MapBuilder<String, BrandedHost> get haltedPinnedVms =>
-      _$this._haltedPinnedVms ??= MapBuilder<String, BrandedHost>();
-  set haltedPinnedVms(MapBuilder<String, BrandedHost>? haltedPinnedVms) =>
+  MapBuilder<String, String>? _haltedPinnedVms;
+  MapBuilder<String, String> get haltedPinnedVms =>
+      _$this._haltedPinnedVms ??= MapBuilder<String, String>();
+  set haltedPinnedVms(MapBuilder<String, String>? haltedPinnedVms) =>
       _$this._haltedPinnedVms = haltedPinnedVms;
 
-  ListBuilder<BrandedHost>? _hostOrder;
-  ListBuilder<BrandedHost> get hostOrder =>
-      _$this._hostOrder ??= ListBuilder<BrandedHost>();
-  set hostOrder(ListBuilder<BrandedHost>? hostOrder) =>
+  ListBuilder<String>? _hostOrder;
+  ListBuilder<String> get hostOrder =>
+      _$this._hostOrder ??= ListBuilder<String>();
+  set hostOrder(ListBuilder<String>? hostOrder) =>
       _$this._hostOrder = hostOrder;
 
   MapBuilder<String, PoolRollingUpdateRecoveryHost>? _hosts;
@@ -315,9 +315,9 @@ class PoolRollingUpdateRecoveryRunBuilder
   set planChange(PoolRollingUpdateRecoveryPlanChangeBuilder? planChange) =>
       _$this._planChange = planChange;
 
-  BrandedPoolBuilder? _poolId;
-  BrandedPoolBuilder get poolId => _$this._poolId ??= BrandedPoolBuilder();
-  set poolId(BrandedPoolBuilder? poolId) => _$this._poolId = poolId;
+  String? _poolId;
+  String? get poolId => _$this._poolId;
+  set poolId(String? poolId) => _$this._poolId = poolId;
 
   bool? _resumable;
   bool? get resumable => _$this._resumable;
@@ -336,9 +336,9 @@ class PoolRollingUpdateRecoveryRunBuilder
   set status(PoolRollingUpdateRecoveryRunStatusEnum? status) =>
       _$this._status = status;
 
-  BrandedTaskBuilder? _taskId;
-  BrandedTaskBuilder get taskId => _$this._taskId ??= BrandedTaskBuilder();
-  set taskId(BrandedTaskBuilder? taskId) => _$this._taskId = taskId;
+  String? _taskId;
+  String? get taskId => _$this._taskId;
+  set taskId(String? taskId) => _$this._taskId = taskId;
 
   ListBuilder<PoolRollingUpdateRecoveryUnrestoredItem>? _unrestoredItems;
   ListBuilder<PoolRollingUpdateRecoveryUnrestoredItem> get unrestoredItems =>
@@ -382,12 +382,12 @@ class PoolRollingUpdateRecoveryRunBuilder
       _lastError = $v.lastError.toBuilder();
       _operatorChanges = $v.operatorChanges.toBuilder();
       _planChange = $v.planChange?.toBuilder();
-      _poolId = $v.poolId.toBuilder();
+      _poolId = $v.poolId;
       _resumable = $v.resumable;
       _runId = $v.runId;
       _startedAt = $v.startedAt;
       _status = $v.status;
-      _taskId = $v.taskId?.toBuilder();
+      _taskId = $v.taskId;
       _unrestoredItems = $v.unrestoredItems?.toBuilder();
       _updatedAt = $v.updatedAt;
       _variant = $v.variant;
@@ -424,7 +424,8 @@ class PoolRollingUpdateRecoveryRunBuilder
             lastError: lastError.build(),
             operatorChanges: operatorChanges.build(),
             planChange: _planChange?.build(),
-            poolId: poolId.build(),
+            poolId: BuiltValueNullFieldError.checkNotNull(
+                poolId, r'PoolRollingUpdateRecoveryRun', 'poolId'),
             resumable: resumable,
             runId: BuiltValueNullFieldError.checkNotNull(
                 runId, r'PoolRollingUpdateRecoveryRun', 'runId'),
@@ -432,7 +433,7 @@ class PoolRollingUpdateRecoveryRunBuilder
                 startedAt, r'PoolRollingUpdateRecoveryRun', 'startedAt'),
             status: BuiltValueNullFieldError.checkNotNull(
                 status, r'PoolRollingUpdateRecoveryRun', 'status'),
-            taskId: _taskId?.build(),
+            taskId: taskId,
             unrestoredItems: _unrestoredItems?.build(),
             updatedAt: BuiltValueNullFieldError.checkNotNull(
                 updatedAt, r'PoolRollingUpdateRecoveryRun', 'updatedAt'),
@@ -455,11 +456,7 @@ class PoolRollingUpdateRecoveryRunBuilder
         operatorChanges.build();
         _$failedField = 'planChange';
         _planChange?.build();
-        _$failedField = 'poolId';
-        poolId.build();
 
-        _$failedField = 'taskId';
-        _taskId?.build();
         _$failedField = 'unrestoredItems';
         _unrestoredItems?.build();
 

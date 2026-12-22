@@ -3,7 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_datacenter.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -18,7 +17,7 @@ part 'xo_v2v_datacenter.g.dart';
 abstract class XoV2vDatacenter
     implements Built<XoV2vDatacenter, XoV2vDatacenterBuilder> {
   @BuiltValueField(wireName: r'id')
-  BrandedV2vDatacenter get id;
+  String get id;
 
   @BuiltValueField(wireName: r'name')
   String get name;
@@ -52,7 +51,7 @@ class _$XoV2vDatacenterSerializer
     yield r'id';
     yield serializers.serialize(
       object.id,
-      specifiedType: const FullType(BrandedV2vDatacenter),
+      specifiedType: const FullType(String),
     );
     yield r'name';
     yield serializers.serialize(
@@ -87,9 +86,9 @@ class _$XoV2vDatacenterSerializer
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedV2vDatacenter),
-          ) as BrandedV2vDatacenter;
-          result.id.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.id = valueDes;
           break;
         case r'name':
           final valueDes = serializers.deserialize(

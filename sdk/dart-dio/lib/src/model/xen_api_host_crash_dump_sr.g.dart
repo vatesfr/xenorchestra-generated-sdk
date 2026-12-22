@@ -6,32 +6,6 @@ part of 'xen_api_host_crash_dump_sr.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-const XenApiHostCrashDumpSrUndefinedEnum
-    _$xenApiHostCrashDumpSrUndefinedEnum_SR =
-    const XenApiHostCrashDumpSrUndefinedEnum._('SR');
-const XenApiHostCrashDumpSrUndefinedEnum
-    _$xenApiHostCrashDumpSrUndefinedEnum_unknownDefaultOpenApi =
-    const XenApiHostCrashDumpSrUndefinedEnum._('unknownDefaultOpenApi');
-
-XenApiHostCrashDumpSrUndefinedEnum _$xenApiHostCrashDumpSrUndefinedEnumValueOf(
-    String name) {
-  switch (name) {
-    case 'SR':
-      return _$xenApiHostCrashDumpSrUndefinedEnum_SR;
-    case 'unknownDefaultOpenApi':
-      return _$xenApiHostCrashDumpSrUndefinedEnum_unknownDefaultOpenApi;
-    default:
-      throw ArgumentError(name);
-  }
-}
-
-final BuiltSet<XenApiHostCrashDumpSrUndefinedEnum>
-    _$xenApiHostCrashDumpSrUndefinedEnumValues = BuiltSet<
-        XenApiHostCrashDumpSrUndefinedEnum>(const <XenApiHostCrashDumpSrUndefinedEnum>[
-  _$xenApiHostCrashDumpSrUndefinedEnum_SR,
-  _$xenApiHostCrashDumpSrUndefinedEnum_unknownDefaultOpenApi,
-]);
-
 class _$XenApiHostCrashDumpSr extends XenApiHostCrashDumpSr {
   @override
   final AnyOf anyOf;

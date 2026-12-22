@@ -35,14 +35,14 @@ class TestXoV2vCluster(unittest.TestCase):
         model = XoV2vCluster()
         if include_optional:
             return XoV2vCluster(
-                datacenter_id = None,
-                id = None,
+                datacenter_id = '',
+                id = '',
                 name = ''
             )
         else:
             return XoV2vCluster(
-                datacenter_id = None,
-                id = None,
+                datacenter_id = '',
+                id = '',
                 name = '',
         )
         """

@@ -6,12 +6,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **current_snapshot_id** | **str** |  | [optional] 
-**datastore_ids** | [**List[BrandedV2vDatastore]**](BrandedV2vDatastore.md) |  | 
+**datastore_ids** | **List[str]** |  | 
 **description** | **str** |  | 
 **disks** | [**List[XoV2vDisk]**](XoV2vDisk.md) |  | 
 **firmware** | [**V2VFIRMWARE**](V2VFIRMWARE.md) |  | 
-**host_id** | [**BrandedV2vHost**](BrandedV2vHost.md) |  | 
-**id** | [**BrandedV2vVm**](BrandedV2vVm.md) |  | 
+**host_id** | **str** |  | 
+**id** | **str** |  | 
 **instance_uuid** | **str** |  | 
 **memory** | **float** |  | 
 **n_cpus** | **float** |  | 

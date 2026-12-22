@@ -35,7 +35,7 @@ class TestPoolRollingUpdatePrecheckObject(unittest.TestCase):
         model = PoolRollingUpdatePrecheckObject()
         if include_optional:
             return PoolRollingUpdatePrecheckObject(
-                id = None,
+                id = '',
                 reason = '',
                 type = 'host',
                 hvm_serial = xenorchestra_client.models.invalid_hvm_serial.InvalidHvmSerial(
@@ -47,7 +47,7 @@ class TestPoolRollingUpdatePrecheckObject(unittest.TestCase):
             )
         else:
             return PoolRollingUpdatePrecheckObject(
-                id = None,
+                id = '',
                 type = 'host',
         )
         """

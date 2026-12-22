@@ -3,26 +3,19 @@
 # XenApiHostControlDomain
 
 ## anyOf schemas
-* [BrandedVM](BrandedVM.md)
 * [OPAQUEREFNULL](OPAQUEREFNULL.md)
+* [String](String.md)
 
 ## Example
 ```java
 // Import classes:
 import tech.vates.xenorchestra.client.model.XenApiHostControlDomain;
-import tech.vates.xenorchestra.client.model.BrandedVM;
 import tech.vates.xenorchestra.client.model.OPAQUEREFNULL;
+import tech.vates.xenorchestra.client.model.String;
 
 public class Example {
     public static void main(String[] args) {
         XenApiHostControlDomain exampleXenApiHostControlDomain = new XenApiHostControlDomain();
-
-        // create a new BrandedVM
-        BrandedVM exampleBrandedVM = new BrandedVM();
-        // set XenApiHostControlDomain to BrandedVM
-        exampleXenApiHostControlDomain.setActualInstance(exampleBrandedVM);
-        // to get back the BrandedVM set earlier
-        BrandedVM testBrandedVM = (BrandedVM) exampleXenApiHostControlDomain.getActualInstance();
 
         // create a new OPAQUEREFNULL
         OPAQUEREFNULL exampleOPAQUEREFNULL = new OPAQUEREFNULL();
@@ -30,6 +23,13 @@ public class Example {
         exampleXenApiHostControlDomain.setActualInstance(exampleOPAQUEREFNULL);
         // to get back the OPAQUEREFNULL set earlier
         OPAQUEREFNULL testOPAQUEREFNULL = (OPAQUEREFNULL) exampleXenApiHostControlDomain.getActualInstance();
+
+        // create a new String
+        String exampleString = new String();
+        // set XenApiHostControlDomain to String
+        exampleXenApiHostControlDomain.setActualInstance(exampleString);
+        // to get back the String set earlier
+        String testString = (String) exampleXenApiHostControlDomain.getActualInstance();
     }
 }
 ```

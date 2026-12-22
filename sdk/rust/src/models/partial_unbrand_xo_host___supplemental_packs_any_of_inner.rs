@@ -20,13 +20,13 @@ pub struct PartialUnbrandXoHostSupplementalPacksAnyOfInner {
     #[serde(rename = "guidance")]
     pub guidance: String,
     #[serde(rename = "hosts")]
-    pub hosts: Vec<models::BrandedHost>,
+    pub hosts: Vec<String>,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "size")]
     pub size: f64,
     #[serde(rename = "vdi")]
-    pub vdi: Box<models::BrandedVdi>,
+    pub vdi: String,
     #[serde(rename = "version")]
     pub version: String,
 }
@@ -36,10 +36,10 @@ impl PartialUnbrandXoHostSupplementalPacksAnyOfInner {
         author: String,
         description: String,
         guidance: String,
-        hosts: Vec<models::BrandedHost>,
+        hosts: Vec<String>,
         name: String,
         size: f64,
-        vdi: models::BrandedVdi,
+        vdi: String,
         version: String,
     ) -> PartialUnbrandXoHostSupplementalPacksAnyOfInner {
         PartialUnbrandXoHostSupplementalPacksAnyOfInner {
@@ -49,7 +49,7 @@ impl PartialUnbrandXoHostSupplementalPacksAnyOfInner {
             hosts,
             name,
             size,
-            vdi: Box::new(vdi),
+            vdi,
             version,
         }
     }

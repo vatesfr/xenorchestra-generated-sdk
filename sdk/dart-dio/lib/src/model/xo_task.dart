@@ -4,7 +4,6 @@
 
 // ignore_for_file: unused_element
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_backup_log_infos_inner.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_task.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:xenorchestra_generated_sdk/src/model/xo_task_properties.dart';
 import 'package:built_value/json_object.dart';
@@ -42,7 +41,7 @@ abstract class XoTask implements Built<XoTask, XoTaskBuilder> {
   double? get end;
 
   @BuiltValueField(wireName: r'id')
-  BrandedTask get id;
+  String get id;
 
   @BuiltValueField(wireName: r'infos')
   BuiltList<PartialUnbrandXoBackupLogInfosInner>? get infos;
@@ -120,7 +119,7 @@ class _$XoTaskSerializer implements PrimitiveSerializer<XoTask> {
     yield r'id';
     yield serializers.serialize(
       object.id,
-      specifiedType: const FullType(BrandedTask),
+      specifiedType: const FullType(String),
     );
     if (object.infos != null) {
       yield r'infos';
@@ -234,9 +233,9 @@ class _$XoTaskSerializer implements PrimitiveSerializer<XoTask> {
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedTask),
-          ) as BrandedTask;
-          result.id.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.id = valueDes;
           break;
         case r'infos':
           final valueDes = serializers.deserialize(

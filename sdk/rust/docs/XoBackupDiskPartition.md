@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**models::BrandedXoBackupDiskPartition**](BrandedXoBackupDiskPartition.md) |  | 
+**id** | **String** |  | 
 **name** | Option<**String**> |  | [optional]
 **size** | **f64** |  | 
 **start** | **f64** |  | 

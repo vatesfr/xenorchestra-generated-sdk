@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cluster_id** | [**BrandedV2vCluster**](BrandedV2vCluster.md) |  | [optional] 
-**datacenter_id** | [**BrandedV2vDatacenter**](BrandedV2vDatacenter.md) |  | 
-**id** | [**BrandedV2vHost**](BrandedV2vHost.md) |  | 
+**cluster_id** | **str** |  | [optional] 
+**datacenter_id** | **str** |  | 
+**id** | **str** |  | 
 **name** | **str** |  | 
 
 ## Example

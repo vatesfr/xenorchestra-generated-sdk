@@ -3,9 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_host.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_datastore.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -30,10 +28,10 @@ abstract class XoV2vDatastore
   double get free;
 
   @BuiltValueField(wireName: r'hostIds')
-  BuiltList<BrandedV2vHost> get hostIds;
+  BuiltList<String> get hostIds;
 
   @BuiltValueField(wireName: r'id')
-  BrandedV2vDatastore get id;
+  String get id;
 
   @BuiltValueField(wireName: r'name')
   String get name;
@@ -80,12 +78,12 @@ class _$XoV2vDatastoreSerializer
     yield r'hostIds';
     yield serializers.serialize(
       object.hostIds,
-      specifiedType: const FullType(BuiltList, [FullType(BrandedV2vHost)]),
+      specifiedType: const FullType(BuiltList, [FullType(String)]),
     );
     yield r'id';
     yield serializers.serialize(
       object.id,
-      specifiedType: const FullType(BrandedV2vDatastore),
+      specifiedType: const FullType(String),
     );
     yield r'name';
     yield serializers.serialize(
@@ -139,17 +137,16 @@ class _$XoV2vDatastoreSerializer
         case r'hostIds':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType:
-                const FullType(BuiltList, [FullType(BrandedV2vHost)]),
-          ) as BuiltList<BrandedV2vHost>;
+            specifiedType: const FullType(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>;
           result.hostIds.replace(valueDes);
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedV2vDatastore),
-          ) as BrandedV2vDatastore;
-          result.id.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.id = valueDes;
           break;
         case r'name':
           final valueDes = serializers.deserialize(

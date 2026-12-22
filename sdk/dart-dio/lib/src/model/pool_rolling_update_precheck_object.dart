@@ -12,7 +12,6 @@ import 'pool_rolling_update_precheck_object_variant_vm.dart';
 // ignore_for_file: unused_element
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_precheck_object_variant_schedule.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_precheck_object_variant_vm.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_vm.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_precheck_object_variant_host.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_precheck_object_variant_pool.dart';
 import 'package:built_collection/built_collection.dart';

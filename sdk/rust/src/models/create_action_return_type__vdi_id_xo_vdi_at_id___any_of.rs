@@ -14,13 +14,11 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf {
     #[serde(rename = "vdiId")]
-    pub vdi_id: Box<models::BrandedVdi>,
+    pub vdi_id: String,
 }
 
 impl CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf {
-    pub fn new(vdi_id: models::BrandedVdi) -> CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf {
-        CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf {
-            vdi_id: Box::new(vdi_id),
-        }
+    pub fn new(vdi_id: String) -> CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf {
+        CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf { vdi_id }
     }
 }

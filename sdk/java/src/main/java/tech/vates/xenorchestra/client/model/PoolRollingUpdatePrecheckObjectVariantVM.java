@@ -25,7 +25,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
-import tech.vates.xenorchestra.client.model.BrandedVM;
 import tech.vates.xenorchestra.client.model.InvalidHvmSerial;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
@@ -48,7 +47,7 @@ public class PoolRollingUpdatePrecheckObjectVariantVM {
 
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
-  private BrandedVM id;
+  private String id;
 
   public static final String JSON_PROPERTY_REASON = "reason";
   @javax.annotation.Nullable
@@ -122,7 +121,7 @@ private final String value;
   }
 
 
-  public PoolRollingUpdatePrecheckObjectVariantVM id(@javax.annotation.Nonnull BrandedVM id) {
+  public PoolRollingUpdatePrecheckObjectVariantVM id(@javax.annotation.Nonnull String id) {
     this.id = id;
     return this;
   }
@@ -134,14 +133,14 @@ private final String value;
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public BrandedVM getId() {
+  public String getId() {
     return id;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setId(@javax.annotation.Nonnull BrandedVM id) {
+  public void setId(@javax.annotation.Nonnull String id) {
     this.id = id;
   }
 
@@ -276,7 +275,7 @@ private final String value;
 
     // add `id` to the URL query string
     if (getId() != null) {
-      joiner.add(getId().toUrlQueryString(prefix + "id" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sid%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
     }
 
     // add `reason` to the URL query string

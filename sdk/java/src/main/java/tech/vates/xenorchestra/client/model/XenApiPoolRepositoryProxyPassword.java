@@ -19,13 +19,7 @@ import java.util.StringJoiner;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
-import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
-import com.fasterxml.jackson.annotation.JsonValue;
-import java.util.Arrays;
-import tech.vates.xenorchestra.client.model.BrandedSecret;
 import tech.vates.xenorchestra.client.model.OPAQUEREFNULL;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
@@ -86,9 +80,9 @@ public class XenApiPoolRepositoryProxyPassword extends AbstractOpenApiSchema {
             JsonNode tree = ctxt.readTree(jp);
 
             Object deserialized = null;
-            // deserialize BrandedSecret
+            // deserialize OPAQUEREFNULL
             try {
-                deserialized = tree.traverse(jp.getCodec()).readValueAs(BrandedSecret.class);
+                deserialized = tree.traverse(jp.getCodec()).readValueAs(OPAQUEREFNULL.class);
                 XenApiPoolRepositoryProxyPassword ret = new XenApiPoolRepositoryProxyPassword();
                 ret.setActualInstance(deserialized);
                 return ret;
@@ -97,9 +91,9 @@ public class XenApiPoolRepositoryProxyPassword extends AbstractOpenApiSchema {
                 log.log(Level.FINER, "Input data does not match 'XenApiPoolRepositoryProxyPassword'", e);
             }
 
-            // deserialize OPAQUEREFNULL
+            // deserialize String
             try {
-                deserialized = tree.traverse(jp.getCodec()).readValueAs(OPAQUEREFNULL.class);
+                deserialized = tree.traverse(jp.getCodec()).readValueAs(String.class);
                 XenApiPoolRepositoryProxyPassword ret = new XenApiPoolRepositoryProxyPassword();
                 ret.setActualInstance(deserialized);
                 return ret;
@@ -127,19 +121,19 @@ public class XenApiPoolRepositoryProxyPassword extends AbstractOpenApiSchema {
         super("anyOf", Boolean.FALSE);
     }
 
-    public XenApiPoolRepositoryProxyPassword(BrandedSecret o) {
-        super("anyOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
     public XenApiPoolRepositoryProxyPassword(OPAQUEREFNULL o) {
         super("anyOf", Boolean.FALSE);
         setActualInstance(o);
     }
 
+    public XenApiPoolRepositoryProxyPassword(String o) {
+        super("anyOf", Boolean.FALSE);
+        setActualInstance(o);
+    }
+
     static {
-        schemas.put("BrandedSecret", BrandedSecret.class);
         schemas.put("OPAQUEREFNULL", OPAQUEREFNULL.class);
+        schemas.put("String", String.class);
         JSON.registerDescendants(XenApiPoolRepositoryProxyPassword.class, Collections.unmodifiableMap(schemas));
     }
 
@@ -151,46 +145,35 @@ public class XenApiPoolRepositoryProxyPassword extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the anyOf child schema, check
      * the instance parameter is valid against the anyOf child schemas:
-     * BrandedSecret, OPAQUEREFNULL
+     * OPAQUEREFNULL, String
      *
      * It could be an instance of the 'anyOf' schemas.
      * The anyOf child schemas may themselves be a composed schema (allOf, anyOf, anyOf).
      */
     @Override
     public void setActualInstance(Object instance) {
-        if (JSON.isInstanceOf(BrandedSecret.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
         if (JSON.isInstanceOf(OPAQUEREFNULL.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be BrandedSecret, OPAQUEREFNULL");
+        if (JSON.isInstanceOf(String.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        throw new RuntimeException("Invalid instance type. Must be OPAQUEREFNULL, String");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * BrandedSecret, OPAQUEREFNULL
+     * OPAQUEREFNULL, String
      *
-     * @return The actual instance (BrandedSecret, OPAQUEREFNULL)
+     * @return The actual instance (OPAQUEREFNULL, String)
      */
     @Override
     public Object getActualInstance() {
         return super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `BrandedSecret`. If the actual instance is not `BrandedSecret`,
-     * the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `BrandedSecret`
-     * @throws ClassCastException if the instance is not `BrandedSecret`
-     */
-    public BrandedSecret getBrandedSecret() throws ClassCastException {
-        return (BrandedSecret)super.getActualInstance();
     }
 
     /**
@@ -202,6 +185,17 @@ public class XenApiPoolRepositoryProxyPassword extends AbstractOpenApiSchema {
      */
     public OPAQUEREFNULL getOPAQUEREFNULL() throws ClassCastException {
         return (OPAQUEREFNULL)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `String`. If the actual instance is not `String`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `String`
+     * @throws ClassCastException if the instance is not `String`
+     */
+    public String getString() throws ClassCastException {
+        return (String)super.getActualInstance();
     }
 
 

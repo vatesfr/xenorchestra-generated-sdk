@@ -4,8 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:xenorchestra_generated_sdk/src/model/opaquerefnull.dart';
-import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_vdi.dart';
+import 'dart:core';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 import 'package:one_of/any_of.dart';
@@ -13,13 +12,10 @@ import 'package:one_of/any_of.dart';
 part 'xen_api_pool_redo_log_vdi.g.dart';
 
 /// XenApiPoolRedoLogVdi
-///
-/// Properties:
-/// * [undefined]
 @BuiltValue()
 abstract class XenApiPoolRedoLogVdi
     implements Built<XenApiPoolRedoLogVdi, XenApiPoolRedoLogVdiBuilder> {
-  /// Any Of [BrandedVDI], [OPAQUEREFNULL]
+  /// Any Of [OPAQUEREFNULL], [String]
   AnyOf get anyOf;
 
   XenApiPoolRedoLogVdi._();
@@ -73,76 +69,12 @@ class _$XenApiPoolRedoLogVdiSerializer
     final result = XenApiPoolRedoLogVdiBuilder();
     Object? anyOfDataSrc;
     final targetType = const FullType(AnyOf, [
-      FullType(BrandedVDI),
+      FullType(String),
       FullType(OPAQUEREFNULL),
     ]);
     anyOfDataSrc = serialized;
     result.anyOf = serializers.deserialize(anyOfDataSrc,
         specifiedType: targetType) as AnyOf;
     return result.build();
-  }
-}
-
-class XenApiPoolRedoLogVdiUndefinedEnum extends EnumClass {
-  @BuiltValueEnumConst(wireName: r'VDI')
-  static const XenApiPoolRedoLogVdiUndefinedEnum VDI =
-      _$xenApiPoolRedoLogVdiUndefinedEnum_VDI;
-  @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
-  static const XenApiPoolRedoLogVdiUndefinedEnum unknownDefaultOpenApi =
-      _$xenApiPoolRedoLogVdiUndefinedEnum_unknownDefaultOpenApi;
-
-  @BuiltValueSerializer(custom: true)
-  static Serializer<XenApiPoolRedoLogVdiUndefinedEnum> get serializer =>
-      _OpenXenApiPoolRedoLogVdiUndefinedEnumSerializer();
-
-  const XenApiPoolRedoLogVdiUndefinedEnum._(String name) : super(name);
-
-  static BuiltSet<XenApiPoolRedoLogVdiUndefinedEnum> get values =>
-      _$xenApiPoolRedoLogVdiUndefinedEnumValues;
-  static XenApiPoolRedoLogVdiUndefinedEnum valueOf(String name) =>
-      _$xenApiPoolRedoLogVdiUndefinedEnumValueOf(name);
-
-  static XenApiPoolRedoLogVdiUndefinedEnum fromValue(String value) {
-    switch (value) {
-      case r'VDI':
-        return VDI;
-      default:
-        return XenApiPoolRedoLogVdiUndefinedEnum._(value);
-    }
-  }
-
-  String get value {
-    if (identical(this, VDI)) return r'VDI';
-    if (identical(this, unknownDefaultOpenApi))
-      return r'unknown_default_open_api';
-    return name;
-  }
-
-  @override
-  bool operator ==(Object other) =>
-      other is XenApiPoolRedoLogVdiUndefinedEnum && value == other.value;
-  @override
-  int get hashCode => value.hashCode;
-}
-
-class _OpenXenApiPoolRedoLogVdiUndefinedEnumSerializer
-    implements PrimitiveSerializer<XenApiPoolRedoLogVdiUndefinedEnum> {
-  @override
-  final Iterable<Type> types = const [XenApiPoolRedoLogVdiUndefinedEnum];
-  @override
-  final String wireName = 'XenApiPoolRedoLogVdiUndefinedEnum';
-  @override
-  Object serialize(
-          Serializers serializers, XenApiPoolRedoLogVdiUndefinedEnum object,
-          {FullType specifiedType = FullType.unspecified}) =>
-      object.value;
-  @override
-  XenApiPoolRedoLogVdiUndefinedEnum deserialize(
-      Serializers serializers, Object serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    if (serialized is! String)
-      throw ArgumentError(
-          'Expected a string for XenApiPoolRedoLogVdiUndefinedEnum');
-    return XenApiPoolRedoLogVdiUndefinedEnum.fromValue(serialized);
   }
 }

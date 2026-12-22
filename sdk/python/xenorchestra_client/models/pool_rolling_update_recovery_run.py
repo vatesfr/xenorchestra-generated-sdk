@@ -19,9 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from xenorchestra_client.models.branded_host import BrandedHost
-from xenorchestra_client.models.branded_pool import BrandedPool
-from xenorchestra_client.models.branded_task import BrandedTask
 from xenorchestra_client.models.pool_rolling_update_recovery_error import PoolRollingUpdateRecoveryError
 from xenorchestra_client.models.pool_rolling_update_recovery_host import PoolRollingUpdateRecoveryHost
 from xenorchestra_client.models.pool_rolling_update_recovery_operator_change import PoolRollingUpdateRecoveryOperatorChange
@@ -38,19 +35,19 @@ class PoolRollingUpdateRecoveryRun(BaseModel):
     """ # noqa: E501
     attempt: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="1 for the first attempt, incremented by each resume of the run")
     finished_at: Optional[StrictStr] = Field(default=None, alias="finishedAt")
-    halted_pinned_vms: Dict[str, BrandedHost] = Field(description="Construct a type with a set of properties K of type T", alias="haltedPinnedVms")
-    host_order: Optional[List[BrandedHost]] = Field(default=None, alias="hostOrder")
+    halted_pinned_vms: Dict[str, StrictStr] = Field(description="Construct a type with a set of properties K of type T", alias="haltedPinnedVms")
+    host_order: Optional[List[StrictStr]] = Field(default=None, alias="hostOrder")
     hosts: Dict[str, PoolRollingUpdateRecoveryHost] = Field(description="Construct a type with a set of properties K of type T")
     interrupted_at: Optional[StrictStr] = Field(default=None, alias="interruptedAt")
     last_error: Optional[PoolRollingUpdateRecoveryError] = Field(alias="lastError")
     operator_changes: List[PoolRollingUpdateRecoveryOperatorChange] = Field(description="found by the last resume, the run stays `awaiting-acceptance` until they are accepted", alias="operatorChanges")
     plan_change: Optional[PoolRollingUpdateRecoveryPlanChange] = Field(default=None, alias="planChange")
-    pool_id: BrandedPool = Field(alias="poolId")
+    pool_id: StrictStr = Field(alias="poolId")
     resumable: Optional[StrictBool] = Field(default=None, description="whether a resume would be accepted: run failed, interrupted or awaiting the acceptance of operator changes")
     run_id: StrictStr = Field(alias="runId")
     started_at: StrictStr = Field(alias="startedAt")
     status: StrictStr = Field(description="`awaiting-acceptance`: a resume found operator changes and waits for them to be accepted")
-    task_id: Optional[BrandedTask] = Field(default=None, alias="taskId")
+    task_id: Optional[StrictStr] = Field(default=None, alias="taskId")
     unrestored_items: Optional[List[PoolRollingUpdateRecoveryUnrestoredItem]] = Field(default=None, description="empty while the run is live, absent when the current state of the pool could not be read", alias="unrestoredItems")
     updated_at: StrictStr = Field(alias="updatedAt")
     variant: Optional[StrictStr] = None
@@ -112,18 +109,6 @@ class PoolRollingUpdateRecoveryRun(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each value in halted_pinned_vms (dict)
-        _field_dict = {}
-        if self.halted_pinned_vms:
-            for _key_halted_pinned_vms in self.halted_pinned_vms:
-                _field_dict[_key_halted_pinned_vms] = self.halted_pinned_vms[_key_halted_pinned_vms].to_dict() if self.halted_pinned_vms[_key_halted_pinned_vms] is not None else None
-            _dict['haltedPinnedVms'] = _field_dict
-        # override the default output from pydantic by calling `to_dict()` of each item in host_order (list)
-        _items = []
-        if self.host_order:
-            for _item_host_order in self.host_order:
-                _items.append(_item_host_order.to_dict() if _item_host_order is not None else None)
-            _dict['hostOrder'] = _items
         # override the default output from pydantic by calling `to_dict()` of each value in hosts (dict)
         _field_dict = {}
         if self.hosts:
@@ -142,12 +127,6 @@ class PoolRollingUpdateRecoveryRun(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of plan_change
         if self.plan_change:
             _dict['planChange'] = self.plan_change.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of pool_id
-        if self.pool_id:
-            _dict['poolId'] = self.pool_id.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of task_id
-        if self.task_id:
-            _dict['taskId'] = self.task_id.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in unrestored_items (list)
         _items = []
         if self.unrestored_items:
@@ -184,13 +163,8 @@ class PoolRollingUpdateRecoveryRun(BaseModel):
         _obj = cls.model_validate({
             "attempt": obj.get("attempt"),
             "finishedAt": obj.get("finishedAt"),
-            "haltedPinnedVms": dict(
-                (_k, BrandedHost.from_dict(_v))
-                for _k, _v in obj["haltedPinnedVms"].items()
-            )
-            if obj.get("haltedPinnedVms") is not None
-            else None,
-            "hostOrder": [BrandedHost.from_dict(_item) for _item in obj["hostOrder"]] if obj.get("hostOrder") is not None else None,
+            "haltedPinnedVms": obj.get("haltedPinnedVms"),
+            "hostOrder": obj.get("hostOrder"),
             "hosts": dict(
                 (_k, PoolRollingUpdateRecoveryHost.from_dict(_v))
                 for _k, _v in obj["hosts"].items()
@@ -201,12 +175,12 @@ class PoolRollingUpdateRecoveryRun(BaseModel):
             "lastError": PoolRollingUpdateRecoveryError.from_dict(obj["lastError"]) if obj.get("lastError") is not None else None,
             "operatorChanges": [PoolRollingUpdateRecoveryOperatorChange.from_dict(_item) for _item in obj["operatorChanges"]] if obj.get("operatorChanges") is not None else None,
             "planChange": PoolRollingUpdateRecoveryPlanChange.from_dict(obj["planChange"]) if obj.get("planChange") is not None else None,
-            "poolId": BrandedPool.from_dict(obj["poolId"]) if obj.get("poolId") is not None else None,
+            "poolId": obj.get("poolId"),
             "resumable": obj.get("resumable"),
             "runId": obj.get("runId"),
             "startedAt": obj.get("startedAt"),
             "status": obj.get("status"),
-            "taskId": BrandedTask.from_dict(obj["taskId"]) if obj.get("taskId") is not None else None,
+            "taskId": obj.get("taskId"),
             "unrestoredItems": [PoolRollingUpdateRecoveryUnrestoredItem.from_dict(_item) for _item in obj["unrestoredItems"]] if obj.get("unrestoredItems") is not None else None,
             "updatedAt": obj.get("updatedAt"),
             "variant": obj.get("variant"),

@@ -27,9 +27,6 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import tech.vates.xenorchestra.client.model.BrandedV2vDatastore;
-import tech.vates.xenorchestra.client.model.BrandedV2vHost;
-import tech.vates.xenorchestra.client.model.BrandedV2vVm;
 import tech.vates.xenorchestra.client.model.V2VFIRMWARE;
 import tech.vates.xenorchestra.client.model.V2VVMPOWERSTATE;
 import tech.vates.xenorchestra.client.model.XoV2vDisk;
@@ -66,7 +63,7 @@ public class XoV2vVm {
 
   public static final String JSON_PROPERTY_DATASTORE_IDS = "datastoreIds";
   @javax.annotation.Nonnull
-  private List<BrandedV2vDatastore> datastoreIds;
+  private List<String> datastoreIds;
 
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   @javax.annotation.Nonnull
@@ -82,11 +79,11 @@ public class XoV2vVm {
 
   public static final String JSON_PROPERTY_HOST_ID = "hostId";
   @javax.annotation.Nonnull
-  private BrandedV2vHost hostId;
+  private String hostId;
 
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
-  private BrandedV2vVm id;
+  private String id;
 
   public static final String JSON_PROPERTY_INSTANCE_UUID = "instanceUuid";
   @javax.annotation.Nonnull
@@ -147,12 +144,12 @@ public class XoV2vVm {
   }
 
 
-  public XoV2vVm datastoreIds(@javax.annotation.Nonnull List<BrandedV2vDatastore> datastoreIds) {
+  public XoV2vVm datastoreIds(@javax.annotation.Nonnull List<String> datastoreIds) {
     this.datastoreIds = datastoreIds;
     return this;
   }
 
-  public XoV2vVm addDatastoreIdsItem(BrandedV2vDatastore datastoreIdsItem) {
+  public XoV2vVm addDatastoreIdsItem(String datastoreIdsItem) {
     if (this.datastoreIds == null) {
       this.datastoreIds = new ArrayList<>();
     }
@@ -167,14 +164,14 @@ public class XoV2vVm {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_DATASTORE_IDS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public List<BrandedV2vDatastore> getDatastoreIds() {
+  public List<String> getDatastoreIds() {
     return datastoreIds;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_DATASTORE_IDS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDatastoreIds(@javax.annotation.Nonnull List<BrandedV2vDatastore> datastoreIds) {
+  public void setDatastoreIds(@javax.annotation.Nonnull List<String> datastoreIds) {
     this.datastoreIds = datastoreIds;
   }
 
@@ -259,7 +256,7 @@ public class XoV2vVm {
   }
 
 
-  public XoV2vVm hostId(@javax.annotation.Nonnull BrandedV2vHost hostId) {
+  public XoV2vVm hostId(@javax.annotation.Nonnull String hostId) {
     this.hostId = hostId;
     return this;
   }
@@ -271,19 +268,19 @@ public class XoV2vVm {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_HOST_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public BrandedV2vHost getHostId() {
+  public String getHostId() {
     return hostId;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_HOST_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setHostId(@javax.annotation.Nonnull BrandedV2vHost hostId) {
+  public void setHostId(@javax.annotation.Nonnull String hostId) {
     this.hostId = hostId;
   }
 
 
-  public XoV2vVm id(@javax.annotation.Nonnull BrandedV2vVm id) {
+  public XoV2vVm id(@javax.annotation.Nonnull String id) {
     this.id = id;
     return this;
   }
@@ -295,14 +292,14 @@ public class XoV2vVm {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public BrandedV2vVm getId() {
+  public String getId() {
     return id;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setId(@javax.annotation.Nonnull BrandedV2vVm id) {
+  public void setId(@javax.annotation.Nonnull String id) {
     this.id = id;
   }
 
@@ -612,10 +609,9 @@ public class XoV2vVm {
     // add `datastoreIds` to the URL query string
     if (getDatastoreIds() != null) {
       for (int i = 0; i < getDatastoreIds().size(); i++) {
-        if (getDatastoreIds().get(i) != null) {
-          joiner.add(getDatastoreIds().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sdatastoreIds%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%sdatastoreIds%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getDatastoreIds().get(i)))));
       }
     }
 
@@ -641,12 +637,12 @@ public class XoV2vVm {
 
     // add `hostId` to the URL query string
     if (getHostId() != null) {
-      joiner.add(getHostId().toUrlQueryString(prefix + "hostId" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%shostId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getHostId()))));
     }
 
     // add `id` to the URL query string
     if (getId() != null) {
-      joiner.add(getId().toUrlQueryString(prefix + "id" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sid%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
     }
 
     // add `instanceUuid` to the URL query string

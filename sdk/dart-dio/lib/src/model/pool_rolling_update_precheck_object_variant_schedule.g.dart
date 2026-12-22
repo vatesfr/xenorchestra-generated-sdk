@@ -37,7 +37,7 @@ final BuiltSet<PoolRollingUpdatePrecheckObjectVariantScheduleTypeEnum>
 class _$PoolRollingUpdatePrecheckObjectVariantSchedule
     extends PoolRollingUpdatePrecheckObjectVariantSchedule {
   @override
-  final BrandedSchedule id;
+  final String id;
   @override
   final String? reason;
   @override
@@ -98,9 +98,9 @@ class PoolRollingUpdatePrecheckObjectVariantScheduleBuilder
             PoolRollingUpdatePrecheckObjectVariantScheduleBuilder> {
   _$PoolRollingUpdatePrecheckObjectVariantSchedule? _$v;
 
-  BrandedScheduleBuilder? _id;
-  BrandedScheduleBuilder get id => _$this._id ??= BrandedScheduleBuilder();
-  set id(BrandedScheduleBuilder? id) => _$this._id = id;
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
 
   String? _reason;
   String? get reason => _$this._reason;
@@ -119,7 +119,7 @@ class PoolRollingUpdatePrecheckObjectVariantScheduleBuilder
   PoolRollingUpdatePrecheckObjectVariantScheduleBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _id = $v.id.toBuilder();
+      _id = $v.id;
       _reason = $v.reason;
       _type = $v.type;
       _$v = null;
@@ -143,28 +143,14 @@ class PoolRollingUpdatePrecheckObjectVariantScheduleBuilder
   PoolRollingUpdatePrecheckObjectVariantSchedule build() => _build();
 
   _$PoolRollingUpdatePrecheckObjectVariantSchedule _build() {
-    _$PoolRollingUpdatePrecheckObjectVariantSchedule _$result;
-    try {
-      _$result = _$v ??
-          _$PoolRollingUpdatePrecheckObjectVariantSchedule._(
-            id: id.build(),
-            reason: reason,
-            type: BuiltValueNullFieldError.checkNotNull(type,
-                r'PoolRollingUpdatePrecheckObjectVariantSchedule', 'type'),
-          );
-    } catch (_) {
-      late String _$failedField;
-      try {
-        _$failedField = 'id';
-        id.build();
-      } catch (e) {
-        throw BuiltValueNestedFieldError(
-            r'PoolRollingUpdatePrecheckObjectVariantSchedule',
-            _$failedField,
-            e.toString());
-      }
-      rethrow;
-    }
+    final _$result = _$v ??
+        _$PoolRollingUpdatePrecheckObjectVariantSchedule._(
+          id: BuiltValueNullFieldError.checkNotNull(
+              id, r'PoolRollingUpdatePrecheckObjectVariantSchedule', 'id'),
+          reason: reason,
+          type: BuiltValueNullFieldError.checkNotNull(
+              type, r'PoolRollingUpdatePrecheckObjectVariantSchedule', 'type'),
+        );
     replace(_$result);
     return _$result;
   }

@@ -3,10 +3,8 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_disk.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:xenorchestra_generated_sdk/src/model/v2_vdiskmode.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_datastore.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -33,7 +31,7 @@ abstract class XoV2vDisk implements Built<XoV2vDisk, XoV2vDiskBuilder> {
   BuiltList<String> get chainPaths;
 
   @BuiltValueField(wireName: r'datastoreId')
-  BrandedV2vDatastore get datastoreId;
+  String get datastoreId;
 
   @BuiltValueField(wireName: r'datastoreUrl')
   String? get datastoreUrl;
@@ -45,7 +43,7 @@ abstract class XoV2vDisk implements Built<XoV2vDisk, XoV2vDiskBuilder> {
   bool get isRdm;
 
   @BuiltValueField(wireName: r'key')
-  BrandedV2vDisk get key;
+  String get key;
 
   @BuiltValueField(wireName: r'label')
   String get label;
@@ -90,7 +88,7 @@ class _$XoV2vDiskSerializer implements PrimitiveSerializer<XoV2vDisk> {
     yield r'datastoreId';
     yield serializers.serialize(
       object.datastoreId,
-      specifiedType: const FullType(BrandedV2vDatastore),
+      specifiedType: const FullType(String),
     );
     if (object.datastoreUrl != null) {
       yield r'datastoreUrl';
@@ -112,7 +110,7 @@ class _$XoV2vDiskSerializer implements PrimitiveSerializer<XoV2vDisk> {
     yield r'key';
     yield serializers.serialize(
       object.key,
-      specifiedType: const FullType(BrandedV2vDisk),
+      specifiedType: const FullType(String),
     );
     yield r'label';
     yield serializers.serialize(
@@ -166,9 +164,9 @@ class _$XoV2vDiskSerializer implements PrimitiveSerializer<XoV2vDisk> {
         case r'datastoreId':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedV2vDatastore),
-          ) as BrandedV2vDatastore;
-          result.datastoreId.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.datastoreId = valueDes;
           break;
         case r'datastoreUrl':
           final valueDes = serializers.deserialize(
@@ -195,9 +193,9 @@ class _$XoV2vDiskSerializer implements PrimitiveSerializer<XoV2vDisk> {
         case r'key':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedV2vDisk),
-          ) as BrandedV2vDisk;
-          result.key.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.key = valueDes;
           break;
         case r'label':
           final valueDes = serializers.deserialize(

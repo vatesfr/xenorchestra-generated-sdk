@@ -8,7 +8,7 @@ import 'package:xenorchestra_generated_sdk/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**BrandedXoBackupDiskPartition**](BrandedXoBackupDiskPartition.md) |  | 
+**id** | **String** |  | 
 **name** | **String** |  | [optional] 
 **size** | **double** |  | 
 **start** | **double** |  | 

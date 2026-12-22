@@ -38,10 +38,10 @@ class TestPoolRollingUpdateRecovery(unittest.TestCase):
                 attempt = 1.337,
                 finished_at = '',
                 halted_pinned_vms = {
-                    'key' : null
+                    'key' : ''
                     },
                 host_order = [
-                    null
+                    ''
                     ],
                 hosts = {
                     'key' : xenorchestra_client.models.pool_rolling_update_recovery_host.PoolRollingUpdateRecoveryHost(
@@ -91,15 +91,15 @@ class TestPoolRollingUpdateRecovery(unittest.TestCase):
                     ],
                 plan_change = xenorchestra_client.models.pool_rolling_update_recovery_plan_change.PoolRollingUpdateRecoveryPlanChange(
                     added_host_ids = [
-                        null
+                        ''
                         ], 
                     attempt = 1.337, ),
-                pool_id = None,
+                pool_id = '',
                 resumable = True,
                 run_id = '',
                 started_at = '',
                 status = 'blocked',
-                task_id = None,
+                task_id = '',
                 unrestored_items = [
                     xenorchestra_client.models.pool_rolling_update_recovery_unrestored_item.PoolRollingUpdateRecoveryUnrestoredItem(
                         id = '', 
@@ -111,10 +111,10 @@ class TestPoolRollingUpdateRecovery(unittest.TestCase):
                 variant = 'xcp',
                 vm_conflicts = [
                     xenorchestra_client.models.pool_rolling_update_recovery_vm_conflict.PoolRollingUpdateRecoveryVmConflict(
-                        host_id = null, 
+                        host_id = '', 
                         message = '', 
                         reason = 'stopped', 
-                        vm_id = null, 
+                        vm_id = '', 
                         vm_name = '', )
                     ],
                 blocked_reason = ''
@@ -122,7 +122,7 @@ class TestPoolRollingUpdateRecovery(unittest.TestCase):
         else:
             return PoolRollingUpdateRecovery(
                 halted_pinned_vms = {
-                    'key' : null
+                    'key' : ''
                     },
                 hosts = {
                     'key' : xenorchestra_client.models.pool_rolling_update_recovery_host.PoolRollingUpdateRecoveryHost(
@@ -169,17 +169,17 @@ class TestPoolRollingUpdateRecovery(unittest.TestCase):
                         observed = 'enabled', 
                         type = 'ha', )
                     ],
-                pool_id = None,
+                pool_id = '',
                 run_id = '',
                 started_at = '',
                 status = 'blocked',
                 updated_at = '',
                 vm_conflicts = [
                     xenorchestra_client.models.pool_rolling_update_recovery_vm_conflict.PoolRollingUpdateRecoveryVmConflict(
-                        host_id = null, 
+                        host_id = '', 
                         message = '', 
                         reason = 'stopped', 
-                        vm_id = null, 
+                        vm_id = '', 
                         vm_name = '', )
                     ],
                 blocked_reason = '',

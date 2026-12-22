@@ -7,10 +7,10 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**key** | [**BrandedV2vNic**](BrandedV2vNic.md) |  |  |
+|**key** | **String** |  |  |
 |**label** | **String** |  |  |
 |**macAddress** | **String** |  |  |
-|**portGroupId** | [**BrandedV2vPortGroup**](BrandedV2vPortGroup.md) |  |  [optional] |
+|**portGroupId** | **String** |  |  [optional] |
 
 
 

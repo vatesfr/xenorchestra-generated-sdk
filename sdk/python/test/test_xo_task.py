@@ -38,7 +38,7 @@ class TestXoTask(unittest.TestCase):
                 abortion_requested_at = 1.337,
                 data = xenorchestra_client.models.record_string/string_.Record_string.string_(),
                 end = 1.337,
-                id = None,
+                id = '',
                 infos = [
                     xenorchestra_client.models.partial_unbrand_xo_backup_log___infos_inner.Partial_Unbrand_XoBackupLog___infos_inner(
                         data = null, 
@@ -58,7 +58,7 @@ class TestXoTask(unittest.TestCase):
                         abortion_requested_at = 1.337, 
                         data = xenorchestra_client.models.record_string/string_.Record_string.string_(), 
                         end = 1.337, 
-                        id = null, 
+                        id = '', 
                         infos = [
                             xenorchestra_client.models.partial_unbrand_xo_backup_log___infos_inner.Partial_Unbrand_XoBackupLog___infos_inner(
                                 data = null, 
@@ -89,7 +89,7 @@ class TestXoTask(unittest.TestCase):
             )
         else:
             return XoTask(
-                id = None,
+                id = '',
                 properties = {
                     'key' : null
                     },

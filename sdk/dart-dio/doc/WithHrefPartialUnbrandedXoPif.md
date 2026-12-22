@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **xapiRef** | **String** |  | [optional] 
 **attached** | **bool** |  | [optional] 
 **bondMaster** | **String** |  | [optional] 
-**bondSlaves** | [**BuiltList&lt;BrandedPIF&gt;**](BrandedPIF.md) |  | [optional] 
+**bondSlaves** | **BuiltList&lt;String&gt;** |  | [optional] 
 **carrier** | **bool** |  | [optional] 
 **device** | **String** |  | [optional] 
 **deviceName** | **String** |  | [optional] 

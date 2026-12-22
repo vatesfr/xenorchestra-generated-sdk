@@ -35,12 +35,12 @@ class TestXoV2vDatacenter(unittest.TestCase):
         model = XoV2vDatacenter()
         if include_optional:
             return XoV2vDatacenter(
-                id = None,
+                id = '',
                 name = ''
             )
         else:
             return XoV2vDatacenter(
-                id = None,
+                id = '',
                 name = '',
         )
         """

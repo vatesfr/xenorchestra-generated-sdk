@@ -35,15 +35,15 @@ class TestXoV2vHost(unittest.TestCase):
         model = XoV2vHost()
         if include_optional:
             return XoV2vHost(
-                cluster_id = None,
-                datacenter_id = None,
-                id = None,
+                cluster_id = '',
+                datacenter_id = '',
+                id = '',
                 name = ''
             )
         else:
             return XoV2vHost(
-                datacenter_id = None,
-                id = None,
+                datacenter_id = '',
+                id = '',
                 name = '',
         )
         """

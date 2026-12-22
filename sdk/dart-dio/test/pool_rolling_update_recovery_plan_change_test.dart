@@ -8,7 +8,7 @@ void main() {
 
   group(PoolRollingUpdateRecoveryPlanChange, () {
     // UUIDs of hosts the run did not plan to update, or had finished, added by any resume
-    // BuiltList<BrandedHost> addedHostIds
+    // BuiltList<String> addedHostIds
     test('to test the property `addedHostIds`', () async {
       // TODO
     });

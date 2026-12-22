@@ -19,8 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Union
-from xenorchestra_client.models.branded_v2v_datastore import BrandedV2vDatastore
-from xenorchestra_client.models.branded_v2v_host import BrandedV2vHost
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,8 +29,8 @@ class XoV2vDatastore(BaseModel):
     """ # noqa: E501
     capacity: Union[StrictFloat, StrictInt]
     free: Union[StrictFloat, StrictInt]
-    host_ids: List[BrandedV2vHost] = Field(alias="hostIds")
-    id: BrandedV2vDatastore
+    host_ids: List[StrictStr] = Field(alias="hostIds")
+    id: StrictStr
     name: StrictStr
     type: StrictStr
     additional_properties: Dict[str, Any] = {}
@@ -79,15 +77,6 @@ class XoV2vDatastore(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each item in host_ids (list)
-        _items = []
-        if self.host_ids:
-            for _item_host_ids in self.host_ids:
-                _items.append(_item_host_ids.to_dict() if _item_host_ids is not None else None)
-            _dict['hostIds'] = _items
-        # override the default output from pydantic by calling `to_dict()` of id
-        if self.id:
-            _dict['id'] = self.id.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -107,8 +96,8 @@ class XoV2vDatastore(BaseModel):
         _obj = cls.model_validate({
             "capacity": obj.get("capacity"),
             "free": obj.get("free"),
-            "hostIds": [BrandedV2vHost.from_dict(_item) for _item in obj["hostIds"]] if obj.get("hostIds") is not None else None,
-            "id": BrandedV2vDatastore.from_dict(obj["id"]) if obj.get("id") is not None else None,
+            "hostIds": obj.get("hostIds"),
+            "id": obj.get("id"),
             "name": obj.get("name"),
             "type": obj.get("type")
         })

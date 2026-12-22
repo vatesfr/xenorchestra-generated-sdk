@@ -5,7 +5,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**undefined** | **str** |  | [optional] 
 
 ## Example
 

@@ -19,28 +19,27 @@ import pprint
 import re  # noqa: F401
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Optional
-from xenorchestra_client.models.branded_vdi import BrandedVDI
 from xenorchestra_client.models.opaquerefnull import OPAQUEREFNULL
 from typing import Union, Any, List, Set, TYPE_CHECKING, Optional, Dict
 from typing_extensions import Literal, Self
 from pydantic import Field
 
-XENAPIPOOLREDOLOGVDI_ANY_OF_SCHEMAS = ["BrandedVDI", "OPAQUEREFNULL"]
+XENAPIPOOLREDOLOGVDI_ANY_OF_SCHEMAS = ["OPAQUEREFNULL", "str"]
 
 class XenApiPoolRedoLogVdi(BaseModel):
     """
     XenApiPoolRedoLogVdi
     """
 
-    # data type: BrandedVDI
-    anyof_schema_1_validator: Optional[BrandedVDI] = None
+    # data type: str
+    anyof_schema_1_validator: Optional[StrictStr] = None
     # data type: OPAQUEREFNULL
     anyof_schema_2_validator: Optional[OPAQUEREFNULL] = None
     if TYPE_CHECKING:
-        actual_instance: Optional[Union[BrandedVDI, OPAQUEREFNULL]] = None
+        actual_instance: Optional[Union[OPAQUEREFNULL, str]] = None
     else:
         actual_instance: Any = None
-    any_of_schemas: Set[str] = { "BrandedVDI", "OPAQUEREFNULL" }
+    any_of_schemas: Set[str] = { "OPAQUEREFNULL", "str" }
 
     model_config = {
         "validate_assignment": True,
@@ -61,12 +60,12 @@ class XenApiPoolRedoLogVdi(BaseModel):
     def actual_instance_must_validate_anyof(cls, v):
         instance = XenApiPoolRedoLogVdi.model_construct()
         error_messages = []
-        # validate data type: BrandedVDI
-        if not isinstance(v, BrandedVDI):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `BrandedVDI`")
-        else:
+        # validate data type: str
+        try:
+            instance.anyof_schema_1_validator = v
             return v
-
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # validate data type: OPAQUEREFNULL
         if not isinstance(v, OPAQUEREFNULL):
             error_messages.append(f"Error! Input type `{type(v)}` is not `OPAQUEREFNULL`")
@@ -75,7 +74,7 @@ class XenApiPoolRedoLogVdi(BaseModel):
 
         if error_messages:
             # no match
-            raise ValueError("No match found when setting the actual_instance in XenApiPoolRedoLogVdi with anyOf schemas: BrandedVDI, OPAQUEREFNULL. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting the actual_instance in XenApiPoolRedoLogVdi with anyOf schemas: OPAQUEREFNULL, str. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -88,12 +87,15 @@ class XenApiPoolRedoLogVdi(BaseModel):
         """Returns the object represented by the json string"""
         instance = cls.model_construct()
         error_messages = []
-        # anyof_schema_1_validator: Optional[BrandedVDI] = None
+        # deserialize data into str
         try:
-            instance.actual_instance = BrandedVDI.from_json(json_str)
+            # validation
+            instance.anyof_schema_1_validator = json.loads(json_str)
+            # assign value to actual_instance
+            instance.actual_instance = instance.anyof_schema_1_validator
             return instance
         except (ValidationError, ValueError) as e:
-             error_messages.append(str(e))
+            error_messages.append(str(e))
         # anyof_schema_2_validator: Optional[OPAQUEREFNULL] = None
         try:
             instance.actual_instance = OPAQUEREFNULL.from_json(json_str)
@@ -103,7 +105,7 @@ class XenApiPoolRedoLogVdi(BaseModel):
 
         if error_messages:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into XenApiPoolRedoLogVdi with anyOf schemas: BrandedVDI, OPAQUEREFNULL. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into XenApiPoolRedoLogVdi with anyOf schemas: OPAQUEREFNULL, str. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -117,7 +119,7 @@ class XenApiPoolRedoLogVdi(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], BrandedVDI, OPAQUEREFNULL]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], OPAQUEREFNULL, str]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

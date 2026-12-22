@@ -38,9 +38,9 @@ class TestXoV2vDatastore(unittest.TestCase):
                 capacity = 1.337,
                 free = 1.337,
                 host_ids = [
-                    null
+                    ''
                     ],
-                id = None,
+                id = '',
                 name = '',
                 type = ''
             )
@@ -49,9 +49,9 @@ class TestXoV2vDatastore(unittest.TestCase):
                 capacity = 1.337,
                 free = 1.337,
                 host_ids = [
-                    null
+                    ''
                     ],
-                id = None,
+                id = '',
                 name = '',
                 type = '',
         )

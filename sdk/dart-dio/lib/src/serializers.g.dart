@@ -19,68 +19,6 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(BackupArchiveDiskMount.serializer)
       ..add(BackupArchiveType.serializer)
       ..add(BaseCreateNetworkBody.serializer)
-      ..add(BrandedBlob.serializer)
-      ..add(BrandedBlobUndefinedEnum.serializer)
-      ..add(BrandedCertificate.serializer)
-      ..add(BrandedCertificateUndefinedEnum.serializer)
-      ..add(BrandedFeature.serializer)
-      ..add(BrandedFeatureUndefinedEnum.serializer)
-      ..add(BrandedHost.serializer)
-      ..add(BrandedHostCpu.serializer)
-      ..add(BrandedHostCpuUndefinedEnum.serializer)
-      ..add(BrandedHostCrashdump.serializer)
-      ..add(BrandedHostCrashdumpUndefinedEnum.serializer)
-      ..add(BrandedHostMetrics.serializer)
-      ..add(BrandedHostMetricsUndefinedEnum.serializer)
-      ..add(BrandedHostPatch.serializer)
-      ..add(BrandedHostPatchUndefinedEnum.serializer)
-      ..add(BrandedHostUndefinedEnum.serializer)
-      ..add(BrandedPBD.serializer)
-      ..add(BrandedPBDUndefinedEnum.serializer)
-      ..add(BrandedPCI.serializer)
-      ..add(BrandedPCIUndefinedEnum.serializer)
-      ..add(BrandedPGPU.serializer)
-      ..add(BrandedPGPUUndefinedEnum.serializer)
-      ..add(BrandedPIF.serializer)
-      ..add(BrandedPIFUndefinedEnum.serializer)
-      ..add(BrandedPUSB.serializer)
-      ..add(BrandedPUSBUndefinedEnum.serializer)
-      ..add(BrandedPool.serializer)
-      ..add(BrandedPoolUndefinedEnum.serializer)
-      ..add(BrandedPoolUpdate.serializer)
-      ..add(BrandedPoolUpdateUndefinedEnum.serializer)
-      ..add(BrandedRepository.serializer)
-      ..add(BrandedRepositoryUndefinedEnum.serializer)
-      ..add(BrandedSR.serializer)
-      ..add(BrandedSRUndefinedEnum.serializer)
-      ..add(BrandedSchedule.serializer)
-      ..add(BrandedScheduleUndefinedEnum.serializer)
-      ..add(BrandedSecret.serializer)
-      ..add(BrandedSecretUndefinedEnum.serializer)
-      ..add(BrandedTask.serializer)
-      ..add(BrandedTaskUndefinedEnum.serializer)
-      ..add(BrandedV2vCluster.serializer)
-      ..add(BrandedV2vClusterUndefinedEnum.serializer)
-      ..add(BrandedV2vDatacenter.serializer)
-      ..add(BrandedV2vDatacenterUndefinedEnum.serializer)
-      ..add(BrandedV2vDatastore.serializer)
-      ..add(BrandedV2vDatastoreUndefinedEnum.serializer)
-      ..add(BrandedV2vDisk.serializer)
-      ..add(BrandedV2vDiskUndefinedEnum.serializer)
-      ..add(BrandedV2vHost.serializer)
-      ..add(BrandedV2vHostUndefinedEnum.serializer)
-      ..add(BrandedV2vNic.serializer)
-      ..add(BrandedV2vNicUndefinedEnum.serializer)
-      ..add(BrandedV2vPortGroup.serializer)
-      ..add(BrandedV2vPortGroupUndefinedEnum.serializer)
-      ..add(BrandedV2vVm.serializer)
-      ..add(BrandedV2vVmUndefinedEnum.serializer)
-      ..add(BrandedVDI.serializer)
-      ..add(BrandedVDIUndefinedEnum.serializer)
-      ..add(BrandedVM.serializer)
-      ..add(BrandedVMUndefinedEnum.serializer)
-      ..add(BrandedXoBackupDiskPartition.serializer)
-      ..add(BrandedXoBackupDiskPartitionUndefinedEnum.serializer)
       ..add(ChangeUserPasswordRequestBody.serializer)
       ..add(ChangeVifMacRequest.serializer)
       ..add(CleanRebootHostRequest.serializer)
@@ -3138,118 +3076,6 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(XoaDashboardVmsStatus.serializer)
       ..add(XsPatches.serializer)
       ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedHost)]),
-          () => ListBuilder<BrandedHost>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedPBD)]),
-          () => ListBuilder<BrandedPBD>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedPCI)]),
-          () => ListBuilder<BrandedPCI>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedPGPU)]),
-          () => ListBuilder<BrandedPGPU>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedPIF)]),
-          () => ListBuilder<BrandedPIF>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedPUSB)]),
-          () => ListBuilder<BrandedPUSB>())
-      ..addBuilderFactory(
-          const FullType(
-              BuiltList, const [const FullType(HOSTALLOWEDOPERATIONS)]),
-          () => ListBuilder<HOSTALLOWEDOPERATIONS>())
-      ..addBuilderFactory(
-          const FullType(BuiltMap,
-              const [const FullType(String), const FullType(BrandedBlob)]),
-          () => MapBuilder<String, BrandedBlob>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedCertificate)]),
-          () => ListBuilder<BrandedCertificate>())
-      ..addBuilderFactory(
-          const FullType(
-              BuiltList, const [const FullType(BrandedHostCrashdump)]),
-          () => ListBuilder<BrandedHostCrashdump>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedFeature)]),
-          () => ListBuilder<BrandedFeature>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedHostCpu)]),
-          () => ListBuilder<BrandedHostCpu>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedHostPatch)]),
-          () => ListBuilder<BrandedHostPatch>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(UPDATEGUIDANCES)]),
-          () => ListBuilder<UPDATEGUIDANCES>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(UPDATEGUIDANCES)]),
-          () => ListBuilder<UPDATEGUIDANCES>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(UPDATEGUIDANCES)]),
-          () => ListBuilder<UPDATEGUIDANCES>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedVM)]),
-          () => ListBuilder<BrandedVM>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedPoolUpdate)]),
-          () => ListBuilder<BrandedPoolUpdate>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedPoolUpdate)]),
-          () => ListBuilder<BrandedPoolUpdate>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(double)]),
-          () => ListBuilder<double>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedPIF)]),
-          () => ListBuilder<BrandedPIF>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedPIF)]),
-          () => ListBuilder<BrandedPIF>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedPIF)]),
-          () => ListBuilder<BrandedPIF>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
-          const FullType(
-              BuiltList, const [const FullType(BrandedV2vDatastore)]),
-          () => ListBuilder<BrandedV2vDatastore>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(XoV2vDisk)]),
-          () => ListBuilder<XoV2vDisk>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(XoV2vNic)]),
-          () => ListBuilder<XoV2vNic>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedV2vHost)]),
-          () => ListBuilder<BrandedV2vHost>())
-      ..addBuilderFactory(
           const FullType(BuiltList,
               const [const FullType(DashboardBackupsInfoIssuesInner)]),
           () => ListBuilder<DashboardBackupsInfoIssuesInner>())
@@ -3266,18 +3092,18 @@ Serializers _$serializers = (Serializers().toBuilder()
               BuiltList, const [const FullType(POOLALLOWEDOPERATIONS)]),
           () => ListBuilder<POOLALLOWEDOPERATIONS>())
       ..addBuilderFactory(
-          const FullType(BuiltMap,
-              const [const FullType(String), const FullType(BrandedBlob)]),
-          () => MapBuilder<String, BrandedBlob>())
+          const FullType(
+              BuiltMap, const [const FullType(String), const FullType(String)]),
+          () => MapBuilder<String, String>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())
       ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedVDI)]),
-          () => ListBuilder<BrandedVDI>())
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
       ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedRepository)]),
-          () => ListBuilder<BrandedRepository>())
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())
@@ -4041,6 +3867,107 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())
       ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(HOSTALLOWEDOPERATIONS)]),
+          () => ListBuilder<HOSTALLOWEDOPERATIONS>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltMap, const [const FullType(String), const FullType(String)]),
+          () => MapBuilder<String, String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(UPDATEGUIDANCES)]),
+          () => ListBuilder<UPDATEGUIDANCES>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(UPDATEGUIDANCES)]),
+          () => ListBuilder<UPDATEGUIDANCES>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(UPDATEGUIDANCES)]),
+          () => ListBuilder<UPDATEGUIDANCES>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(double)]),
+          () => ListBuilder<double>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
           const FullType(BuiltList,
               const [const FullType(PartialUnbrandXoHostCertificatesInner)]),
           () => ListBuilder<PartialUnbrandXoHostCertificatesInner>())
@@ -4501,6 +4428,15 @@ Serializers _$serializers = (Serializers().toBuilder()
             const FullType(XoLoadBalancerPluginConfigurationPlansInner)
           ]),
           () => ListBuilder<XoLoadBalancerPluginConfigurationPlansInner>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(XoV2vDisk)]),
+          () => ListBuilder<XoV2vDisk>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(XoV2vNic)]),
+          () => ListBuilder<XoV2vNic>())
       ..addBuilderFactory(
           const FullType(
               BuiltList, const [const FullType(UnbrandCreateVmBodyVdisInner)]),
@@ -5015,31 +4951,6 @@ Serializers _$serializers = (Serializers().toBuilder()
           ]),
           () => MapBuilder<String, BuiltList<double?>>())
       ..addBuilderFactory(
-          const FullType(BuiltMap,
-              const [const FullType(String), const FullType(BrandedHost)]),
-          () => MapBuilder<String, BrandedHost>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(BrandedHost)]),
-          () => ListBuilder<BrandedHost>())
-      ..addBuilderFactory(
-          const FullType(BuiltMap, const [
-            const FullType(String),
-            const FullType(PoolRollingUpdateRecoveryHost)
-          ]),
-          () => MapBuilder<String, PoolRollingUpdateRecoveryHost>())
-      ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PoolRollingUpdateRecoveryOperatorChange)]),
-          () => ListBuilder<PoolRollingUpdateRecoveryOperatorChange>())
-      ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PoolRollingUpdateRecoveryUnrestoredItem)]),
-          () => ListBuilder<PoolRollingUpdateRecoveryUnrestoredItem>())
-      ..addBuilderFactory(
-          const FullType(BuiltList,
-              const [const FullType(PoolRollingUpdateRecoveryVmConflict)]),
-          () => ListBuilder<PoolRollingUpdateRecoveryVmConflict>())
-      ..addBuilderFactory(
           const FullType(BuiltMap, const [
             const FullType(String),
             const FullType(BuiltList, const [const FullType.nullable(double)])
@@ -5140,6 +5051,31 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(
               BuiltMap, const [const FullType(String), const FullType(String)]),
           () => MapBuilder<String, String>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltMap, const [const FullType(String), const FullType(String)]),
+          () => MapBuilder<String, String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType(PoolRollingUpdateRecoveryHost)
+          ]),
+          () => MapBuilder<String, PoolRollingUpdateRecoveryHost>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PoolRollingUpdateRecoveryOperatorChange)]),
+          () => ListBuilder<PoolRollingUpdateRecoveryOperatorChange>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PoolRollingUpdateRecoveryUnrestoredItem)]),
+          () => ListBuilder<PoolRollingUpdateRecoveryUnrestoredItem>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(PoolRollingUpdateRecoveryVmConflict)]),
+          () => ListBuilder<PoolRollingUpdateRecoveryVmConflict>())
       ..addBuilderFactory(
           const FullType(
               BuiltMap, const [const FullType(String), const FullType(String)]),

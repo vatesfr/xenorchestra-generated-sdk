@@ -27,7 +27,6 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import tech.vates.xenorchestra.client.model.BrandedHost;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -43,7 +42,7 @@ import tech.vates.xenorchestra.client.ApiClient;
 public class PoolRollingUpdateRecoveryPlanChange {
   public static final String JSON_PROPERTY_ADDED_HOST_IDS = "addedHostIds";
   @javax.annotation.Nonnull
-  private List<BrandedHost> addedHostIds;
+  private List<String> addedHostIds;
 
   public static final String JSON_PROPERTY_ATTEMPT = "attempt";
   @javax.annotation.Nonnull
@@ -52,12 +51,12 @@ public class PoolRollingUpdateRecoveryPlanChange {
   public PoolRollingUpdateRecoveryPlanChange() { 
   }
 
-  public PoolRollingUpdateRecoveryPlanChange addedHostIds(@javax.annotation.Nonnull List<BrandedHost> addedHostIds) {
+  public PoolRollingUpdateRecoveryPlanChange addedHostIds(@javax.annotation.Nonnull List<String> addedHostIds) {
     this.addedHostIds = addedHostIds;
     return this;
   }
 
-  public PoolRollingUpdateRecoveryPlanChange addAddedHostIdsItem(BrandedHost addedHostIdsItem) {
+  public PoolRollingUpdateRecoveryPlanChange addAddedHostIdsItem(String addedHostIdsItem) {
     if (this.addedHostIds == null) {
       this.addedHostIds = new ArrayList<>();
     }
@@ -72,14 +71,14 @@ public class PoolRollingUpdateRecoveryPlanChange {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_ADDED_HOST_IDS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public List<BrandedHost> getAddedHostIds() {
+  public List<String> getAddedHostIds() {
     return addedHostIds;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_ADDED_HOST_IDS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setAddedHostIds(@javax.annotation.Nonnull List<BrandedHost> addedHostIds) {
+  public void setAddedHostIds(@javax.annotation.Nonnull List<String> addedHostIds) {
     this.addedHostIds = addedHostIds;
   }
 
@@ -182,10 +181,9 @@ public class PoolRollingUpdateRecoveryPlanChange {
     // add `addedHostIds` to the URL query string
     if (getAddedHostIds() != null) {
       for (int i = 0; i < getAddedHostIds().size(); i++) {
-        if (getAddedHostIds().get(i) != null) {
-          joiner.add(getAddedHostIds().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%saddedHostIds%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%saddedHostIds%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getAddedHostIds().get(i)))));
       }
     }
 

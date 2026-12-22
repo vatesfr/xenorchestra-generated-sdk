@@ -7,10 +7,5 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(XenApiPoolRepositoryProxyPassword, () {
-    // String undefined
-    test('to test the property `undefined`', () async {
-      // TODO
-    });
-
   });
 }

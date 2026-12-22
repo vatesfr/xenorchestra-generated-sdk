@@ -21,8 +21,6 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import tech.vates.xenorchestra.client.model.BrandedV2vDatastore;
-import tech.vates.xenorchestra.client.model.BrandedV2vHost;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;

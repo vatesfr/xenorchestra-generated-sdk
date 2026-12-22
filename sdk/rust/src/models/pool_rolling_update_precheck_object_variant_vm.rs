@@ -16,7 +16,7 @@ pub struct PoolRollingUpdatePrecheckObjectVariantVm {
     #[serde(rename = "hvmSerial", skip_serializing_if = "Option::is_none")]
     pub hvm_serial: Option<Box<models::InvalidHvmSerial>>,
     #[serde(rename = "id")]
-    pub id: Box<models::BrandedVm>,
+    pub id: String,
     #[serde(rename = "reason", skip_serializing_if = "Option::is_none")]
     pub reason: Option<String>,
     #[serde(rename = "type")]
@@ -24,10 +24,10 @@ pub struct PoolRollingUpdatePrecheckObjectVariantVm {
 }
 
 impl PoolRollingUpdatePrecheckObjectVariantVm {
-    pub fn new(id: models::BrandedVm, r#type: Type) -> PoolRollingUpdatePrecheckObjectVariantVm {
+    pub fn new(id: String, r#type: Type) -> PoolRollingUpdatePrecheckObjectVariantVm {
         PoolRollingUpdatePrecheckObjectVariantVm {
             hvm_serial: None,
-            id: Box::new(id),
+            id,
             reason: None,
             r#type,
         }

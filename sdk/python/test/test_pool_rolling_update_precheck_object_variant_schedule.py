@@ -35,13 +35,13 @@ class TestPoolRollingUpdatePrecheckObjectVariantSchedule(unittest.TestCase):
         model = PoolRollingUpdatePrecheckObjectVariantSchedule()
         if include_optional:
             return PoolRollingUpdatePrecheckObjectVariantSchedule(
-                id = None,
+                id = '',
                 reason = '',
                 type = 'schedule'
             )
         else:
             return PoolRollingUpdatePrecheckObjectVariantSchedule(
-                id = None,
+                id = '',
                 type = 'schedule',
         )
         """

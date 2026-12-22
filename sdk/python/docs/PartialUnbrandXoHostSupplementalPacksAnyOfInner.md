@@ -8,10 +8,10 @@ Name | Type | Description | Notes
 **author** | **str** |  | 
 **description** | **str** |  | 
 **guidance** | **str** |  | 
-**hosts** | [**List[BrandedHost]**](BrandedHost.md) |  | 
+**hosts** | **List[str]** |  | 
 **name** | **str** |  | 
 **size** | **float** |  | 
-**vdi** | [**BrandedVDI**](BrandedVDI.md) |  | 
+**vdi** | **str** |  | 
 **version** | **str** |  | 
 
 ## Example

@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct XoBackupDiskPartition {
     #[serde(rename = "id")]
-    pub id: Box<models::BrandedXoBackupDiskPartition>,
+    pub id: String,
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(rename = "size")]
@@ -27,13 +27,13 @@ pub struct XoBackupDiskPartition {
 
 impl XoBackupDiskPartition {
     pub fn new(
-        id: models::BrandedXoBackupDiskPartition,
+        id: String,
         size: f64,
         start: f64,
         r#type: models::XoBackupDiskPartitionType,
     ) -> XoBackupDiskPartition {
         XoBackupDiskPartition {
-            id: Box::new(id),
+            id,
             name: None,
             size,
             start,

@@ -25,7 +25,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
-import tech.vates.xenorchestra.client.model.BrandedV2vDatacenter;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -41,7 +40,7 @@ import tech.vates.xenorchestra.client.ApiClient;
 public class XoV2vDatacenter {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
-  private BrandedV2vDatacenter id;
+  private String id;
 
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nonnull
@@ -50,7 +49,7 @@ public class XoV2vDatacenter {
   public XoV2vDatacenter() { 
   }
 
-  public XoV2vDatacenter id(@javax.annotation.Nonnull BrandedV2vDatacenter id) {
+  public XoV2vDatacenter id(@javax.annotation.Nonnull String id) {
     this.id = id;
     return this;
   }
@@ -62,14 +61,14 @@ public class XoV2vDatacenter {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public BrandedV2vDatacenter getId() {
+  public String getId() {
     return id;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setId(@javax.annotation.Nonnull BrandedV2vDatacenter id) {
+  public void setId(@javax.annotation.Nonnull String id) {
     this.id = id;
   }
 
@@ -171,7 +170,7 @@ public class XoV2vDatacenter {
 
     // add `id` to the URL query string
     if (getId() != null) {
-      joiner.add(getId().toUrlQueryString(prefix + "id" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sid%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
     }
 
     // add `name` to the URL query string

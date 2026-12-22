@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **capacity** | **f64** |  | 
 **free** | **f64** |  | 
-**host_ids** | [**Vec<models::BrandedV2vHost>**](BrandedV2vHost.md) |  | 
-**id** | [**models::BrandedV2vDatastore**](BrandedV2vDatastore.md) |  | 
+**host_ids** | **Vec<String>** |  | 
+**id** | **String** |  | 
 **name** | **String** |  | 
 **r#type** | **String** |  | 
 

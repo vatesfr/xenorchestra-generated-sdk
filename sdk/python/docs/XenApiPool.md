@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ref** | [**BrandedPool**](BrandedPool.md) |  | 
+**ref** | **str** |  | 
 **allowed_operations** | [**List[POOLALLOWEDOPERATIONS]**](POOLALLOWEDOPERATIONS.md) |  | 
-**blobs** | [**Dict[str, BrandedBlob]**](BrandedBlob.md) | Construct a type with a set of properties K of type T | 
+**blobs** | **Dict[str, str]** | Construct a type with a set of properties K of type T | 
 **client_certificate_auth_enabled** | **bool** |  | [optional] 
 **client_certificate_auth_name** | **str** |  | [optional] 
 **coordinator_bias** | **bool** |  | 
@@ -34,8 +34,8 @@ Name | Type | Description | Notes
 **last_update_sync** | **str** |  | [optional] 
 **live_patching_disabled** | **bool** |  | [optional] 
 **local_auth_max_threads** | **float** |  | [optional] 
-**master** | [**BrandedHost**](BrandedHost.md) |  | 
-**metadata_vdis** | [**List[BrandedVDI]**](BrandedVDI.md) |  | 
+**master** | **str** |  | 
+**metadata_vdis** | **List[str]** |  | 
 **migration_compression** | **bool** |  | [optional] 
 **name_description** | **str** |  | 
 **name_label** | **str** |  | 
@@ -43,7 +43,7 @@ Name | Type | Description | Notes
 **policy_no_vendor_device** | **bool** |  | 
 **redo_log_enabled** | **bool** |  | 
 **redo_log_vdi** | [**XenApiPoolRedoLogVdi**](XenApiPoolRedoLogVdi.md) |  | 
-**repositories** | [**List[BrandedRepository]**](BrandedRepository.md) |  | [optional] 
+**repositories** | **List[str]** |  | [optional] 
 **repository_proxy_password** | [**XenApiPoolRepositoryProxyPassword**](XenApiPoolRepositoryProxyPassword.md) |  | [optional] 
 **repository_proxy_url** | **str** |  | [optional] 
 **repository_proxy_username** | **str** |  | [optional] 

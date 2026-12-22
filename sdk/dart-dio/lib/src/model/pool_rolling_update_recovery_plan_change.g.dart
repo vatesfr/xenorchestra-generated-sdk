@@ -9,7 +9,7 @@ part of 'pool_rolling_update_recovery_plan_change.dart';
 class _$PoolRollingUpdateRecoveryPlanChange
     extends PoolRollingUpdateRecoveryPlanChange {
   @override
-  final BuiltList<BrandedHost> addedHostIds;
+  final BuiltList<String> addedHostIds;
   @override
   final double attempt;
 
@@ -62,10 +62,10 @@ class PoolRollingUpdateRecoveryPlanChangeBuilder
             PoolRollingUpdateRecoveryPlanChangeBuilder> {
   _$PoolRollingUpdateRecoveryPlanChange? _$v;
 
-  ListBuilder<BrandedHost>? _addedHostIds;
-  ListBuilder<BrandedHost> get addedHostIds =>
-      _$this._addedHostIds ??= ListBuilder<BrandedHost>();
-  set addedHostIds(ListBuilder<BrandedHost>? addedHostIds) =>
+  ListBuilder<String>? _addedHostIds;
+  ListBuilder<String> get addedHostIds =>
+      _$this._addedHostIds ??= ListBuilder<String>();
+  set addedHostIds(ListBuilder<String>? addedHostIds) =>
       _$this._addedHostIds = addedHostIds;
 
   double? _attempt;

@@ -19,11 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from xenorchestra_client.models.branded_blob import BrandedBlob
-from xenorchestra_client.models.branded_host import BrandedHost
-from xenorchestra_client.models.branded_pool import BrandedPool
-from xenorchestra_client.models.branded_repository import BrandedRepository
-from xenorchestra_client.models.branded_vdi import BrandedVDI
 from xenorchestra_client.models.poolallowedoperations import POOLALLOWEDOPERATIONS
 from xenorchestra_client.models.telemetryfrequency import TELEMETRYFREQUENCY
 from xenorchestra_client.models.updatesyncfrequency import UPDATESYNCFREQUENCY
@@ -38,9 +33,9 @@ class XenApiPool(BaseModel):
     """
     XenApiPool
     """ # noqa: E501
-    ref: BrandedPool = Field(alias="$ref")
+    ref: StrictStr = Field(alias="$ref")
     allowed_operations: List[POOLALLOWEDOPERATIONS]
-    blobs: Dict[str, BrandedBlob] = Field(description="Construct a type with a set of properties K of type T")
+    blobs: Dict[str, StrictStr] = Field(description="Construct a type with a set of properties K of type T")
     client_certificate_auth_enabled: Optional[StrictBool] = None
     client_certificate_auth_name: Optional[StrictStr] = None
     coordinator_bias: StrictBool
@@ -67,8 +62,8 @@ class XenApiPool(BaseModel):
     last_update_sync: Optional[StrictStr] = None
     live_patching_disabled: Optional[StrictBool] = None
     local_auth_max_threads: Optional[Union[StrictFloat, StrictInt]] = None
-    master: BrandedHost
-    metadata_vdis: List[BrandedVDI] = Field(alias="metadata_VDIs")
+    master: StrictStr
+    metadata_vdis: List[StrictStr] = Field(alias="metadata_VDIs")
     migration_compression: Optional[StrictBool] = None
     name_description: StrictStr
     name_label: StrictStr
@@ -76,7 +71,7 @@ class XenApiPool(BaseModel):
     policy_no_vendor_device: StrictBool
     redo_log_enabled: StrictBool
     redo_log_vdi: XenApiPoolRedoLogVdi
-    repositories: Optional[List[BrandedRepository]] = None
+    repositories: Optional[List[StrictStr]] = None
     repository_proxy_password: Optional[XenApiPoolRepositoryProxyPassword] = None
     repository_proxy_url: Optional[StrictStr] = None
     repository_proxy_username: Optional[StrictStr] = None
@@ -138,39 +133,15 @@ class XenApiPool(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of ref
-        if self.ref:
-            _dict['$ref'] = self.ref.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of each value in blobs (dict)
-        _field_dict = {}
-        if self.blobs:
-            for _key_blobs in self.blobs:
-                _field_dict[_key_blobs] = self.blobs[_key_blobs].to_dict() if self.blobs[_key_blobs] is not None else None
-            _dict['blobs'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of crash_dump_sr
         if self.crash_dump_sr:
             _dict['crash_dump_SR'] = self.crash_dump_sr.to_dict()
         # override the default output from pydantic by calling `to_dict()` of default_sr
         if self.default_sr:
             _dict['default_SR'] = self.default_sr.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of master
-        if self.master:
-            _dict['master'] = self.master.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of each item in metadata_vdis (list)
-        _items = []
-        if self.metadata_vdis:
-            for _item_metadata_vdis in self.metadata_vdis:
-                _items.append(_item_metadata_vdis.to_dict() if _item_metadata_vdis is not None else None)
-            _dict['metadata_VDIs'] = _items
         # override the default output from pydantic by calling `to_dict()` of redo_log_vdi
         if self.redo_log_vdi:
             _dict['redo_log_vdi'] = self.redo_log_vdi.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of each item in repositories (list)
-        _items = []
-        if self.repositories:
-            for _item_repositories in self.repositories:
-                _items.append(_item_repositories.to_dict() if _item_repositories is not None else None)
-            _dict['repositories'] = _items
         # override the default output from pydantic by calling `to_dict()` of repository_proxy_password
         if self.repository_proxy_password:
             _dict['repository_proxy_password'] = self.repository_proxy_password.to_dict()
@@ -192,14 +163,9 @@ class XenApiPool(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "$ref": BrandedPool.from_dict(obj["$ref"]) if obj.get("$ref") is not None else None,
+            "$ref": obj.get("$ref"),
             "allowed_operations": obj.get("allowed_operations"),
-            "blobs": dict(
-                (_k, BrandedBlob.from_dict(_v))
-                for _k, _v in obj["blobs"].items()
-            )
-            if obj.get("blobs") is not None
-            else None,
+            "blobs": obj.get("blobs"),
             "client_certificate_auth_enabled": obj.get("client_certificate_auth_enabled"),
             "client_certificate_auth_name": obj.get("client_certificate_auth_name"),
             "coordinator_bias": obj.get("coordinator_bias"),
@@ -226,8 +192,8 @@ class XenApiPool(BaseModel):
             "last_update_sync": obj.get("last_update_sync"),
             "live_patching_disabled": obj.get("live_patching_disabled"),
             "local_auth_max_threads": obj.get("local_auth_max_threads"),
-            "master": BrandedHost.from_dict(obj["master"]) if obj.get("master") is not None else None,
-            "metadata_VDIs": [BrandedVDI.from_dict(_item) for _item in obj["metadata_VDIs"]] if obj.get("metadata_VDIs") is not None else None,
+            "master": obj.get("master"),
+            "metadata_VDIs": obj.get("metadata_VDIs"),
             "migration_compression": obj.get("migration_compression"),
             "name_description": obj.get("name_description"),
             "name_label": obj.get("name_label"),
@@ -235,7 +201,7 @@ class XenApiPool(BaseModel):
             "policy_no_vendor_device": obj.get("policy_no_vendor_device"),
             "redo_log_enabled": obj.get("redo_log_enabled"),
             "redo_log_vdi": XenApiPoolRedoLogVdi.from_dict(obj["redo_log_vdi"]) if obj.get("redo_log_vdi") is not None else None,
-            "repositories": [BrandedRepository.from_dict(_item) for _item in obj["repositories"]] if obj.get("repositories") is not None else None,
+            "repositories": obj.get("repositories"),
             "repository_proxy_password": XenApiPoolRepositoryProxyPassword.from_dict(obj["repository_proxy_password"]) if obj.get("repository_proxy_password") is not None else None,
             "repository_proxy_url": obj.get("repository_proxy_url"),
             "repository_proxy_username": obj.get("repository_proxy_username"),

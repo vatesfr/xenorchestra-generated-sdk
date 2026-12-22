@@ -37,7 +37,7 @@ class TestXoV2vVm(unittest.TestCase):
             return XoV2vVm(
                 current_snapshot_id = '',
                 datastore_ids = [
-                    null
+                    ''
                     ],
                 description = '',
                 disks = [
@@ -46,27 +46,27 @@ class TestXoV2vVm(unittest.TestCase):
                         chain_paths = [
                             ''
                             ], 
-                        datastore_id = null, 
+                        datastore_id = '', 
                         datastore_url = '', 
                         is_encrypted = True, 
                         is_rdm = True, 
-                        key = null, 
+                        key = '', 
                         label = '', 
                         mode = 'persistent', )
                     ],
                 firmware = 'bios',
-                host_id = None,
-                id = None,
+                host_id = '',
+                id = '',
                 instance_uuid = '',
                 memory = 1.337,
                 n_cpus = 1.337,
                 name = '',
                 nics = [
                     xenorchestra_client.models.xo_v2v_nic.XoV2vNic(
-                        key = null, 
+                        key = '', 
                         label = '', 
                         mac_address = '', 
-                        port_group_id = null, )
+                        port_group_id = '', )
                     ],
                 power_state = 'suspended',
                 secure_boot = True,
@@ -75,7 +75,7 @@ class TestXoV2vVm(unittest.TestCase):
         else:
             return XoV2vVm(
                 datastore_ids = [
-                    null
+                    ''
                     ],
                 description = '',
                 disks = [
@@ -84,27 +84,27 @@ class TestXoV2vVm(unittest.TestCase):
                         chain_paths = [
                             ''
                             ], 
-                        datastore_id = null, 
+                        datastore_id = '', 
                         datastore_url = '', 
                         is_encrypted = True, 
                         is_rdm = True, 
-                        key = null, 
+                        key = '', 
                         label = '', 
                         mode = 'persistent', )
                     ],
                 firmware = 'bios',
-                host_id = None,
-                id = None,
+                host_id = '',
+                id = '',
                 instance_uuid = '',
                 memory = 1.337,
                 n_cpus = 1.337,
                 name = '',
                 nics = [
                     xenorchestra_client.models.xo_v2v_nic.XoV2vNic(
-                        key = null, 
+                        key = '', 
                         label = '', 
                         mac_address = '', 
-                        port_group_id = null, )
+                        port_group_id = '', )
                     ],
                 power_state = 'suspended',
                 secure_boot = True,

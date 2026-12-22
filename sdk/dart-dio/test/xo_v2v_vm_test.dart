@@ -12,7 +12,7 @@ void main() {
       // TODO
     });
 
-    // BuiltList<BrandedV2vDatastore> datastoreIds
+    // BuiltList<String> datastoreIds
     test('to test the property `datastoreIds`', () async {
       // TODO
     });
@@ -32,12 +32,12 @@ void main() {
       // TODO
     });
 
-    // BrandedV2vHost hostId
+    // String hostId
     test('to test the property `hostId`', () async {
       // TODO
     });
 
-    // BrandedV2vVm id
+    // String id
     test('to test the property `id`', () async {
       // TODO
     });

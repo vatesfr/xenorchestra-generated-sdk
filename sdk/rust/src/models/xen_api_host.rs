@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct XenApiHost {
     #[serde(rename = "$ref")]
-    pub dollar_ref: Box<models::BrandedHost>,
+    pub dollar_ref: String,
     #[serde(rename = "API_version_major")]
     pub api_version_major: f64,
     #[serde(rename = "API_version_minor")]
@@ -25,15 +25,15 @@ pub struct XenApiHost {
     #[serde(rename = "API_version_vendor_implementation")]
     pub api_version_vendor_implementation: serde_json::Value,
     #[serde(rename = "PBDs")]
-    pub pbds: Vec<models::BrandedPbd>,
+    pub pbds: Vec<String>,
     #[serde(rename = "PCIs")]
-    pub pcis: Vec<models::BrandedPci>,
+    pub pcis: Vec<String>,
     #[serde(rename = "PGPUs")]
-    pub pgpus: Vec<models::BrandedPgpu>,
+    pub pgpus: Vec<String>,
     #[serde(rename = "PIFs")]
-    pub pifs: Vec<models::BrandedPif>,
+    pub pifs: Vec<String>,
     #[serde(rename = "PUSBs", skip_serializing_if = "Option::is_none")]
-    pub pusbs: Option<Vec<models::BrandedPusb>>,
+    pub pusbs: Option<Vec<String>>,
     #[serde(rename = "address")]
     pub address: String,
     #[serde(rename = "allowed_operations")]
@@ -43,11 +43,11 @@ pub struct XenApiHost {
     pub bios_strings: serde_json::Value,
     /// Construct a type with a set of properties K of type T
     #[serde(rename = "blobs")]
-    pub blobs: std::collections::HashMap<String, models::BrandedBlob>,
+    pub blobs: std::collections::HashMap<String, String>,
     #[serde(rename = "capabilities")]
     pub capabilities: Vec<String>,
     #[serde(rename = "certificates", skip_serializing_if = "Option::is_none")]
-    pub certificates: Option<Vec<models::BrandedCertificate>>,
+    pub certificates: Option<Vec<String>>,
     /// Construct a type with a set of properties K of type T
     #[serde(rename = "chipset_info")]
     pub chipset_info: serde_json::Value,
@@ -62,7 +62,7 @@ pub struct XenApiHost {
     #[serde(rename = "crash_dump_sr")]
     pub crash_dump_sr: Box<models::XenApiHostCrashDumpSr>,
     #[serde(rename = "crashdumps")]
-    pub crashdumps: Vec<models::BrandedHostCrashdump>,
+    pub crashdumps: Vec<String>,
     /// Construct a type with a set of properties K of type T
     #[serde(rename = "current_operations")]
     pub current_operations: serde_json::Value,
@@ -82,7 +82,7 @@ pub struct XenApiHost {
     #[serde(rename = "external_auth_type")]
     pub external_auth_type: String,
     #[serde(rename = "features", skip_serializing_if = "Option::is_none")]
-    pub features: Option<Vec<models::BrandedFeature>>,
+    pub features: Option<Vec<String>>,
     /// Construct a type with a set of properties K of type T
     #[serde(rename = "guest_VCPUs_params")]
     pub guest_vcpus_params: serde_json::Value,
@@ -91,7 +91,7 @@ pub struct XenApiHost {
     #[serde(rename = "ha_statefiles")]
     pub ha_statefiles: Vec<String>,
     #[serde(rename = "host_CPUs")]
-    pub host_cpus: Vec<models::BrandedHostCpu>,
+    pub host_cpus: Vec<String>,
     #[serde(rename = "hostname")]
     pub hostname: String,
     #[serde(rename = "https_only", skip_serializing_if = "Option::is_none")]
@@ -124,7 +124,7 @@ pub struct XenApiHost {
     #[serde(rename = "memory_overhead")]
     pub memory_overhead: f64,
     #[serde(rename = "metrics")]
-    pub metrics: Box<models::BrandedHostMetrics>,
+    pub metrics: String,
     #[serde(rename = "multipathing", skip_serializing_if = "Option::is_none")]
     pub multipathing: Option<bool>,
     #[serde(rename = "name_description")]
@@ -140,7 +140,7 @@ pub struct XenApiHost {
     #[serde(rename = "other_config")]
     pub other_config: serde_json::Value,
     #[serde(rename = "patches", skip_serializing_if = "Option::is_none")]
-    pub patches: Option<Vec<models::BrandedHostPatch>>,
+    pub patches: Option<Vec<String>>,
     #[serde(rename = "pending_guidances", skip_serializing_if = "Option::is_none")]
     pub pending_guidances: Option<Vec<models::UpdateGuidances>>,
     #[serde(
@@ -159,7 +159,7 @@ pub struct XenApiHost {
     #[serde(rename = "power_on_mode")]
     pub power_on_mode: String,
     #[serde(rename = "resident_VMs")]
-    pub resident_vms: Vec<models::BrandedVm>,
+    pub resident_vms: Vec<String>,
     #[serde(rename = "sched_policy")]
     pub sched_policy: String,
     /// Construct a type with a set of properties K of type T
@@ -181,12 +181,12 @@ pub struct XenApiHost {
     #[serde(rename = "uefi_certificates", skip_serializing_if = "Option::is_none")]
     pub uefi_certificates: Option<String>,
     #[serde(rename = "updates", skip_serializing_if = "Option::is_none")]
-    pub updates: Option<Vec<models::BrandedPoolUpdate>>,
+    pub updates: Option<Vec<String>>,
     #[serde(
         rename = "updates_requiring_reboot",
         skip_serializing_if = "Option::is_none"
     )]
-    pub updates_requiring_reboot: Option<Vec<models::BrandedPoolUpdate>>,
+    pub updates_requiring_reboot: Option<Vec<String>>,
     #[serde(rename = "uuid")]
     pub uuid: String,
     #[serde(rename = "virtual_hardware_platform_versions")]
@@ -195,25 +195,25 @@ pub struct XenApiHost {
 
 impl XenApiHost {
     pub fn new(
-        dollar_ref: models::BrandedHost,
+        dollar_ref: String,
         api_version_major: f64,
         api_version_minor: f64,
         api_version_vendor: String,
         api_version_vendor_implementation: serde_json::Value,
-        pbds: Vec<models::BrandedPbd>,
-        pcis: Vec<models::BrandedPci>,
-        pgpus: Vec<models::BrandedPgpu>,
-        pifs: Vec<models::BrandedPif>,
+        pbds: Vec<String>,
+        pcis: Vec<String>,
+        pgpus: Vec<String>,
+        pifs: Vec<String>,
         address: String,
         allowed_operations: Vec<models::HostAllowedOperations>,
         bios_strings: serde_json::Value,
-        blobs: std::collections::HashMap<String, models::BrandedBlob>,
+        blobs: std::collections::HashMap<String, String>,
         capabilities: Vec<String>,
         chipset_info: serde_json::Value,
         cpu_configuration: serde_json::Value,
         cpu_info: serde_json::Value,
         crash_dump_sr: models::XenApiHostCrashDumpSr,
-        crashdumps: Vec<models::BrandedHostCrashdump>,
+        crashdumps: Vec<String>,
         current_operations: serde_json::Value,
         display: models::HostDisplay,
         edition: String,
@@ -224,20 +224,20 @@ impl XenApiHost {
         guest_vcpus_params: serde_json::Value,
         ha_network_peers: Vec<String>,
         ha_statefiles: Vec<String>,
-        host_cpus: Vec<models::BrandedHostCpu>,
+        host_cpus: Vec<String>,
         hostname: String,
         license_params: serde_json::Value,
         license_server: serde_json::Value,
         local_cache_sr: models::XenApiHostCrashDumpSr,
         logging: serde_json::Value,
         memory_overhead: f64,
-        metrics: models::BrandedHostMetrics,
+        metrics: String,
         name_description: String,
         name_label: String,
         other_config: serde_json::Value,
         power_on_config: serde_json::Value,
         power_on_mode: String,
-        resident_vms: Vec<models::BrandedVm>,
+        resident_vms: Vec<String>,
         sched_policy: String,
         software_version: serde_json::Value,
         supported_bootloaders: Vec<String>,
@@ -247,7 +247,7 @@ impl XenApiHost {
         virtual_hardware_platform_versions: Vec<f64>,
     ) -> XenApiHost {
         XenApiHost {
-            dollar_ref: Box::new(dollar_ref),
+            dollar_ref,
             api_version_major,
             api_version_minor,
             api_version_vendor,
@@ -293,7 +293,7 @@ impl XenApiHost {
             local_cache_sr: Box::new(local_cache_sr),
             logging,
             memory_overhead,
-            metrics: Box::new(metrics),
+            metrics,
             multipathing: None,
             name_description,
             name_label,

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**models::BrandedHost**](BrandedHost.md) |  | 
+**id** | **String** |  | 
 **reason** | Option<**String**> |  | [optional]
 **r#type** | **Type** |  (enum: host) | 
 

@@ -9,7 +9,7 @@ record unreadable or of an unknown schema version: recovery needs a human
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**blockedReason** | **String** |  |  |
-|**poolId** | [**BrandedPool**](BrandedPool.md) |  |  [optional] |
+|**poolId** | **String** |  |  [optional] |
 |**runId** | **String** |  |  [optional] |
 |**status** | [**StatusEnum**](#StatusEnum) |  |  |
 

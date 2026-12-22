@@ -14,16 +14,13 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct XoV2vDatacenter {
     #[serde(rename = "id")]
-    pub id: Box<models::BrandedV2vDatacenter>,
+    pub id: String,
     #[serde(rename = "name")]
     pub name: String,
 }
 
 impl XoV2vDatacenter {
-    pub fn new(id: models::BrandedV2vDatacenter, name: String) -> XoV2vDatacenter {
-        XoV2vDatacenter {
-            id: Box::new(id),
-            name,
-        }
+    pub fn new(id: String, name: String) -> XoV2vDatacenter {
+        XoV2vDatacenter { id, name }
     }
 }

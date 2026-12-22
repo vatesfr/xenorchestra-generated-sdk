@@ -29,9 +29,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import tech.vates.xenorchestra.client.model.BrandedHost;
-import tech.vates.xenorchestra.client.model.BrandedPool;
-import tech.vates.xenorchestra.client.model.BrandedTask;
 import tech.vates.xenorchestra.client.model.PoolRollingUpdateRecoveryError;
 import tech.vates.xenorchestra.client.model.PoolRollingUpdateRecoveryHost;
 import tech.vates.xenorchestra.client.model.PoolRollingUpdateRecoveryOperatorChange;
@@ -78,11 +75,11 @@ public class PoolRollingUpdateRecoveryRun {
 
   public static final String JSON_PROPERTY_HALTED_PINNED_VMS = "haltedPinnedVms";
   @javax.annotation.Nonnull
-  private Map<String, BrandedHost> haltedPinnedVms;
+  private Map<String, String> haltedPinnedVms;
 
   public static final String JSON_PROPERTY_HOST_ORDER = "hostOrder";
   @javax.annotation.Nullable
-  private List<BrandedHost> hostOrder;
+  private List<String> hostOrder;
 
   public static final String JSON_PROPERTY_HOSTS = "hosts";
   @javax.annotation.Nonnull
@@ -106,7 +103,7 @@ public class PoolRollingUpdateRecoveryRun {
 
   public static final String JSON_PROPERTY_POOL_ID = "poolId";
   @javax.annotation.Nonnull
-  private BrandedPool poolId;
+  private String poolId;
 
   public static final String JSON_PROPERTY_RESUMABLE = "resumable";
   @javax.annotation.Nullable
@@ -170,7 +167,7 @@ private final String value;
 
   public static final String JSON_PROPERTY_TASK_ID = "taskId";
   @javax.annotation.Nullable
-  private BrandedTask taskId;
+  private String taskId;
 
   public static final String JSON_PROPERTY_UNRESTORED_ITEMS = "unrestoredItems";
   @javax.annotation.Nullable
@@ -277,12 +274,12 @@ private final String value;
   }
 
 
-  public PoolRollingUpdateRecoveryRun haltedPinnedVms(@javax.annotation.Nonnull Map<String, BrandedHost> haltedPinnedVms) {
+  public PoolRollingUpdateRecoveryRun haltedPinnedVms(@javax.annotation.Nonnull Map<String, String> haltedPinnedVms) {
     this.haltedPinnedVms = haltedPinnedVms;
     return this;
   }
 
-  public PoolRollingUpdateRecoveryRun putHaltedPinnedVmsItem(String key, BrandedHost haltedPinnedVmsItem) {
+  public PoolRollingUpdateRecoveryRun putHaltedPinnedVmsItem(String key, String haltedPinnedVmsItem) {
     if (this.haltedPinnedVms == null) {
       this.haltedPinnedVms = new HashMap<>();
     }
@@ -297,24 +294,24 @@ private final String value;
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_HALTED_PINNED_VMS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Map<String, BrandedHost> getHaltedPinnedVms() {
+  public Map<String, String> getHaltedPinnedVms() {
     return haltedPinnedVms;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_HALTED_PINNED_VMS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setHaltedPinnedVms(@javax.annotation.Nonnull Map<String, BrandedHost> haltedPinnedVms) {
+  public void setHaltedPinnedVms(@javax.annotation.Nonnull Map<String, String> haltedPinnedVms) {
     this.haltedPinnedVms = haltedPinnedVms;
   }
 
 
-  public PoolRollingUpdateRecoveryRun hostOrder(@javax.annotation.Nullable List<BrandedHost> hostOrder) {
+  public PoolRollingUpdateRecoveryRun hostOrder(@javax.annotation.Nullable List<String> hostOrder) {
     this.hostOrder = hostOrder;
     return this;
   }
 
-  public PoolRollingUpdateRecoveryRun addHostOrderItem(BrandedHost hostOrderItem) {
+  public PoolRollingUpdateRecoveryRun addHostOrderItem(String hostOrderItem) {
     if (this.hostOrder == null) {
       this.hostOrder = new ArrayList<>();
     }
@@ -329,14 +326,14 @@ private final String value;
   @javax.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_HOST_ORDER, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<BrandedHost> getHostOrder() {
+  public List<String> getHostOrder() {
     return hostOrder;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_HOST_ORDER, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setHostOrder(@javax.annotation.Nullable List<BrandedHost> hostOrder) {
+  public void setHostOrder(@javax.annotation.Nullable List<String> hostOrder) {
     this.hostOrder = hostOrder;
   }
 
@@ -477,7 +474,7 @@ private final String value;
   }
 
 
-  public PoolRollingUpdateRecoveryRun poolId(@javax.annotation.Nonnull BrandedPool poolId) {
+  public PoolRollingUpdateRecoveryRun poolId(@javax.annotation.Nonnull String poolId) {
     this.poolId = poolId;
     return this;
   }
@@ -489,14 +486,14 @@ private final String value;
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_POOL_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public BrandedPool getPoolId() {
+  public String getPoolId() {
     return poolId;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_POOL_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setPoolId(@javax.annotation.Nonnull BrandedPool poolId) {
+  public void setPoolId(@javax.annotation.Nonnull String poolId) {
     this.poolId = poolId;
   }
 
@@ -597,7 +594,7 @@ private final String value;
   }
 
 
-  public PoolRollingUpdateRecoveryRun taskId(@javax.annotation.Nullable BrandedTask taskId) {
+  public PoolRollingUpdateRecoveryRun taskId(@javax.annotation.Nullable String taskId) {
     this.taskId = taskId;
     return this;
   }
@@ -609,14 +606,14 @@ private final String value;
   @javax.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_TASK_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public BrandedTask getTaskId() {
+  public String getTaskId() {
     return taskId;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_TASK_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTaskId(@javax.annotation.Nullable BrandedTask taskId) {
+  public void setTaskId(@javax.annotation.Nullable String taskId) {
     this.taskId = taskId;
   }
 
@@ -851,20 +848,18 @@ private final String value;
     // add `haltedPinnedVms` to the URL query string
     if (getHaltedPinnedVms() != null) {
       for (String _key : getHaltedPinnedVms().keySet()) {
-        if (getHaltedPinnedVms().get(_key) != null) {
-          joiner.add(getHaltedPinnedVms().get(_key).toUrlQueryString(String.format(java.util.Locale.ROOT, "%shaltedPinnedVms%s%s", prefix, suffix,
-              "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, _key, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%shaltedPinnedVms%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, _key, containerSuffix),
+            getHaltedPinnedVms().get(_key), ApiClient.urlEncode(ApiClient.valueToString(getHaltedPinnedVms().get(_key)))));
       }
     }
 
     // add `hostOrder` to the URL query string
     if (getHostOrder() != null) {
       for (int i = 0; i < getHostOrder().size(); i++) {
-        if (getHostOrder().get(i) != null) {
-          joiner.add(getHostOrder().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%shostOrder%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%shostOrder%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getHostOrder().get(i)))));
       }
     }
 
@@ -905,7 +900,7 @@ private final String value;
 
     // add `poolId` to the URL query string
     if (getPoolId() != null) {
-      joiner.add(getPoolId().toUrlQueryString(prefix + "poolId" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%spoolId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPoolId()))));
     }
 
     // add `resumable` to the URL query string
@@ -930,7 +925,7 @@ private final String value;
 
     // add `taskId` to the URL query string
     if (getTaskId() != null) {
-      joiner.add(getTaskId().toUrlQueryString(prefix + "taskId" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%staskId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTaskId()))));
     }
 
     // add `unrestoredItems` to the URL query string

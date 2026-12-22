@@ -4,7 +4,6 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pool.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -26,7 +25,7 @@ abstract class PoolRollingUpdateRecoveryBlocked
   String get blockedReason;
 
   @BuiltValueField(wireName: r'poolId')
-  BrandedPool? get poolId;
+  String? get poolId;
 
   @BuiltValueField(wireName: r'runId')
   String? get runId;
@@ -74,7 +73,7 @@ class _$PoolRollingUpdateRecoveryBlockedSerializer
       yield r'poolId';
       yield serializers.serialize(
         object.poolId,
-        specifiedType: const FullType(BrandedPool),
+        specifiedType: const FullType(String),
       );
     }
     if (object.runId != null) {
@@ -124,10 +123,10 @@ class _$PoolRollingUpdateRecoveryBlockedSerializer
         case r'poolId':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(BrandedPool),
-          ) as BrandedPool?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.poolId.replace(valueDes);
+          result.poolId = valueDes;
           break;
         case r'runId':
           final valueDes = serializers.deserialize(

@@ -8,7 +8,7 @@ part of 'xo_v2v_datacenter.dart';
 
 class _$XoV2vDatacenter extends XoV2vDatacenter {
   @override
-  final BrandedV2vDatacenter id;
+  final String id;
   @override
   final String name;
 
@@ -51,10 +51,9 @@ class XoV2vDatacenterBuilder
     implements Builder<XoV2vDatacenter, XoV2vDatacenterBuilder> {
   _$XoV2vDatacenter? _$v;
 
-  BrandedV2vDatacenterBuilder? _id;
-  BrandedV2vDatacenterBuilder get id =>
-      _$this._id ??= BrandedV2vDatacenterBuilder();
-  set id(BrandedV2vDatacenterBuilder? id) => _$this._id = id;
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
 
   String? _name;
   String? get name => _$this._name;
@@ -67,7 +66,7 @@ class XoV2vDatacenterBuilder
   XoV2vDatacenterBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _id = $v.id.toBuilder();
+      _id = $v.id;
       _name = $v.name;
       _$v = null;
     }
@@ -88,25 +87,13 @@ class XoV2vDatacenterBuilder
   XoV2vDatacenter build() => _build();
 
   _$XoV2vDatacenter _build() {
-    _$XoV2vDatacenter _$result;
-    try {
-      _$result = _$v ??
-          _$XoV2vDatacenter._(
-            id: id.build(),
-            name: BuiltValueNullFieldError.checkNotNull(
-                name, r'XoV2vDatacenter', 'name'),
-          );
-    } catch (_) {
-      late String _$failedField;
-      try {
-        _$failedField = 'id';
-        id.build();
-      } catch (e) {
-        throw BuiltValueNestedFieldError(
-            r'XoV2vDatacenter', _$failedField, e.toString());
-      }
-      rethrow;
-    }
+    final _$result = _$v ??
+        _$XoV2vDatacenter._(
+          id: BuiltValueNullFieldError.checkNotNull(
+              id, r'XoV2vDatacenter', 'id'),
+          name: BuiltValueNullFieldError.checkNotNull(
+              name, r'XoV2vDatacenter', 'name'),
+        );
     replace(_$result);
     return _$result;
   }

@@ -8,7 +8,7 @@ import 'package:xenorchestra_generated_sdk/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**BrandedVM**](BrandedVM.md) |  | 
+**id** | **String** |  | 
 **reason** | **String** |  | [optional] 
 **type** | **String** |  | 
 **hvmSerial** | [**InvalidHvmSerial**](InvalidHvmSerial.md) |  | [optional] 

@@ -29,7 +29,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import tech.vates.xenorchestra.client.model.BrandedTask;
 import tech.vates.xenorchestra.client.model.PartialUnbrandXoBackupLogInfosInner;
 import tech.vates.xenorchestra.client.model.XoTaskProperties;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
@@ -70,7 +69,7 @@ public class XoTask {
 
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
-  private BrandedTask id;
+  private String id;
 
   public static final String JSON_PROPERTY_INFOS = "infos";
   @javax.annotation.Nullable
@@ -223,7 +222,7 @@ private final String value;
   }
 
 
-  public XoTask id(@javax.annotation.Nonnull BrandedTask id) {
+  public XoTask id(@javax.annotation.Nonnull String id) {
     this.id = id;
     return this;
   }
@@ -235,14 +234,14 @@ private final String value;
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public BrandedTask getId() {
+  public String getId() {
     return id;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setId(@javax.annotation.Nonnull BrandedTask id) {
+  public void setId(@javax.annotation.Nonnull String id) {
     this.id = id;
   }
 
@@ -605,7 +604,7 @@ private final String value;
 
     // add `id` to the URL query string
     if (getId() != null) {
-      joiner.add(getId().toUrlQueryString(prefix + "id" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sid%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
     }
 
     // add `infos` to the URL query string

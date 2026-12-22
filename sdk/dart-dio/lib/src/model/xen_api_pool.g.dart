@@ -8,11 +8,11 @@ part of 'xen_api_pool.dart';
 
 class _$XenApiPool extends XenApiPool {
   @override
-  final BrandedPool dollarRef;
+  final String dollarRef;
   @override
   final BuiltList<POOLALLOWEDOPERATIONS> allowedOperations;
   @override
-  final BuiltMap<String, BrandedBlob> blobs;
+  final BuiltMap<String, String> blobs;
   @override
   final bool? clientCertificateAuthEnabled;
   @override
@@ -66,9 +66,9 @@ class _$XenApiPool extends XenApiPool {
   @override
   final double? localAuthMaxThreads;
   @override
-  final BrandedHost master;
+  final String master;
   @override
-  final BuiltList<BrandedVDI> metadataVDIs;
+  final BuiltList<String> metadataVDIs;
   @override
   final bool? migrationCompression;
   @override
@@ -84,7 +84,7 @@ class _$XenApiPool extends XenApiPool {
   @override
   final XenApiPoolRedoLogVdi redoLogVdi;
   @override
-  final BuiltList<BrandedRepository>? repositories;
+  final BuiltList<String>? repositories;
   @override
   final XenApiPoolRepositoryProxyPassword? repositoryProxyPassword;
   @override
@@ -397,10 +397,9 @@ class _$XenApiPool extends XenApiPool {
 class XenApiPoolBuilder implements Builder<XenApiPool, XenApiPoolBuilder> {
   _$XenApiPool? _$v;
 
-  BrandedPoolBuilder? _dollarRef;
-  BrandedPoolBuilder get dollarRef =>
-      _$this._dollarRef ??= BrandedPoolBuilder();
-  set dollarRef(BrandedPoolBuilder? dollarRef) => _$this._dollarRef = dollarRef;
+  String? _dollarRef;
+  String? get dollarRef => _$this._dollarRef;
+  set dollarRef(String? dollarRef) => _$this._dollarRef = dollarRef;
 
   ListBuilder<POOLALLOWEDOPERATIONS>? _allowedOperations;
   ListBuilder<POOLALLOWEDOPERATIONS> get allowedOperations =>
@@ -409,10 +408,10 @@ class XenApiPoolBuilder implements Builder<XenApiPool, XenApiPoolBuilder> {
           ListBuilder<POOLALLOWEDOPERATIONS>? allowedOperations) =>
       _$this._allowedOperations = allowedOperations;
 
-  MapBuilder<String, BrandedBlob>? _blobs;
-  MapBuilder<String, BrandedBlob> get blobs =>
-      _$this._blobs ??= MapBuilder<String, BrandedBlob>();
-  set blobs(MapBuilder<String, BrandedBlob>? blobs) => _$this._blobs = blobs;
+  MapBuilder<String, String>? _blobs;
+  MapBuilder<String, String> get blobs =>
+      _$this._blobs ??= MapBuilder<String, String>();
+  set blobs(MapBuilder<String, String>? blobs) => _$this._blobs = blobs;
 
   bool? _clientCertificateAuthEnabled;
   bool? get clientCertificateAuthEnabled =>
@@ -545,14 +544,14 @@ class XenApiPoolBuilder implements Builder<XenApiPool, XenApiPoolBuilder> {
   set localAuthMaxThreads(double? localAuthMaxThreads) =>
       _$this._localAuthMaxThreads = localAuthMaxThreads;
 
-  BrandedHostBuilder? _master;
-  BrandedHostBuilder get master => _$this._master ??= BrandedHostBuilder();
-  set master(BrandedHostBuilder? master) => _$this._master = master;
+  String? _master;
+  String? get master => _$this._master;
+  set master(String? master) => _$this._master = master;
 
-  ListBuilder<BrandedVDI>? _metadataVDIs;
-  ListBuilder<BrandedVDI> get metadataVDIs =>
-      _$this._metadataVDIs ??= ListBuilder<BrandedVDI>();
-  set metadataVDIs(ListBuilder<BrandedVDI>? metadataVDIs) =>
+  ListBuilder<String>? _metadataVDIs;
+  ListBuilder<String> get metadataVDIs =>
+      _$this._metadataVDIs ??= ListBuilder<String>();
+  set metadataVDIs(ListBuilder<String>? metadataVDIs) =>
       _$this._metadataVDIs = metadataVDIs;
 
   bool? _migrationCompression;
@@ -589,10 +588,10 @@ class XenApiPoolBuilder implements Builder<XenApiPool, XenApiPoolBuilder> {
   set redoLogVdi(XenApiPoolRedoLogVdiBuilder? redoLogVdi) =>
       _$this._redoLogVdi = redoLogVdi;
 
-  ListBuilder<BrandedRepository>? _repositories;
-  ListBuilder<BrandedRepository> get repositories =>
-      _$this._repositories ??= ListBuilder<BrandedRepository>();
-  set repositories(ListBuilder<BrandedRepository>? repositories) =>
+  ListBuilder<String>? _repositories;
+  ListBuilder<String> get repositories =>
+      _$this._repositories ??= ListBuilder<String>();
+  set repositories(ListBuilder<String>? repositories) =>
       _$this._repositories = repositories;
 
   XenApiPoolRepositoryProxyPasswordBuilder? _repositoryProxyPassword;
@@ -702,7 +701,7 @@ class XenApiPoolBuilder implements Builder<XenApiPool, XenApiPoolBuilder> {
   XenApiPoolBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _dollarRef = $v.dollarRef.toBuilder();
+      _dollarRef = $v.dollarRef;
       _allowedOperations = $v.allowedOperations.toBuilder();
       _blobs = $v.blobs.toBuilder();
       _clientCertificateAuthEnabled = $v.clientCertificateAuthEnabled;
@@ -731,7 +730,7 @@ class XenApiPoolBuilder implements Builder<XenApiPool, XenApiPoolBuilder> {
       _lastUpdateSync = $v.lastUpdateSync;
       _livePatchingDisabled = $v.livePatchingDisabled;
       _localAuthMaxThreads = $v.localAuthMaxThreads;
-      _master = $v.master.toBuilder();
+      _master = $v.master;
       _metadataVDIs = $v.metadataVDIs.toBuilder();
       _migrationCompression = $v.migrationCompression;
       _nameDescription = $v.nameDescription;
@@ -784,7 +783,8 @@ class XenApiPoolBuilder implements Builder<XenApiPool, XenApiPoolBuilder> {
     try {
       _$result = _$v ??
           _$XenApiPool._(
-            dollarRef: dollarRef.build(),
+            dollarRef: BuiltValueNullFieldError.checkNotNull(
+                dollarRef, r'XenApiPool', 'dollarRef'),
             allowedOperations: allowedOperations.build(),
             blobs: blobs.build(),
             clientCertificateAuthEnabled: clientCertificateAuthEnabled,
@@ -828,7 +828,8 @@ class XenApiPoolBuilder implements Builder<XenApiPool, XenApiPoolBuilder> {
             lastUpdateSync: lastUpdateSync,
             livePatchingDisabled: livePatchingDisabled,
             localAuthMaxThreads: localAuthMaxThreads,
-            master: master.build(),
+            master: BuiltValueNullFieldError.checkNotNull(
+                master, r'XenApiPool', 'master'),
             metadataVDIs: metadataVDIs.build(),
             migrationCompression: migrationCompression,
             nameDescription: BuiltValueNullFieldError.checkNotNull(
@@ -872,8 +873,6 @@ class XenApiPoolBuilder implements Builder<XenApiPool, XenApiPoolBuilder> {
     } catch (_) {
       late String _$failedField;
       try {
-        _$failedField = 'dollarRef';
-        dollarRef.build();
         _$failedField = 'allowedOperations';
         allowedOperations.build();
         _$failedField = 'blobs';
@@ -888,8 +887,6 @@ class XenApiPoolBuilder implements Builder<XenApiPool, XenApiPoolBuilder> {
         _$failedField = 'haStatefiles';
         haStatefiles.build();
 
-        _$failedField = 'master';
-        master.build();
         _$failedField = 'metadataVDIs';
         metadataVDIs.build();
 

@@ -21,7 +21,6 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import tech.vates.xenorchestra.client.model.BrandedPIF;
 import tech.vates.xenorchestra.client.model.IPCONFIGURATIONMODE;
 import tech.vates.xenorchestra.client.model.IPV6CONFIGURATIONMODE;
 import tech.vates.xenorchestra.client.model.PRIMARYADDRESSTYPE;

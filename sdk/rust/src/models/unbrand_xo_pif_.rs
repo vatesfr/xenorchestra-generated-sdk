@@ -28,7 +28,7 @@ pub struct UnbrandXoPif {
     #[serde(rename = "bondMaster", skip_serializing_if = "Option::is_none")]
     pub bond_master: Option<String>,
     #[serde(rename = "bondSlaves", skip_serializing_if = "Option::is_none")]
-    pub bond_slaves: Option<Vec<models::BrandedPif>>,
+    pub bond_slaves: Option<Vec<String>>,
     #[serde(rename = "carrier")]
     pub carrier: bool,
     #[serde(rename = "device")]

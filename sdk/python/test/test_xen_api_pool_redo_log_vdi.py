@@ -35,7 +35,6 @@ class TestXenApiPoolRedoLogVdi(unittest.TestCase):
         model = XenApiPoolRedoLogVdi()
         if include_optional:
             return XenApiPoolRedoLogVdi(
-                undefined = 'VDI'
             )
         else:
             return XenApiPoolRedoLogVdi(

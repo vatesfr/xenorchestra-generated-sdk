@@ -17,9 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Union
-from xenorchestra_client.models.branded_host import BrandedHost
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,7 +27,7 @@ class PoolRollingUpdateRecoveryPlanChange(BaseModel):
     """
     hosts resumes added to the plan of the run: patches released since it started, or hosts new to the pool
     """ # noqa: E501
-    added_host_ids: List[BrandedHost] = Field(description="UUIDs of hosts the run did not plan to update, or had finished, added by any resume", alias="addedHostIds")
+    added_host_ids: List[StrictStr] = Field(description="UUIDs of hosts the run did not plan to update, or had finished, added by any resume", alias="addedHostIds")
     attempt: Union[StrictFloat, StrictInt] = Field(description="the last resume which added hosts")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["addedHostIds", "attempt"]
@@ -74,12 +73,6 @@ class PoolRollingUpdateRecoveryPlanChange(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each item in added_host_ids (list)
-        _items = []
-        if self.added_host_ids:
-            for _item_added_host_ids in self.added_host_ids:
-                _items.append(_item_added_host_ids.to_dict() if _item_added_host_ids is not None else None)
-            _dict['addedHostIds'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -97,7 +90,7 @@ class PoolRollingUpdateRecoveryPlanChange(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "addedHostIds": [BrandedHost.from_dict(_item) for _item in obj["addedHostIds"]] if obj.get("addedHostIds") is not None else None,
+            "addedHostIds": obj.get("addedHostIds"),
             "attempt": obj.get("attempt")
         })
         # store additional fields in additional_properties

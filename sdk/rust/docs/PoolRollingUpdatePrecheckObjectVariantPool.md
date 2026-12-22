@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**models::BrandedPool**](BrandedPool.md) |  | 
+**id** | **String** |  | 
 **reason** | Option<**String**> |  | [optional]
 **r#type** | **Type** |  (enum: pool) | 
 

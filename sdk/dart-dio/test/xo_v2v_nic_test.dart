@@ -7,7 +7,7 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(XoV2vNic, () {
-    // BrandedV2vNic key
+    // String key
     test('to test the property `key`', () async {
       // TODO
     });
@@ -22,7 +22,7 @@ void main() {
       // TODO
     });
 
-    // BrandedV2vPortGroup portGroupId
+    // String portGroupId
     test('to test the property `portGroupId`', () async {
       // TODO
     });

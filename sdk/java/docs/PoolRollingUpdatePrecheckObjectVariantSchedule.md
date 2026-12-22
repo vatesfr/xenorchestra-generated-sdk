@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**id** | [**BrandedSchedule**](BrandedSchedule.md) |  |  |
+|**id** | **String** |  |  |
 |**reason** | **String** |  |  [optional] |
 |**type** | [**TypeEnum**](#TypeEnum) |  |  |
 

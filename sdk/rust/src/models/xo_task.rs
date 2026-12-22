@@ -24,7 +24,7 @@ pub struct XoTask {
     #[serde(rename = "end", skip_serializing_if = "Option::is_none")]
     pub end: Option<f64>,
     #[serde(rename = "id")]
-    pub id: Box<models::BrandedTask>,
+    pub id: String,
     #[serde(rename = "infos", skip_serializing_if = "Option::is_none")]
     pub infos: Option<Vec<models::PartialUnbrandXoBackupLogInfosInner>>,
     #[serde(rename = "progress", skip_serializing_if = "Option::is_none")]
@@ -48,7 +48,7 @@ pub struct XoTask {
 
 impl XoTask {
     pub fn new(
-        id: models::BrandedTask,
+        id: String,
         properties: models::XoTaskProperties,
         start: f64,
         status: Status,
@@ -57,7 +57,7 @@ impl XoTask {
             abortion_requested_at: None,
             data: None,
             end: None,
-            id: Box::new(id),
+            id,
             infos: None,
             progress: None,
             properties,

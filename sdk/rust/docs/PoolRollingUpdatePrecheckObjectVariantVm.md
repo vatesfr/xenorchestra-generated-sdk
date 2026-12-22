@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **hvm_serial** | Option<[**models::InvalidHvmSerial**](InvalidHvmSerial.md)> |  | [optional]
-**id** | [**models::BrandedVm**](BrandedVM.md) |  | 
+**id** | **String** |  | 
 **reason** | Option<**String**> |  | [optional]
 **r#type** | **Type** |  (enum: VM) | 
 

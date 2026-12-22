@@ -35,7 +35,6 @@ class TestXenApiHostCrashDumpSr(unittest.TestCase):
         model = XenApiHostCrashDumpSr()
         if include_optional:
             return XenApiHostCrashDumpSr(
-                undefined = 'SR'
             )
         else:
             return XenApiHostCrashDumpSr(

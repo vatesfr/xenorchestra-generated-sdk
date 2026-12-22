@@ -8,28 +8,28 @@ import 'package:xenorchestra_generated_sdk/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**dollarRef** | [**BrandedHost**](BrandedHost.md) |  | 
+**dollarRef** | **String** |  | 
 **aPIVersionMajor** | **double** |  | 
 **aPIVersionMinor** | **double** |  | 
 **aPIVersionVendor** | **String** |  | 
 **aPIVersionVendorImplementation** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | 
-**pBDs** | [**BuiltList&lt;BrandedPBD&gt;**](BrandedPBD.md) |  | 
-**pCIs** | [**BuiltList&lt;BrandedPCI&gt;**](BrandedPCI.md) |  | 
-**pGPUs** | [**BuiltList&lt;BrandedPGPU&gt;**](BrandedPGPU.md) |  | 
-**pIFs** | [**BuiltList&lt;BrandedPIF&gt;**](BrandedPIF.md) |  | 
-**pUSBs** | [**BuiltList&lt;BrandedPUSB&gt;**](BrandedPUSB.md) |  | [optional] 
+**pBDs** | **BuiltList&lt;String&gt;** |  | 
+**pCIs** | **BuiltList&lt;String&gt;** |  | 
+**pGPUs** | **BuiltList&lt;String&gt;** |  | 
+**pIFs** | **BuiltList&lt;String&gt;** |  | 
+**pUSBs** | **BuiltList&lt;String&gt;** |  | [optional] 
 **address** | **String** |  | 
 **allowedOperations** | [**BuiltList&lt;HOSTALLOWEDOPERATIONS&gt;**](HOSTALLOWEDOPERATIONS.md) |  | 
 **biosStrings** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | 
-**blobs** | [**BuiltMap&lt;String, BrandedBlob&gt;**](BrandedBlob.md) | Construct a type with a set of properties K of type T | 
+**blobs** | **BuiltMap&lt;String, String&gt;** | Construct a type with a set of properties K of type T | 
 **capabilities** | **BuiltList&lt;String&gt;** |  | 
-**certificates** | [**BuiltList&lt;BrandedCertificate&gt;**](BrandedCertificate.md) |  | [optional] 
+**certificates** | **BuiltList&lt;String&gt;** |  | [optional] 
 **chipsetInfo** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | 
 **controlDomain** | [**XenApiHostControlDomain**](XenApiHostControlDomain.md) |  | [optional] 
 **cpuConfiguration** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | 
 **cpuInfo** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | 
 **crashDumpSr** | [**XenApiHostCrashDumpSr**](XenApiHostCrashDumpSr.md) |  | 
-**crashdumps** | [**BuiltList&lt;BrandedHostCrashdump&gt;**](BrandedHostCrashdump.md) |  | 
+**crashdumps** | **BuiltList&lt;String&gt;** |  | 
 **currentOperations** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | 
 **display** | [**HOSTDISPLAY**](HOSTDISPLAY.md) |  | 
 **edition** | **String** |  | 
@@ -38,11 +38,11 @@ Name | Type | Description | Notes
 **externalAuthConfiguration** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | 
 **externalAuthServiceName** | **String** |  | 
 **externalAuthType** | **String** |  | 
-**features** | [**BuiltList&lt;BrandedFeature&gt;**](BrandedFeature.md) |  | [optional] 
+**features** | **BuiltList&lt;String&gt;** |  | [optional] 
 **guestVCPUsParams** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | 
 **haNetworkPeers** | **BuiltList&lt;String&gt;** |  | 
 **haStatefiles** | **BuiltList&lt;String&gt;** |  | 
-**hostCPUs** | [**BuiltList&lt;BrandedHostCpu&gt;**](BrandedHostCpu.md) |  | 
+**hostCPUs** | **BuiltList&lt;String&gt;** |  | 
 **hostname** | **String** |  | 
 **httpsOnly** | **bool** |  | [optional] 
 **iscsiIqn** | **String** |  | [optional] 
@@ -54,19 +54,19 @@ Name | Type | Description | Notes
 **localCacheSr** | [**XenApiHostCrashDumpSr**](XenApiHostCrashDumpSr.md) |  | 
 **logging** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | 
 **memoryOverhead** | **double** |  | 
-**metrics** | [**BrandedHostMetrics**](BrandedHostMetrics.md) |  | 
+**metrics** | **String** |  | 
 **multipathing** | **bool** |  | [optional] 
 **nameDescription** | **String** |  | 
 **nameLabel** | **String** |  | 
 **numaAffinityPolicy** | [**HOSTNUMAAFFINITYPOLICY**](HOSTNUMAAFFINITYPOLICY.md) |  | [optional] 
 **otherConfig** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | 
-**patches** | [**BuiltList&lt;BrandedHostPatch&gt;**](BrandedHostPatch.md) |  | [optional] 
+**patches** | **BuiltList&lt;String&gt;** |  | [optional] 
 **pendingGuidances** | [**BuiltList&lt;UPDATEGUIDANCES&gt;**](UPDATEGUIDANCES.md) |  | [optional] 
 **pendingGuidancesFull** | [**BuiltList&lt;UPDATEGUIDANCES&gt;**](UPDATEGUIDANCES.md) |  | [optional] 
 **pendingGuidancesRecommended** | [**BuiltList&lt;UPDATEGUIDANCES&gt;**](UPDATEGUIDANCES.md) |  | [optional] 
 **powerOnConfig** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | 
 **powerOnMode** | **String** |  | 
-**residentVMs** | [**BuiltList&lt;BrandedVM&gt;**](BrandedVM.md) |  | 
+**residentVMs** | **BuiltList&lt;String&gt;** |  | 
 **schedPolicy** | **String** |  | 
 **softwareVersion** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | 
 **sslLegacy** | **bool** |  | [optional] 
@@ -75,8 +75,8 @@ Name | Type | Description | Notes
 **tags** | **BuiltList&lt;String&gt;** |  | 
 **tlsVerificationEnabled** | **bool** |  | [optional] 
 **uefiCertificates** | **String** |  | [optional] 
-**updates** | [**BuiltList&lt;BrandedPoolUpdate&gt;**](BrandedPoolUpdate.md) |  | [optional] 
-**updatesRequiringReboot** | [**BuiltList&lt;BrandedPoolUpdate&gt;**](BrandedPoolUpdate.md) |  | [optional] 
+**updates** | **BuiltList&lt;String&gt;** |  | [optional] 
+**updatesRequiringReboot** | **BuiltList&lt;String&gt;** |  | [optional] 
 **uuid** | **String** |  | 
 **virtualHardwarePlatformVersions** | **BuiltList&lt;double&gt;** |  | 
 

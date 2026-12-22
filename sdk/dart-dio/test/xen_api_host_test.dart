@@ -7,7 +7,7 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(XenApiHost, () {
-    // BrandedHost dollarRef
+    // String dollarRef
     test('to test the property `dollarRef`', () async {
       // TODO
     });
@@ -33,27 +33,27 @@ void main() {
       // TODO
     });
 
-    // BuiltList<BrandedPBD> pBDs
+    // BuiltList<String> pBDs
     test('to test the property `pBDs`', () async {
       // TODO
     });
 
-    // BuiltList<BrandedPCI> pCIs
+    // BuiltList<String> pCIs
     test('to test the property `pCIs`', () async {
       // TODO
     });
 
-    // BuiltList<BrandedPGPU> pGPUs
+    // BuiltList<String> pGPUs
     test('to test the property `pGPUs`', () async {
       // TODO
     });
 
-    // BuiltList<BrandedPIF> pIFs
+    // BuiltList<String> pIFs
     test('to test the property `pIFs`', () async {
       // TODO
     });
 
-    // BuiltList<BrandedPUSB> pUSBs
+    // BuiltList<String> pUSBs
     test('to test the property `pUSBs`', () async {
       // TODO
     });
@@ -75,7 +75,7 @@ void main() {
     });
 
     // Construct a type with a set of properties K of type T
-    // BuiltMap<String, BrandedBlob> blobs
+    // BuiltMap<String, String> blobs
     test('to test the property `blobs`', () async {
       // TODO
     });
@@ -85,7 +85,7 @@ void main() {
       // TODO
     });
 
-    // BuiltList<BrandedCertificate> certificates
+    // BuiltList<String> certificates
     test('to test the property `certificates`', () async {
       // TODO
     });
@@ -118,7 +118,7 @@ void main() {
       // TODO
     });
 
-    // BuiltList<BrandedHostCrashdump> crashdumps
+    // BuiltList<String> crashdumps
     test('to test the property `crashdumps`', () async {
       // TODO
     });
@@ -165,7 +165,7 @@ void main() {
       // TODO
     });
 
-    // BuiltList<BrandedFeature> features
+    // BuiltList<String> features
     test('to test the property `features`', () async {
       // TODO
     });
@@ -186,7 +186,7 @@ void main() {
       // TODO
     });
 
-    // BuiltList<BrandedHostCpu> hostCPUs
+    // BuiltList<String> hostCPUs
     test('to test the property `hostCPUs`', () async {
       // TODO
     });
@@ -249,7 +249,7 @@ void main() {
       // TODO
     });
 
-    // BrandedHostMetrics metrics
+    // String metrics
     test('to test the property `metrics`', () async {
       // TODO
     });
@@ -280,7 +280,7 @@ void main() {
       // TODO
     });
 
-    // BuiltList<BrandedHostPatch> patches
+    // BuiltList<String> patches
     test('to test the property `patches`', () async {
       // TODO
     });
@@ -311,7 +311,7 @@ void main() {
       // TODO
     });
 
-    // BuiltList<BrandedVM> residentVMs
+    // BuiltList<String> residentVMs
     test('to test the property `residentVMs`', () async {
       // TODO
     });
@@ -357,12 +357,12 @@ void main() {
       // TODO
     });
 
-    // BuiltList<BrandedPoolUpdate> updates
+    // BuiltList<String> updates
     test('to test the property `updates`', () async {
       // TODO
     });
 
-    // BuiltList<BrandedPoolUpdate> updatesRequiringReboot
+    // BuiltList<String> updatesRequiringReboot
     test('to test the property `updatesRequiringReboot`', () async {
       // TODO
     });

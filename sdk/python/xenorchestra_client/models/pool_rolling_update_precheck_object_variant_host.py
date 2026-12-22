@@ -19,7 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from xenorchestra_client.models.branded_host import BrandedHost
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,7 +27,7 @@ class PoolRollingUpdatePrecheckObjectVariantHost(BaseModel):
     """
     PoolRollingUpdatePrecheckObjectVariantHost
     """ # noqa: E501
-    id: BrandedHost
+    id: StrictStr
     reason: Optional[StrictStr] = None
     type: StrictStr
     additional_properties: Dict[str, Any] = {}
@@ -80,9 +79,6 @@ class PoolRollingUpdatePrecheckObjectVariantHost(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of id
-        if self.id:
-            _dict['id'] = self.id.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -100,7 +96,7 @@ class PoolRollingUpdatePrecheckObjectVariantHost(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "id": BrandedHost.from_dict(obj["id"]) if obj.get("id") is not None else None,
+            "id": obj.get("id"),
             "reason": obj.get("reason"),
             "type": obj.get("type")
         })

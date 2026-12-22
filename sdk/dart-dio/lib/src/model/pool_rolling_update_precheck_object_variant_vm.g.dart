@@ -38,7 +38,7 @@ class _$PoolRollingUpdatePrecheckObjectVariantVM
   @override
   final InvalidHvmSerial? hvmSerial;
   @override
-  final BrandedVM id;
+  final String id;
   @override
   final String? reason;
   @override
@@ -108,9 +108,9 @@ class PoolRollingUpdatePrecheckObjectVariantVMBuilder
   set hvmSerial(InvalidHvmSerialBuilder? hvmSerial) =>
       _$this._hvmSerial = hvmSerial;
 
-  BrandedVMBuilder? _id;
-  BrandedVMBuilder get id => _$this._id ??= BrandedVMBuilder();
-  set id(BrandedVMBuilder? id) => _$this._id = id;
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
 
   String? _reason;
   String? get reason => _$this._reason;
@@ -129,7 +129,7 @@ class PoolRollingUpdatePrecheckObjectVariantVMBuilder
     final $v = _$v;
     if ($v != null) {
       _hvmSerial = $v.hvmSerial?.toBuilder();
-      _id = $v.id.toBuilder();
+      _id = $v.id;
       _reason = $v.reason;
       _type = $v.type;
       _$v = null;
@@ -157,7 +157,8 @@ class PoolRollingUpdatePrecheckObjectVariantVMBuilder
       _$result = _$v ??
           _$PoolRollingUpdatePrecheckObjectVariantVM._(
             hvmSerial: _hvmSerial?.build(),
-            id: id.build(),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id, r'PoolRollingUpdatePrecheckObjectVariantVM', 'id'),
             reason: reason,
             type: BuiltValueNullFieldError.checkNotNull(
                 type, r'PoolRollingUpdatePrecheckObjectVariantVM', 'type'),
@@ -167,8 +168,6 @@ class PoolRollingUpdatePrecheckObjectVariantVMBuilder
       try {
         _$failedField = 'hvmSerial';
         _hvmSerial?.build();
-        _$failedField = 'id';
-        id.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'PoolRollingUpdatePrecheckObjectVariantVM',

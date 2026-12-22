@@ -19,12 +19,12 @@ void main() {
     });
 
     // Construct a type with a set of properties K of type T
-    // BuiltMap<String, BrandedHost> haltedPinnedVms
+    // BuiltMap<String, String> haltedPinnedVms
     test('to test the property `haltedPinnedVms`', () async {
       // TODO
     });
 
-    // BuiltList<BrandedHost> hostOrder
+    // BuiltList<String> hostOrder
     test('to test the property `hostOrder`', () async {
       // TODO
     });
@@ -56,7 +56,7 @@ void main() {
       // TODO
     });
 
-    // BrandedPool poolId
+    // String poolId
     test('to test the property `poolId`', () async {
       // TODO
     });
@@ -83,7 +83,7 @@ void main() {
       // TODO
     });
 
-    // BrandedTask taskId
+    // String taskId
     test('to test the property `taskId`', () async {
       // TODO
     });

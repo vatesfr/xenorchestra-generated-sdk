@@ -36,7 +36,7 @@ final BuiltSet<PoolRollingUpdatePrecheckObjectVariantHostTypeEnum>
 class _$PoolRollingUpdatePrecheckObjectVariantHost
     extends PoolRollingUpdatePrecheckObjectVariantHost {
   @override
-  final BrandedHost id;
+  final String id;
   @override
   final String? reason;
   @override
@@ -97,9 +97,9 @@ class PoolRollingUpdatePrecheckObjectVariantHostBuilder
             PoolRollingUpdatePrecheckObjectVariantHostBuilder> {
   _$PoolRollingUpdatePrecheckObjectVariantHost? _$v;
 
-  BrandedHostBuilder? _id;
-  BrandedHostBuilder get id => _$this._id ??= BrandedHostBuilder();
-  set id(BrandedHostBuilder? id) => _$this._id = id;
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
 
   String? _reason;
   String? get reason => _$this._reason;
@@ -117,7 +117,7 @@ class PoolRollingUpdatePrecheckObjectVariantHostBuilder
   PoolRollingUpdatePrecheckObjectVariantHostBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _id = $v.id.toBuilder();
+      _id = $v.id;
       _reason = $v.reason;
       _type = $v.type;
       _$v = null;
@@ -141,28 +141,14 @@ class PoolRollingUpdatePrecheckObjectVariantHostBuilder
   PoolRollingUpdatePrecheckObjectVariantHost build() => _build();
 
   _$PoolRollingUpdatePrecheckObjectVariantHost _build() {
-    _$PoolRollingUpdatePrecheckObjectVariantHost _$result;
-    try {
-      _$result = _$v ??
-          _$PoolRollingUpdatePrecheckObjectVariantHost._(
-            id: id.build(),
-            reason: reason,
-            type: BuiltValueNullFieldError.checkNotNull(
-                type, r'PoolRollingUpdatePrecheckObjectVariantHost', 'type'),
-          );
-    } catch (_) {
-      late String _$failedField;
-      try {
-        _$failedField = 'id';
-        id.build();
-      } catch (e) {
-        throw BuiltValueNestedFieldError(
-            r'PoolRollingUpdatePrecheckObjectVariantHost',
-            _$failedField,
-            e.toString());
-      }
-      rethrow;
-    }
+    final _$result = _$v ??
+        _$PoolRollingUpdatePrecheckObjectVariantHost._(
+          id: BuiltValueNullFieldError.checkNotNull(
+              id, r'PoolRollingUpdatePrecheckObjectVariantHost', 'id'),
+          reason: reason,
+          type: BuiltValueNullFieldError.checkNotNull(
+              type, r'PoolRollingUpdatePrecheckObjectVariantHost', 'type'),
+        );
     replace(_$result);
     return _$result;
   }

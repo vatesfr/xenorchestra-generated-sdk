@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct PoolRollingUpdateRecoveryPlanChange {
     /// UUIDs of hosts the run did not plan to update, or had finished, added by any resume
     #[serde(rename = "addedHostIds")]
-    pub added_host_ids: Vec<models::BrandedHost>,
+    pub added_host_ids: Vec<String>,
     /// the last resume which added hosts
     #[serde(rename = "attempt")]
     pub attempt: f64,
@@ -24,10 +24,7 @@ pub struct PoolRollingUpdateRecoveryPlanChange {
 
 impl PoolRollingUpdateRecoveryPlanChange {
     /// hosts resumes added to the plan of the run: patches released since it started, or hosts new to the pool
-    pub fn new(
-        added_host_ids: Vec<models::BrandedHost>,
-        attempt: f64,
-    ) -> PoolRollingUpdateRecoveryPlanChange {
+    pub fn new(added_host_ids: Vec<String>, attempt: f64) -> PoolRollingUpdateRecoveryPlanChange {
         PoolRollingUpdateRecoveryPlanChange {
             added_host_ids,
             attempt,

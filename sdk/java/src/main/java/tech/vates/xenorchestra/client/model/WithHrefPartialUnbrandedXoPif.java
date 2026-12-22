@@ -27,7 +27,6 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import tech.vates.xenorchestra.client.model.BrandedPIF;
 import tech.vates.xenorchestra.client.model.IPCONFIGURATIONMODE;
 import tech.vates.xenorchestra.client.model.IPV6CONFIGURATIONMODE;
 import tech.vates.xenorchestra.client.model.PRIMARYADDRESSTYPE;
@@ -104,7 +103,7 @@ public class WithHrefPartialUnbrandedXoPif {
 
   public static final String JSON_PROPERTY_BOND_SLAVES = "bondSlaves";
   @javax.annotation.Nullable
-  private List<BrandedPIF> bondSlaves;
+  private List<String> bondSlaves;
 
   public static final String JSON_PROPERTY_CARRIER = "carrier";
   @javax.annotation.Nullable
@@ -412,12 +411,12 @@ private final String value;
   }
 
 
-  public WithHrefPartialUnbrandedXoPif bondSlaves(@javax.annotation.Nullable List<BrandedPIF> bondSlaves) {
+  public WithHrefPartialUnbrandedXoPif bondSlaves(@javax.annotation.Nullable List<String> bondSlaves) {
     this.bondSlaves = bondSlaves;
     return this;
   }
 
-  public WithHrefPartialUnbrandedXoPif addBondSlavesItem(BrandedPIF bondSlavesItem) {
+  public WithHrefPartialUnbrandedXoPif addBondSlavesItem(String bondSlavesItem) {
     if (this.bondSlaves == null) {
       this.bondSlaves = new ArrayList<>();
     }
@@ -432,14 +431,14 @@ private final String value;
   @javax.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_BOND_SLAVES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<BrandedPIF> getBondSlaves() {
+  public List<String> getBondSlaves() {
     return bondSlaves;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_BOND_SLAVES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setBondSlaves(@javax.annotation.Nullable List<BrandedPIF> bondSlaves) {
+  public void setBondSlaves(@javax.annotation.Nullable List<String> bondSlaves) {
     this.bondSlaves = bondSlaves;
   }
 
@@ -1197,10 +1196,9 @@ private final String value;
     // add `bondSlaves` to the URL query string
     if (getBondSlaves() != null) {
       for (int i = 0; i < getBondSlaves().size(); i++) {
-        if (getBondSlaves().get(i) != null) {
-          joiner.add(getBondSlaves().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sbondSlaves%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%sbondSlaves%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getBondSlaves().get(i)))));
       }
     }
 

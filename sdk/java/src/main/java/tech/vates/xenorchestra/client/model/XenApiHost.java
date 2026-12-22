@@ -29,21 +29,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import tech.vates.xenorchestra.client.model.BrandedBlob;
-import tech.vates.xenorchestra.client.model.BrandedCertificate;
-import tech.vates.xenorchestra.client.model.BrandedFeature;
-import tech.vates.xenorchestra.client.model.BrandedHost;
-import tech.vates.xenorchestra.client.model.BrandedHostCpu;
-import tech.vates.xenorchestra.client.model.BrandedHostCrashdump;
-import tech.vates.xenorchestra.client.model.BrandedHostMetrics;
-import tech.vates.xenorchestra.client.model.BrandedHostPatch;
-import tech.vates.xenorchestra.client.model.BrandedPBD;
-import tech.vates.xenorchestra.client.model.BrandedPCI;
-import tech.vates.xenorchestra.client.model.BrandedPGPU;
-import tech.vates.xenorchestra.client.model.BrandedPIF;
-import tech.vates.xenorchestra.client.model.BrandedPUSB;
-import tech.vates.xenorchestra.client.model.BrandedPoolUpdate;
-import tech.vates.xenorchestra.client.model.BrandedVM;
 import tech.vates.xenorchestra.client.model.HOSTALLOWEDOPERATIONS;
 import tech.vates.xenorchestra.client.model.HOSTDISPLAY;
 import tech.vates.xenorchestra.client.model.HOSTNUMAAFFINITYPOLICY;
@@ -135,7 +120,7 @@ import tech.vates.xenorchestra.client.ApiClient;
 public class XenApiHost {
   public static final String JSON_PROPERTY_$_REF = "$ref";
   @javax.annotation.Nonnull
-  private BrandedHost $ref;
+  private String $ref;
 
   public static final String JSON_PROPERTY_AP_I_VERSION_MAJOR = "API_version_major";
   @javax.annotation.Nonnull
@@ -155,23 +140,23 @@ public class XenApiHost {
 
   public static final String JSON_PROPERTY_PB_DS = "PBDs";
   @javax.annotation.Nonnull
-  private List<BrandedPBD> pbDs;
+  private List<String> pbDs;
 
   public static final String JSON_PROPERTY_PC_IS = "PCIs";
   @javax.annotation.Nonnull
-  private List<BrandedPCI> pcIs;
+  private List<String> pcIs;
 
   public static final String JSON_PROPERTY_PG_P_US = "PGPUs";
   @javax.annotation.Nonnull
-  private List<BrandedPGPU> pgPUs;
+  private List<String> pgPUs;
 
   public static final String JSON_PROPERTY_PI_FS = "PIFs";
   @javax.annotation.Nonnull
-  private List<BrandedPIF> piFs;
+  private List<String> piFs;
 
   public static final String JSON_PROPERTY_PU_S_BS = "PUSBs";
   @javax.annotation.Nullable
-  private List<BrandedPUSB> puSBs;
+  private List<String> puSBs;
 
   public static final String JSON_PROPERTY_ADDRESS = "address";
   @javax.annotation.Nonnull
@@ -187,7 +172,7 @@ public class XenApiHost {
 
   public static final String JSON_PROPERTY_BLOBS = "blobs";
   @javax.annotation.Nonnull
-  private Map<String, BrandedBlob> blobs;
+  private Map<String, String> blobs;
 
   public static final String JSON_PROPERTY_CAPABILITIES = "capabilities";
   @javax.annotation.Nonnull
@@ -195,7 +180,7 @@ public class XenApiHost {
 
   public static final String JSON_PROPERTY_CERTIFICATES = "certificates";
   @javax.annotation.Nullable
-  private List<BrandedCertificate> certificates;
+  private List<String> certificates;
 
   public static final String JSON_PROPERTY_CHIPSET_INFO = "chipset_info";
   @javax.annotation.Nonnull
@@ -219,7 +204,7 @@ public class XenApiHost {
 
   public static final String JSON_PROPERTY_CRASHDUMPS = "crashdumps";
   @javax.annotation.Nonnull
-  private List<BrandedHostCrashdump> crashdumps;
+  private List<String> crashdumps;
 
   public static final String JSON_PROPERTY_CURRENT_OPERATIONS = "current_operations";
   @javax.annotation.Nonnull
@@ -255,7 +240,7 @@ public class XenApiHost {
 
   public static final String JSON_PROPERTY_FEATURES = "features";
   @javax.annotation.Nullable
-  private List<BrandedFeature> features;
+  private List<String> features;
 
   public static final String JSON_PROPERTY_GUEST_V_C_P_US_PARAMS = "guest_VCPUs_params";
   @javax.annotation.Nonnull
@@ -271,7 +256,7 @@ public class XenApiHost {
 
   public static final String JSON_PROPERTY_HOST_C_P_US = "host_CPUs";
   @javax.annotation.Nonnull
-  private List<BrandedHostCpu> hostCPUs;
+  private List<String> hostCPUs;
 
   public static final String JSON_PROPERTY_HOSTNAME = "hostname";
   @javax.annotation.Nonnull
@@ -319,7 +304,7 @@ public class XenApiHost {
 
   public static final String JSON_PROPERTY_METRICS = "metrics";
   @javax.annotation.Nonnull
-  private BrandedHostMetrics metrics;
+  private String metrics;
 
   public static final String JSON_PROPERTY_MULTIPATHING = "multipathing";
   @javax.annotation.Nullable
@@ -343,7 +328,7 @@ public class XenApiHost {
 
   public static final String JSON_PROPERTY_PATCHES = "patches";
   @javax.annotation.Nullable
-  private List<BrandedHostPatch> patches;
+  private List<String> patches;
 
   public static final String JSON_PROPERTY_PENDING_GUIDANCES = "pending_guidances";
   @javax.annotation.Nullable
@@ -367,7 +352,7 @@ public class XenApiHost {
 
   public static final String JSON_PROPERTY_RESIDENT_V_MS = "resident_VMs";
   @javax.annotation.Nonnull
-  private List<BrandedVM> residentVMs;
+  private List<String> residentVMs;
 
   public static final String JSON_PROPERTY_SCHED_POLICY = "sched_policy";
   @javax.annotation.Nonnull
@@ -403,11 +388,11 @@ public class XenApiHost {
 
   public static final String JSON_PROPERTY_UPDATES = "updates";
   @javax.annotation.Nullable
-  private List<BrandedPoolUpdate> updates;
+  private List<String> updates;
 
   public static final String JSON_PROPERTY_UPDATES_REQUIRING_REBOOT = "updates_requiring_reboot";
   @javax.annotation.Nullable
-  private List<BrandedPoolUpdate> updatesRequiringReboot;
+  private List<String> updatesRequiringReboot;
 
   public static final String JSON_PROPERTY_UUID = "uuid";
   @javax.annotation.Nonnull
@@ -420,7 +405,7 @@ public class XenApiHost {
   public XenApiHost() { 
   }
 
-  public XenApiHost $ref(@javax.annotation.Nonnull BrandedHost $ref) {
+  public XenApiHost $ref(@javax.annotation.Nonnull String $ref) {
     this.$ref = $ref;
     return this;
   }
@@ -432,14 +417,14 @@ public class XenApiHost {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_$_REF, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public BrandedHost get$Ref() {
+  public String get$Ref() {
     return $ref;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_$_REF, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void set$Ref(@javax.annotation.Nonnull BrandedHost $ref) {
+  public void set$Ref(@javax.annotation.Nonnull String $ref) {
     this.$ref = $ref;
   }
 
@@ -540,12 +525,12 @@ public class XenApiHost {
   }
 
 
-  public XenApiHost pbDs(@javax.annotation.Nonnull List<BrandedPBD> pbDs) {
+  public XenApiHost pbDs(@javax.annotation.Nonnull List<String> pbDs) {
     this.pbDs = pbDs;
     return this;
   }
 
-  public XenApiHost addPbDsItem(BrandedPBD pbDsItem) {
+  public XenApiHost addPbDsItem(String pbDsItem) {
     if (this.pbDs == null) {
       this.pbDs = new ArrayList<>();
     }
@@ -560,24 +545,24 @@ public class XenApiHost {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_PB_DS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public List<BrandedPBD> getPbDs() {
+  public List<String> getPbDs() {
     return pbDs;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_PB_DS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setPbDs(@javax.annotation.Nonnull List<BrandedPBD> pbDs) {
+  public void setPbDs(@javax.annotation.Nonnull List<String> pbDs) {
     this.pbDs = pbDs;
   }
 
 
-  public XenApiHost pcIs(@javax.annotation.Nonnull List<BrandedPCI> pcIs) {
+  public XenApiHost pcIs(@javax.annotation.Nonnull List<String> pcIs) {
     this.pcIs = pcIs;
     return this;
   }
 
-  public XenApiHost addPcIsItem(BrandedPCI pcIsItem) {
+  public XenApiHost addPcIsItem(String pcIsItem) {
     if (this.pcIs == null) {
       this.pcIs = new ArrayList<>();
     }
@@ -592,24 +577,24 @@ public class XenApiHost {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_PC_IS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public List<BrandedPCI> getPcIs() {
+  public List<String> getPcIs() {
     return pcIs;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_PC_IS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setPcIs(@javax.annotation.Nonnull List<BrandedPCI> pcIs) {
+  public void setPcIs(@javax.annotation.Nonnull List<String> pcIs) {
     this.pcIs = pcIs;
   }
 
 
-  public XenApiHost pgPUs(@javax.annotation.Nonnull List<BrandedPGPU> pgPUs) {
+  public XenApiHost pgPUs(@javax.annotation.Nonnull List<String> pgPUs) {
     this.pgPUs = pgPUs;
     return this;
   }
 
-  public XenApiHost addPgPUsItem(BrandedPGPU pgPUsItem) {
+  public XenApiHost addPgPUsItem(String pgPUsItem) {
     if (this.pgPUs == null) {
       this.pgPUs = new ArrayList<>();
     }
@@ -624,24 +609,24 @@ public class XenApiHost {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_PG_P_US, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public List<BrandedPGPU> getPgPUs() {
+  public List<String> getPgPUs() {
     return pgPUs;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_PG_P_US, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setPgPUs(@javax.annotation.Nonnull List<BrandedPGPU> pgPUs) {
+  public void setPgPUs(@javax.annotation.Nonnull List<String> pgPUs) {
     this.pgPUs = pgPUs;
   }
 
 
-  public XenApiHost piFs(@javax.annotation.Nonnull List<BrandedPIF> piFs) {
+  public XenApiHost piFs(@javax.annotation.Nonnull List<String> piFs) {
     this.piFs = piFs;
     return this;
   }
 
-  public XenApiHost addPiFsItem(BrandedPIF piFsItem) {
+  public XenApiHost addPiFsItem(String piFsItem) {
     if (this.piFs == null) {
       this.piFs = new ArrayList<>();
     }
@@ -656,24 +641,24 @@ public class XenApiHost {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_PI_FS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public List<BrandedPIF> getPiFs() {
+  public List<String> getPiFs() {
     return piFs;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_PI_FS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setPiFs(@javax.annotation.Nonnull List<BrandedPIF> piFs) {
+  public void setPiFs(@javax.annotation.Nonnull List<String> piFs) {
     this.piFs = piFs;
   }
 
 
-  public XenApiHost puSBs(@javax.annotation.Nullable List<BrandedPUSB> puSBs) {
+  public XenApiHost puSBs(@javax.annotation.Nullable List<String> puSBs) {
     this.puSBs = puSBs;
     return this;
   }
 
-  public XenApiHost addPuSBsItem(BrandedPUSB puSBsItem) {
+  public XenApiHost addPuSBsItem(String puSBsItem) {
     if (this.puSBs == null) {
       this.puSBs = new ArrayList<>();
     }
@@ -688,14 +673,14 @@ public class XenApiHost {
   @javax.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_PU_S_BS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<BrandedPUSB> getPuSBs() {
+  public List<String> getPuSBs() {
     return puSBs;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_PU_S_BS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPuSBs(@javax.annotation.Nullable List<BrandedPUSB> puSBs) {
+  public void setPuSBs(@javax.annotation.Nullable List<String> puSBs) {
     this.puSBs = puSBs;
   }
 
@@ -780,12 +765,12 @@ public class XenApiHost {
   }
 
 
-  public XenApiHost blobs(@javax.annotation.Nonnull Map<String, BrandedBlob> blobs) {
+  public XenApiHost blobs(@javax.annotation.Nonnull Map<String, String> blobs) {
     this.blobs = blobs;
     return this;
   }
 
-  public XenApiHost putBlobsItem(String key, BrandedBlob blobsItem) {
+  public XenApiHost putBlobsItem(String key, String blobsItem) {
     if (this.blobs == null) {
       this.blobs = new HashMap<>();
     }
@@ -800,14 +785,14 @@ public class XenApiHost {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_BLOBS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Map<String, BrandedBlob> getBlobs() {
+  public Map<String, String> getBlobs() {
     return blobs;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_BLOBS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setBlobs(@javax.annotation.Nonnull Map<String, BrandedBlob> blobs) {
+  public void setBlobs(@javax.annotation.Nonnull Map<String, String> blobs) {
     this.blobs = blobs;
   }
 
@@ -844,12 +829,12 @@ public class XenApiHost {
   }
 
 
-  public XenApiHost certificates(@javax.annotation.Nullable List<BrandedCertificate> certificates) {
+  public XenApiHost certificates(@javax.annotation.Nullable List<String> certificates) {
     this.certificates = certificates;
     return this;
   }
 
-  public XenApiHost addCertificatesItem(BrandedCertificate certificatesItem) {
+  public XenApiHost addCertificatesItem(String certificatesItem) {
     if (this.certificates == null) {
       this.certificates = new ArrayList<>();
     }
@@ -864,14 +849,14 @@ public class XenApiHost {
   @javax.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_CERTIFICATES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<BrandedCertificate> getCertificates() {
+  public List<String> getCertificates() {
     return certificates;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_CERTIFICATES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCertificates(@javax.annotation.Nullable List<BrandedCertificate> certificates) {
+  public void setCertificates(@javax.annotation.Nullable List<String> certificates) {
     this.certificates = certificates;
   }
 
@@ -996,12 +981,12 @@ public class XenApiHost {
   }
 
 
-  public XenApiHost crashdumps(@javax.annotation.Nonnull List<BrandedHostCrashdump> crashdumps) {
+  public XenApiHost crashdumps(@javax.annotation.Nonnull List<String> crashdumps) {
     this.crashdumps = crashdumps;
     return this;
   }
 
-  public XenApiHost addCrashdumpsItem(BrandedHostCrashdump crashdumpsItem) {
+  public XenApiHost addCrashdumpsItem(String crashdumpsItem) {
     if (this.crashdumps == null) {
       this.crashdumps = new ArrayList<>();
     }
@@ -1016,14 +1001,14 @@ public class XenApiHost {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_CRASHDUMPS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public List<BrandedHostCrashdump> getCrashdumps() {
+  public List<String> getCrashdumps() {
     return crashdumps;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_CRASHDUMPS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setCrashdumps(@javax.annotation.Nonnull List<BrandedHostCrashdump> crashdumps) {
+  public void setCrashdumps(@javax.annotation.Nonnull List<String> crashdumps) {
     this.crashdumps = crashdumps;
   }
 
@@ -1228,12 +1213,12 @@ public class XenApiHost {
   }
 
 
-  public XenApiHost features(@javax.annotation.Nullable List<BrandedFeature> features) {
+  public XenApiHost features(@javax.annotation.Nullable List<String> features) {
     this.features = features;
     return this;
   }
 
-  public XenApiHost addFeaturesItem(BrandedFeature featuresItem) {
+  public XenApiHost addFeaturesItem(String featuresItem) {
     if (this.features == null) {
       this.features = new ArrayList<>();
     }
@@ -1248,14 +1233,14 @@ public class XenApiHost {
   @javax.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_FEATURES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<BrandedFeature> getFeatures() {
+  public List<String> getFeatures() {
     return features;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_FEATURES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setFeatures(@javax.annotation.Nullable List<BrandedFeature> features) {
+  public void setFeatures(@javax.annotation.Nullable List<String> features) {
     this.features = features;
   }
 
@@ -1348,12 +1333,12 @@ public class XenApiHost {
   }
 
 
-  public XenApiHost hostCPUs(@javax.annotation.Nonnull List<BrandedHostCpu> hostCPUs) {
+  public XenApiHost hostCPUs(@javax.annotation.Nonnull List<String> hostCPUs) {
     this.hostCPUs = hostCPUs;
     return this;
   }
 
-  public XenApiHost addHostCPUsItem(BrandedHostCpu hostCPUsItem) {
+  public XenApiHost addHostCPUsItem(String hostCPUsItem) {
     if (this.hostCPUs == null) {
       this.hostCPUs = new ArrayList<>();
     }
@@ -1368,14 +1353,14 @@ public class XenApiHost {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_HOST_C_P_US, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public List<BrandedHostCpu> getHostCPUs() {
+  public List<String> getHostCPUs() {
     return hostCPUs;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_HOST_C_P_US, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setHostCPUs(@javax.annotation.Nonnull List<BrandedHostCpu> hostCPUs) {
+  public void setHostCPUs(@javax.annotation.Nonnull List<String> hostCPUs) {
     this.hostCPUs = hostCPUs;
   }
 
@@ -1644,7 +1629,7 @@ public class XenApiHost {
   }
 
 
-  public XenApiHost metrics(@javax.annotation.Nonnull BrandedHostMetrics metrics) {
+  public XenApiHost metrics(@javax.annotation.Nonnull String metrics) {
     this.metrics = metrics;
     return this;
   }
@@ -1656,14 +1641,14 @@ public class XenApiHost {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_METRICS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public BrandedHostMetrics getMetrics() {
+  public String getMetrics() {
     return metrics;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_METRICS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setMetrics(@javax.annotation.Nonnull BrandedHostMetrics metrics) {
+  public void setMetrics(@javax.annotation.Nonnull String metrics) {
     this.metrics = metrics;
   }
 
@@ -1788,12 +1773,12 @@ public class XenApiHost {
   }
 
 
-  public XenApiHost patches(@javax.annotation.Nullable List<BrandedHostPatch> patches) {
+  public XenApiHost patches(@javax.annotation.Nullable List<String> patches) {
     this.patches = patches;
     return this;
   }
 
-  public XenApiHost addPatchesItem(BrandedHostPatch patchesItem) {
+  public XenApiHost addPatchesItem(String patchesItem) {
     if (this.patches == null) {
       this.patches = new ArrayList<>();
     }
@@ -1810,14 +1795,14 @@ public class XenApiHost {
   @javax.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_PATCHES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<BrandedHostPatch> getPatches() {
+  public List<String> getPatches() {
     return patches;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_PATCHES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPatches(@javax.annotation.Nullable List<BrandedHostPatch> patches) {
+  public void setPatches(@javax.annotation.Nullable List<String> patches) {
     this.patches = patches;
   }
 
@@ -1966,12 +1951,12 @@ public class XenApiHost {
   }
 
 
-  public XenApiHost residentVMs(@javax.annotation.Nonnull List<BrandedVM> residentVMs) {
+  public XenApiHost residentVMs(@javax.annotation.Nonnull List<String> residentVMs) {
     this.residentVMs = residentVMs;
     return this;
   }
 
-  public XenApiHost addResidentVMsItem(BrandedVM residentVMsItem) {
+  public XenApiHost addResidentVMsItem(String residentVMsItem) {
     if (this.residentVMs == null) {
       this.residentVMs = new ArrayList<>();
     }
@@ -1986,14 +1971,14 @@ public class XenApiHost {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_RESIDENT_V_MS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public List<BrandedVM> getResidentVMs() {
+  public List<String> getResidentVMs() {
     return residentVMs;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_RESIDENT_V_MS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setResidentVMs(@javax.annotation.Nonnull List<BrandedVM> residentVMs) {
+  public void setResidentVMs(@javax.annotation.Nonnull List<String> residentVMs) {
     this.residentVMs = residentVMs;
   }
 
@@ -2210,12 +2195,12 @@ public class XenApiHost {
   }
 
 
-  public XenApiHost updates(@javax.annotation.Nullable List<BrandedPoolUpdate> updates) {
+  public XenApiHost updates(@javax.annotation.Nullable List<String> updates) {
     this.updates = updates;
     return this;
   }
 
-  public XenApiHost addUpdatesItem(BrandedPoolUpdate updatesItem) {
+  public XenApiHost addUpdatesItem(String updatesItem) {
     if (this.updates == null) {
       this.updates = new ArrayList<>();
     }
@@ -2230,24 +2215,24 @@ public class XenApiHost {
   @javax.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_UPDATES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<BrandedPoolUpdate> getUpdates() {
+  public List<String> getUpdates() {
     return updates;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_UPDATES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setUpdates(@javax.annotation.Nullable List<BrandedPoolUpdate> updates) {
+  public void setUpdates(@javax.annotation.Nullable List<String> updates) {
     this.updates = updates;
   }
 
 
-  public XenApiHost updatesRequiringReboot(@javax.annotation.Nullable List<BrandedPoolUpdate> updatesRequiringReboot) {
+  public XenApiHost updatesRequiringReboot(@javax.annotation.Nullable List<String> updatesRequiringReboot) {
     this.updatesRequiringReboot = updatesRequiringReboot;
     return this;
   }
 
-  public XenApiHost addUpdatesRequiringRebootItem(BrandedPoolUpdate updatesRequiringRebootItem) {
+  public XenApiHost addUpdatesRequiringRebootItem(String updatesRequiringRebootItem) {
     if (this.updatesRequiringReboot == null) {
       this.updatesRequiringReboot = new ArrayList<>();
     }
@@ -2262,14 +2247,14 @@ public class XenApiHost {
   @javax.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_UPDATES_REQUIRING_REBOOT, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<BrandedPoolUpdate> getUpdatesRequiringReboot() {
+  public List<String> getUpdatesRequiringReboot() {
     return updatesRequiringReboot;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_UPDATES_REQUIRING_REBOOT, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setUpdatesRequiringReboot(@javax.annotation.Nullable List<BrandedPoolUpdate> updatesRequiringReboot) {
+  public void setUpdatesRequiringReboot(@javax.annotation.Nullable List<String> updatesRequiringReboot) {
     this.updatesRequiringReboot = updatesRequiringReboot;
   }
 
@@ -2541,7 +2526,7 @@ public class XenApiHost {
 
     // add `$ref` to the URL query string
     if (get$Ref() != null) {
-      joiner.add(get$Ref().toUrlQueryString(prefix + "$ref" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%s$ref%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(get$Ref()))));
     }
 
     // add `API_version_major` to the URL query string
@@ -2567,50 +2552,45 @@ public class XenApiHost {
     // add `PBDs` to the URL query string
     if (getPbDs() != null) {
       for (int i = 0; i < getPbDs().size(); i++) {
-        if (getPbDs().get(i) != null) {
-          joiner.add(getPbDs().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sPBDs%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%sPBDs%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getPbDs().get(i)))));
       }
     }
 
     // add `PCIs` to the URL query string
     if (getPcIs() != null) {
       for (int i = 0; i < getPcIs().size(); i++) {
-        if (getPcIs().get(i) != null) {
-          joiner.add(getPcIs().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sPCIs%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%sPCIs%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getPcIs().get(i)))));
       }
     }
 
     // add `PGPUs` to the URL query string
     if (getPgPUs() != null) {
       for (int i = 0; i < getPgPUs().size(); i++) {
-        if (getPgPUs().get(i) != null) {
-          joiner.add(getPgPUs().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sPGPUs%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%sPGPUs%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getPgPUs().get(i)))));
       }
     }
 
     // add `PIFs` to the URL query string
     if (getPiFs() != null) {
       for (int i = 0; i < getPiFs().size(); i++) {
-        if (getPiFs().get(i) != null) {
-          joiner.add(getPiFs().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sPIFs%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%sPIFs%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getPiFs().get(i)))));
       }
     }
 
     // add `PUSBs` to the URL query string
     if (getPuSBs() != null) {
       for (int i = 0; i < getPuSBs().size(); i++) {
-        if (getPuSBs().get(i) != null) {
-          joiner.add(getPuSBs().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sPUSBs%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%sPUSBs%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getPuSBs().get(i)))));
       }
     }
 
@@ -2638,10 +2618,9 @@ public class XenApiHost {
     // add `blobs` to the URL query string
     if (getBlobs() != null) {
       for (String _key : getBlobs().keySet()) {
-        if (getBlobs().get(_key) != null) {
-          joiner.add(getBlobs().get(_key).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sblobs%s%s", prefix, suffix,
-              "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, _key, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%sblobs%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, _key, containerSuffix),
+            getBlobs().get(_key), ApiClient.urlEncode(ApiClient.valueToString(getBlobs().get(_key)))));
       }
     }
 
@@ -2657,10 +2636,9 @@ public class XenApiHost {
     // add `certificates` to the URL query string
     if (getCertificates() != null) {
       for (int i = 0; i < getCertificates().size(); i++) {
-        if (getCertificates().get(i) != null) {
-          joiner.add(getCertificates().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%scertificates%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%scertificates%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getCertificates().get(i)))));
       }
     }
 
@@ -2692,10 +2670,9 @@ public class XenApiHost {
     // add `crashdumps` to the URL query string
     if (getCrashdumps() != null) {
       for (int i = 0; i < getCrashdumps().size(); i++) {
-        if (getCrashdumps().get(i) != null) {
-          joiner.add(getCrashdumps().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%scrashdumps%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%scrashdumps%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getCrashdumps().get(i)))));
       }
     }
 
@@ -2746,10 +2723,9 @@ public class XenApiHost {
     // add `features` to the URL query string
     if (getFeatures() != null) {
       for (int i = 0; i < getFeatures().size(); i++) {
-        if (getFeatures().get(i) != null) {
-          joiner.add(getFeatures().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sfeatures%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%sfeatures%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getFeatures().get(i)))));
       }
     }
 
@@ -2779,10 +2755,9 @@ public class XenApiHost {
     // add `host_CPUs` to the URL query string
     if (getHostCPUs() != null) {
       for (int i = 0; i < getHostCPUs().size(); i++) {
-        if (getHostCPUs().get(i) != null) {
-          joiner.add(getHostCPUs().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%shost_CPUs%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%shost_CPUs%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getHostCPUs().get(i)))));
       }
     }
 
@@ -2843,7 +2818,7 @@ public class XenApiHost {
 
     // add `metrics` to the URL query string
     if (getMetrics() != null) {
-      joiner.add(getMetrics().toUrlQueryString(prefix + "metrics" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%smetrics%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMetrics()))));
     }
 
     // add `multipathing` to the URL query string
@@ -2874,10 +2849,9 @@ public class XenApiHost {
     // add `patches` to the URL query string
     if (getPatches() != null) {
       for (int i = 0; i < getPatches().size(); i++) {
-        if (getPatches().get(i) != null) {
-          joiner.add(getPatches().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%spatches%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%spatches%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getPatches().get(i)))));
       }
     }
 
@@ -2927,10 +2901,9 @@ public class XenApiHost {
     // add `resident_VMs` to the URL query string
     if (getResidentVMs() != null) {
       for (int i = 0; i < getResidentVMs().size(); i++) {
-        if (getResidentVMs().get(i) != null) {
-          joiner.add(getResidentVMs().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sresident_VMs%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%sresident_VMs%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getResidentVMs().get(i)))));
       }
     }
 
@@ -2985,20 +2958,18 @@ public class XenApiHost {
     // add `updates` to the URL query string
     if (getUpdates() != null) {
       for (int i = 0; i < getUpdates().size(); i++) {
-        if (getUpdates().get(i) != null) {
-          joiner.add(getUpdates().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%supdates%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%supdates%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getUpdates().get(i)))));
       }
     }
 
     // add `updates_requiring_reboot` to the URL query string
     if (getUpdatesRequiringReboot() != null) {
       for (int i = 0; i < getUpdatesRequiringReboot().size(); i++) {
-        if (getUpdatesRequiringReboot().get(i) != null) {
-          joiner.add(getUpdatesRequiringReboot().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%supdates_requiring_reboot%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%supdates_requiring_reboot%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getUpdatesRequiringReboot().get(i)))));
       }
     }
 

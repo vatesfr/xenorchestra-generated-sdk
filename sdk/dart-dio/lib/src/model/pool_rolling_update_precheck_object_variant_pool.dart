@@ -4,7 +4,6 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pool.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -22,7 +21,7 @@ abstract class PoolRollingUpdatePrecheckObjectVariantPool
         Built<PoolRollingUpdatePrecheckObjectVariantPool,
             PoolRollingUpdatePrecheckObjectVariantPoolBuilder> {
   @BuiltValueField(wireName: r'id')
-  BrandedPool get id;
+  String get id;
 
   @BuiltValueField(wireName: r'reason')
   String? get reason;
@@ -66,7 +65,7 @@ class _$PoolRollingUpdatePrecheckObjectVariantPoolSerializer
     yield r'id';
     yield serializers.serialize(
       object.id,
-      specifiedType: const FullType(BrandedPool),
+      specifiedType: const FullType(String),
     );
     if (object.reason != null) {
       yield r'reason';
@@ -109,9 +108,9 @@ class _$PoolRollingUpdatePrecheckObjectVariantPoolSerializer
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedPool),
-          ) as BrandedPool;
-          result.id.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.id = valueDes;
           break;
         case r'reason':
           final valueDes = serializers.deserialize(

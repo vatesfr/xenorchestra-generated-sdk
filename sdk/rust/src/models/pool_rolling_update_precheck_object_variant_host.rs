@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PoolRollingUpdatePrecheckObjectVariantHost {
     #[serde(rename = "id")]
-    pub id: Box<models::BrandedHost>,
+    pub id: String,
     #[serde(rename = "reason", skip_serializing_if = "Option::is_none")]
     pub reason: Option<String>,
     #[serde(rename = "type")]
@@ -22,12 +22,9 @@ pub struct PoolRollingUpdatePrecheckObjectVariantHost {
 }
 
 impl PoolRollingUpdatePrecheckObjectVariantHost {
-    pub fn new(
-        id: models::BrandedHost,
-        r#type: Type,
-    ) -> PoolRollingUpdatePrecheckObjectVariantHost {
+    pub fn new(id: String, r#type: Type) -> PoolRollingUpdatePrecheckObjectVariantHost {
         PoolRollingUpdatePrecheckObjectVariantHost {
-            id: Box::new(id),
+            id,
             reason: None,
             r#type,
         }

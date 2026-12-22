@@ -35,7 +35,7 @@ class TestXoBackupDiskPartition(unittest.TestCase):
         model = XoBackupDiskPartition()
         if include_optional:
             return XoBackupDiskPartition(
-                id = None,
+                id = '',
                 name = '',
                 size = 1.337,
                 start = 1.337,
@@ -43,7 +43,7 @@ class TestXoBackupDiskPartition(unittest.TestCase):
             )
         else:
             return XoBackupDiskPartition(
-                id = None,
+                id = '',
                 size = 1.337,
                 start = 1.337,
                 type = None,

@@ -35,14 +35,14 @@ class TestXoV2vNic(unittest.TestCase):
         model = XoV2vNic()
         if include_optional:
             return XoV2vNic(
-                key = None,
+                key = '',
                 label = '',
                 mac_address = '',
-                port_group_id = None
+                port_group_id = ''
             )
         else:
             return XoV2vNic(
-                key = None,
+                key = '',
                 label = '',
                 mac_address = '',
         )

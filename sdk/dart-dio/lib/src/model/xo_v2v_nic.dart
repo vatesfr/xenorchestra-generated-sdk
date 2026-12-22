@@ -3,8 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_nic.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_port_group.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -20,7 +18,7 @@ part 'xo_v2v_nic.g.dart';
 @BuiltValue()
 abstract class XoV2vNic implements Built<XoV2vNic, XoV2vNicBuilder> {
   @BuiltValueField(wireName: r'key')
-  BrandedV2vNic get key;
+  String get key;
 
   @BuiltValueField(wireName: r'label')
   String get label;
@@ -29,7 +27,7 @@ abstract class XoV2vNic implements Built<XoV2vNic, XoV2vNicBuilder> {
   String get macAddress;
 
   @BuiltValueField(wireName: r'portGroupId')
-  BrandedV2vPortGroup? get portGroupId;
+  String? get portGroupId;
 
   XoV2vNic._();
 
@@ -57,7 +55,7 @@ class _$XoV2vNicSerializer implements PrimitiveSerializer<XoV2vNic> {
     yield r'key';
     yield serializers.serialize(
       object.key,
-      specifiedType: const FullType(BrandedV2vNic),
+      specifiedType: const FullType(String),
     );
     yield r'label';
     yield serializers.serialize(
@@ -73,7 +71,7 @@ class _$XoV2vNicSerializer implements PrimitiveSerializer<XoV2vNic> {
       yield r'portGroupId';
       yield serializers.serialize(
         object.portGroupId,
-        specifiedType: const FullType(BrandedV2vPortGroup),
+        specifiedType: const FullType(String),
       );
     }
   }
@@ -104,9 +102,9 @@ class _$XoV2vNicSerializer implements PrimitiveSerializer<XoV2vNic> {
         case r'key':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedV2vNic),
-          ) as BrandedV2vNic;
-          result.key.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.key = valueDes;
           break;
         case r'label':
           final valueDes = serializers.deserialize(
@@ -125,10 +123,10 @@ class _$XoV2vNicSerializer implements PrimitiveSerializer<XoV2vNic> {
         case r'portGroupId':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(BrandedV2vPortGroup),
-          ) as BrandedV2vPortGroup?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.portGroupId.replace(valueDes);
+          result.portGroupId = valueDes;
           break;
         default:
           unhandled.add(key);

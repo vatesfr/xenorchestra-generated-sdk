@@ -5,28 +5,28 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ref** | [**BrandedHost**](BrandedHost.md) |  | 
+**ref** | **str** |  | 
 **api_version_major** | **float** |  | 
 **api_version_minor** | **float** |  | 
 **api_version_vendor** | **str** |  | 
 **api_version_vendor_implementation** | **object** | Construct a type with a set of properties K of type T | 
-**pbds** | [**List[BrandedPBD]**](BrandedPBD.md) |  | 
-**pcis** | [**List[BrandedPCI]**](BrandedPCI.md) |  | 
-**pgpus** | [**List[BrandedPGPU]**](BrandedPGPU.md) |  | 
-**pifs** | [**List[BrandedPIF]**](BrandedPIF.md) |  | 
-**pusbs** | [**List[BrandedPUSB]**](BrandedPUSB.md) |  | [optional] 
+**pbds** | **List[str]** |  | 
+**pcis** | **List[str]** |  | 
+**pgpus** | **List[str]** |  | 
+**pifs** | **List[str]** |  | 
+**pusbs** | **List[str]** |  | [optional] 
 **address** | **str** |  | 
 **allowed_operations** | [**List[HOSTALLOWEDOPERATIONS]**](HOSTALLOWEDOPERATIONS.md) |  | 
 **bios_strings** | **object** | Construct a type with a set of properties K of type T | 
-**blobs** | [**Dict[str, BrandedBlob]**](BrandedBlob.md) | Construct a type with a set of properties K of type T | 
+**blobs** | **Dict[str, str]** | Construct a type with a set of properties K of type T | 
 **capabilities** | **List[str]** |  | 
-**certificates** | [**List[BrandedCertificate]**](BrandedCertificate.md) |  | [optional] 
+**certificates** | **List[str]** |  | [optional] 
 **chipset_info** | **object** | Construct a type with a set of properties K of type T | 
 **control_domain** | [**XenApiHostControlDomain**](XenApiHostControlDomain.md) |  | [optional] 
 **cpu_configuration** | **object** | Construct a type with a set of properties K of type T | 
 **cpu_info** | **object** | Construct a type with a set of properties K of type T | 
 **crash_dump_sr** | [**XenApiHostCrashDumpSr**](XenApiHostCrashDumpSr.md) |  | 
-**crashdumps** | [**List[BrandedHostCrashdump]**](BrandedHostCrashdump.md) |  | 
+**crashdumps** | **List[str]** |  | 
 **current_operations** | **object** | Construct a type with a set of properties K of type T | 
 **display** | [**HOSTDISPLAY**](HOSTDISPLAY.md) |  | 
 **edition** | **str** |  | 
@@ -35,11 +35,11 @@ Name | Type | Description | Notes
 **external_auth_configuration** | **object** | Construct a type with a set of properties K of type T | 
 **external_auth_service_name** | **str** |  | 
 **external_auth_type** | **str** |  | 
-**features** | [**List[BrandedFeature]**](BrandedFeature.md) |  | [optional] 
+**features** | **List[str]** |  | [optional] 
 **guest_vcpus_params** | **object** | Construct a type with a set of properties K of type T | 
 **ha_network_peers** | **List[str]** |  | 
 **ha_statefiles** | **List[str]** |  | 
-**host_cpus** | [**List[BrandedHostCpu]**](BrandedHostCpu.md) |  | 
+**host_cpus** | **List[str]** |  | 
 **hostname** | **str** |  | 
 **https_only** | **bool** |  | [optional] 
 **iscsi_iqn** | **str** |  | [optional] 
@@ -51,19 +51,19 @@ Name | Type | Description | Notes
 **local_cache_sr** | [**XenApiHostCrashDumpSr**](XenApiHostCrashDumpSr.md) |  | 
 **logging** | **object** | Construct a type with a set of properties K of type T | 
 **memory_overhead** | **float** |  | 
-**metrics** | [**BrandedHostMetrics**](BrandedHostMetrics.md) |  | 
+**metrics** | **str** |  | 
 **multipathing** | **bool** |  | [optional] 
 **name_description** | **str** |  | 
 **name_label** | **str** |  | 
 **numa_affinity_policy** | [**HOSTNUMAAFFINITYPOLICY**](HOSTNUMAAFFINITYPOLICY.md) |  | [optional] 
 **other_config** | **object** | Construct a type with a set of properties K of type T | 
-**patches** | [**List[BrandedHostPatch]**](BrandedHostPatch.md) |  | [optional] 
+**patches** | **List[str]** |  | [optional] 
 **pending_guidances** | [**List[UPDATEGUIDANCES]**](UPDATEGUIDANCES.md) |  | [optional] 
 **pending_guidances_full** | [**List[UPDATEGUIDANCES]**](UPDATEGUIDANCES.md) |  | [optional] 
 **pending_guidances_recommended** | [**List[UPDATEGUIDANCES]**](UPDATEGUIDANCES.md) |  | [optional] 
 **power_on_config** | **object** | Construct a type with a set of properties K of type T | 
 **power_on_mode** | **str** |  | 
-**resident_vms** | [**List[BrandedVM]**](BrandedVM.md) |  | 
+**resident_vms** | **List[str]** |  | 
 **sched_policy** | **str** |  | 
 **software_version** | **object** | Construct a type with a set of properties K of type T | 
 **ssl_legacy** | **bool** |  | [optional] 
@@ -72,8 +72,8 @@ Name | Type | Description | Notes
 **tags** | **List[str]** |  | 
 **tls_verification_enabled** | **bool** |  | [optional] 
 **uefi_certificates** | **str** |  | [optional] 
-**updates** | [**List[BrandedPoolUpdate]**](BrandedPoolUpdate.md) |  | [optional] 
-**updates_requiring_reboot** | [**List[BrandedPoolUpdate]**](BrandedPoolUpdate.md) |  | [optional] 
+**updates** | **List[str]** |  | [optional] 
+**updates_requiring_reboot** | **List[str]** |  | [optional] 
 **uuid** | **str** |  | 
 **virtual_hardware_platform_versions** | **List[float]** |  | 
 

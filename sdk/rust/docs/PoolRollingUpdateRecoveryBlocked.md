@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **blocked_reason** | **String** |  | 
-**pool_id** | Option<[**models::BrandedPool**](BrandedPool.md)> |  | [optional]
+**pool_id** | Option<**String**> |  | [optional]
 **run_id** | Option<**String**> |  | [optional]
 **status** | **Status** |  (enum: blocked) | 
 

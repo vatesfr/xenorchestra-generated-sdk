@@ -19,7 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from xenorchestra_client.models.branded_v2v_port_group import BrandedV2vPortGroup
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,7 +27,7 @@ class XoV2vPortGroup(BaseModel):
     """
     XoV2vPortGroup
     """ # noqa: E501
-    id: BrandedV2vPortGroup
+    id: StrictStr
     name: StrictStr
     vlan: Optional[Union[StrictFloat, StrictInt]] = None
     additional_properties: Dict[str, Any] = {}
@@ -75,9 +74,6 @@ class XoV2vPortGroup(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of id
-        if self.id:
-            _dict['id'] = self.id.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -95,7 +91,7 @@ class XoV2vPortGroup(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "id": BrandedV2vPortGroup.from_dict(obj["id"]) if obj.get("id") is not None else None,
+            "id": obj.get("id"),
             "name": obj.get("name"),
             "vlan": obj.get("vlan")
         })

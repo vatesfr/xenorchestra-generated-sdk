@@ -7,7 +7,7 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(XenApiPool, () {
-    // BrandedPool dollarRef
+    // String dollarRef
     test('to test the property `dollarRef`', () async {
       // TODO
     });
@@ -18,7 +18,7 @@ void main() {
     });
 
     // Construct a type with a set of properties K of type T
-    // BuiltMap<String, BrandedBlob> blobs
+    // BuiltMap<String, String> blobs
     test('to test the property `blobs`', () async {
       // TODO
     });
@@ -159,12 +159,12 @@ void main() {
       // TODO
     });
 
-    // BrandedHost master
+    // String master
     test('to test the property `master`', () async {
       // TODO
     });
 
-    // BuiltList<BrandedVDI> metadataVDIs
+    // BuiltList<String> metadataVDIs
     test('to test the property `metadataVDIs`', () async {
       // TODO
     });
@@ -205,7 +205,7 @@ void main() {
       // TODO
     });
 
-    // BuiltList<BrandedRepository> repositories
+    // BuiltList<String> repositories
     test('to test the property `repositories`', () async {
       // TODO
     });

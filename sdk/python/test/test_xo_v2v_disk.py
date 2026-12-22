@@ -39,11 +39,11 @@ class TestXoV2vDisk(unittest.TestCase):
                 chain_paths = [
                     ''
                     ],
-                datastore_id = None,
+                datastore_id = '',
                 datastore_url = '',
                 is_encrypted = True,
                 is_rdm = True,
-                key = None,
+                key = '',
                 label = '',
                 mode = 'persistent'
             )
@@ -53,10 +53,10 @@ class TestXoV2vDisk(unittest.TestCase):
                 chain_paths = [
                     ''
                     ],
-                datastore_id = None,
+                datastore_id = '',
                 is_encrypted = True,
                 is_rdm = True,
-                key = None,
+                key = '',
                 label = '',
                 mode = 'persistent',
         )

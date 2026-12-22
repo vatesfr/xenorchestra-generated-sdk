@@ -39,11 +39,11 @@ class TestPartialUnbrandXoHostSupplementalPacksAnyOfInner(unittest.TestCase):
                 description = '',
                 guidance = '',
                 hosts = [
-                    null
+                    ''
                     ],
                 name = '',
                 size = 1.337,
-                vdi = None,
+                vdi = '',
                 version = ''
             )
         else:
@@ -52,11 +52,11 @@ class TestPartialUnbrandXoHostSupplementalPacksAnyOfInner(unittest.TestCase):
                 description = '',
                 guidance = '',
                 hosts = [
-                    null
+                    ''
                     ],
                 name = '',
                 size = 1.337,
-                vdi = None,
+                vdi = '',
                 version = '',
         )
         """

@@ -8,7 +8,7 @@ part of 'xo_backup_disk_partition.dart';
 
 class _$XoBackupDiskPartition extends XoBackupDiskPartition {
   @override
-  final BrandedXoBackupDiskPartition id;
+  final String id;
   @override
   final String? name;
   @override
@@ -77,10 +77,9 @@ class XoBackupDiskPartitionBuilder
     implements Builder<XoBackupDiskPartition, XoBackupDiskPartitionBuilder> {
   _$XoBackupDiskPartition? _$v;
 
-  BrandedXoBackupDiskPartitionBuilder? _id;
-  BrandedXoBackupDiskPartitionBuilder get id =>
-      _$this._id ??= BrandedXoBackupDiskPartitionBuilder();
-  set id(BrandedXoBackupDiskPartitionBuilder? id) => _$this._id = id;
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
 
   String? _name;
   String? get name => _$this._name;
@@ -106,7 +105,7 @@ class XoBackupDiskPartitionBuilder
   XoBackupDiskPartitionBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _id = $v.id.toBuilder();
+      _id = $v.id;
       _name = $v.name;
       _size = $v.size;
       _start = $v.start;
@@ -134,7 +133,8 @@ class XoBackupDiskPartitionBuilder
     try {
       _$result = _$v ??
           _$XoBackupDiskPartition._(
-            id: id.build(),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id, r'XoBackupDiskPartition', 'id'),
             name: name,
             size: BuiltValueNullFieldError.checkNotNull(
                 size, r'XoBackupDiskPartition', 'size'),
@@ -145,9 +145,6 @@ class XoBackupDiskPartitionBuilder
     } catch (_) {
       late String _$failedField;
       try {
-        _$failedField = 'id';
-        id.build();
-
         _$failedField = 'type';
         type.build();
       } catch (e) {

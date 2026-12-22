@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**models::BrandedVm**](BrandedVM.md) |  | 
+**id** | **String** |  | 
 **reason** | Option<**String**> |  | [optional]
 **r#type** | **Type** |  (enum: host, job, pool, schedule, VM) | 
 **hvm_serial** | Option<[**models::InvalidHvmSerial**](InvalidHvmSerial.md)> |  | [optional]

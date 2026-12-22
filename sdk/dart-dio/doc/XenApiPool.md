@@ -8,9 +8,9 @@ import 'package:xenorchestra_generated_sdk/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**dollarRef** | [**BrandedPool**](BrandedPool.md) |  | 
+**dollarRef** | **String** |  | 
 **allowedOperations** | [**BuiltList&lt;POOLALLOWEDOPERATIONS&gt;**](POOLALLOWEDOPERATIONS.md) |  | 
-**blobs** | [**BuiltMap&lt;String, BrandedBlob&gt;**](BrandedBlob.md) | Construct a type with a set of properties K of type T | 
+**blobs** | **BuiltMap&lt;String, String&gt;** | Construct a type with a set of properties K of type T | 
 **clientCertificateAuthEnabled** | **bool** |  | [optional] 
 **clientCertificateAuthName** | **String** |  | [optional] 
 **coordinatorBias** | **bool** |  | 
@@ -37,8 +37,8 @@ Name | Type | Description | Notes
 **lastUpdateSync** | **String** |  | [optional] 
 **livePatchingDisabled** | **bool** |  | [optional] 
 **localAuthMaxThreads** | **double** |  | [optional] 
-**master** | [**BrandedHost**](BrandedHost.md) |  | 
-**metadataVDIs** | [**BuiltList&lt;BrandedVDI&gt;**](BrandedVDI.md) |  | 
+**master** | **String** |  | 
+**metadataVDIs** | **BuiltList&lt;String&gt;** |  | 
 **migrationCompression** | **bool** |  | [optional] 
 **nameDescription** | **String** |  | 
 **nameLabel** | **String** |  | 
@@ -46,7 +46,7 @@ Name | Type | Description | Notes
 **policyNoVendorDevice** | **bool** |  | 
 **redoLogEnabled** | **bool** |  | 
 **redoLogVdi** | [**XenApiPoolRedoLogVdi**](XenApiPoolRedoLogVdi.md) |  | 
-**repositories** | [**BuiltList&lt;BrandedRepository&gt;**](BrandedRepository.md) |  | [optional] 
+**repositories** | **BuiltList&lt;String&gt;** |  | [optional] 
 **repositoryProxyPassword** | [**XenApiPoolRepositoryProxyPassword**](XenApiPoolRepositoryProxyPassword.md) |  | [optional] 
 **repositoryProxyUrl** | **String** |  | [optional] 
 **repositoryProxyUsername** | **String** |  | [optional] 

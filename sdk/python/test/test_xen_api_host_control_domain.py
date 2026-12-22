@@ -35,7 +35,6 @@ class TestXenApiHostControlDomain(unittest.TestCase):
         model = XenApiHostControlDomain()
         if include_optional:
             return XenApiHostControlDomain(
-                undefined = 'VM'
             )
         else:
             return XenApiHostControlDomain(

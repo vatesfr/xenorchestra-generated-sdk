@@ -19,7 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from xenorchestra_client.models.branded_vm import BrandedVM
 from xenorchestra_client.models.invalid_hvm_serial import InvalidHvmSerial
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,7 +29,7 @@ class PoolRollingUpdatePrecheckObjectVariantVM(BaseModel):
     PoolRollingUpdatePrecheckObjectVariantVM
     """ # noqa: E501
     hvm_serial: Optional[InvalidHvmSerial] = Field(default=None, alias="hvmSerial")
-    id: BrandedVM
+    id: StrictStr
     reason: Optional[StrictStr] = None
     type: StrictStr
     additional_properties: Dict[str, Any] = {}
@@ -85,9 +84,6 @@ class PoolRollingUpdatePrecheckObjectVariantVM(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of hvm_serial
         if self.hvm_serial:
             _dict['hvmSerial'] = self.hvm_serial.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of id
-        if self.id:
-            _dict['id'] = self.id.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -106,7 +102,7 @@ class PoolRollingUpdatePrecheckObjectVariantVM(BaseModel):
 
         _obj = cls.model_validate({
             "hvmSerial": InvalidHvmSerial.from_dict(obj["hvmSerial"]) if obj.get("hvmSerial") is not None else None,
-            "id": BrandedVM.from_dict(obj["id"]) if obj.get("id") is not None else None,
+            "id": obj.get("id"),
             "reason": obj.get("reason"),
             "type": obj.get("type")
         })

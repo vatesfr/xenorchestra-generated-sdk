@@ -25,8 +25,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
-import tech.vates.xenorchestra.client.model.BrandedHost;
-import tech.vates.xenorchestra.client.model.BrandedVM;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -45,7 +43,7 @@ import tech.vates.xenorchestra.client.ApiClient;
 public class PoolRollingUpdateRecoveryVmConflict {
   public static final String JSON_PROPERTY_HOST_ID = "hostId";
   @javax.annotation.Nonnull
-  private BrandedHost hostId;
+  private String hostId;
 
   public static final String JSON_PROPERTY_MESSAGE = "message";
   @javax.annotation.Nullable
@@ -96,7 +94,7 @@ private final String value;
 
   public static final String JSON_PROPERTY_VM_ID = "vmId";
   @javax.annotation.Nonnull
-  private BrandedVM vmId;
+  private String vmId;
 
   public static final String JSON_PROPERTY_VM_NAME = "vmName";
   @javax.annotation.Nullable
@@ -105,7 +103,7 @@ private final String value;
   public PoolRollingUpdateRecoveryVmConflict() { 
   }
 
-  public PoolRollingUpdateRecoveryVmConflict hostId(@javax.annotation.Nonnull BrandedHost hostId) {
+  public PoolRollingUpdateRecoveryVmConflict hostId(@javax.annotation.Nonnull String hostId) {
     this.hostId = hostId;
     return this;
   }
@@ -117,14 +115,14 @@ private final String value;
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_HOST_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public BrandedHost getHostId() {
+  public String getHostId() {
     return hostId;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_HOST_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setHostId(@javax.annotation.Nonnull BrandedHost hostId) {
+  public void setHostId(@javax.annotation.Nonnull String hostId) {
     this.hostId = hostId;
   }
 
@@ -177,7 +175,7 @@ private final String value;
   }
 
 
-  public PoolRollingUpdateRecoveryVmConflict vmId(@javax.annotation.Nonnull BrandedVM vmId) {
+  public PoolRollingUpdateRecoveryVmConflict vmId(@javax.annotation.Nonnull String vmId) {
     this.vmId = vmId;
     return this;
   }
@@ -189,14 +187,14 @@ private final String value;
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_VM_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public BrandedVM getVmId() {
+  public String getVmId() {
     return vmId;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_VM_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setVmId(@javax.annotation.Nonnull BrandedVM vmId) {
+  public void setVmId(@javax.annotation.Nonnull String vmId) {
     this.vmId = vmId;
   }
 
@@ -304,7 +302,7 @@ private final String value;
 
     // add `hostId` to the URL query string
     if (getHostId() != null) {
-      joiner.add(getHostId().toUrlQueryString(prefix + "hostId" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%shostId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getHostId()))));
     }
 
     // add `message` to the URL query string
@@ -319,7 +317,7 @@ private final String value;
 
     // add `vmId` to the URL query string
     if (getVmId() != null) {
-      joiner.add(getVmId().toUrlQueryString(prefix + "vmId" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svmId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVmId()))));
     }
 
     // add `vmName` to the URL query string

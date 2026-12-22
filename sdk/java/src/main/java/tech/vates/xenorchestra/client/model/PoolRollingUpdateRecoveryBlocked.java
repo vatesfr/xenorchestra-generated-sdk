@@ -25,7 +25,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
-import tech.vates.xenorchestra.client.model.BrandedPool;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -47,7 +46,7 @@ public class PoolRollingUpdateRecoveryBlocked {
 
   public static final String JSON_PROPERTY_POOL_ID = "poolId";
   @javax.annotation.Nullable
-  private BrandedPool poolId;
+  private String poolId;
 
   public static final String JSON_PROPERTY_RUN_ID = "runId";
   @javax.annotation.Nullable
@@ -121,7 +120,7 @@ private final String value;
   }
 
 
-  public PoolRollingUpdateRecoveryBlocked poolId(@javax.annotation.Nullable BrandedPool poolId) {
+  public PoolRollingUpdateRecoveryBlocked poolId(@javax.annotation.Nullable String poolId) {
     this.poolId = poolId;
     return this;
   }
@@ -133,14 +132,14 @@ private final String value;
   @javax.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_POOL_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public BrandedPool getPoolId() {
+  public String getPoolId() {
     return poolId;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_POOL_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPoolId(@javax.annotation.Nullable BrandedPool poolId) {
+  public void setPoolId(@javax.annotation.Nullable String poolId) {
     this.poolId = poolId;
   }
 
@@ -275,7 +274,7 @@ private final String value;
 
     // add `poolId` to the URL query string
     if (getPoolId() != null) {
-      joiner.add(getPoolId().toUrlQueryString(prefix + "poolId" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%spoolId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPoolId()))));
     }
 
     // add `runId` to the URL query string

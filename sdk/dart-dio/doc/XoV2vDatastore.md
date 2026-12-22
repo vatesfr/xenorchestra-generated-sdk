@@ -10,8 +10,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **capacity** | **double** |  | 
 **free** | **double** |  | 
-**hostIds** | [**BuiltList&lt;BrandedV2vHost&gt;**](BrandedV2vHost.md) |  | 
-**id** | [**BrandedV2vDatastore**](BrandedV2vDatastore.md) |  | 
+**hostIds** | **BuiltList&lt;String&gt;** |  | 
+**id** | **String** |  | 
 **name** | **String** |  | 
 **type** | **String** |  | 
 

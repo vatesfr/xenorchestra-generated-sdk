@@ -18,9 +18,9 @@ pub struct XoV2vDatastore {
     #[serde(rename = "free")]
     pub free: f64,
     #[serde(rename = "hostIds")]
-    pub host_ids: Vec<models::BrandedV2vHost>,
+    pub host_ids: Vec<String>,
     #[serde(rename = "id")]
-    pub id: Box<models::BrandedV2vDatastore>,
+    pub id: String,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "type")]
@@ -31,8 +31,8 @@ impl XoV2vDatastore {
     pub fn new(
         capacity: f64,
         free: f64,
-        host_ids: Vec<models::BrandedV2vHost>,
-        id: models::BrandedV2vDatastore,
+        host_ids: Vec<String>,
+        id: String,
         name: String,
         r#type: String,
     ) -> XoV2vDatastore {
@@ -40,7 +40,7 @@ impl XoV2vDatastore {
             capacity,
             free,
             host_ids,
-            id: Box::new(id),
+            id,
             name,
             r#type,
         }

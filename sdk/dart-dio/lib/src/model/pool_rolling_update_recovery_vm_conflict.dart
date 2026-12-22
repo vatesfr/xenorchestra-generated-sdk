@@ -3,8 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_generated_sdk/src/model/branded_host.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_vm.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -25,7 +23,7 @@ abstract class PoolRollingUpdateRecoveryVmConflict
         Built<PoolRollingUpdateRecoveryVmConflict,
             PoolRollingUpdateRecoveryVmConflictBuilder> {
   @BuiltValueField(wireName: r'hostId')
-  BrandedHost get hostId;
+  String get hostId;
 
   /// XAPI error of the last migration, `migration-failed` only
   @BuiltValueField(wireName: r'message')
@@ -37,7 +35,7 @@ abstract class PoolRollingUpdateRecoveryVmConflict
   // enum reasonEnum {  stopped,  deleted,  migration-failed,  };
 
   @BuiltValueField(wireName: r'vmId')
-  BrandedVM get vmId;
+  String get vmId;
 
   /// unknown for a VM deleted before the run could read it
   @BuiltValueField(wireName: r'vmName')
@@ -76,7 +74,7 @@ class _$PoolRollingUpdateRecoveryVmConflictSerializer
     yield r'hostId';
     yield serializers.serialize(
       object.hostId,
-      specifiedType: const FullType(BrandedHost),
+      specifiedType: const FullType(String),
     );
     if (object.message != null) {
       yield r'message';
@@ -94,7 +92,7 @@ class _$PoolRollingUpdateRecoveryVmConflictSerializer
     yield r'vmId';
     yield serializers.serialize(
       object.vmId,
-      specifiedType: const FullType(BrandedVM),
+      specifiedType: const FullType(String),
     );
     if (object.vmName != null) {
       yield r'vmName';
@@ -131,9 +129,9 @@ class _$PoolRollingUpdateRecoveryVmConflictSerializer
         case r'hostId':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedHost),
-          ) as BrandedHost;
-          result.hostId.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.hostId = valueDes;
           break;
         case r'message':
           final valueDes = serializers.deserialize(
@@ -154,9 +152,9 @@ class _$PoolRollingUpdateRecoveryVmConflictSerializer
         case r'vmId':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedVM),
-          ) as BrandedVM;
-          result.vmId.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.vmId = valueDes;
           break;
         case r'vmName':
           final valueDes = serializers.deserialize(

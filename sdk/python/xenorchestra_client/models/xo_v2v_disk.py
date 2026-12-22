@@ -19,8 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from xenorchestra_client.models.branded_v2v_datastore import BrandedV2vDatastore
-from xenorchestra_client.models.branded_v2v_disk import BrandedV2vDisk
 from xenorchestra_client.models.v2_vdiskmode import V2VDISKMODE
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,11 +30,11 @@ class XoV2vDisk(BaseModel):
     """ # noqa: E501
     capacity: Union[StrictFloat, StrictInt]
     chain_paths: List[StrictStr] = Field(alias="chainPaths")
-    datastore_id: BrandedV2vDatastore = Field(alias="datastoreId")
+    datastore_id: StrictStr = Field(alias="datastoreId")
     datastore_url: Optional[StrictStr] = Field(default=None, alias="datastoreUrl")
     is_encrypted: StrictBool = Field(alias="isEncrypted")
     is_rdm: StrictBool = Field(alias="isRdm")
-    key: BrandedV2vDisk
+    key: StrictStr
     label: StrictStr
     mode: V2VDISKMODE
     additional_properties: Dict[str, Any] = {}
@@ -83,12 +81,6 @@ class XoV2vDisk(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of datastore_id
-        if self.datastore_id:
-            _dict['datastoreId'] = self.datastore_id.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of key
-        if self.key:
-            _dict['key'] = self.key.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -108,11 +100,11 @@ class XoV2vDisk(BaseModel):
         _obj = cls.model_validate({
             "capacity": obj.get("capacity"),
             "chainPaths": obj.get("chainPaths"),
-            "datastoreId": BrandedV2vDatastore.from_dict(obj["datastoreId"]) if obj.get("datastoreId") is not None else None,
+            "datastoreId": obj.get("datastoreId"),
             "datastoreUrl": obj.get("datastoreUrl"),
             "isEncrypted": obj.get("isEncrypted"),
             "isRdm": obj.get("isRdm"),
-            "key": BrandedV2vDisk.from_dict(obj["key"]) if obj.get("key") is not None else None,
+            "key": obj.get("key"),
             "label": obj.get("label"),
             "mode": obj.get("mode")
         })

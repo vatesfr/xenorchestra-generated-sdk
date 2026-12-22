@@ -17,7 +17,7 @@ void main() {
       // TODO
     });
 
-    // BrandedV2vDatastore datastoreId
+    // String datastoreId
     test('to test the property `datastoreId`', () async {
       // TODO
     });
@@ -37,7 +37,7 @@ void main() {
       // TODO
     });
 
-    // BrandedV2vDisk key
+    // String key
     test('to test the property `key`', () async {
       // TODO
     });

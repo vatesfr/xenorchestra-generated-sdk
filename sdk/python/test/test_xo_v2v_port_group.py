@@ -35,13 +35,13 @@ class TestXoV2vPortGroup(unittest.TestCase):
         model = XoV2vPortGroup()
         if include_optional:
             return XoV2vPortGroup(
-                id = None,
+                id = '',
                 name = '',
                 vlan = 1.337
             )
         else:
             return XoV2vPortGroup(
-                id = None,
+                id = '',
                 name = '',
         )
         """

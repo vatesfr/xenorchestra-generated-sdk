@@ -25,8 +25,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
-import tech.vates.xenorchestra.client.model.BrandedV2vNic;
-import tech.vates.xenorchestra.client.model.BrandedV2vPortGroup;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -44,7 +42,7 @@ import tech.vates.xenorchestra.client.ApiClient;
 public class XoV2vNic {
   public static final String JSON_PROPERTY_KEY = "key";
   @javax.annotation.Nonnull
-  private BrandedV2vNic key;
+  private String key;
 
   public static final String JSON_PROPERTY_LABEL = "label";
   @javax.annotation.Nonnull
@@ -56,12 +54,12 @@ public class XoV2vNic {
 
   public static final String JSON_PROPERTY_PORT_GROUP_ID = "portGroupId";
   @javax.annotation.Nullable
-  private BrandedV2vPortGroup portGroupId;
+  private String portGroupId;
 
   public XoV2vNic() { 
   }
 
-  public XoV2vNic key(@javax.annotation.Nonnull BrandedV2vNic key) {
+  public XoV2vNic key(@javax.annotation.Nonnull String key) {
     this.key = key;
     return this;
   }
@@ -73,14 +71,14 @@ public class XoV2vNic {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_KEY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public BrandedV2vNic getKey() {
+  public String getKey() {
     return key;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_KEY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setKey(@javax.annotation.Nonnull BrandedV2vNic key) {
+  public void setKey(@javax.annotation.Nonnull String key) {
     this.key = key;
   }
 
@@ -133,7 +131,7 @@ public class XoV2vNic {
   }
 
 
-  public XoV2vNic portGroupId(@javax.annotation.Nullable BrandedV2vPortGroup portGroupId) {
+  public XoV2vNic portGroupId(@javax.annotation.Nullable String portGroupId) {
     this.portGroupId = portGroupId;
     return this;
   }
@@ -145,14 +143,14 @@ public class XoV2vNic {
   @javax.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_PORT_GROUP_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public BrandedV2vPortGroup getPortGroupId() {
+  public String getPortGroupId() {
     return portGroupId;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_PORT_GROUP_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPortGroupId(@javax.annotation.Nullable BrandedV2vPortGroup portGroupId) {
+  public void setPortGroupId(@javax.annotation.Nullable String portGroupId) {
     this.portGroupId = portGroupId;
   }
 
@@ -234,7 +232,7 @@ public class XoV2vNic {
 
     // add `key` to the URL query string
     if (getKey() != null) {
-      joiner.add(getKey().toUrlQueryString(prefix + "key" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%skey%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getKey()))));
     }
 
     // add `label` to the URL query string
@@ -249,7 +247,7 @@ public class XoV2vNic {
 
     // add `portGroupId` to the URL query string
     if (getPortGroupId() != null) {
-      joiner.add(getPortGroupId().toUrlQueryString(prefix + "portGroupId" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sportGroupId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPortGroupId()))));
     }
 
     return joiner.toString();

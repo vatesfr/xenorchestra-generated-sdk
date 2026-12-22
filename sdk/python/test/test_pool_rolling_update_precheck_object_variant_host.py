@@ -35,13 +35,13 @@ class TestPoolRollingUpdatePrecheckObjectVariantHost(unittest.TestCase):
         model = PoolRollingUpdatePrecheckObjectVariantHost()
         if include_optional:
             return PoolRollingUpdatePrecheckObjectVariantHost(
-                id = None,
+                id = '',
                 reason = '',
                 type = 'host'
             )
         else:
             return PoolRollingUpdatePrecheckObjectVariantHost(
-                id = None,
+                id = '',
                 type = 'host',
         )
         """

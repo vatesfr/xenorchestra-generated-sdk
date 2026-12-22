@@ -3,18 +3,13 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:xenorchestra_generated_sdk/src/model/poolallowedoperations.dart';
+import 'package:built_collection/built_collection.dart';
 import 'package:xenorchestra_generated_sdk/src/model/xen_api_pool_redo_log_vdi.dart';
 import 'package:xenorchestra_generated_sdk/src/model/telemetryfrequency.dart';
 import 'package:xenorchestra_generated_sdk/src/model/xen_api_pool_repository_proxy_password.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_vdi.dart';
 import 'package:xenorchestra_generated_sdk/src/model/updatesyncfrequency.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pool.dart';
 import 'package:xenorchestra_generated_sdk/src/model/xen_api_host_crash_dump_sr.dart';
-import 'package:xenorchestra_generated_sdk/src/model/poolallowedoperations.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_host.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_blob.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_repository.dart';
-import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -86,14 +81,14 @@ part 'xen_api_pool.g.dart';
 @BuiltValue()
 abstract class XenApiPool implements Built<XenApiPool, XenApiPoolBuilder> {
   @BuiltValueField(wireName: r'$ref')
-  BrandedPool get dollarRef;
+  String get dollarRef;
 
   @BuiltValueField(wireName: r'allowed_operations')
   BuiltList<POOLALLOWEDOPERATIONS> get allowedOperations;
 
   /// Construct a type with a set of properties K of type T
   @BuiltValueField(wireName: r'blobs')
-  BuiltMap<String, BrandedBlob> get blobs;
+  BuiltMap<String, String> get blobs;
 
   @BuiltValueField(wireName: r'client_certificate_auth_enabled')
   bool? get clientCertificateAuthEnabled;
@@ -180,10 +175,10 @@ abstract class XenApiPool implements Built<XenApiPool, XenApiPoolBuilder> {
   double? get localAuthMaxThreads;
 
   @BuiltValueField(wireName: r'master')
-  BrandedHost get master;
+  String get master;
 
   @BuiltValueField(wireName: r'metadata_VDIs')
-  BuiltList<BrandedVDI> get metadataVDIs;
+  BuiltList<String> get metadataVDIs;
 
   @BuiltValueField(wireName: r'migration_compression')
   bool? get migrationCompression;
@@ -208,7 +203,7 @@ abstract class XenApiPool implements Built<XenApiPool, XenApiPoolBuilder> {
   XenApiPoolRedoLogVdi get redoLogVdi;
 
   @BuiltValueField(wireName: r'repositories')
-  BuiltList<BrandedRepository>? get repositories;
+  BuiltList<String>? get repositories;
 
   @BuiltValueField(wireName: r'repository_proxy_password')
   XenApiPoolRepositoryProxyPassword? get repositoryProxyPassword;
@@ -301,7 +296,7 @@ class _$XenApiPoolSerializer implements PrimitiveSerializer<XenApiPool> {
     yield r'$ref';
     yield serializers.serialize(
       object.dollarRef,
-      specifiedType: const FullType(BrandedPool),
+      specifiedType: const FullType(String),
     );
     yield r'allowed_operations';
     yield serializers.serialize(
@@ -313,7 +308,7 @@ class _$XenApiPoolSerializer implements PrimitiveSerializer<XenApiPool> {
     yield serializers.serialize(
       object.blobs,
       specifiedType:
-          const FullType(BuiltMap, [FullType(String), FullType(BrandedBlob)]),
+          const FullType(BuiltMap, [FullType(String), FullType(String)]),
     );
     if (object.clientCertificateAuthEnabled != null) {
       yield r'client_certificate_auth_enabled';
@@ -468,12 +463,12 @@ class _$XenApiPoolSerializer implements PrimitiveSerializer<XenApiPool> {
     yield r'master';
     yield serializers.serialize(
       object.master,
-      specifiedType: const FullType(BrandedHost),
+      specifiedType: const FullType(String),
     );
     yield r'metadata_VDIs';
     yield serializers.serialize(
       object.metadataVDIs,
-      specifiedType: const FullType(BuiltList, [FullType(BrandedVDI)]),
+      specifiedType: const FullType(BuiltList, [FullType(String)]),
     );
     if (object.migrationCompression != null) {
       yield r'migration_compression';
@@ -516,7 +511,7 @@ class _$XenApiPoolSerializer implements PrimitiveSerializer<XenApiPool> {
       yield r'repositories';
       yield serializers.serialize(
         object.repositories,
-        specifiedType: const FullType(BuiltList, [FullType(BrandedRepository)]),
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
     if (object.repositoryProxyPassword != null) {
@@ -673,9 +668,9 @@ class _$XenApiPoolSerializer implements PrimitiveSerializer<XenApiPool> {
         case r'$ref':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedPool),
-          ) as BrandedPool;
-          result.dollarRef.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.dollarRef = valueDes;
           break;
         case r'allowed_operations':
           final valueDes = serializers.deserialize(
@@ -688,9 +683,9 @@ class _$XenApiPoolSerializer implements PrimitiveSerializer<XenApiPool> {
         case r'blobs':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(
-                BuiltMap, [FullType(String), FullType(BrandedBlob)]),
-          ) as BuiltMap<String, BrandedBlob>;
+            specifiedType:
+                const FullType(BuiltMap, [FullType(String), FullType(String)]),
+          ) as BuiltMap<String, String>;
           result.blobs.replace(valueDes);
           break;
         case r'client_certificate_auth_enabled':
@@ -888,15 +883,15 @@ class _$XenApiPoolSerializer implements PrimitiveSerializer<XenApiPool> {
         case r'master':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedHost),
-          ) as BrandedHost;
-          result.master.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.master = valueDes;
           break;
         case r'metadata_VDIs':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(BrandedVDI)]),
-          ) as BuiltList<BrandedVDI>;
+            specifiedType: const FullType(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>;
           result.metadataVDIs.replace(valueDes);
           break;
         case r'migration_compression':
@@ -952,9 +947,9 @@ class _$XenApiPoolSerializer implements PrimitiveSerializer<XenApiPool> {
         case r'repositories':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(
-                BuiltList, [FullType(BrandedRepository)]),
-          ) as BuiltList<BrandedRepository>?;
+            specifiedType:
+                const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
           if (valueDes == null) continue;
           result.repositories.replace(valueDes);
           break;

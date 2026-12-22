@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PoolRollingUpdateRecoveryVmConflict {
     #[serde(rename = "hostId")]
-    pub host_id: Box<models::BrandedHost>,
+    pub host_id: String,
     /// XAPI error of the last migration, `migration-failed` only
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
@@ -23,7 +23,7 @@ pub struct PoolRollingUpdateRecoveryVmConflict {
     #[serde(rename = "reason")]
     pub reason: Reason,
     #[serde(rename = "vmId")]
-    pub vm_id: Box<models::BrandedVm>,
+    pub vm_id: String,
     /// unknown for a VM deleted before the run could read it
     #[serde(rename = "vmName", skip_serializing_if = "Option::is_none")]
     pub vm_name: Option<String>,
@@ -32,15 +32,15 @@ pub struct PoolRollingUpdateRecoveryVmConflict {
 impl PoolRollingUpdateRecoveryVmConflict {
     /// a VM the last migrate back of the run could not bring to its original host
     pub fn new(
-        host_id: models::BrandedHost,
+        host_id: String,
         reason: Reason,
-        vm_id: models::BrandedVm,
+        vm_id: String,
     ) -> PoolRollingUpdateRecoveryVmConflict {
         PoolRollingUpdateRecoveryVmConflict {
-            host_id: Box::new(host_id),
+            host_id,
             message: None,
             reason,
-            vm_id: Box::new(vm_id),
+            vm_id,
             vm_name: None,
         }
     }

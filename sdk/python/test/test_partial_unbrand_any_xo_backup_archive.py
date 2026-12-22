@@ -70,12 +70,12 @@ class TestPartialUnbrandAnyXoBackupArchive(unittest.TestCase):
                     uuid = '', ),
                 with_memory = True,
                 pool = xenorchestra_client.models.xen_api_pool.XenApiPool(
-                    __ref = null, 
+                    __ref = '', 
                     allowed_operations = [
                         'apply_updates'
                         ], 
                     blobs = {
-                        'key' : null
+                        'key' : ''
                         }, 
                     client_certificate_auth_enabled = True, 
                     client_certificate_auth_name = '', 
@@ -105,9 +105,9 @@ class TestPartialUnbrandAnyXoBackupArchive(unittest.TestCase):
                     last_update_sync = '', 
                     live_patching_disabled = True, 
                     local_auth_max_threads = 1.337, 
-                    master = null, 
+                    master = '', 
                     metadata_vdis = [
-                        null
+                        ''
                         ], 
                     migration_compression = True, 
                     name_description = '', 
@@ -117,7 +117,7 @@ class TestPartialUnbrandAnyXoBackupArchive(unittest.TestCase):
                     redo_log_enabled = True, 
                     redo_log_vdi = null, 
                     repositories = [
-                        null
+                        ''
                         ], 
                     repository_proxy_password = null, 
                     repository_proxy_url = '', 
@@ -142,25 +142,25 @@ class TestPartialUnbrandAnyXoBackupArchive(unittest.TestCase):
                     wlb_username = '', 
                     wlb_verify_cert = True, ),
                 pool_master = xenorchestra_client.models.xen_api_host.XenApiHost(
-                    __ref = null, 
+                    __ref = '', 
                     api_version_major = 1.337, 
                     api_version_minor = 1.337, 
                     api_version_vendor = '', 
                     api_version_vendor_implementation = xenorchestra_client.models.record_string/string_.Record_string.string_(), 
                     pbds = [
-                        null
+                        ''
                         ], 
                     pcis = [
-                        null
+                        ''
                         ], 
                     pgpus = [
-                        null
+                        ''
                         ], 
                     pifs = [
-                        null
+                        ''
                         ], 
                     pusbs = [
-                        null
+                        ''
                         ], 
                     address = '', 
                     allowed_operations = [
@@ -168,13 +168,13 @@ class TestPartialUnbrandAnyXoBackupArchive(unittest.TestCase):
                         ], 
                     bios_strings = xenorchestra_client.models.record_string/string_.Record_string.string_(), 
                     blobs = {
-                        'key' : null
+                        'key' : ''
                         }, 
                     capabilities = [
                         ''
                         ], 
                     certificates = [
-                        null
+                        ''
                         ], 
                     chipset_info = xenorchestra_client.models.record_string/string_.Record_string.string_(), 
                     control_domain = null, 
@@ -182,7 +182,7 @@ class TestPartialUnbrandAnyXoBackupArchive(unittest.TestCase):
                     cpu_info = xenorchestra_client.models.record_string/string_.Record_string.string_(), 
                     crash_dump_sr = null, 
                     crashdumps = [
-                        null
+                        ''
                         ], 
                     current_operations = xenorchestra_client.models.record_string/host_allowed_operations_.Record_string.HOST_ALLOWED_OPERATIONS_(), 
                     display = 'disabled', 
@@ -195,7 +195,7 @@ class TestPartialUnbrandAnyXoBackupArchive(unittest.TestCase):
                     external_auth_service_name = '', 
                     external_auth_type = '', 
                     features = [
-                        null
+                        ''
                         ], 
                     guest_vcpus_params = xenorchestra_client.models.record_string/string_.Record_string.string_(), 
                     ha_network_peers = [
@@ -205,7 +205,7 @@ class TestPartialUnbrandAnyXoBackupArchive(unittest.TestCase):
                         ''
                         ], 
                     host_cpus = [
-                        null
+                        ''
                         ], 
                     hostname = '', 
                     https_only = True, 
@@ -218,14 +218,14 @@ class TestPartialUnbrandAnyXoBackupArchive(unittest.TestCase):
                     local_cache_sr = null, 
                     logging = xenorchestra_client.models.record_string/string_.Record_string.string_(), 
                     memory_overhead = 1.337, 
-                    metrics = null, 
+                    metrics = '', 
                     multipathing = True, 
                     name_description = '', 
                     name_label = '', 
                     numa_affinity_policy = 'any', 
                     other_config = xenorchestra_client.models.record_string/string_.Record_string.string_(), 
                     patches = [
-                        null
+                        ''
                         ], 
                     pending_guidances = [
                         'reboot_host'
@@ -239,7 +239,7 @@ class TestPartialUnbrandAnyXoBackupArchive(unittest.TestCase):
                     power_on_config = xenorchestra_client.models.record_string/string_.Record_string.string_(), 
                     power_on_mode = '', 
                     resident_vms = [
-                        null
+                        ''
                         ], 
                     sched_policy = '', 
                     software_version = xenorchestra_client.models.record_string/string_.Record_string.string_(), 
@@ -254,10 +254,10 @@ class TestPartialUnbrandAnyXoBackupArchive(unittest.TestCase):
                     tls_verification_enabled = True, 
                     uefi_certificates = '', 
                     updates = [
-                        null
+                        ''
                         ], 
                     updates_requiring_reboot = [
-                        null
+                        ''
                         ], 
                     uuid = '', 
                     virtual_hardware_platform_versions = [

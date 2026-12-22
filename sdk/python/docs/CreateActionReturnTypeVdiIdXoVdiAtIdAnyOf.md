@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**vdi_id** | [**BrandedVDI**](BrandedVDI.md) |  | 
+**vdi_id** | **str** |  | 
 
 ## Example
 

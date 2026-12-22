@@ -8,10 +8,10 @@ a VM the last migrate back of the run could not bring to its original host
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**hostId** | [**BrandedHost**](BrandedHost.md) |  |  |
+|**hostId** | **String** |  |  |
 |**message** | **String** | XAPI error of the last migration, &#x60;migration-failed&#x60; only |  [optional] |
 |**reason** | [**ReasonEnum**](#ReasonEnum) | &#x60;stopped&#x60; and &#x60;deleted&#x60;: left to the operator; &#x60;migration-failed&#x60;: retried by a resume |  |
-|**vmId** | [**BrandedVM**](BrandedVM.md) |  |  |
+|**vmId** | **String** |  |  |
 |**vmName** | **String** | unknown for a VM deleted before the run could read it |  [optional] |
 
 

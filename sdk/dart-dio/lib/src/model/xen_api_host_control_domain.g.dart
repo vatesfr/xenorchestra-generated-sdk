@@ -6,32 +6,6 @@ part of 'xen_api_host_control_domain.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-const XenApiHostControlDomainUndefinedEnum
-    _$xenApiHostControlDomainUndefinedEnum_VM =
-    const XenApiHostControlDomainUndefinedEnum._('VM');
-const XenApiHostControlDomainUndefinedEnum
-    _$xenApiHostControlDomainUndefinedEnum_unknownDefaultOpenApi =
-    const XenApiHostControlDomainUndefinedEnum._('unknownDefaultOpenApi');
-
-XenApiHostControlDomainUndefinedEnum
-    _$xenApiHostControlDomainUndefinedEnumValueOf(String name) {
-  switch (name) {
-    case 'VM':
-      return _$xenApiHostControlDomainUndefinedEnum_VM;
-    case 'unknownDefaultOpenApi':
-      return _$xenApiHostControlDomainUndefinedEnum_unknownDefaultOpenApi;
-    default:
-      throw ArgumentError(name);
-  }
-}
-
-final BuiltSet<XenApiHostControlDomainUndefinedEnum>
-    _$xenApiHostControlDomainUndefinedEnumValues = BuiltSet<
-        XenApiHostControlDomainUndefinedEnum>(const <XenApiHostControlDomainUndefinedEnum>[
-  _$xenApiHostControlDomainUndefinedEnum_VM,
-  _$xenApiHostControlDomainUndefinedEnum_unknownDefaultOpenApi,
-]);
-
 class _$XenApiHostControlDomain extends XenApiHostControlDomain {
   @override
   final AnyOf anyOf;

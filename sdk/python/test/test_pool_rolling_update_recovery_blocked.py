@@ -36,7 +36,7 @@ class TestPoolRollingUpdateRecoveryBlocked(unittest.TestCase):
         if include_optional:
             return PoolRollingUpdateRecoveryBlocked(
                 blocked_reason = '',
-                pool_id = None,
+                pool_id = '',
                 run_id = '',
                 status = 'blocked'
             )

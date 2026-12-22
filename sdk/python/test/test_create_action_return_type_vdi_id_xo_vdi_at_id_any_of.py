@@ -35,11 +35,11 @@ class TestCreateActionReturnTypeVdiIdXoVdiAtIdAnyOf(unittest.TestCase):
         model = CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf()
         if include_optional:
             return CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf(
-                vdi_id = None
+                vdi_id = ''
             )
         else:
             return CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf(
-                vdi_id = None,
+                vdi_id = '',
         )
         """
 

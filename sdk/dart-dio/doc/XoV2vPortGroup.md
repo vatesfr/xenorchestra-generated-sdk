@@ -8,7 +8,7 @@ import 'package:xenorchestra_generated_sdk/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**BrandedV2vPortGroup**](BrandedV2vPortGroup.md) |  | 
+**id** | **String** |  | 
 **name** | **String** |  | 
 **vlan** | **double** |  | [optional] 
 

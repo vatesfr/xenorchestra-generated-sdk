@@ -3,7 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_generated_sdk/src/model/branded_xo_backup_disk_partition.dart';
 import 'package:xenorchestra_generated_sdk/src/model/xo_backup_disk_partition_type.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -22,7 +21,7 @@ part 'xo_backup_disk_partition.g.dart';
 abstract class XoBackupDiskPartition
     implements Built<XoBackupDiskPartition, XoBackupDiskPartitionBuilder> {
   @BuiltValueField(wireName: r'id')
-  BrandedXoBackupDiskPartition get id;
+  String get id;
 
   @BuiltValueField(wireName: r'name')
   String? get name;
@@ -68,7 +67,7 @@ class _$XoBackupDiskPartitionSerializer
     yield r'id';
     yield serializers.serialize(
       object.id,
-      specifiedType: const FullType(BrandedXoBackupDiskPartition),
+      specifiedType: const FullType(String),
     );
     if (object.name != null) {
       yield r'name';
@@ -120,9 +119,9 @@ class _$XoBackupDiskPartitionSerializer
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedXoBackupDiskPartition),
-          ) as BrandedXoBackupDiskPartition;
-          result.id.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.id = valueDes;
           break;
         case r'name':
           final valueDes = serializers.deserialize(

@@ -35,7 +35,6 @@ class TestXenApiPoolRepositoryProxyPassword(unittest.TestCase):
         model = XenApiPoolRepositoryProxyPassword()
         if include_optional:
             return XenApiPoolRepositoryProxyPassword(
-                undefined = 'secret'
             )
         else:
             return XenApiPoolRepositoryProxyPassword(

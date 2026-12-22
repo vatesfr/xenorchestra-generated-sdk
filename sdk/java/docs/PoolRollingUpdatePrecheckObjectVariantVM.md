@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**hvmSerial** | [**InvalidHvmSerial**](InvalidHvmSerial.md) |  |  [optional] |
-|**id** | [**BrandedVM**](BrandedVM.md) |  |  |
+|**id** | **String** |  |  |
 |**reason** | **String** |  |  [optional] |
 |**type** | [**TypeEnum**](#TypeEnum) |  |  |
 

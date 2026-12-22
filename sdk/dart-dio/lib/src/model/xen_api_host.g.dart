@@ -8,7 +8,7 @@ part of 'xen_api_host.dart';
 
 class _$XenApiHost extends XenApiHost {
   @override
-  final BrandedHost dollarRef;
+  final String dollarRef;
   @override
   final double aPIVersionMajor;
   @override
@@ -18,15 +18,15 @@ class _$XenApiHost extends XenApiHost {
   @override
   final JsonObject aPIVersionVendorImplementation;
   @override
-  final BuiltList<BrandedPBD> pBDs;
+  final BuiltList<String> pBDs;
   @override
-  final BuiltList<BrandedPCI> pCIs;
+  final BuiltList<String> pCIs;
   @override
-  final BuiltList<BrandedPGPU> pGPUs;
+  final BuiltList<String> pGPUs;
   @override
-  final BuiltList<BrandedPIF> pIFs;
+  final BuiltList<String> pIFs;
   @override
-  final BuiltList<BrandedPUSB>? pUSBs;
+  final BuiltList<String>? pUSBs;
   @override
   final String address;
   @override
@@ -34,11 +34,11 @@ class _$XenApiHost extends XenApiHost {
   @override
   final JsonObject biosStrings;
   @override
-  final BuiltMap<String, BrandedBlob> blobs;
+  final BuiltMap<String, String> blobs;
   @override
   final BuiltList<String> capabilities;
   @override
-  final BuiltList<BrandedCertificate>? certificates;
+  final BuiltList<String>? certificates;
   @override
   final JsonObject chipsetInfo;
   @override
@@ -50,7 +50,7 @@ class _$XenApiHost extends XenApiHost {
   @override
   final XenApiHostCrashDumpSr crashDumpSr;
   @override
-  final BuiltList<BrandedHostCrashdump> crashdumps;
+  final BuiltList<String> crashdumps;
   @override
   final JsonObject currentOperations;
   @override
@@ -68,7 +68,7 @@ class _$XenApiHost extends XenApiHost {
   @override
   final String externalAuthType;
   @override
-  final BuiltList<BrandedFeature>? features;
+  final BuiltList<String>? features;
   @override
   final JsonObject guestVCPUsParams;
   @override
@@ -76,7 +76,7 @@ class _$XenApiHost extends XenApiHost {
   @override
   final BuiltList<String> haStatefiles;
   @override
-  final BuiltList<BrandedHostCpu> hostCPUs;
+  final BuiltList<String> hostCPUs;
   @override
   final String hostname;
   @override
@@ -100,7 +100,7 @@ class _$XenApiHost extends XenApiHost {
   @override
   final double memoryOverhead;
   @override
-  final BrandedHostMetrics metrics;
+  final String metrics;
   @override
   final bool? multipathing;
   @override
@@ -112,7 +112,7 @@ class _$XenApiHost extends XenApiHost {
   @override
   final JsonObject otherConfig;
   @override
-  final BuiltList<BrandedHostPatch>? patches;
+  final BuiltList<String>? patches;
   @override
   final BuiltList<UPDATEGUIDANCES>? pendingGuidances;
   @override
@@ -124,7 +124,7 @@ class _$XenApiHost extends XenApiHost {
   @override
   final String powerOnMode;
   @override
-  final BuiltList<BrandedVM> residentVMs;
+  final BuiltList<String> residentVMs;
   @override
   final String schedPolicy;
   @override
@@ -142,9 +142,9 @@ class _$XenApiHost extends XenApiHost {
   @override
   final String? uefiCertificates;
   @override
-  final BuiltList<BrandedPoolUpdate>? updates;
+  final BuiltList<String>? updates;
   @override
-  final BuiltList<BrandedPoolUpdate>? updatesRequiringReboot;
+  final BuiltList<String>? updatesRequiringReboot;
   @override
   final String uuid;
   @override
@@ -473,10 +473,9 @@ class _$XenApiHost extends XenApiHost {
 class XenApiHostBuilder implements Builder<XenApiHost, XenApiHostBuilder> {
   _$XenApiHost? _$v;
 
-  BrandedHostBuilder? _dollarRef;
-  BrandedHostBuilder get dollarRef =>
-      _$this._dollarRef ??= BrandedHostBuilder();
-  set dollarRef(BrandedHostBuilder? dollarRef) => _$this._dollarRef = dollarRef;
+  String? _dollarRef;
+  String? get dollarRef => _$this._dollarRef;
+  set dollarRef(String? dollarRef) => _$this._dollarRef = dollarRef;
 
   double? _aPIVersionMajor;
   double? get aPIVersionMajor => _$this._aPIVersionMajor;
@@ -500,30 +499,25 @@ class XenApiHostBuilder implements Builder<XenApiHost, XenApiHostBuilder> {
           JsonObject? aPIVersionVendorImplementation) =>
       _$this._aPIVersionVendorImplementation = aPIVersionVendorImplementation;
 
-  ListBuilder<BrandedPBD>? _pBDs;
-  ListBuilder<BrandedPBD> get pBDs =>
-      _$this._pBDs ??= ListBuilder<BrandedPBD>();
-  set pBDs(ListBuilder<BrandedPBD>? pBDs) => _$this._pBDs = pBDs;
+  ListBuilder<String>? _pBDs;
+  ListBuilder<String> get pBDs => _$this._pBDs ??= ListBuilder<String>();
+  set pBDs(ListBuilder<String>? pBDs) => _$this._pBDs = pBDs;
 
-  ListBuilder<BrandedPCI>? _pCIs;
-  ListBuilder<BrandedPCI> get pCIs =>
-      _$this._pCIs ??= ListBuilder<BrandedPCI>();
-  set pCIs(ListBuilder<BrandedPCI>? pCIs) => _$this._pCIs = pCIs;
+  ListBuilder<String>? _pCIs;
+  ListBuilder<String> get pCIs => _$this._pCIs ??= ListBuilder<String>();
+  set pCIs(ListBuilder<String>? pCIs) => _$this._pCIs = pCIs;
 
-  ListBuilder<BrandedPGPU>? _pGPUs;
-  ListBuilder<BrandedPGPU> get pGPUs =>
-      _$this._pGPUs ??= ListBuilder<BrandedPGPU>();
-  set pGPUs(ListBuilder<BrandedPGPU>? pGPUs) => _$this._pGPUs = pGPUs;
+  ListBuilder<String>? _pGPUs;
+  ListBuilder<String> get pGPUs => _$this._pGPUs ??= ListBuilder<String>();
+  set pGPUs(ListBuilder<String>? pGPUs) => _$this._pGPUs = pGPUs;
 
-  ListBuilder<BrandedPIF>? _pIFs;
-  ListBuilder<BrandedPIF> get pIFs =>
-      _$this._pIFs ??= ListBuilder<BrandedPIF>();
-  set pIFs(ListBuilder<BrandedPIF>? pIFs) => _$this._pIFs = pIFs;
+  ListBuilder<String>? _pIFs;
+  ListBuilder<String> get pIFs => _$this._pIFs ??= ListBuilder<String>();
+  set pIFs(ListBuilder<String>? pIFs) => _$this._pIFs = pIFs;
 
-  ListBuilder<BrandedPUSB>? _pUSBs;
-  ListBuilder<BrandedPUSB> get pUSBs =>
-      _$this._pUSBs ??= ListBuilder<BrandedPUSB>();
-  set pUSBs(ListBuilder<BrandedPUSB>? pUSBs) => _$this._pUSBs = pUSBs;
+  ListBuilder<String>? _pUSBs;
+  ListBuilder<String> get pUSBs => _$this._pUSBs ??= ListBuilder<String>();
+  set pUSBs(ListBuilder<String>? pUSBs) => _$this._pUSBs = pUSBs;
 
   String? _address;
   String? get address => _$this._address;
@@ -540,10 +534,10 @@ class XenApiHostBuilder implements Builder<XenApiHost, XenApiHostBuilder> {
   JsonObject? get biosStrings => _$this._biosStrings;
   set biosStrings(JsonObject? biosStrings) => _$this._biosStrings = biosStrings;
 
-  MapBuilder<String, BrandedBlob>? _blobs;
-  MapBuilder<String, BrandedBlob> get blobs =>
-      _$this._blobs ??= MapBuilder<String, BrandedBlob>();
-  set blobs(MapBuilder<String, BrandedBlob>? blobs) => _$this._blobs = blobs;
+  MapBuilder<String, String>? _blobs;
+  MapBuilder<String, String> get blobs =>
+      _$this._blobs ??= MapBuilder<String, String>();
+  set blobs(MapBuilder<String, String>? blobs) => _$this._blobs = blobs;
 
   ListBuilder<String>? _capabilities;
   ListBuilder<String> get capabilities =>
@@ -551,10 +545,10 @@ class XenApiHostBuilder implements Builder<XenApiHost, XenApiHostBuilder> {
   set capabilities(ListBuilder<String>? capabilities) =>
       _$this._capabilities = capabilities;
 
-  ListBuilder<BrandedCertificate>? _certificates;
-  ListBuilder<BrandedCertificate> get certificates =>
-      _$this._certificates ??= ListBuilder<BrandedCertificate>();
-  set certificates(ListBuilder<BrandedCertificate>? certificates) =>
+  ListBuilder<String>? _certificates;
+  ListBuilder<String> get certificates =>
+      _$this._certificates ??= ListBuilder<String>();
+  set certificates(ListBuilder<String>? certificates) =>
       _$this._certificates = certificates;
 
   JsonObject? _chipsetInfo;
@@ -582,10 +576,10 @@ class XenApiHostBuilder implements Builder<XenApiHost, XenApiHostBuilder> {
   set crashDumpSr(XenApiHostCrashDumpSrBuilder? crashDumpSr) =>
       _$this._crashDumpSr = crashDumpSr;
 
-  ListBuilder<BrandedHostCrashdump>? _crashdumps;
-  ListBuilder<BrandedHostCrashdump> get crashdumps =>
-      _$this._crashdumps ??= ListBuilder<BrandedHostCrashdump>();
-  set crashdumps(ListBuilder<BrandedHostCrashdump>? crashdumps) =>
+  ListBuilder<String>? _crashdumps;
+  ListBuilder<String> get crashdumps =>
+      _$this._crashdumps ??= ListBuilder<String>();
+  set crashdumps(ListBuilder<String>? crashdumps) =>
       _$this._crashdumps = crashdumps;
 
   JsonObject? _currentOperations;
@@ -626,11 +620,10 @@ class XenApiHostBuilder implements Builder<XenApiHost, XenApiHostBuilder> {
   set externalAuthType(String? externalAuthType) =>
       _$this._externalAuthType = externalAuthType;
 
-  ListBuilder<BrandedFeature>? _features;
-  ListBuilder<BrandedFeature> get features =>
-      _$this._features ??= ListBuilder<BrandedFeature>();
-  set features(ListBuilder<BrandedFeature>? features) =>
-      _$this._features = features;
+  ListBuilder<String>? _features;
+  ListBuilder<String> get features =>
+      _$this._features ??= ListBuilder<String>();
+  set features(ListBuilder<String>? features) => _$this._features = features;
 
   JsonObject? _guestVCPUsParams;
   JsonObject? get guestVCPUsParams => _$this._guestVCPUsParams;
@@ -649,11 +642,10 @@ class XenApiHostBuilder implements Builder<XenApiHost, XenApiHostBuilder> {
   set haStatefiles(ListBuilder<String>? haStatefiles) =>
       _$this._haStatefiles = haStatefiles;
 
-  ListBuilder<BrandedHostCpu>? _hostCPUs;
-  ListBuilder<BrandedHostCpu> get hostCPUs =>
-      _$this._hostCPUs ??= ListBuilder<BrandedHostCpu>();
-  set hostCPUs(ListBuilder<BrandedHostCpu>? hostCPUs) =>
-      _$this._hostCPUs = hostCPUs;
+  ListBuilder<String>? _hostCPUs;
+  ListBuilder<String> get hostCPUs =>
+      _$this._hostCPUs ??= ListBuilder<String>();
+  set hostCPUs(ListBuilder<String>? hostCPUs) => _$this._hostCPUs = hostCPUs;
 
   String? _hostname;
   String? get hostname => _$this._hostname;
@@ -709,10 +701,9 @@ class XenApiHostBuilder implements Builder<XenApiHost, XenApiHostBuilder> {
   set memoryOverhead(double? memoryOverhead) =>
       _$this._memoryOverhead = memoryOverhead;
 
-  BrandedHostMetricsBuilder? _metrics;
-  BrandedHostMetricsBuilder get metrics =>
-      _$this._metrics ??= BrandedHostMetricsBuilder();
-  set metrics(BrandedHostMetricsBuilder? metrics) => _$this._metrics = metrics;
+  String? _metrics;
+  String? get metrics => _$this._metrics;
+  set metrics(String? metrics) => _$this._metrics = metrics;
 
   bool? _multipathing;
   bool? get multipathing => _$this._multipathing;
@@ -736,11 +727,9 @@ class XenApiHostBuilder implements Builder<XenApiHost, XenApiHostBuilder> {
   JsonObject? get otherConfig => _$this._otherConfig;
   set otherConfig(JsonObject? otherConfig) => _$this._otherConfig = otherConfig;
 
-  ListBuilder<BrandedHostPatch>? _patches;
-  ListBuilder<BrandedHostPatch> get patches =>
-      _$this._patches ??= ListBuilder<BrandedHostPatch>();
-  set patches(ListBuilder<BrandedHostPatch>? patches) =>
-      _$this._patches = patches;
+  ListBuilder<String>? _patches;
+  ListBuilder<String> get patches => _$this._patches ??= ListBuilder<String>();
+  set patches(ListBuilder<String>? patches) => _$this._patches = patches;
 
   ListBuilder<UPDATEGUIDANCES>? _pendingGuidances;
   ListBuilder<UPDATEGUIDANCES> get pendingGuidances =>
@@ -771,10 +760,10 @@ class XenApiHostBuilder implements Builder<XenApiHost, XenApiHostBuilder> {
   String? get powerOnMode => _$this._powerOnMode;
   set powerOnMode(String? powerOnMode) => _$this._powerOnMode = powerOnMode;
 
-  ListBuilder<BrandedVM>? _residentVMs;
-  ListBuilder<BrandedVM> get residentVMs =>
-      _$this._residentVMs ??= ListBuilder<BrandedVM>();
-  set residentVMs(ListBuilder<BrandedVM>? residentVMs) =>
+  ListBuilder<String>? _residentVMs;
+  ListBuilder<String> get residentVMs =>
+      _$this._residentVMs ??= ListBuilder<String>();
+  set residentVMs(ListBuilder<String>? residentVMs) =>
       _$this._residentVMs = residentVMs;
 
   String? _schedPolicy;
@@ -816,17 +805,14 @@ class XenApiHostBuilder implements Builder<XenApiHost, XenApiHostBuilder> {
   set uefiCertificates(String? uefiCertificates) =>
       _$this._uefiCertificates = uefiCertificates;
 
-  ListBuilder<BrandedPoolUpdate>? _updates;
-  ListBuilder<BrandedPoolUpdate> get updates =>
-      _$this._updates ??= ListBuilder<BrandedPoolUpdate>();
-  set updates(ListBuilder<BrandedPoolUpdate>? updates) =>
-      _$this._updates = updates;
+  ListBuilder<String>? _updates;
+  ListBuilder<String> get updates => _$this._updates ??= ListBuilder<String>();
+  set updates(ListBuilder<String>? updates) => _$this._updates = updates;
 
-  ListBuilder<BrandedPoolUpdate>? _updatesRequiringReboot;
-  ListBuilder<BrandedPoolUpdate> get updatesRequiringReboot =>
-      _$this._updatesRequiringReboot ??= ListBuilder<BrandedPoolUpdate>();
-  set updatesRequiringReboot(
-          ListBuilder<BrandedPoolUpdate>? updatesRequiringReboot) =>
+  ListBuilder<String>? _updatesRequiringReboot;
+  ListBuilder<String> get updatesRequiringReboot =>
+      _$this._updatesRequiringReboot ??= ListBuilder<String>();
+  set updatesRequiringReboot(ListBuilder<String>? updatesRequiringReboot) =>
       _$this._updatesRequiringReboot = updatesRequiringReboot;
 
   String? _uuid;
@@ -847,7 +833,7 @@ class XenApiHostBuilder implements Builder<XenApiHost, XenApiHostBuilder> {
   XenApiHostBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _dollarRef = $v.dollarRef.toBuilder();
+      _dollarRef = $v.dollarRef;
       _aPIVersionMajor = $v.aPIVersionMajor;
       _aPIVersionMinor = $v.aPIVersionMinor;
       _aPIVersionVendor = $v.aPIVersionVendor;
@@ -893,7 +879,7 @@ class XenApiHostBuilder implements Builder<XenApiHost, XenApiHostBuilder> {
       _localCacheSr = $v.localCacheSr.toBuilder();
       _logging = $v.logging;
       _memoryOverhead = $v.memoryOverhead;
-      _metrics = $v.metrics.toBuilder();
+      _metrics = $v.metrics;
       _multipathing = $v.multipathing;
       _nameDescription = $v.nameDescription;
       _nameLabel = $v.nameLabel;
@@ -943,7 +929,8 @@ class XenApiHostBuilder implements Builder<XenApiHost, XenApiHostBuilder> {
     try {
       _$result = _$v ??
           _$XenApiHost._(
-            dollarRef: dollarRef.build(),
+            dollarRef: BuiltValueNullFieldError.checkNotNull(
+                dollarRef, r'XenApiHost', 'dollarRef'),
             aPIVersionMajor: BuiltValueNullFieldError.checkNotNull(
                 aPIVersionMajor, r'XenApiHost', 'aPIVersionMajor'),
             aPIVersionMinor: BuiltValueNullFieldError.checkNotNull(
@@ -1018,7 +1005,8 @@ class XenApiHostBuilder implements Builder<XenApiHost, XenApiHostBuilder> {
                 logging, r'XenApiHost', 'logging'),
             memoryOverhead: BuiltValueNullFieldError.checkNotNull(
                 memoryOverhead, r'XenApiHost', 'memoryOverhead'),
-            metrics: metrics.build(),
+            metrics: BuiltValueNullFieldError.checkNotNull(
+                metrics, r'XenApiHost', 'metrics'),
             multipathing: multipathing,
             nameDescription: BuiltValueNullFieldError.checkNotNull(
                 nameDescription, r'XenApiHost', 'nameDescription'),
@@ -1056,9 +1044,6 @@ class XenApiHostBuilder implements Builder<XenApiHost, XenApiHostBuilder> {
     } catch (_) {
       late String _$failedField;
       try {
-        _$failedField = 'dollarRef';
-        dollarRef.build();
-
         _$failedField = 'pBDs';
         pBDs.build();
         _$failedField = 'pCIs';
@@ -1103,9 +1088,6 @@ class XenApiHostBuilder implements Builder<XenApiHost, XenApiHostBuilder> {
 
         _$failedField = 'localCacheSr';
         localCacheSr.build();
-
-        _$failedField = 'metrics';
-        metrics.build();
 
         _$failedField = 'patches';
         _patches?.build();

@@ -35,17 +35,17 @@ class TestPoolRollingUpdateRecoveryVmConflict(unittest.TestCase):
         model = PoolRollingUpdateRecoveryVmConflict()
         if include_optional:
             return PoolRollingUpdateRecoveryVmConflict(
-                host_id = None,
+                host_id = '',
                 message = '',
                 reason = 'stopped',
-                vm_id = None,
+                vm_id = '',
                 vm_name = ''
             )
         else:
             return PoolRollingUpdateRecoveryVmConflict(
-                host_id = None,
+                host_id = '',
                 reason = 'stopped',
-                vm_id = None,
+                vm_id = '',
         )
         """
 

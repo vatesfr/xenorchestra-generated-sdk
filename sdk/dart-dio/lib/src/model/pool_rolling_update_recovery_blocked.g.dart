@@ -37,7 +37,7 @@ class _$PoolRollingUpdateRecoveryBlocked
   @override
   final String blockedReason;
   @override
-  final BrandedPool? poolId;
+  final String? poolId;
   @override
   final String? runId;
   @override
@@ -105,9 +105,9 @@ class PoolRollingUpdateRecoveryBlockedBuilder
   set blockedReason(String? blockedReason) =>
       _$this._blockedReason = blockedReason;
 
-  BrandedPoolBuilder? _poolId;
-  BrandedPoolBuilder get poolId => _$this._poolId ??= BrandedPoolBuilder();
-  set poolId(BrandedPoolBuilder? poolId) => _$this._poolId = poolId;
+  String? _poolId;
+  String? get poolId => _$this._poolId;
+  set poolId(String? poolId) => _$this._poolId = poolId;
 
   String? _runId;
   String? get runId => _$this._runId;
@@ -126,7 +126,7 @@ class PoolRollingUpdateRecoveryBlockedBuilder
     final $v = _$v;
     if ($v != null) {
       _blockedReason = $v.blockedReason;
-      _poolId = $v.poolId?.toBuilder();
+      _poolId = $v.poolId;
       _runId = $v.runId;
       _status = $v.status;
       _$v = null;
@@ -148,28 +148,15 @@ class PoolRollingUpdateRecoveryBlockedBuilder
   PoolRollingUpdateRecoveryBlocked build() => _build();
 
   _$PoolRollingUpdateRecoveryBlocked _build() {
-    _$PoolRollingUpdateRecoveryBlocked _$result;
-    try {
-      _$result = _$v ??
-          _$PoolRollingUpdateRecoveryBlocked._(
-            blockedReason: BuiltValueNullFieldError.checkNotNull(blockedReason,
-                r'PoolRollingUpdateRecoveryBlocked', 'blockedReason'),
-            poolId: _poolId?.build(),
-            runId: runId,
-            status: BuiltValueNullFieldError.checkNotNull(
-                status, r'PoolRollingUpdateRecoveryBlocked', 'status'),
-          );
-    } catch (_) {
-      late String _$failedField;
-      try {
-        _$failedField = 'poolId';
-        _poolId?.build();
-      } catch (e) {
-        throw BuiltValueNestedFieldError(
-            r'PoolRollingUpdateRecoveryBlocked', _$failedField, e.toString());
-      }
-      rethrow;
-    }
+    final _$result = _$v ??
+        _$PoolRollingUpdateRecoveryBlocked._(
+          blockedReason: BuiltValueNullFieldError.checkNotNull(blockedReason,
+              r'PoolRollingUpdateRecoveryBlocked', 'blockedReason'),
+          poolId: poolId,
+          runId: runId,
+          status: BuiltValueNullFieldError.checkNotNull(
+              status, r'PoolRollingUpdateRecoveryBlocked', 'status'),
+        );
     replace(_$result);
     return _$result;
   }

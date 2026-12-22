@@ -27,37 +27,6 @@ import 'package:xenorchestra_generated_sdk/src/model/bondmode.dart';
 import 'package:xenorchestra_generated_sdk/src/model/backup_archive_disk_mount.dart';
 import 'package:xenorchestra_generated_sdk/src/model/backup_archive_type.dart';
 import 'package:xenorchestra_generated_sdk/src/model/base_create_network_body.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_blob.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_certificate.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_feature.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_host.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_host_cpu.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_host_crashdump.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_host_metrics.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_host_patch.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pbd.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pci.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pgpu.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pif.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pusb.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pool.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pool_update.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_repository.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_sr.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_schedule.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_secret.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_task.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_cluster.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_datacenter.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_datastore.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_disk.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_host.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_nic.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_port_group.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_vm.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_vdi.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_vm.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_xo_backup_disk_partition.dart';
 import 'package:xenorchestra_generated_sdk/src/model/change_user_password_request_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/change_vif_mac_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/clean_reboot_host_request.dart';
@@ -1087,37 +1056,6 @@ part 'serializers.g.dart';
   BackupArchiveDiskMount,
   BackupArchiveType,
   BaseCreateNetworkBody,
-  BrandedBlob,
-  BrandedCertificate,
-  BrandedFeature,
-  BrandedHost,
-  BrandedHostCpu,
-  BrandedHostCrashdump,
-  BrandedHostMetrics,
-  BrandedHostPatch,
-  BrandedPBD,
-  BrandedPCI,
-  BrandedPGPU,
-  BrandedPIF,
-  BrandedPUSB,
-  BrandedPool,
-  BrandedPoolUpdate,
-  BrandedRepository,
-  BrandedSR,
-  BrandedSchedule,
-  BrandedSecret,
-  BrandedTask,
-  BrandedV2vCluster,
-  BrandedV2vDatacenter,
-  BrandedV2vDatastore,
-  BrandedV2vDisk,
-  BrandedV2vHost,
-  BrandedV2vNic,
-  BrandedV2vPortGroup,
-  BrandedV2vVm,
-  BrandedVDI,
-  BrandedVM,
-  BrandedXoBackupDiskPartition,
   ChangeUserPasswordRequestBody,
   ChangeVifMacRequest,
   CleanRebootHostRequest,
@@ -2155,26 +2093,14 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<POOLALLOWEDOPERATIONS>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedPIF)]),
-        () => ListBuilder<BrandedPIF>(),
-      )
-      ..addBuilderFactory(
         const FullType(
             BuiltList, [FullType(PluginsAuditRecordsGet200ResponseInner)]),
         () => ListBuilder<PluginsAuditRecordsGet200ResponseInner>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltMap, [FullType(String), FullType(BrandedBlob)]),
-        () => MapBuilder<String, BrandedBlob>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList,
             [FullType(XoAuthOidcPluginConfigurationSchemaAnyOfInner)]),
         () => ListBuilder<XoAuthOidcPluginConfigurationSchemaAnyOfInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedPoolUpdate)]),
-        () => ListBuilder<BrandedPoolUpdate>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltMap, [
@@ -2249,20 +2175,8 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<BackupArchiveType>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedVM)]),
-        () => ListBuilder<BrandedVM>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedHostCpu)]),
-        () => ListBuilder<BrandedHostCpu>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(UnbrandXoAuthenticationToken)]),
         () => ListBuilder<UnbrandXoAuthenticationToken>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedPBD)]),
-        () => ListBuilder<BrandedPBD>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList,
@@ -2273,10 +2187,6 @@ Serializers serializers = (_$serializers.toBuilder()
         const FullType(
             BuiltList, [FullType(PoolRollingUpdateRecoveryVmConflict)]),
         () => ListBuilder<PoolRollingUpdateRecoveryVmConflict>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedRepository)]),
-        () => ListBuilder<BrandedRepository>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(PoolRollingUpdatePrecheckObject)]),
@@ -2305,10 +2215,6 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<PoolDashboardHostsTopFiveUsageRamInner>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltMap, [FullType(String), FullType(BrandedHost)]),
-        () => MapBuilder<String, BrandedHost>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [
           FullType(
               XoIpmiSensorsPluginConfigurationSchemaPropertiesVendorsDefaultInner)
@@ -2329,10 +2235,6 @@ Serializers serializers = (_$serializers.toBuilder()
         const FullType(
             BuiltList, [FullType(PartialUnbrandXoHostCertificatesInner)]),
         () => ListBuilder<PartialUnbrandXoHostCertificatesInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedPUSB)]),
-        () => ListBuilder<BrandedPUSB>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [
@@ -2356,18 +2258,6 @@ Serializers serializers = (_$serializers.toBuilder()
         ]),
         () => ListBuilder<
             XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedHostCrashdump)]),
-        () => ListBuilder<BrandedHostCrashdump>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedHostPatch)]),
-        () => ListBuilder<BrandedHostPatch>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedV2vHost)]),
-        () => ListBuilder<BrandedV2vHost>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(XoTask)]),
@@ -2399,10 +2289,6 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<XoAuthLdapPluginDomain>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedCertificate)]),
-        () => ListBuilder<BrandedCertificate>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(XoV2vDatacenter)]),
         () => ListBuilder<XoV2vDatacenter>(),
       )
@@ -2422,10 +2308,6 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(XoV2vDatastore)]),
         () => ListBuilder<XoV2vDatastore>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedPCI)]),
-        () => ListBuilder<BrandedPCI>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(XoV2vNic)]),
@@ -2448,10 +2330,6 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<XoV2vDisk>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedPGPU)]),
-        () => ListBuilder<BrandedPGPU>(),
-      )
-      ..addBuilderFactory(
         const FullType(
             BuiltList, [FullType(PoolDashboardVmsTopFiveUsageRamInner)]),
         () => ListBuilder<PoolDashboardVmsTopFiveUsageRamInner>(),
@@ -2464,10 +2342,6 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(num)]),
         () => ListBuilder<num>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedHost)]),
-        () => ListBuilder<BrandedHost>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(UnbrandVmDashboardRun)]),
@@ -2493,10 +2367,6 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<PoolDashboardSrsTopFiveUsageInner>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedVDI)]),
-        () => ListBuilder<BrandedVDI>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(JsonObject)]),
         () => ListBuilder<JsonObject>(),
       )
@@ -2520,10 +2390,6 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<PoolDashboardHostsTopFiveUsageCpuInner>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedFeature)]),
-        () => ListBuilder<BrandedFeature>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(XoPerfAlertPluginHostMonitor)]),
         () => ListBuilder<XoPerfAlertPluginHostMonitor>(),
       )
@@ -2535,10 +2401,6 @@ Serializers serializers = (_$serializers.toBuilder()
         const FullType(
             BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
         () => MapBuilder<String, JsonObject?>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedV2vDatastore)]),
-        () => ListBuilder<BrandedV2vDatastore>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [

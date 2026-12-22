@@ -16,7 +16,7 @@ pub struct XoV2vVm {
     #[serde(rename = "currentSnapshotId", skip_serializing_if = "Option::is_none")]
     pub current_snapshot_id: Option<String>,
     #[serde(rename = "datastoreIds")]
-    pub datastore_ids: Vec<models::BrandedV2vDatastore>,
+    pub datastore_ids: Vec<String>,
     #[serde(rename = "description")]
     pub description: String,
     #[serde(rename = "disks")]
@@ -24,9 +24,9 @@ pub struct XoV2vVm {
     #[serde(rename = "firmware")]
     pub firmware: models::V2VFirmware,
     #[serde(rename = "hostId")]
-    pub host_id: Box<models::BrandedV2vHost>,
+    pub host_id: String,
     #[serde(rename = "id")]
-    pub id: Box<models::BrandedV2vVm>,
+    pub id: String,
     #[serde(rename = "instanceUuid")]
     pub instance_uuid: String,
     #[serde(rename = "memory")]
@@ -47,12 +47,12 @@ pub struct XoV2vVm {
 
 impl XoV2vVm {
     pub fn new(
-        datastore_ids: Vec<models::BrandedV2vDatastore>,
+        datastore_ids: Vec<String>,
         description: String,
         disks: Vec<models::XoV2vDisk>,
         firmware: models::V2VFirmware,
-        host_id: models::BrandedV2vHost,
-        id: models::BrandedV2vVm,
+        host_id: String,
+        id: String,
         instance_uuid: String,
         memory: f64,
         n_cpus: f64,
@@ -68,8 +68,8 @@ impl XoV2vVm {
             description,
             disks,
             firmware,
-            host_id: Box::new(host_id),
-            id: Box::new(id),
+            host_id,
+            id,
             instance_uuid,
             memory,
             n_cpus,

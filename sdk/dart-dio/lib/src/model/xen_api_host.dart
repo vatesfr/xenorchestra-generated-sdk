@@ -3,29 +3,14 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_generated_sdk/src/model/branded_feature.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_host_cpu.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_host_patch.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pgpu.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_host_metrics.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pbd.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_vm.dart';
+import 'package:xenorchestra_generated_sdk/src/model/hostnumaaffinitypolicy.dart';
 import 'package:xenorchestra_generated_sdk/src/model/updateguidances.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_certificate.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pool_update.dart';
+import 'package:built_collection/built_collection.dart';
+import 'package:xenorchestra_generated_sdk/src/model/hostallowedoperations.dart';
 import 'package:xenorchestra_generated_sdk/src/model/xen_api_host_control_domain.dart';
 import 'package:xenorchestra_generated_sdk/src/model/xen_api_host_crash_dump_sr.dart';
 import 'package:xenorchestra_generated_sdk/src/model/latestsyncedupdatesappliedstate.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pif.dart';
 import 'package:xenorchestra_generated_sdk/src/model/hostdisplay.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_host.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pusb.dart';
-import 'package:xenorchestra_generated_sdk/src/model/hostnumaaffinitypolicy.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_blob.dart';
-import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_generated_sdk/src/model/hostallowedoperations.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_host_crashdump.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pci.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -109,7 +94,7 @@ part 'xen_api_host.g.dart';
 @BuiltValue()
 abstract class XenApiHost implements Built<XenApiHost, XenApiHostBuilder> {
   @BuiltValueField(wireName: r'$ref')
-  BrandedHost get dollarRef;
+  String get dollarRef;
 
   @BuiltValueField(wireName: r'API_version_major')
   double get aPIVersionMajor;
@@ -125,19 +110,19 @@ abstract class XenApiHost implements Built<XenApiHost, XenApiHostBuilder> {
   JsonObject get aPIVersionVendorImplementation;
 
   @BuiltValueField(wireName: r'PBDs')
-  BuiltList<BrandedPBD> get pBDs;
+  BuiltList<String> get pBDs;
 
   @BuiltValueField(wireName: r'PCIs')
-  BuiltList<BrandedPCI> get pCIs;
+  BuiltList<String> get pCIs;
 
   @BuiltValueField(wireName: r'PGPUs')
-  BuiltList<BrandedPGPU> get pGPUs;
+  BuiltList<String> get pGPUs;
 
   @BuiltValueField(wireName: r'PIFs')
-  BuiltList<BrandedPIF> get pIFs;
+  BuiltList<String> get pIFs;
 
   @BuiltValueField(wireName: r'PUSBs')
-  BuiltList<BrandedPUSB>? get pUSBs;
+  BuiltList<String>? get pUSBs;
 
   @BuiltValueField(wireName: r'address')
   String get address;
@@ -151,13 +136,13 @@ abstract class XenApiHost implements Built<XenApiHost, XenApiHostBuilder> {
 
   /// Construct a type with a set of properties K of type T
   @BuiltValueField(wireName: r'blobs')
-  BuiltMap<String, BrandedBlob> get blobs;
+  BuiltMap<String, String> get blobs;
 
   @BuiltValueField(wireName: r'capabilities')
   BuiltList<String> get capabilities;
 
   @BuiltValueField(wireName: r'certificates')
-  BuiltList<BrandedCertificate>? get certificates;
+  BuiltList<String>? get certificates;
 
   /// Construct a type with a set of properties K of type T
   @BuiltValueField(wireName: r'chipset_info')
@@ -178,7 +163,7 @@ abstract class XenApiHost implements Built<XenApiHost, XenApiHostBuilder> {
   XenApiHostCrashDumpSr get crashDumpSr;
 
   @BuiltValueField(wireName: r'crashdumps')
-  BuiltList<BrandedHostCrashdump> get crashdumps;
+  BuiltList<String> get crashdumps;
 
   /// Construct a type with a set of properties K of type T
   @BuiltValueField(wireName: r'current_operations')
@@ -208,7 +193,7 @@ abstract class XenApiHost implements Built<XenApiHost, XenApiHostBuilder> {
   String get externalAuthType;
 
   @BuiltValueField(wireName: r'features')
-  BuiltList<BrandedFeature>? get features;
+  BuiltList<String>? get features;
 
   /// Construct a type with a set of properties K of type T
   @BuiltValueField(wireName: r'guest_VCPUs_params')
@@ -221,7 +206,7 @@ abstract class XenApiHost implements Built<XenApiHost, XenApiHostBuilder> {
   BuiltList<String> get haStatefiles;
 
   @BuiltValueField(wireName: r'host_CPUs')
-  BuiltList<BrandedHostCpu> get hostCPUs;
+  BuiltList<String> get hostCPUs;
 
   @BuiltValueField(wireName: r'hostname')
   String get hostname;
@@ -261,7 +246,7 @@ abstract class XenApiHost implements Built<XenApiHost, XenApiHostBuilder> {
   double get memoryOverhead;
 
   @BuiltValueField(wireName: r'metrics')
-  BrandedHostMetrics get metrics;
+  String get metrics;
 
   @BuiltValueField(wireName: r'multipathing')
   bool? get multipathing;
@@ -282,7 +267,7 @@ abstract class XenApiHost implements Built<XenApiHost, XenApiHostBuilder> {
 
   @Deprecated('patches has been deprecated')
   @BuiltValueField(wireName: r'patches')
-  BuiltList<BrandedHostPatch>? get patches;
+  BuiltList<String>? get patches;
 
   @BuiltValueField(wireName: r'pending_guidances')
   BuiltList<UPDATEGUIDANCES>? get pendingGuidances;
@@ -301,7 +286,7 @@ abstract class XenApiHost implements Built<XenApiHost, XenApiHostBuilder> {
   String get powerOnMode;
 
   @BuiltValueField(wireName: r'resident_VMs')
-  BuiltList<BrandedVM> get residentVMs;
+  BuiltList<String> get residentVMs;
 
   @BuiltValueField(wireName: r'sched_policy')
   String get schedPolicy;
@@ -331,10 +316,10 @@ abstract class XenApiHost implements Built<XenApiHost, XenApiHostBuilder> {
   String? get uefiCertificates;
 
   @BuiltValueField(wireName: r'updates')
-  BuiltList<BrandedPoolUpdate>? get updates;
+  BuiltList<String>? get updates;
 
   @BuiltValueField(wireName: r'updates_requiring_reboot')
-  BuiltList<BrandedPoolUpdate>? get updatesRequiringReboot;
+  BuiltList<String>? get updatesRequiringReboot;
 
   @BuiltValueField(wireName: r'uuid')
   String get uuid;
@@ -368,7 +353,7 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
     yield r'$ref';
     yield serializers.serialize(
       object.dollarRef,
-      specifiedType: const FullType(BrandedHost),
+      specifiedType: const FullType(String),
     );
     yield r'API_version_major';
     yield serializers.serialize(
@@ -393,28 +378,28 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
     yield r'PBDs';
     yield serializers.serialize(
       object.pBDs,
-      specifiedType: const FullType(BuiltList, [FullType(BrandedPBD)]),
+      specifiedType: const FullType(BuiltList, [FullType(String)]),
     );
     yield r'PCIs';
     yield serializers.serialize(
       object.pCIs,
-      specifiedType: const FullType(BuiltList, [FullType(BrandedPCI)]),
+      specifiedType: const FullType(BuiltList, [FullType(String)]),
     );
     yield r'PGPUs';
     yield serializers.serialize(
       object.pGPUs,
-      specifiedType: const FullType(BuiltList, [FullType(BrandedPGPU)]),
+      specifiedType: const FullType(BuiltList, [FullType(String)]),
     );
     yield r'PIFs';
     yield serializers.serialize(
       object.pIFs,
-      specifiedType: const FullType(BuiltList, [FullType(BrandedPIF)]),
+      specifiedType: const FullType(BuiltList, [FullType(String)]),
     );
     if (object.pUSBs != null) {
       yield r'PUSBs';
       yield serializers.serialize(
         object.pUSBs,
-        specifiedType: const FullType(BuiltList, [FullType(BrandedPUSB)]),
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
     yield r'address';
@@ -437,7 +422,7 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
     yield serializers.serialize(
       object.blobs,
       specifiedType:
-          const FullType(BuiltMap, [FullType(String), FullType(BrandedBlob)]),
+          const FullType(BuiltMap, [FullType(String), FullType(String)]),
     );
     yield r'capabilities';
     yield serializers.serialize(
@@ -448,8 +433,7 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
       yield r'certificates';
       yield serializers.serialize(
         object.certificates,
-        specifiedType:
-            const FullType(BuiltList, [FullType(BrandedCertificate)]),
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
     yield r'chipset_info';
@@ -482,8 +466,7 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
     yield r'crashdumps';
     yield serializers.serialize(
       object.crashdumps,
-      specifiedType:
-          const FullType(BuiltList, [FullType(BrandedHostCrashdump)]),
+      specifiedType: const FullType(BuiltList, [FullType(String)]),
     );
     yield r'current_operations';
     yield serializers.serialize(
@@ -531,7 +514,7 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
       yield r'features';
       yield serializers.serialize(
         object.features,
-        specifiedType: const FullType(BuiltList, [FullType(BrandedFeature)]),
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
     yield r'guest_VCPUs_params';
@@ -552,7 +535,7 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
     yield r'host_CPUs';
     yield serializers.serialize(
       object.hostCPUs,
-      specifiedType: const FullType(BuiltList, [FullType(BrandedHostCpu)]),
+      specifiedType: const FullType(BuiltList, [FullType(String)]),
     );
     yield r'hostname';
     yield serializers.serialize(
@@ -622,7 +605,7 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
     yield r'metrics';
     yield serializers.serialize(
       object.metrics,
-      specifiedType: const FullType(BrandedHostMetrics),
+      specifiedType: const FullType(String),
     );
     if (object.multipathing != null) {
       yield r'multipathing';
@@ -657,7 +640,7 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
       yield r'patches';
       yield serializers.serialize(
         object.patches,
-        specifiedType: const FullType(BuiltList, [FullType(BrandedHostPatch)]),
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
     if (object.pendingGuidances != null) {
@@ -694,7 +677,7 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
     yield r'resident_VMs';
     yield serializers.serialize(
       object.residentVMs,
-      specifiedType: const FullType(BuiltList, [FullType(BrandedVM)]),
+      specifiedType: const FullType(BuiltList, [FullType(String)]),
     );
     yield r'sched_policy';
     yield serializers.serialize(
@@ -746,14 +729,14 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
       yield r'updates';
       yield serializers.serialize(
         object.updates,
-        specifiedType: const FullType(BuiltList, [FullType(BrandedPoolUpdate)]),
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
     if (object.updatesRequiringReboot != null) {
       yield r'updates_requiring_reboot';
       yield serializers.serialize(
         object.updatesRequiringReboot,
-        specifiedType: const FullType(BuiltList, [FullType(BrandedPoolUpdate)]),
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
     yield r'uuid';
@@ -794,9 +777,9 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
         case r'$ref':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedHost),
-          ) as BrandedHost;
-          result.dollarRef.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.dollarRef = valueDes;
           break;
         case r'API_version_major':
           final valueDes = serializers.deserialize(
@@ -829,37 +812,37 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
         case r'PBDs':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(BrandedPBD)]),
-          ) as BuiltList<BrandedPBD>;
+            specifiedType: const FullType(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>;
           result.pBDs.replace(valueDes);
           break;
         case r'PCIs':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(BrandedPCI)]),
-          ) as BuiltList<BrandedPCI>;
+            specifiedType: const FullType(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>;
           result.pCIs.replace(valueDes);
           break;
         case r'PGPUs':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(BrandedPGPU)]),
-          ) as BuiltList<BrandedPGPU>;
+            specifiedType: const FullType(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>;
           result.pGPUs.replace(valueDes);
           break;
         case r'PIFs':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(BrandedPIF)]),
-          ) as BuiltList<BrandedPIF>;
+            specifiedType: const FullType(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>;
           result.pIFs.replace(valueDes);
           break;
         case r'PUSBs':
           final valueDes = serializers.deserialize(
             value,
             specifiedType:
-                const FullType.nullable(BuiltList, [FullType(BrandedPUSB)]),
-          ) as BuiltList<BrandedPUSB>?;
+                const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
           if (valueDes == null) continue;
           result.pUSBs.replace(valueDes);
           break;
@@ -888,9 +871,9 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
         case r'blobs':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(
-                BuiltMap, [FullType(String), FullType(BrandedBlob)]),
-          ) as BuiltMap<String, BrandedBlob>;
+            specifiedType:
+                const FullType(BuiltMap, [FullType(String), FullType(String)]),
+          ) as BuiltMap<String, String>;
           result.blobs.replace(valueDes);
           break;
         case r'capabilities':
@@ -903,9 +886,9 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
         case r'certificates':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(
-                BuiltList, [FullType(BrandedCertificate)]),
-          ) as BuiltList<BrandedCertificate>?;
+            specifiedType:
+                const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
           if (valueDes == null) continue;
           result.certificates.replace(valueDes);
           break;
@@ -948,9 +931,8 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
         case r'crashdumps':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType:
-                const FullType(BuiltList, [FullType(BrandedHostCrashdump)]),
-          ) as BuiltList<BrandedHostCrashdump>;
+            specifiedType: const FullType(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>;
           result.crashdumps.replace(valueDes);
           break;
         case r'current_operations':
@@ -1015,8 +997,8 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
           final valueDes = serializers.deserialize(
             value,
             specifiedType:
-                const FullType.nullable(BuiltList, [FullType(BrandedFeature)]),
-          ) as BuiltList<BrandedFeature>?;
+                const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
           if (valueDes == null) continue;
           result.features.replace(valueDes);
           break;
@@ -1044,9 +1026,8 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
         case r'host_CPUs':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType:
-                const FullType(BuiltList, [FullType(BrandedHostCpu)]),
-          ) as BuiltList<BrandedHostCpu>;
+            specifiedType: const FullType(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>;
           result.hostCPUs.replace(valueDes);
           break;
         case r'hostname':
@@ -1135,9 +1116,9 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
         case r'metrics':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedHostMetrics),
-          ) as BrandedHostMetrics;
-          result.metrics.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.metrics = valueDes;
           break;
         case r'multipathing':
           final valueDes = serializers.deserialize(
@@ -1179,9 +1160,9 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
         case r'patches':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(
-                BuiltList, [FullType(BrandedHostPatch)]),
-          ) as BuiltList<BrandedHostPatch>?;
+            specifiedType:
+                const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
           if (valueDes == null) continue;
           result.patches.replace(valueDes);
           break;
@@ -1229,8 +1210,8 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
         case r'resident_VMs':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(BrandedVM)]),
-          ) as BuiltList<BrandedVM>;
+            specifiedType: const FullType(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>;
           result.residentVMs.replace(valueDes);
           break;
         case r'sched_policy':
@@ -1295,18 +1276,18 @@ class _$XenApiHostSerializer implements PrimitiveSerializer<XenApiHost> {
         case r'updates':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(
-                BuiltList, [FullType(BrandedPoolUpdate)]),
-          ) as BuiltList<BrandedPoolUpdate>?;
+            specifiedType:
+                const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
           if (valueDes == null) continue;
           result.updates.replace(valueDes);
           break;
         case r'updates_requiring_reboot':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(
-                BuiltList, [FullType(BrandedPoolUpdate)]),
-          ) as BuiltList<BrandedPoolUpdate>?;
+            specifiedType:
+                const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
           if (valueDes == null) continue;
           result.updatesRequiringReboot.replace(valueDes);
           break;

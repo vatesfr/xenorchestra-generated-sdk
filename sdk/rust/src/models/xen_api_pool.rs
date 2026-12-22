@@ -14,12 +14,12 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct XenApiPool {
     #[serde(rename = "$ref")]
-    pub dollar_ref: Box<models::BrandedPool>,
+    pub dollar_ref: String,
     #[serde(rename = "allowed_operations")]
     pub allowed_operations: Vec<models::PoolAllowedOperations>,
     /// Construct a type with a set of properties K of type T
     #[serde(rename = "blobs")]
-    pub blobs: std::collections::HashMap<String, models::BrandedBlob>,
+    pub blobs: std::collections::HashMap<String, String>,
     #[serde(
         rename = "client_certificate_auth_enabled",
         skip_serializing_if = "Option::is_none"
@@ -103,9 +103,9 @@ pub struct XenApiPool {
     )]
     pub local_auth_max_threads: Option<f64>,
     #[serde(rename = "master")]
-    pub master: Box<models::BrandedHost>,
+    pub master: String,
     #[serde(rename = "metadata_VDIs")]
-    pub metadata_vdis: Vec<models::BrandedVdi>,
+    pub metadata_vdis: Vec<String>,
     #[serde(
         rename = "migration_compression",
         skip_serializing_if = "Option::is_none"
@@ -125,7 +125,7 @@ pub struct XenApiPool {
     #[serde(rename = "redo_log_vdi")]
     pub redo_log_vdi: Box<models::XenApiPoolRedoLogVdi>,
     #[serde(rename = "repositories", skip_serializing_if = "Option::is_none")]
-    pub repositories: Option<Vec<models::BrandedRepository>>,
+    pub repositories: Option<Vec<String>>,
     #[serde(
         rename = "repository_proxy_password",
         skip_serializing_if = "Option::is_none"
@@ -195,9 +195,9 @@ pub struct XenApiPool {
 
 impl XenApiPool {
     pub fn new(
-        dollar_ref: models::BrandedPool,
+        dollar_ref: String,
         allowed_operations: Vec<models::PoolAllowedOperations>,
-        blobs: std::collections::HashMap<String, models::BrandedBlob>,
+        blobs: std::collections::HashMap<String, String>,
         coordinator_bias: bool,
         cpu_info: serde_json::Value,
         crash_dump_sr: models::XenApiHostCrashDumpSr,
@@ -214,8 +214,8 @@ impl XenApiPool {
         ha_plan_exists_for: f64,
         ha_statefiles: Vec<String>,
         health_check_config: serde_json::Value,
-        master: models::BrandedHost,
-        metadata_vdis: Vec<models::BrandedVdi>,
+        master: String,
+        metadata_vdis: Vec<String>,
         name_description: String,
         name_label: String,
         other_config: serde_json::Value,
@@ -231,7 +231,7 @@ impl XenApiPool {
         wlb_username: String,
     ) -> XenApiPool {
         XenApiPool {
-            dollar_ref: Box::new(dollar_ref),
+            dollar_ref,
             allowed_operations,
             blobs,
             client_certificate_auth_enabled: None,
@@ -260,7 +260,7 @@ impl XenApiPool {
             last_update_sync: None,
             live_patching_disabled: None,
             local_auth_max_threads: None,
-            master: Box::new(master),
+            master,
             metadata_vdis,
             migration_compression: None,
             name_description,

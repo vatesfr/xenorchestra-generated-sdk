@@ -29,11 +29,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import tech.vates.xenorchestra.client.model.BrandedBlob;
-import tech.vates.xenorchestra.client.model.BrandedHost;
-import tech.vates.xenorchestra.client.model.BrandedPool;
-import tech.vates.xenorchestra.client.model.BrandedRepository;
-import tech.vates.xenorchestra.client.model.BrandedVDI;
 import tech.vates.xenorchestra.client.model.POOLALLOWEDOPERATIONS;
 import tech.vates.xenorchestra.client.model.TELEMETRYFREQUENCY;
 import tech.vates.xenorchestra.client.model.UPDATESYNCFREQUENCY;
@@ -112,7 +107,7 @@ import tech.vates.xenorchestra.client.ApiClient;
 public class XenApiPool {
   public static final String JSON_PROPERTY_$_REF = "$ref";
   @javax.annotation.Nonnull
-  private BrandedPool $ref;
+  private String $ref;
 
   public static final String JSON_PROPERTY_ALLOWED_OPERATIONS = "allowed_operations";
   @javax.annotation.Nonnull
@@ -120,7 +115,7 @@ public class XenApiPool {
 
   public static final String JSON_PROPERTY_BLOBS = "blobs";
   @javax.annotation.Nonnull
-  private Map<String, BrandedBlob> blobs;
+  private Map<String, String> blobs;
 
   public static final String JSON_PROPERTY_CLIENT_CERTIFICATE_AUTH_ENABLED = "client_certificate_auth_enabled";
   @javax.annotation.Nullable
@@ -228,11 +223,11 @@ public class XenApiPool {
 
   public static final String JSON_PROPERTY_MASTER = "master";
   @javax.annotation.Nonnull
-  private BrandedHost master;
+  private String master;
 
   public static final String JSON_PROPERTY_METADATA_V_D_IS = "metadata_VDIs";
   @javax.annotation.Nonnull
-  private List<BrandedVDI> metadataVDIs;
+  private List<String> metadataVDIs;
 
   public static final String JSON_PROPERTY_MIGRATION_COMPRESSION = "migration_compression";
   @javax.annotation.Nullable
@@ -264,7 +259,7 @@ public class XenApiPool {
 
   public static final String JSON_PROPERTY_REPOSITORIES = "repositories";
   @javax.annotation.Nullable
-  private List<BrandedRepository> repositories;
+  private List<String> repositories;
 
   public static final String JSON_PROPERTY_REPOSITORY_PROXY_PASSWORD = "repository_proxy_password";
   @javax.annotation.Nullable
@@ -349,7 +344,7 @@ public class XenApiPool {
   public XenApiPool() { 
   }
 
-  public XenApiPool $ref(@javax.annotation.Nonnull BrandedPool $ref) {
+  public XenApiPool $ref(@javax.annotation.Nonnull String $ref) {
     this.$ref = $ref;
     return this;
   }
@@ -361,14 +356,14 @@ public class XenApiPool {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_$_REF, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public BrandedPool get$Ref() {
+  public String get$Ref() {
     return $ref;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_$_REF, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void set$Ref(@javax.annotation.Nonnull BrandedPool $ref) {
+  public void set$Ref(@javax.annotation.Nonnull String $ref) {
     this.$ref = $ref;
   }
 
@@ -405,12 +400,12 @@ public class XenApiPool {
   }
 
 
-  public XenApiPool blobs(@javax.annotation.Nonnull Map<String, BrandedBlob> blobs) {
+  public XenApiPool blobs(@javax.annotation.Nonnull Map<String, String> blobs) {
     this.blobs = blobs;
     return this;
   }
 
-  public XenApiPool putBlobsItem(String key, BrandedBlob blobsItem) {
+  public XenApiPool putBlobsItem(String key, String blobsItem) {
     if (this.blobs == null) {
       this.blobs = new HashMap<>();
     }
@@ -425,14 +420,14 @@ public class XenApiPool {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_BLOBS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Map<String, BrandedBlob> getBlobs() {
+  public Map<String, String> getBlobs() {
     return blobs;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_BLOBS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setBlobs(@javax.annotation.Nonnull Map<String, BrandedBlob> blobs) {
+  public void setBlobs(@javax.annotation.Nonnull Map<String, String> blobs) {
     this.blobs = blobs;
   }
 
@@ -1069,7 +1064,7 @@ public class XenApiPool {
   }
 
 
-  public XenApiPool master(@javax.annotation.Nonnull BrandedHost master) {
+  public XenApiPool master(@javax.annotation.Nonnull String master) {
     this.master = master;
     return this;
   }
@@ -1081,24 +1076,24 @@ public class XenApiPool {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_MASTER, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public BrandedHost getMaster() {
+  public String getMaster() {
     return master;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_MASTER, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setMaster(@javax.annotation.Nonnull BrandedHost master) {
+  public void setMaster(@javax.annotation.Nonnull String master) {
     this.master = master;
   }
 
 
-  public XenApiPool metadataVDIs(@javax.annotation.Nonnull List<BrandedVDI> metadataVDIs) {
+  public XenApiPool metadataVDIs(@javax.annotation.Nonnull List<String> metadataVDIs) {
     this.metadataVDIs = metadataVDIs;
     return this;
   }
 
-  public XenApiPool addMetadataVDIsItem(BrandedVDI metadataVDIsItem) {
+  public XenApiPool addMetadataVDIsItem(String metadataVDIsItem) {
     if (this.metadataVDIs == null) {
       this.metadataVDIs = new ArrayList<>();
     }
@@ -1113,14 +1108,14 @@ public class XenApiPool {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_METADATA_V_D_IS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public List<BrandedVDI> getMetadataVDIs() {
+  public List<String> getMetadataVDIs() {
     return metadataVDIs;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_METADATA_V_D_IS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setMetadataVDIs(@javax.annotation.Nonnull List<BrandedVDI> metadataVDIs) {
+  public void setMetadataVDIs(@javax.annotation.Nonnull List<String> metadataVDIs) {
     this.metadataVDIs = metadataVDIs;
   }
 
@@ -1293,12 +1288,12 @@ public class XenApiPool {
   }
 
 
-  public XenApiPool repositories(@javax.annotation.Nullable List<BrandedRepository> repositories) {
+  public XenApiPool repositories(@javax.annotation.Nullable List<String> repositories) {
     this.repositories = repositories;
     return this;
   }
 
-  public XenApiPool addRepositoriesItem(BrandedRepository repositoriesItem) {
+  public XenApiPool addRepositoriesItem(String repositoriesItem) {
     if (this.repositories == null) {
       this.repositories = new ArrayList<>();
     }
@@ -1313,14 +1308,14 @@ public class XenApiPool {
   @javax.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_REPOSITORIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<BrandedRepository> getRepositories() {
+  public List<String> getRepositories() {
     return repositories;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_REPOSITORIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRepositories(@javax.annotation.Nullable List<BrandedRepository> repositories) {
+  public void setRepositories(@javax.annotation.Nullable List<String> repositories) {
     this.repositories = repositories;
   }
 
@@ -2004,7 +1999,7 @@ public class XenApiPool {
 
     // add `$ref` to the URL query string
     if (get$Ref() != null) {
-      joiner.add(get$Ref().toUrlQueryString(prefix + "$ref" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%s$ref%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(get$Ref()))));
     }
 
     // add `allowed_operations` to the URL query string
@@ -2021,10 +2016,9 @@ public class XenApiPool {
     // add `blobs` to the URL query string
     if (getBlobs() != null) {
       for (String _key : getBlobs().keySet()) {
-        if (getBlobs().get(_key) != null) {
-          joiner.add(getBlobs().get(_key).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sblobs%s%s", prefix, suffix,
-              "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, _key, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%sblobs%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, _key, containerSuffix),
+            getBlobs().get(_key), ApiClient.urlEncode(ApiClient.valueToString(getBlobs().get(_key)))));
       }
     }
 
@@ -2164,16 +2158,15 @@ public class XenApiPool {
 
     // add `master` to the URL query string
     if (getMaster() != null) {
-      joiner.add(getMaster().toUrlQueryString(prefix + "master" + suffix));
+      joiner.add(String.format(java.util.Locale.ROOT, "%smaster%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMaster()))));
     }
 
     // add `metadata_VDIs` to the URL query string
     if (getMetadataVDIs() != null) {
       for (int i = 0; i < getMetadataVDIs().size(); i++) {
-        if (getMetadataVDIs().get(i) != null) {
-          joiner.add(getMetadataVDIs().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%smetadata_VDIs%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%smetadata_VDIs%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getMetadataVDIs().get(i)))));
       }
     }
 
@@ -2215,10 +2208,9 @@ public class XenApiPool {
     // add `repositories` to the URL query string
     if (getRepositories() != null) {
       for (int i = 0; i < getRepositories().size(); i++) {
-        if (getRepositories().get(i) != null) {
-          joiner.add(getRepositories().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%srepositories%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
+        joiner.add(String.format(java.util.Locale.ROOT, "%srepositories%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getRepositories().get(i)))));
       }
     }
 

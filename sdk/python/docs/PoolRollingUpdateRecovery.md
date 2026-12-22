@@ -7,19 +7,19 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **attempt** | **float** | 1 for the first attempt, incremented by each resume of the run | [optional] 
 **finished_at** | **str** |  | [optional] 
-**halted_pinned_vms** | [**Dict[str, BrandedHost]**](BrandedHost.md) | Construct a type with a set of properties K of type T | 
-**host_order** | [**List[BrandedHost]**](BrandedHost.md) |  | [optional] 
+**halted_pinned_vms** | **Dict[str, str]** | Construct a type with a set of properties K of type T | 
+**host_order** | **List[str]** |  | [optional] 
 **hosts** | [**Dict[str, PoolRollingUpdateRecoveryHost]**](PoolRollingUpdateRecoveryHost.md) | Construct a type with a set of properties K of type T | 
 **interrupted_at** | **str** |  | [optional] 
 **last_error** | [**PoolRollingUpdateRecoveryError**](PoolRollingUpdateRecoveryError.md) |  | 
 **operator_changes** | [**List[PoolRollingUpdateRecoveryOperatorChange]**](PoolRollingUpdateRecoveryOperatorChange.md) | found by the last resume, the run stays &#x60;awaiting-acceptance&#x60; until they are accepted | 
 **plan_change** | [**PoolRollingUpdateRecoveryPlanChange**](PoolRollingUpdateRecoveryPlanChange.md) |  | [optional] 
-**pool_id** | [**BrandedPool**](BrandedPool.md) |  | 
+**pool_id** | **str** |  | 
 **resumable** | **bool** | whether a resume would be accepted: run failed, interrupted or awaiting the acceptance of operator changes | [optional] 
 **run_id** | **str** |  | 
 **started_at** | **str** |  | 
 **status** | **str** |  | 
-**task_id** | [**BrandedTask**](BrandedTask.md) |  | [optional] 
+**task_id** | **str** |  | [optional] 
 **unrestored_items** | [**List[PoolRollingUpdateRecoveryUnrestoredItem]**](PoolRollingUpdateRecoveryUnrestoredItem.md) | empty while the run is live, absent when the current state of the pool could not be read | [optional] 
 **updated_at** | **str** |  | 
 **variant** | **str** |  | [optional] 

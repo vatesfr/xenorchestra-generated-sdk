@@ -25,7 +25,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
-import tech.vates.xenorchestra.client.model.BrandedVDI;
 import tech.vates.xenorchestra.client.model.CreateActionReturnTypeBackupArchiveDiskMountAnyOf;
 import tech.vates.xenorchestra.client.model.CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;

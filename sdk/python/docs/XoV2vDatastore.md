@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **capacity** | **float** |  | 
 **free** | **float** |  | 
-**host_ids** | [**List[BrandedV2vHost]**](BrandedV2vHost.md) |  | 
-**id** | [**BrandedV2vDatastore**](BrandedV2vDatastore.md) |  | 
+**host_ids** | **List[str]** |  | 
+**id** | **str** |  | 
 **name** | **str** |  | 
 **type** | **str** |  | 
 

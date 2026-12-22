@@ -6,33 +6,6 @@ part of 'xen_api_pool_repository_proxy_password.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-const XenApiPoolRepositoryProxyPasswordUndefinedEnum
-    _$xenApiPoolRepositoryProxyPasswordUndefinedEnum_secret =
-    const XenApiPoolRepositoryProxyPasswordUndefinedEnum._('secret');
-const XenApiPoolRepositoryProxyPasswordUndefinedEnum
-    _$xenApiPoolRepositoryProxyPasswordUndefinedEnum_unknownDefaultOpenApi =
-    const XenApiPoolRepositoryProxyPasswordUndefinedEnum._(
-        'unknownDefaultOpenApi');
-
-XenApiPoolRepositoryProxyPasswordUndefinedEnum
-    _$xenApiPoolRepositoryProxyPasswordUndefinedEnumValueOf(String name) {
-  switch (name) {
-    case 'secret':
-      return _$xenApiPoolRepositoryProxyPasswordUndefinedEnum_secret;
-    case 'unknownDefaultOpenApi':
-      return _$xenApiPoolRepositoryProxyPasswordUndefinedEnum_unknownDefaultOpenApi;
-    default:
-      throw ArgumentError(name);
-  }
-}
-
-final BuiltSet<XenApiPoolRepositoryProxyPasswordUndefinedEnum>
-    _$xenApiPoolRepositoryProxyPasswordUndefinedEnumValues = BuiltSet<
-        XenApiPoolRepositoryProxyPasswordUndefinedEnum>(const <XenApiPoolRepositoryProxyPasswordUndefinedEnum>[
-  _$xenApiPoolRepositoryProxyPasswordUndefinedEnum_secret,
-  _$xenApiPoolRepositoryProxyPasswordUndefinedEnum_unknownDefaultOpenApi,
-]);
-
 class _$XenApiPoolRepositoryProxyPassword
     extends XenApiPoolRepositoryProxyPassword {
   @override

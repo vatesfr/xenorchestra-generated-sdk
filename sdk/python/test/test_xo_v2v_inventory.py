@@ -37,13 +37,13 @@ class TestXoV2vInventory(unittest.TestCase):
             return XoV2vInventory(
                 clusters = [
                     xenorchestra_client.models.xo_v2v_cluster.XoV2vCluster(
-                        datacenter_id = null, 
-                        id = null, 
+                        datacenter_id = '', 
+                        id = '', 
                         name = '', )
                     ],
                 datacenters = [
                     xenorchestra_client.models.xo_v2v_datacenter.XoV2vDatacenter(
-                        id = null, 
+                        id = '', 
                         name = '', )
                     ],
                 datastores = [
@@ -51,23 +51,23 @@ class TestXoV2vInventory(unittest.TestCase):
                         capacity = 1.337, 
                         free = 1.337, 
                         host_ids = [
-                            null
+                            ''
                             ], 
-                        id = null, 
+                        id = '', 
                         name = '', 
                         type = '', )
                     ],
                 hosts = [
                     xenorchestra_client.models.xo_v2v_host.XoV2vHost(
-                        cluster_id = null, 
-                        datacenter_id = null, 
-                        id = null, 
+                        cluster_id = '', 
+                        datacenter_id = '', 
+                        id = '', 
                         name = '', )
                     ],
                 instance_uuid = '',
                 port_groups = [
                     xenorchestra_client.models.xo_v2v_port_group.XoV2vPortGroup(
-                        id = null, 
+                        id = '', 
                         name = '', 
                         vlan = 1.337, )
                     ],
@@ -77,7 +77,7 @@ class TestXoV2vInventory(unittest.TestCase):
                     xenorchestra_client.models.xo_v2v_vm.XoV2vVm(
                         current_snapshot_id = '', 
                         datastore_ids = [
-                            null
+                            ''
                             ], 
                         description = '', 
                         disks = [
@@ -86,27 +86,27 @@ class TestXoV2vInventory(unittest.TestCase):
                                 chain_paths = [
                                     ''
                                     ], 
-                                datastore_id = null, 
+                                datastore_id = '', 
                                 datastore_url = '', 
                                 is_encrypted = True, 
                                 is_rdm = True, 
-                                key = null, 
+                                key = '', 
                                 label = '', 
                                 mode = 'persistent', )
                             ], 
                         firmware = 'bios', 
-                        host_id = null, 
-                        id = null, 
+                        host_id = '', 
+                        id = '', 
                         instance_uuid = '', 
                         memory = 1.337, 
                         n_cpus = 1.337, 
                         name = '', 
                         nics = [
                             xenorchestra_client.models.xo_v2v_nic.XoV2vNic(
-                                key = null, 
+                                key = '', 
                                 label = '', 
                                 mac_address = '', 
-                                port_group_id = null, )
+                                port_group_id = '', )
                             ], 
                         power_state = 'suspended', 
                         secure_boot = True, 
@@ -117,13 +117,13 @@ class TestXoV2vInventory(unittest.TestCase):
             return XoV2vInventory(
                 clusters = [
                     xenorchestra_client.models.xo_v2v_cluster.XoV2vCluster(
-                        datacenter_id = null, 
-                        id = null, 
+                        datacenter_id = '', 
+                        id = '', 
                         name = '', )
                     ],
                 datacenters = [
                     xenorchestra_client.models.xo_v2v_datacenter.XoV2vDatacenter(
-                        id = null, 
+                        id = '', 
                         name = '', )
                     ],
                 datastores = [
@@ -131,22 +131,22 @@ class TestXoV2vInventory(unittest.TestCase):
                         capacity = 1.337, 
                         free = 1.337, 
                         host_ids = [
-                            null
+                            ''
                             ], 
-                        id = null, 
+                        id = '', 
                         name = '', 
                         type = '', )
                     ],
                 hosts = [
                     xenorchestra_client.models.xo_v2v_host.XoV2vHost(
-                        cluster_id = null, 
-                        datacenter_id = null, 
-                        id = null, 
+                        cluster_id = '', 
+                        datacenter_id = '', 
+                        id = '', 
                         name = '', )
                     ],
                 port_groups = [
                     xenorchestra_client.models.xo_v2v_port_group.XoV2vPortGroup(
-                        id = null, 
+                        id = '', 
                         name = '', 
                         vlan = 1.337, )
                     ],
@@ -156,7 +156,7 @@ class TestXoV2vInventory(unittest.TestCase):
                     xenorchestra_client.models.xo_v2v_vm.XoV2vVm(
                         current_snapshot_id = '', 
                         datastore_ids = [
-                            null
+                            ''
                             ], 
                         description = '', 
                         disks = [
@@ -165,27 +165,27 @@ class TestXoV2vInventory(unittest.TestCase):
                                 chain_paths = [
                                     ''
                                     ], 
-                                datastore_id = null, 
+                                datastore_id = '', 
                                 datastore_url = '', 
                                 is_encrypted = True, 
                                 is_rdm = True, 
-                                key = null, 
+                                key = '', 
                                 label = '', 
                                 mode = 'persistent', )
                             ], 
                         firmware = 'bios', 
-                        host_id = null, 
-                        id = null, 
+                        host_id = '', 
+                        id = '', 
                         instance_uuid = '', 
                         memory = 1.337, 
                         n_cpus = 1.337, 
                         name = '', 
                         nics = [
                             xenorchestra_client.models.xo_v2v_nic.XoV2vNic(
-                                key = null, 
+                                key = '', 
                                 label = '', 
                                 mac_address = '', 
-                                port_group_id = null, )
+                                port_group_id = '', )
                             ], 
                         power_state = 'suspended', 
                         secure_boot = True, 

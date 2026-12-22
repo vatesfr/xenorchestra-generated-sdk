@@ -3,7 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_generated_sdk/src/model/branded_vdi.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -19,7 +18,7 @@ abstract class CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf
         Built<CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf,
             CreateActionReturnTypeVdiIdXoVdiAtIdAnyOfBuilder> {
   @BuiltValueField(wireName: r'vdiId')
-  BrandedVDI get vdiId;
+  String get vdiId;
 
   CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf._();
 
@@ -55,7 +54,7 @@ class _$CreateActionReturnTypeVdiIdXoVdiAtIdAnyOfSerializer
     yield r'vdiId';
     yield serializers.serialize(
       object.vdiId,
-      specifiedType: const FullType(BrandedVDI),
+      specifiedType: const FullType(String),
     );
   }
 
@@ -85,9 +84,9 @@ class _$CreateActionReturnTypeVdiIdXoVdiAtIdAnyOfSerializer
         case r'vdiId':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedVDI),
-          ) as BrandedVDI;
-          result.vdiId.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.vdiId = valueDes;
           break;
         default:
           unhandled.add(key);

@@ -7,7 +7,7 @@ record unreadable or of an unknown schema version: recovery needs a human
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **blocked_reason** | **str** |  | 
-**pool_id** | [**BrandedPool**](BrandedPool.md) |  | [optional] 
+**pool_id** | **str** |  | [optional] 
 **run_id** | **str** |  | [optional] 
 **status** | **str** |  | 
 

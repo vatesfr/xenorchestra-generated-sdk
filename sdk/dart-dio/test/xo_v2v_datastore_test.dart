@@ -17,12 +17,12 @@ void main() {
       // TODO
     });
 
-    // BuiltList<BrandedV2vHost> hostIds
+    // BuiltList<String> hostIds
     test('to test the property `hostIds`', () async {
       // TODO
     });
 
-    // BrandedV2vDatastore id
+    // String id
     test('to test the property `id`', () async {
       // TODO
     });

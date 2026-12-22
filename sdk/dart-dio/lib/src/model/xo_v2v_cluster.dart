@@ -3,8 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_cluster.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_datacenter.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -20,10 +18,10 @@ part 'xo_v2v_cluster.g.dart';
 abstract class XoV2vCluster
     implements Built<XoV2vCluster, XoV2vClusterBuilder> {
   @BuiltValueField(wireName: r'datacenterId')
-  BrandedV2vDatacenter get datacenterId;
+  String get datacenterId;
 
   @BuiltValueField(wireName: r'id')
-  BrandedV2vCluster get id;
+  String get id;
 
   @BuiltValueField(wireName: r'name')
   String get name;
@@ -54,12 +52,12 @@ class _$XoV2vClusterSerializer implements PrimitiveSerializer<XoV2vCluster> {
     yield r'datacenterId';
     yield serializers.serialize(
       object.datacenterId,
-      specifiedType: const FullType(BrandedV2vDatacenter),
+      specifiedType: const FullType(String),
     );
     yield r'id';
     yield serializers.serialize(
       object.id,
-      specifiedType: const FullType(BrandedV2vCluster),
+      specifiedType: const FullType(String),
     );
     yield r'name';
     yield serializers.serialize(
@@ -94,16 +92,16 @@ class _$XoV2vClusterSerializer implements PrimitiveSerializer<XoV2vCluster> {
         case r'datacenterId':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedV2vDatacenter),
-          ) as BrandedV2vDatacenter;
-          result.datacenterId.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.datacenterId = valueDes;
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedV2vCluster),
-          ) as BrandedV2vCluster;
-          result.id.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.id = valueDes;
           break;
         case r'name':
           final valueDes = serializers.deserialize(

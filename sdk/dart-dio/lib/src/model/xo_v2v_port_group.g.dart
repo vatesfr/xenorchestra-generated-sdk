@@ -8,7 +8,7 @@ part of 'xo_v2v_port_group.dart';
 
 class _$XoV2vPortGroup extends XoV2vPortGroup {
   @override
-  final BrandedV2vPortGroup id;
+  final String id;
   @override
   final String name;
   @override
@@ -59,10 +59,9 @@ class XoV2vPortGroupBuilder
     implements Builder<XoV2vPortGroup, XoV2vPortGroupBuilder> {
   _$XoV2vPortGroup? _$v;
 
-  BrandedV2vPortGroupBuilder? _id;
-  BrandedV2vPortGroupBuilder get id =>
-      _$this._id ??= BrandedV2vPortGroupBuilder();
-  set id(BrandedV2vPortGroupBuilder? id) => _$this._id = id;
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
 
   String? _name;
   String? get name => _$this._name;
@@ -79,7 +78,7 @@ class XoV2vPortGroupBuilder
   XoV2vPortGroupBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _id = $v.id.toBuilder();
+      _id = $v.id;
       _name = $v.name;
       _vlan = $v.vlan;
       _$v = null;
@@ -101,26 +100,14 @@ class XoV2vPortGroupBuilder
   XoV2vPortGroup build() => _build();
 
   _$XoV2vPortGroup _build() {
-    _$XoV2vPortGroup _$result;
-    try {
-      _$result = _$v ??
-          _$XoV2vPortGroup._(
-            id: id.build(),
-            name: BuiltValueNullFieldError.checkNotNull(
-                name, r'XoV2vPortGroup', 'name'),
-            vlan: vlan,
-          );
-    } catch (_) {
-      late String _$failedField;
-      try {
-        _$failedField = 'id';
-        id.build();
-      } catch (e) {
-        throw BuiltValueNestedFieldError(
-            r'XoV2vPortGroup', _$failedField, e.toString());
-      }
-      rethrow;
-    }
+    final _$result = _$v ??
+        _$XoV2vPortGroup._(
+          id: BuiltValueNullFieldError.checkNotNull(
+              id, r'XoV2vPortGroup', 'id'),
+          name: BuiltValueNullFieldError.checkNotNull(
+              name, r'XoV2vPortGroup', 'name'),
+          vlan: vlan,
+        );
     replace(_$result);
     return _$result;
   }

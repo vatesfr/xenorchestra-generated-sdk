@@ -35,12 +35,12 @@ class TestXenApiPool(unittest.TestCase):
         model = XenApiPool()
         if include_optional:
             return XenApiPool(
-                ref = None,
+                ref = '',
                 allowed_operations = [
                     'apply_updates'
                     ],
                 blobs = {
-                    'key' : null
+                    'key' : ''
                     },
                 client_certificate_auth_enabled = True,
                 client_certificate_auth_name = '',
@@ -70,9 +70,9 @@ class TestXenApiPool(unittest.TestCase):
                 last_update_sync = '',
                 live_patching_disabled = True,
                 local_auth_max_threads = 1.337,
-                master = None,
+                master = '',
                 metadata_vdis = [
-                    null
+                    ''
                     ],
                 migration_compression = True,
                 name_description = '',
@@ -82,7 +82,7 @@ class TestXenApiPool(unittest.TestCase):
                 redo_log_enabled = True,
                 redo_log_vdi = None,
                 repositories = [
-                    null
+                    ''
                     ],
                 repository_proxy_password = None,
                 repository_proxy_url = '',
@@ -109,12 +109,12 @@ class TestXenApiPool(unittest.TestCase):
             )
         else:
             return XenApiPool(
-                ref = None,
+                ref = '',
                 allowed_operations = [
                     'apply_updates'
                     ],
                 blobs = {
-                    'key' : null
+                    'key' : ''
                     },
                 coordinator_bias = True,
                 cpu_info = xenorchestra_client.models.record_string/string_.Record_string.string_(),
@@ -134,9 +134,9 @@ class TestXenApiPool(unittest.TestCase):
                     ''
                     ],
                 health_check_config = xenorchestra_client.models.record_string/string_.Record_string.string_(),
-                master = None,
+                master = '',
                 metadata_vdis = [
-                    null
+                    ''
                     ],
                 name_description = '',
                 name_label = '',

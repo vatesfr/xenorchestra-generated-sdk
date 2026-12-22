@@ -51,7 +51,7 @@ class _$XoTask extends XoTask {
   @override
   final double? end;
   @override
-  final BrandedTask id;
+  final String id;
   @override
   final BuiltList<PartialUnbrandXoBackupLogInfosInner>? infos;
   @override
@@ -171,9 +171,9 @@ class XoTaskBuilder implements Builder<XoTask, XoTaskBuilder> {
   double? get end => _$this._end;
   set end(double? end) => _$this._end = end;
 
-  BrandedTaskBuilder? _id;
-  BrandedTaskBuilder get id => _$this._id ??= BrandedTaskBuilder();
-  set id(BrandedTaskBuilder? id) => _$this._id = id;
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
 
   ListBuilder<PartialUnbrandXoBackupLogInfosInner>? _infos;
   ListBuilder<PartialUnbrandXoBackupLogInfosInner> get infos =>
@@ -229,7 +229,7 @@ class XoTaskBuilder implements Builder<XoTask, XoTaskBuilder> {
       _abortionRequestedAt = $v.abortionRequestedAt;
       _data = $v.data;
       _end = $v.end;
-      _id = $v.id.toBuilder();
+      _id = $v.id;
       _infos = $v.infos?.toBuilder();
       _progress = $v.progress;
       _properties = $v.properties.toBuilder();
@@ -265,7 +265,7 @@ class XoTaskBuilder implements Builder<XoTask, XoTaskBuilder> {
             abortionRequestedAt: abortionRequestedAt,
             data: data,
             end: end,
-            id: id.build(),
+            id: BuiltValueNullFieldError.checkNotNull(id, r'XoTask', 'id'),
             infos: _infos?.build(),
             progress: progress,
             properties: properties.build(),
@@ -281,8 +281,6 @@ class XoTaskBuilder implements Builder<XoTask, XoTaskBuilder> {
     } catch (_) {
       late String _$failedField;
       try {
-        _$failedField = 'id';
-        id.build();
         _$failedField = 'infos';
         _infos?.build();
 

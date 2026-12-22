@@ -7,11 +7,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **capacity** | **float** |  | 
 **chain_paths** | **List[str]** |  | 
-**datastore_id** | [**BrandedV2vDatastore**](BrandedV2vDatastore.md) |  | 
+**datastore_id** | **str** |  | 
 **datastore_url** | **str** |  | [optional] 
 **is_encrypted** | **bool** |  | 
 **is_rdm** | **bool** |  | 
-**key** | [**BrandedV2vDisk**](BrandedV2vDisk.md) |  | 
+**key** | **str** |  | 
 **label** | **str** |  | 
 **mode** | [**V2VDISKMODE**](V2VDISKMODE.md) |  | 
 

@@ -14,25 +14,21 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct XoV2vHost {
     #[serde(rename = "clusterId", skip_serializing_if = "Option::is_none")]
-    pub cluster_id: Option<Box<models::BrandedV2vCluster>>,
+    pub cluster_id: Option<String>,
     #[serde(rename = "datacenterId")]
-    pub datacenter_id: Box<models::BrandedV2vDatacenter>,
+    pub datacenter_id: String,
     #[serde(rename = "id")]
-    pub id: Box<models::BrandedV2vHost>,
+    pub id: String,
     #[serde(rename = "name")]
     pub name: String,
 }
 
 impl XoV2vHost {
-    pub fn new(
-        datacenter_id: models::BrandedV2vDatacenter,
-        id: models::BrandedV2vHost,
-        name: String,
-    ) -> XoV2vHost {
+    pub fn new(datacenter_id: String, id: String, name: String) -> XoV2vHost {
         XoV2vHost {
             cluster_id: None,
-            datacenter_id: Box::new(datacenter_id),
-            id: Box::new(id),
+            datacenter_id,
+            id,
             name,
         }
     }

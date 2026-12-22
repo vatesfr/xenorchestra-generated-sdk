@@ -8,9 +8,9 @@ part of 'xo_v2v_cluster.dart';
 
 class _$XoV2vCluster extends XoV2vCluster {
   @override
-  final BrandedV2vDatacenter datacenterId;
+  final String datacenterId;
   @override
-  final BrandedV2vCluster id;
+  final String id;
   @override
   final String name;
 
@@ -60,15 +60,13 @@ class XoV2vClusterBuilder
     implements Builder<XoV2vCluster, XoV2vClusterBuilder> {
   _$XoV2vCluster? _$v;
 
-  BrandedV2vDatacenterBuilder? _datacenterId;
-  BrandedV2vDatacenterBuilder get datacenterId =>
-      _$this._datacenterId ??= BrandedV2vDatacenterBuilder();
-  set datacenterId(BrandedV2vDatacenterBuilder? datacenterId) =>
-      _$this._datacenterId = datacenterId;
+  String? _datacenterId;
+  String? get datacenterId => _$this._datacenterId;
+  set datacenterId(String? datacenterId) => _$this._datacenterId = datacenterId;
 
-  BrandedV2vClusterBuilder? _id;
-  BrandedV2vClusterBuilder get id => _$this._id ??= BrandedV2vClusterBuilder();
-  set id(BrandedV2vClusterBuilder? id) => _$this._id = id;
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
 
   String? _name;
   String? get name => _$this._name;
@@ -81,8 +79,8 @@ class XoV2vClusterBuilder
   XoV2vClusterBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _datacenterId = $v.datacenterId.toBuilder();
-      _id = $v.id.toBuilder();
+      _datacenterId = $v.datacenterId;
+      _id = $v.id;
       _name = $v.name;
       _$v = null;
     }
@@ -103,28 +101,14 @@ class XoV2vClusterBuilder
   XoV2vCluster build() => _build();
 
   _$XoV2vCluster _build() {
-    _$XoV2vCluster _$result;
-    try {
-      _$result = _$v ??
-          _$XoV2vCluster._(
-            datacenterId: datacenterId.build(),
-            id: id.build(),
-            name: BuiltValueNullFieldError.checkNotNull(
-                name, r'XoV2vCluster', 'name'),
-          );
-    } catch (_) {
-      late String _$failedField;
-      try {
-        _$failedField = 'datacenterId';
-        datacenterId.build();
-        _$failedField = 'id';
-        id.build();
-      } catch (e) {
-        throw BuiltValueNestedFieldError(
-            r'XoV2vCluster', _$failedField, e.toString());
-      }
-      rethrow;
-    }
+    final _$result = _$v ??
+        _$XoV2vCluster._(
+          datacenterId: BuiltValueNullFieldError.checkNotNull(
+              datacenterId, r'XoV2vCluster', 'datacenterId'),
+          id: BuiltValueNullFieldError.checkNotNull(id, r'XoV2vCluster', 'id'),
+          name: BuiltValueNullFieldError.checkNotNull(
+              name, r'XoV2vCluster', 'name'),
+        );
     replace(_$result);
     return _$result;
   }

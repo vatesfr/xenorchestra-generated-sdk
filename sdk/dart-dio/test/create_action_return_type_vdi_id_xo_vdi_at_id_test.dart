@@ -12,7 +12,7 @@ void main() {
       // TODO
     });
 
-    // BrandedVDI vdiId
+    // String vdiId
     test('to test the property `vdiId`', () async {
       // TODO
     });

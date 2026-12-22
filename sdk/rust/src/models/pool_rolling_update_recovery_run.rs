@@ -20,9 +20,9 @@ pub struct PoolRollingUpdateRecoveryRun {
     pub finished_at: Option<String>,
     /// Construct a type with a set of properties K of type T
     #[serde(rename = "haltedPinnedVms")]
-    pub halted_pinned_vms: std::collections::HashMap<String, models::BrandedHost>,
+    pub halted_pinned_vms: std::collections::HashMap<String, String>,
     #[serde(rename = "hostOrder", skip_serializing_if = "Option::is_none")]
-    pub host_order: Option<Vec<models::BrandedHost>>,
+    pub host_order: Option<Vec<String>>,
     /// Construct a type with a set of properties K of type T
     #[serde(rename = "hosts")]
     pub hosts: std::collections::HashMap<String, models::PoolRollingUpdateRecoveryHost>,
@@ -36,7 +36,7 @@ pub struct PoolRollingUpdateRecoveryRun {
     #[serde(rename = "planChange", skip_serializing_if = "Option::is_none")]
     pub plan_change: Option<Box<models::PoolRollingUpdateRecoveryPlanChange>>,
     #[serde(rename = "poolId")]
-    pub pool_id: Box<models::BrandedPool>,
+    pub pool_id: String,
     /// whether a resume would be accepted: run failed, interrupted or awaiting the acceptance of operator changes
     #[serde(rename = "resumable", skip_serializing_if = "Option::is_none")]
     pub resumable: Option<bool>,
@@ -48,7 +48,7 @@ pub struct PoolRollingUpdateRecoveryRun {
     #[serde(rename = "status")]
     pub status: Status,
     #[serde(rename = "taskId", skip_serializing_if = "Option::is_none")]
-    pub task_id: Option<Box<models::BrandedTask>>,
+    pub task_id: Option<String>,
     /// empty while the run is live, absent when the current state of the pool could not be read
     #[serde(rename = "unrestoredItems", skip_serializing_if = "Option::is_none")]
     pub unrestored_items: Option<Vec<models::PoolRollingUpdateRecoveryUnrestoredItem>>,
@@ -62,11 +62,11 @@ pub struct PoolRollingUpdateRecoveryRun {
 
 impl PoolRollingUpdateRecoveryRun {
     pub fn new(
-        halted_pinned_vms: std::collections::HashMap<String, models::BrandedHost>,
+        halted_pinned_vms: std::collections::HashMap<String, String>,
         hosts: std::collections::HashMap<String, models::PoolRollingUpdateRecoveryHost>,
         last_error: Option<models::PoolRollingUpdateRecoveryError>,
         operator_changes: Vec<models::PoolRollingUpdateRecoveryOperatorChange>,
-        pool_id: models::BrandedPool,
+        pool_id: String,
         run_id: String,
         started_at: String,
         status: Status,
@@ -83,7 +83,7 @@ impl PoolRollingUpdateRecoveryRun {
             last_error,
             operator_changes,
             plan_change: None,
-            pool_id: Box::new(pool_id),
+            pool_id,
             resumable: None,
             run_id,
             started_at,

@@ -12,68 +12,10 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct XenApiPoolRepositoryProxyPassword {
-    #[serde(rename = "undefined", skip_serializing_if = "Option::is_none")]
-    pub undefined: Option<Undefined>,
-}
+pub struct XenApiPoolRepositoryProxyPassword {}
 
 impl XenApiPoolRepositoryProxyPassword {
     pub fn new() -> XenApiPoolRepositoryProxyPassword {
-        XenApiPoolRepositoryProxyPassword { undefined: None }
-    }
-}
-///
-#[derive(Clone, Debug, Eq, PartialEq, Ord, PartialOrd, Hash)]
-pub enum Undefined {
-    Secret,
-    UnknownValue(String),
-}
-impl Undefined {
-    pub fn as_str(&self) -> &str {
-        match self {
-            Self::Secret => "secret",
-            Self::UnknownValue(value) => value,
-        }
-    }
-}
-impl From<String> for Undefined {
-    fn from(value: String) -> Self {
-        match value.as_str() {
-            "secret" => Self::Secret,
-            _ => Self::UnknownValue(value),
-        }
-    }
-}
-impl From<&str> for Undefined {
-    fn from(value: &str) -> Self {
-        Self::from(value.to_owned())
-    }
-}
-impl std::fmt::Display for Undefined {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(self.as_str())
-    }
-}
-impl Serialize for Undefined {
-    fn serialize<S: serde::Serializer>(
-        &self,
-        serializer: S,
-    ) -> std::result::Result<S::Ok, S::Error> {
-        serializer.serialize_str(self.as_str())
-    }
-}
-impl<'de> Deserialize<'de> for Undefined {
-    fn deserialize<D: serde::Deserializer<'de>>(
-        deserializer: D,
-    ) -> std::result::Result<Self, D::Error> {
-        Ok(Self::from(
-            <std::string::String as Deserialize>::deserialize(deserializer)?,
-        ))
-    }
-}
-
-impl Default for Undefined {
-    fn default() -> Undefined {
-        Self::Secret
+        XenApiPoolRepositoryProxyPassword {}
     }
 }

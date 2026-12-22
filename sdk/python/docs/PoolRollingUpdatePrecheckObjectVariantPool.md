@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**BrandedPool**](BrandedPool.md) |  | 
+**id** | **str** |  | 
 **reason** | **str** |  | [optional] 
 **type** | **str** |  | 
 

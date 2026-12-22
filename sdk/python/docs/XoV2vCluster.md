@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**datacenter_id** | [**BrandedV2vDatacenter**](BrandedV2vDatacenter.md) |  | 
-**id** | [**BrandedV2vCluster**](BrandedV2vCluster.md) |  | 
+**datacenter_id** | **str** |  | 
+**id** | **str** |  | 
 **name** | **str** |  | 
 
 ## Example

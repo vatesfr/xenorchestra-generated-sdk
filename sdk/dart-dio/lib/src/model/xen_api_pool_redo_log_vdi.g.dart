@@ -6,32 +6,6 @@ part of 'xen_api_pool_redo_log_vdi.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-const XenApiPoolRedoLogVdiUndefinedEnum
-    _$xenApiPoolRedoLogVdiUndefinedEnum_VDI =
-    const XenApiPoolRedoLogVdiUndefinedEnum._('VDI');
-const XenApiPoolRedoLogVdiUndefinedEnum
-    _$xenApiPoolRedoLogVdiUndefinedEnum_unknownDefaultOpenApi =
-    const XenApiPoolRedoLogVdiUndefinedEnum._('unknownDefaultOpenApi');
-
-XenApiPoolRedoLogVdiUndefinedEnum _$xenApiPoolRedoLogVdiUndefinedEnumValueOf(
-    String name) {
-  switch (name) {
-    case 'VDI':
-      return _$xenApiPoolRedoLogVdiUndefinedEnum_VDI;
-    case 'unknownDefaultOpenApi':
-      return _$xenApiPoolRedoLogVdiUndefinedEnum_unknownDefaultOpenApi;
-    default:
-      throw ArgumentError(name);
-  }
-}
-
-final BuiltSet<XenApiPoolRedoLogVdiUndefinedEnum>
-    _$xenApiPoolRedoLogVdiUndefinedEnumValues = BuiltSet<
-        XenApiPoolRedoLogVdiUndefinedEnum>(const <XenApiPoolRedoLogVdiUndefinedEnum>[
-  _$xenApiPoolRedoLogVdiUndefinedEnum_VDI,
-  _$xenApiPoolRedoLogVdiUndefinedEnum_unknownDefaultOpenApi,
-]);
-
 class _$XenApiPoolRedoLogVdi extends XenApiPoolRedoLogVdi {
   @override
   final AnyOf anyOf;

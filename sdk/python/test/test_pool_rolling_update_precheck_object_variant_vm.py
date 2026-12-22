@@ -41,13 +41,13 @@ class TestPoolRollingUpdatePrecheckObjectVariantVM(unittest.TestCase):
                         ], 
                     field = 'platform', 
                     value = '', ),
-                id = None,
+                id = '',
                 reason = '',
                 type = 'VM'
             )
         else:
             return PoolRollingUpdatePrecheckObjectVariantVM(
-                id = None,
+                id = '',
                 type = 'VM',
         )
         """

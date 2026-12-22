@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**BrandedVM**](BrandedVM.md) |  | 
+**id** | **str** |  | 
 **reason** | **str** |  | [optional] 
 **type** | **str** |  | 
 **hvm_serial** | [**InvalidHvmSerial**](InvalidHvmSerial.md) |  | [optional] 

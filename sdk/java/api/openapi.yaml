@@ -32779,345 +32779,67 @@ components:
     BenchmarkRepositoryResult:
       $ref: "#/components/schemas/Awaited_ReturnType_XoApp-at-testRemote__"
     Branded_Certificate_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - Certificate
-            nullable: false
-            type: string
-        type: object
+      type: string
     Branded_Feature_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - Feature
-            nullable: false
-            type: string
-        type: object
+      type: string
     Branded_PBD_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - PBD
-            nullable: false
-            type: string
-        type: object
+      type: string
     Branded_PCI_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - PCI
-            nullable: false
-            type: string
-        type: object
+      type: string
     Branded_PGPU_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - PGPU
-            nullable: false
-            type: string
-        type: object
+      type: string
     Branded_PIF_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - PIF
-            nullable: false
-            type: string
-        type: object
-      example:
-        undefined: PIF
+      type: string
     Branded_PUSB_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - PUSB
-            nullable: false
-            type: string
-        type: object
+      type: string
     Branded_Repository_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - Repository
-            nullable: false
-            type: string
-        type: object
+      type: string
     Branded_SR_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - SR
-            nullable: false
-            type: string
-        type: object
+      type: string
     Branded_VDI_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - VDI
-            nullable: false
-            type: string
-        type: object
-      example:
-        undefined: VDI
+      type: string
     Branded_VM_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - VM
-            nullable: false
-            type: string
-        type: object
-      example:
-        undefined: VM
+      type: string
     Branded_blob_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - blob
-            nullable: false
-            type: string
-        type: object
+      type: string
     Branded_host_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - host
-            nullable: false
-            type: string
-        type: object
-      example:
-        undefined: host
+      type: string
     Branded_host_cpu_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - host_cpu
-            nullable: false
-            type: string
-        type: object
+      type: string
     Branded_host_crashdump_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - host_crashdump
-            nullable: false
-            type: string
-        type: object
+      type: string
     Branded_host_metrics_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - host_metrics
-            nullable: false
-            type: string
-        type: object
+      type: string
     Branded_host_patch_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - host_patch
-            nullable: false
-            type: string
-        type: object
+      type: string
     Branded_pool_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - pool
-            nullable: false
-            type: string
-        type: object
-      example:
-        undefined: pool
+      type: string
     Branded_pool_update_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - pool_update
-            nullable: false
-            type: string
-        type: object
+      type: string
     Branded_schedule_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - schedule
-            nullable: false
-            type: string
-        type: object
+      type: string
     Branded_secret_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - secret
-            nullable: false
-            type: string
-        type: object
+      type: string
     Branded_task_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - task
-            nullable: false
-            type: string
-        type: object
-      example:
-        undefined: task
+      type: string
     Branded_v2v-cluster_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - v2v-cluster
-            nullable: false
-            type: string
-        type: object
-      example:
-        undefined: v2v-cluster
+      type: string
     Branded_v2v-datacenter_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - v2v-datacenter
-            nullable: false
-            type: string
-        type: object
-      example:
-        undefined: v2v-datacenter
+      type: string
     Branded_v2v-datastore_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - v2v-datastore
-            nullable: false
-            type: string
-        type: object
-      example:
-        undefined: v2v-datastore
+      type: string
     Branded_v2v-disk_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - v2v-disk
-            nullable: false
-            type: string
-        type: object
-      example:
-        undefined: v2v-disk
+      type: string
     Branded_v2v-host_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - v2v-host
-            nullable: false
-            type: string
-        type: object
-      example:
-        undefined: v2v-host
+      type: string
     Branded_v2v-nic_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - v2v-nic
-            nullable: false
-            type: string
-        type: object
-      example:
-        undefined: v2v-nic
+      type: string
     Branded_v2v-port-group_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - v2v-port-group
-            nullable: false
-            type: string
-        type: object
-      example:
-        undefined: v2v-port-group
+      type: string
     Branded_v2v-vm_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - v2v-vm
-            nullable: false
-            type: string
-        type: object
-      example:
-        undefined: v2v-vm
+      type: string
     Branded_xo-backup-disk-partition_:
-      allOf:
-      - type: string
-      - properties:
-          undefined:
-            enum:
-            - xo-backup-disk-partition
-            nullable: false
-            type: string
-        type: object
-      example:
-        undefined: xo-backup-disk-partition
+      type: string
     ChangeUserPasswordRequestBody:
       additionalProperties: false
       example:
@@ -38828,12 +38550,10 @@ components:
         id: id
         liftedBy: acceptCurrentStateAsBaseline
         objects:
-        - id:
-            undefined: host
+        - id: id
           reason: reason
           type: host
-        - id:
-            undefined: host
+        - id: id
           reason: reason
           type: host
         result: passed
@@ -38876,13 +38596,12 @@ components:
       - $ref: "#/components/schemas/PoolRollingUpdatePrecheckObjectVariantVM"
     PoolRollingUpdatePrecheckObjectVariantHost:
       example:
-        id:
-          undefined: host
+        id: id
         reason: reason
         type: host
       properties:
         id:
-          $ref: "#/components/schemas/Branded_host_"
+          type: string
         reason:
           type: string
         type:
@@ -38912,7 +38631,7 @@ components:
     PoolRollingUpdatePrecheckObjectVariantPool:
       properties:
         id:
-          $ref: "#/components/schemas/Branded_pool_"
+          type: string
         reason:
           type: string
         type:
@@ -38927,7 +38646,7 @@ components:
     PoolRollingUpdatePrecheckObjectVariantSchedule:
       properties:
         id:
-          $ref: "#/components/schemas/Branded_schedule_"
+          type: string
         reason:
           type: string
         type:
@@ -38944,7 +38663,7 @@ components:
         hvmSerial:
           $ref: "#/components/schemas/InvalidHvmSerial"
         id:
-          $ref: "#/components/schemas/Branded_VM_"
+          type: string
         reason:
           type: string
         type:
@@ -38967,7 +38686,7 @@ components:
         blockedReason:
           type: string
         poolId:
-          $ref: "#/components/schemas/Branded_pool_"
+          type: string
         runId:
           type: string
         status:
@@ -39100,8 +38819,8 @@ components:
         \ it started, or hosts new to the pool"
       example:
         addedHostIds:
-        - undefined: host
-        - undefined: host
+        - null
+        - null
         attempt: 6.027456183070403
       properties:
         addedHostIds:
@@ -39123,11 +38842,10 @@ components:
         attempt: 0.8008281904610115
         finishedAt: finishedAt
         haltedPinnedVms:
-          key:
-            undefined: host
+          key: null
         hostOrder:
-        - undefined: host
-        - undefined: host
+        - null
+        - null
         hosts:
           key:
             lastError: ""
@@ -39176,17 +38894,15 @@ components:
           type: ha
         planChange:
           addedHostIds:
-          - undefined: host
-          - undefined: host
+          - null
+          - null
           attempt: 6.027456183070403
-        poolId:
-          undefined: pool
+        poolId: poolId
         resumable: true
         runId: runId
         startedAt: startedAt
         status: preparing
-        taskId:
-          undefined: task
+        taskId: taskId
         unrestoredItems:
         - id: id
           name: name
@@ -39199,19 +38915,15 @@ components:
         updatedAt: updatedAt
         variant: xcp
         vmConflicts:
-        - hostId:
-            undefined: host
+        - hostId: hostId
           message: message
           reason: stopped
-          vmId:
-            undefined: VM
+          vmId: vmId
           vmName: vmName
-        - hostId:
-            undefined: host
+        - hostId: hostId
           message: message
           reason: stopped
-          vmId:
-            undefined: VM
+          vmId: vmId
           vmName: vmName
       properties:
         attempt:
@@ -39252,7 +38964,7 @@ components:
         planChange:
           $ref: "#/components/schemas/PoolRollingUpdateRecoveryPlanChange"
         poolId:
-          $ref: "#/components/schemas/Branded_pool_"
+          type: string
         resumable:
           description: "whether a resume would be accepted: run failed, interrupted\
             \ or awaiting the acceptance of operator changes"
@@ -39275,7 +38987,7 @@ components:
           - awaiting-acceptance
           type: string
         taskId:
-          $ref: "#/components/schemas/Branded_task_"
+          type: string
         unrestoredItems:
           description: "empty while the run is live, absent when the current state\
             \ of the pool could not be read"
@@ -39370,16 +39082,14 @@ components:
       description: a VM the last migrate back of the run could not bring to its original
         host
       example:
-        hostId:
-          undefined: host
+        hostId: hostId
         message: message
         reason: stopped
-        vmId:
-          undefined: VM
+        vmId: vmId
         vmName: vmName
       properties:
         hostId:
-          $ref: "#/components/schemas/Branded_host_"
+          type: string
         message:
           description: "XAPI error of the last migration, `migration-failed` only"
           type: string
@@ -39392,7 +39102,7 @@ components:
           - migration-failed
           type: string
         vmId:
-          $ref: "#/components/schemas/Branded_VM_"
+          type: string
         vmName:
           description: unknown for a VM deleted before the run could read it
           type: string
@@ -46998,8 +46708,7 @@ components:
         - abortionRequestedAt: 1.4658129805029452
           data: "{}"
           end: 5.962133916683182
-          id:
-            undefined: task
+          id: id
           infos:
           - data: ""
             message: message
@@ -47032,8 +46741,7 @@ components:
         - abortionRequestedAt: 1.4658129805029452
           data: "{}"
           end: 5.962133916683182
-          id:
-            undefined: task
+          id: id
           infos:
           - data: ""
             message: message
@@ -47317,23 +47025,21 @@ components:
           description: description
           guidance: guidance
           hosts:
-          - undefined: host
-          - undefined: host
+          - null
+          - null
           name: name
           size: 2.027123023002322
-          vdi:
-            undefined: VDI
+          vdi: vdi
           version: version
         - author: author
           description: description
           guidance: guidance
           hosts:
-          - undefined: host
-          - undefined: host
+          - null
+          - null
           name: name
           size: 2.027123023002322
-          vdi:
-            undefined: VDI
+          vdi: vdi
           version: version
         tags:
         - tags
@@ -47892,8 +47598,8 @@ components:
         attached: true
         bondMaster: bondMaster
         bondSlaves:
-        - undefined: PIF
-        - undefined: PIF
+        - null
+        - null
         carrier: true
         device: device
         deviceName: deviceName
@@ -48557,8 +48263,7 @@ components:
         - abortionRequestedAt: 1.4658129805029452
           data: "{}"
           end: 5.962133916683182
-          id:
-            undefined: task
+          id: id
           infos:
           - data: ""
             message: message
@@ -48591,8 +48296,7 @@ components:
         - abortionRequestedAt: 1.4658129805029452
           data: "{}"
           end: 5.962133916683182
-          id:
-            undefined: task
+          id: id
           infos:
           - data: ""
             message: message
@@ -54608,7 +54312,7 @@ components:
       additionalProperties: false
       properties:
         $ref:
-          $ref: "#/components/schemas/Branded_host_"
+          type: string
         API_version_major:
           format: double
           type: number
@@ -54767,7 +54471,7 @@ components:
           format: double
           type: number
         metrics:
-          $ref: "#/components/schemas/Branded_host_metrics_"
+          type: string
         multipathing:
           type: boolean
         name_description:
@@ -54905,7 +54609,7 @@ components:
       additionalProperties: false
       properties:
         $ref:
-          $ref: "#/components/schemas/Branded_pool_"
+          type: string
         allowed_operations:
           items:
             $ref: "#/components/schemas/POOL_ALLOWED_OPERATIONS"
@@ -54992,7 +54696,7 @@ components:
           format: double
           type: number
         master:
-          $ref: "#/components/schemas/Branded_host_"
+          type: string
         metadata_VDIs:
           items:
             $ref: "#/components/schemas/Branded_VDI_"
@@ -55456,15 +55160,14 @@ components:
       type: object
     XoBackupDiskPartition:
       example:
-        id:
-          undefined: xo-backup-disk-partition
+        id: id
         name: name
         size: 0.8008281904610115
         start: 6.027456183070403
         type: XoBackupDiskPartition_type
       properties:
         id:
-          $ref: "#/components/schemas/Branded_xo-backup-disk-partition_"
+          type: string
         name:
           type: string
         size:
@@ -56070,8 +55773,7 @@ components:
         abortionRequestedAt: 1.4658129805029452
         data: "{}"
         end: 5.962133916683182
-        id:
-          undefined: task
+        id: id
         infos:
         - data: ""
           message: message
@@ -56114,7 +55816,7 @@ components:
           format: double
           type: number
         id:
-          $ref: "#/components/schemas/Branded_task_"
+          type: string
         infos:
           items:
             $ref: "#/components/schemas/Partial_Unbrand_XoBackupLog___infos_inner"
@@ -56527,16 +56229,14 @@ components:
       type: object
     XoV2vCluster:
       example:
-        datacenterId:
-          undefined: v2v-datacenter
-        id:
-          undefined: v2v-cluster
+        datacenterId: datacenterId
+        id: id
         name: name
       properties:
         datacenterId:
-          $ref: "#/components/schemas/Branded_v2v-datacenter_"
+          type: string
         id:
-          $ref: "#/components/schemas/Branded_v2v-cluster_"
+          type: string
         name:
           type: string
       required:
@@ -56546,12 +56246,11 @@ components:
       type: object
     XoV2vDatacenter:
       example:
-        id:
-          undefined: v2v-datacenter
+        id: id
         name: name
       properties:
         id:
-          $ref: "#/components/schemas/Branded_v2v-datacenter_"
+          type: string
         name:
           type: string
       required:
@@ -56563,10 +56262,9 @@ components:
         capacity: 0.8008281904610115
         free: 6.027456183070403
         hostIds:
-        - undefined: v2v-host
-        - undefined: v2v-host
-        id:
-          undefined: v2v-datastore
+        - null
+        - null
+        id: id
         name: name
         type: type
       properties:
@@ -56581,7 +56279,7 @@ components:
             $ref: "#/components/schemas/Branded_v2v-host_"
           type: array
         id:
-          $ref: "#/components/schemas/Branded_v2v-datastore_"
+          type: string
         name:
           type: string
         type:
@@ -56600,13 +56298,11 @@ components:
         chainPaths:
         - chainPaths
         - chainPaths
-        datastoreId:
-          undefined: v2v-datastore
+        datastoreId: datastoreId
         datastoreUrl: datastoreUrl
         isEncrypted: true
         isRdm: true
-        key:
-          undefined: v2v-disk
+        key: key
         label: label
         mode: persistent
       properties:
@@ -56618,7 +56314,7 @@ components:
             type: string
           type: array
         datastoreId:
-          $ref: "#/components/schemas/Branded_v2v-datastore_"
+          type: string
         datastoreUrl:
           type: string
         isEncrypted:
@@ -56626,7 +56322,7 @@ components:
         isRdm:
           type: boolean
         key:
-          $ref: "#/components/schemas/Branded_v2v-disk_"
+          type: string
         label:
           type: string
         mode:
@@ -56643,20 +56339,17 @@ components:
       type: object
     XoV2vHost:
       example:
-        clusterId:
-          undefined: v2v-cluster
-        datacenterId:
-          undefined: v2v-datacenter
-        id:
-          undefined: v2v-host
+        clusterId: clusterId
+        datacenterId: datacenterId
+        id: id
         name: name
       properties:
         clusterId:
-          $ref: "#/components/schemas/Branded_v2v-cluster_"
+          type: string
         datacenterId:
-          $ref: "#/components/schemas/Branded_v2v-datacenter_"
+          type: string
         id:
-          $ref: "#/components/schemas/Branded_v2v-host_"
+          type: string
         name:
           type: string
       required:
@@ -56667,65 +56360,49 @@ components:
     XoV2vInventory:
       example:
         clusters:
-        - datacenterId:
-            undefined: v2v-datacenter
-          id:
-            undefined: v2v-cluster
+        - datacenterId: datacenterId
+          id: id
           name: name
-        - datacenterId:
-            undefined: v2v-datacenter
-          id:
-            undefined: v2v-cluster
+        - datacenterId: datacenterId
+          id: id
           name: name
         datacenters:
-        - id:
-            undefined: v2v-datacenter
+        - id: id
           name: name
-        - id:
-            undefined: v2v-datacenter
+        - id: id
           name: name
         datastores:
         - capacity: 0.8008281904610115
           free: 6.027456183070403
           hostIds:
-          - undefined: v2v-host
-          - undefined: v2v-host
-          id:
-            undefined: v2v-datastore
+          - null
+          - null
+          id: id
           name: name
           type: type
         - capacity: 0.8008281904610115
           free: 6.027456183070403
           hostIds:
-          - undefined: v2v-host
-          - undefined: v2v-host
-          id:
-            undefined: v2v-datastore
+          - null
+          - null
+          id: id
           name: name
           type: type
         hosts:
-        - clusterId:
-            undefined: v2v-cluster
-          datacenterId:
-            undefined: v2v-datacenter
-          id:
-            undefined: v2v-host
+        - clusterId: clusterId
+          datacenterId: datacenterId
+          id: id
           name: name
-        - clusterId:
-            undefined: v2v-cluster
-          datacenterId:
-            undefined: v2v-datacenter
-          id:
-            undefined: v2v-host
+        - clusterId: clusterId
+          datacenterId: datacenterId
+          id: id
           name: name
         instanceUuid: instanceUuid
         portGroups:
-        - id:
-            undefined: v2v-port-group
+        - id: id
           name: name
           vlan: 1.4658129805029452
-        - id:
-            undefined: v2v-port-group
+        - id: id
           name: name
           vlan: 1.4658129805029452
         product: product
@@ -56733,115 +56410,95 @@ components:
         vms:
         - currentSnapshotId: currentSnapshotId
           datastoreIds:
-          - undefined: v2v-datastore
-          - undefined: v2v-datastore
+          - null
+          - null
           description: description
           disks:
           - capacity: 5.962133916683182
             chainPaths:
             - chainPaths
             - chainPaths
-            datastoreId:
-              undefined: v2v-datastore
+            datastoreId: datastoreId
             datastoreUrl: datastoreUrl
             isEncrypted: true
             isRdm: true
-            key:
-              undefined: v2v-disk
+            key: key
             label: label
             mode: persistent
           - capacity: 5.962133916683182
             chainPaths:
             - chainPaths
             - chainPaths
-            datastoreId:
-              undefined: v2v-datastore
+            datastoreId: datastoreId
             datastoreUrl: datastoreUrl
             isEncrypted: true
             isRdm: true
-            key:
-              undefined: v2v-disk
+            key: key
             label: label
             mode: persistent
           firmware: bios
-          hostId:
-            undefined: v2v-host
-          id:
-            undefined: v2v-vm
+          hostId: hostId
+          id: id
           instanceUuid: instanceUuid
           memory: 5.637376656633329
           nCpus: 2.3021358869347655
           name: name
           nics:
-          - key:
-              undefined: v2v-nic
+          - key: key
             label: label
             macAddress: macAddress
-            portGroupId:
-              undefined: v2v-port-group
-          - key:
-              undefined: v2v-nic
+            portGroupId: portGroupId
+          - key: key
             label: label
             macAddress: macAddress
-            portGroupId:
-              undefined: v2v-port-group
+            portGroupId: portGroupId
           powerState: suspended
           secureBoot: true
           snapshotCount: 7.061401241503109
         - currentSnapshotId: currentSnapshotId
           datastoreIds:
-          - undefined: v2v-datastore
-          - undefined: v2v-datastore
+          - null
+          - null
           description: description
           disks:
           - capacity: 5.962133916683182
             chainPaths:
             - chainPaths
             - chainPaths
-            datastoreId:
-              undefined: v2v-datastore
+            datastoreId: datastoreId
             datastoreUrl: datastoreUrl
             isEncrypted: true
             isRdm: true
-            key:
-              undefined: v2v-disk
+            key: key
             label: label
             mode: persistent
           - capacity: 5.962133916683182
             chainPaths:
             - chainPaths
             - chainPaths
-            datastoreId:
-              undefined: v2v-datastore
+            datastoreId: datastoreId
             datastoreUrl: datastoreUrl
             isEncrypted: true
             isRdm: true
-            key:
-              undefined: v2v-disk
+            key: key
             label: label
             mode: persistent
           firmware: bios
-          hostId:
-            undefined: v2v-host
-          id:
-            undefined: v2v-vm
+          hostId: hostId
+          id: id
           instanceUuid: instanceUuid
           memory: 5.637376656633329
           nCpus: 2.3021358869347655
           name: name
           nics:
-          - key:
-              undefined: v2v-nic
+          - key: key
             label: label
             macAddress: macAddress
-            portGroupId:
-              undefined: v2v-port-group
-          - key:
-              undefined: v2v-nic
+            portGroupId: portGroupId
+          - key: key
             label: label
             macAddress: macAddress
-            portGroupId:
-              undefined: v2v-port-group
+            portGroupId: portGroupId
           powerState: suspended
           secureBoot: true
           snapshotCount: 7.061401241503109
@@ -56888,21 +56545,19 @@ components:
       type: object
     XoV2vNic:
       example:
-        key:
-          undefined: v2v-nic
+        key: key
         label: label
         macAddress: macAddress
-        portGroupId:
-          undefined: v2v-port-group
+        portGroupId: portGroupId
       properties:
         key:
-          $ref: "#/components/schemas/Branded_v2v-nic_"
+          type: string
         label:
           type: string
         macAddress:
           type: string
         portGroupId:
-          $ref: "#/components/schemas/Branded_v2v-port-group_"
+          type: string
       required:
       - key
       - label
@@ -56910,13 +56565,12 @@ components:
       type: object
     XoV2vPortGroup:
       example:
-        id:
-          undefined: v2v-port-group
+        id: id
         name: name
         vlan: 1.4658129805029452
       properties:
         id:
-          $ref: "#/components/schemas/Branded_v2v-port-group_"
+          type: string
         name:
           type: string
         vlan:
@@ -56969,58 +56623,48 @@ components:
       example:
         currentSnapshotId: currentSnapshotId
         datastoreIds:
-        - undefined: v2v-datastore
-        - undefined: v2v-datastore
+        - null
+        - null
         description: description
         disks:
         - capacity: 5.962133916683182
           chainPaths:
           - chainPaths
           - chainPaths
-          datastoreId:
-            undefined: v2v-datastore
+          datastoreId: datastoreId
           datastoreUrl: datastoreUrl
           isEncrypted: true
           isRdm: true
-          key:
-            undefined: v2v-disk
+          key: key
           label: label
           mode: persistent
         - capacity: 5.962133916683182
           chainPaths:
           - chainPaths
           - chainPaths
-          datastoreId:
-            undefined: v2v-datastore
+          datastoreId: datastoreId
           datastoreUrl: datastoreUrl
           isEncrypted: true
           isRdm: true
-          key:
-            undefined: v2v-disk
+          key: key
           label: label
           mode: persistent
         firmware: bios
-        hostId:
-          undefined: v2v-host
-        id:
-          undefined: v2v-vm
+        hostId: hostId
+        id: id
         instanceUuid: instanceUuid
         memory: 5.637376656633329
         nCpus: 2.3021358869347655
         name: name
         nics:
-        - key:
-            undefined: v2v-nic
+        - key: key
           label: label
           macAddress: macAddress
-          portGroupId:
-            undefined: v2v-port-group
-        - key:
-            undefined: v2v-nic
+          portGroupId: portGroupId
+        - key: key
           label: label
           macAddress: macAddress
-          portGroupId:
-            undefined: v2v-port-group
+          portGroupId: portGroupId
         powerState: suspended
         secureBoot: true
         snapshotCount: 7.061401241503109
@@ -57040,9 +56684,9 @@ components:
         firmware:
           $ref: "#/components/schemas/V2V_FIRMWARE"
         hostId:
-          $ref: "#/components/schemas/Branded_v2v-host_"
+          type: string
         id:
-          $ref: "#/components/schemas/Branded_v2v-vm_"
+          type: string
         instanceUuid:
           type: string
         memory:
@@ -58143,7 +57787,7 @@ components:
     CreateActionReturnType__vdiId_XoVdi_at_id___anyOf:
       properties:
         vdiId:
-          $ref: "#/components/schemas/Branded_VDI_"
+          type: string
       required:
       - vdiId
       type: object
@@ -58642,12 +58286,11 @@ components:
         description: description
         guidance: guidance
         hosts:
-        - undefined: host
-        - undefined: host
+        - null
+        - null
         name: name
         size: 2.027123023002322
-        vdi:
-          undefined: VDI
+        vdi: vdi
         version: version
       properties:
         author:
@@ -58666,7 +58309,7 @@ components:
           format: double
           type: number
         vdi:
-          $ref: "#/components/schemas/Branded_VDI_"
+          type: string
         version:
           type: string
       required:

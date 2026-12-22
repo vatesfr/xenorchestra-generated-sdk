@@ -79,37 +79,6 @@ __all__ = [
     "BackupArchiveDiskMount",
     "BackupArchiveType",
     "BaseCreateNetworkBody",
-    "BrandedBlob",
-    "BrandedCertificate",
-    "BrandedFeature",
-    "BrandedHost",
-    "BrandedHostCpu",
-    "BrandedHostCrashdump",
-    "BrandedHostMetrics",
-    "BrandedHostPatch",
-    "BrandedPBD",
-    "BrandedPCI",
-    "BrandedPGPU",
-    "BrandedPIF",
-    "BrandedPUSB",
-    "BrandedPool",
-    "BrandedPoolUpdate",
-    "BrandedRepository",
-    "BrandedSR",
-    "BrandedSchedule",
-    "BrandedSecret",
-    "BrandedTask",
-    "BrandedV2vCluster",
-    "BrandedV2vDatacenter",
-    "BrandedV2vDatastore",
-    "BrandedV2vDisk",
-    "BrandedV2vHost",
-    "BrandedV2vNic",
-    "BrandedV2vPortGroup",
-    "BrandedV2vVm",
-    "BrandedVDI",
-    "BrandedVM",
-    "BrandedXoBackupDiskPartition",
     "ChangeUserPasswordRequestBody",
     "ChangeVifMacRequest",
     "CleanRebootHostRequest",
@@ -1242,37 +1211,6 @@ if _typing.TYPE_CHECKING:
     from xenorchestra_client.models.backup_archive_disk_mount import BackupArchiveDiskMount as BackupArchiveDiskMount
     from xenorchestra_client.models.backup_archive_type import BackupArchiveType as BackupArchiveType
     from xenorchestra_client.models.base_create_network_body import BaseCreateNetworkBody as BaseCreateNetworkBody
-    from xenorchestra_client.models.branded_blob import BrandedBlob as BrandedBlob
-    from xenorchestra_client.models.branded_certificate import BrandedCertificate as BrandedCertificate
-    from xenorchestra_client.models.branded_feature import BrandedFeature as BrandedFeature
-    from xenorchestra_client.models.branded_host import BrandedHost as BrandedHost
-    from xenorchestra_client.models.branded_host_cpu import BrandedHostCpu as BrandedHostCpu
-    from xenorchestra_client.models.branded_host_crashdump import BrandedHostCrashdump as BrandedHostCrashdump
-    from xenorchestra_client.models.branded_host_metrics import BrandedHostMetrics as BrandedHostMetrics
-    from xenorchestra_client.models.branded_host_patch import BrandedHostPatch as BrandedHostPatch
-    from xenorchestra_client.models.branded_pbd import BrandedPBD as BrandedPBD
-    from xenorchestra_client.models.branded_pci import BrandedPCI as BrandedPCI
-    from xenorchestra_client.models.branded_pgpu import BrandedPGPU as BrandedPGPU
-    from xenorchestra_client.models.branded_pif import BrandedPIF as BrandedPIF
-    from xenorchestra_client.models.branded_pusb import BrandedPUSB as BrandedPUSB
-    from xenorchestra_client.models.branded_pool import BrandedPool as BrandedPool
-    from xenorchestra_client.models.branded_pool_update import BrandedPoolUpdate as BrandedPoolUpdate
-    from xenorchestra_client.models.branded_repository import BrandedRepository as BrandedRepository
-    from xenorchestra_client.models.branded_sr import BrandedSR as BrandedSR
-    from xenorchestra_client.models.branded_schedule import BrandedSchedule as BrandedSchedule
-    from xenorchestra_client.models.branded_secret import BrandedSecret as BrandedSecret
-    from xenorchestra_client.models.branded_task import BrandedTask as BrandedTask
-    from xenorchestra_client.models.branded_v2v_cluster import BrandedV2vCluster as BrandedV2vCluster
-    from xenorchestra_client.models.branded_v2v_datacenter import BrandedV2vDatacenter as BrandedV2vDatacenter
-    from xenorchestra_client.models.branded_v2v_datastore import BrandedV2vDatastore as BrandedV2vDatastore
-    from xenorchestra_client.models.branded_v2v_disk import BrandedV2vDisk as BrandedV2vDisk
-    from xenorchestra_client.models.branded_v2v_host import BrandedV2vHost as BrandedV2vHost
-    from xenorchestra_client.models.branded_v2v_nic import BrandedV2vNic as BrandedV2vNic
-    from xenorchestra_client.models.branded_v2v_port_group import BrandedV2vPortGroup as BrandedV2vPortGroup
-    from xenorchestra_client.models.branded_v2v_vm import BrandedV2vVm as BrandedV2vVm
-    from xenorchestra_client.models.branded_vdi import BrandedVDI as BrandedVDI
-    from xenorchestra_client.models.branded_vm import BrandedVM as BrandedVM
-    from xenorchestra_client.models.branded_xo_backup_disk_partition import BrandedXoBackupDiskPartition as BrandedXoBackupDiskPartition
     from xenorchestra_client.models.change_user_password_request_body import ChangeUserPasswordRequestBody as ChangeUserPasswordRequestBody
     from xenorchestra_client.models.change_vif_mac_request import ChangeVifMacRequest as ChangeVifMacRequest
     from xenorchestra_client.models.clean_reboot_host_request import CleanRebootHostRequest as CleanRebootHostRequest
@@ -2400,37 +2338,6 @@ else:
         "BackupArchiveDiskMount": ".models.backup_archive_disk_mount",
         "BackupArchiveType": ".models.backup_archive_type",
         "BaseCreateNetworkBody": ".models.base_create_network_body",
-        "BrandedBlob": ".models.branded_blob",
-        "BrandedCertificate": ".models.branded_certificate",
-        "BrandedFeature": ".models.branded_feature",
-        "BrandedHost": ".models.branded_host",
-        "BrandedHostCpu": ".models.branded_host_cpu",
-        "BrandedHostCrashdump": ".models.branded_host_crashdump",
-        "BrandedHostMetrics": ".models.branded_host_metrics",
-        "BrandedHostPatch": ".models.branded_host_patch",
-        "BrandedPBD": ".models.branded_pbd",
-        "BrandedPCI": ".models.branded_pci",
-        "BrandedPGPU": ".models.branded_pgpu",
-        "BrandedPIF": ".models.branded_pif",
-        "BrandedPUSB": ".models.branded_pusb",
-        "BrandedPool": ".models.branded_pool",
-        "BrandedPoolUpdate": ".models.branded_pool_update",
-        "BrandedRepository": ".models.branded_repository",
-        "BrandedSR": ".models.branded_sr",
-        "BrandedSchedule": ".models.branded_schedule",
-        "BrandedSecret": ".models.branded_secret",
-        "BrandedTask": ".models.branded_task",
-        "BrandedV2vCluster": ".models.branded_v2v_cluster",
-        "BrandedV2vDatacenter": ".models.branded_v2v_datacenter",
-        "BrandedV2vDatastore": ".models.branded_v2v_datastore",
-        "BrandedV2vDisk": ".models.branded_v2v_disk",
-        "BrandedV2vHost": ".models.branded_v2v_host",
-        "BrandedV2vNic": ".models.branded_v2v_nic",
-        "BrandedV2vPortGroup": ".models.branded_v2v_port_group",
-        "BrandedV2vVm": ".models.branded_v2v_vm",
-        "BrandedVDI": ".models.branded_vdi",
-        "BrandedVM": ".models.branded_vm",
-        "BrandedXoBackupDiskPartition": ".models.branded_xo_backup_disk_partition",
         "ChangeUserPasswordRequestBody": ".models.change_user_password_request_body",
         "ChangeVifMacRequest": ".models.change_vif_mac_request",
         "CleanRebootHostRequest": ".models.clean_reboot_host_request",

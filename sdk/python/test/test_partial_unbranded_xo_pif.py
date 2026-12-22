@@ -43,7 +43,7 @@ class TestPartialUnbrandedXoPif(unittest.TestCase):
                 attached = True,
                 bond_master = '',
                 bond_slaves = [
-                    null
+                    ''
                     ],
                 carrier = True,
                 device = '',

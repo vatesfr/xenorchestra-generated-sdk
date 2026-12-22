@@ -18,7 +18,7 @@ pub struct XoV2vDisk {
     #[serde(rename = "chainPaths")]
     pub chain_paths: Vec<String>,
     #[serde(rename = "datastoreId")]
-    pub datastore_id: Box<models::BrandedV2vDatastore>,
+    pub datastore_id: String,
     #[serde(rename = "datastoreUrl", skip_serializing_if = "Option::is_none")]
     pub datastore_url: Option<String>,
     #[serde(rename = "isEncrypted")]
@@ -26,7 +26,7 @@ pub struct XoV2vDisk {
     #[serde(rename = "isRdm")]
     pub is_rdm: bool,
     #[serde(rename = "key")]
-    pub key: Box<models::BrandedV2vDisk>,
+    pub key: String,
     #[serde(rename = "label")]
     pub label: String,
     #[serde(rename = "mode")]
@@ -37,21 +37,21 @@ impl XoV2vDisk {
     pub fn new(
         capacity: f64,
         chain_paths: Vec<String>,
-        datastore_id: models::BrandedV2vDatastore,
+        datastore_id: String,
         is_encrypted: bool,
         is_rdm: bool,
-        key: models::BrandedV2vDisk,
+        key: String,
         label: String,
         mode: models::V2VDiskMode,
     ) -> XoV2vDisk {
         XoV2vDisk {
             capacity,
             chain_paths,
-            datastore_id: Box::new(datastore_id),
+            datastore_id,
             datastore_url: None,
             is_encrypted,
             is_rdm,
-            key: Box::new(key),
+            key,
             label,
             mode,
         }

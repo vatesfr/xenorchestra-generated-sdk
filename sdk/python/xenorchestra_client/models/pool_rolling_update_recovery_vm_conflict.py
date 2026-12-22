@@ -19,8 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from xenorchestra_client.models.branded_host import BrandedHost
-from xenorchestra_client.models.branded_vm import BrandedVM
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,10 +27,10 @@ class PoolRollingUpdateRecoveryVmConflict(BaseModel):
     """
     a VM the last migrate back of the run could not bring to its original host
     """ # noqa: E501
-    host_id: BrandedHost = Field(alias="hostId")
+    host_id: StrictStr = Field(alias="hostId")
     message: Optional[StrictStr] = Field(default=None, description="XAPI error of the last migration, `migration-failed` only")
     reason: StrictStr = Field(description="`stopped` and `deleted`: left to the operator; `migration-failed`: retried by a resume")
-    vm_id: BrandedVM = Field(alias="vmId")
+    vm_id: StrictStr = Field(alias="vmId")
     vm_name: Optional[StrictStr] = Field(default=None, description="unknown for a VM deleted before the run could read it", alias="vmName")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["hostId", "message", "reason", "vmId", "vmName"]
@@ -83,12 +81,6 @@ class PoolRollingUpdateRecoveryVmConflict(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of host_id
-        if self.host_id:
-            _dict['hostId'] = self.host_id.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of vm_id
-        if self.vm_id:
-            _dict['vmId'] = self.vm_id.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -106,10 +98,10 @@ class PoolRollingUpdateRecoveryVmConflict(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "hostId": BrandedHost.from_dict(obj["hostId"]) if obj.get("hostId") is not None else None,
+            "hostId": obj.get("hostId"),
             "message": obj.get("message"),
             "reason": obj.get("reason"),
-            "vmId": BrandedVM.from_dict(obj["vmId"]) if obj.get("vmId") is not None else None,
+            "vmId": obj.get("vmId"),
             "vmName": obj.get("vmName")
         })
         # store additional fields in additional_properties

@@ -9,12 +9,12 @@ import 'package:xenorchestra_generated_sdk/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **currentSnapshotId** | **String** |  | [optional] 
-**datastoreIds** | [**BuiltList&lt;BrandedV2vDatastore&gt;**](BrandedV2vDatastore.md) |  | 
+**datastoreIds** | **BuiltList&lt;String&gt;** |  | 
 **description** | **String** |  | 
 **disks** | [**BuiltList&lt;XoV2vDisk&gt;**](XoV2vDisk.md) |  | 
 **firmware** | [**V2VFIRMWARE**](V2VFIRMWARE.md) |  | 
-**hostId** | [**BrandedV2vHost**](BrandedV2vHost.md) |  | 
-**id** | [**BrandedV2vVm**](BrandedV2vVm.md) |  | 
+**hostId** | **String** |  | 
+**id** | **String** |  | 
 **instanceUuid** | **String** |  | 
 **memory** | **double** |  | 
 **nCpus** | **double** |  | 

@@ -17,7 +17,7 @@ pub struct PoolRollingUpdateRecoveryBlocked {
     #[serde(rename = "blockedReason")]
     pub blocked_reason: String,
     #[serde(rename = "poolId", skip_serializing_if = "Option::is_none")]
-    pub pool_id: Option<Box<models::BrandedPool>>,
+    pub pool_id: Option<String>,
     #[serde(rename = "runId", skip_serializing_if = "Option::is_none")]
     pub run_id: Option<String>,
     #[serde(rename = "status")]

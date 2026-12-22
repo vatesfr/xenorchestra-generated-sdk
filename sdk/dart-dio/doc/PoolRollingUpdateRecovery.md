@@ -10,19 +10,19 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **attempt** | **double** | 1 for the first attempt, incremented by each resume of the run | [optional] 
 **finishedAt** | **String** |  | [optional] 
-**haltedPinnedVms** | [**BuiltMap&lt;String, BrandedHost&gt;**](BrandedHost.md) | Construct a type with a set of properties K of type T | 
-**hostOrder** | [**BuiltList&lt;BrandedHost&gt;**](BrandedHost.md) |  | [optional] 
+**haltedPinnedVms** | **BuiltMap&lt;String, String&gt;** | Construct a type with a set of properties K of type T | 
+**hostOrder** | **BuiltList&lt;String&gt;** |  | [optional] 
 **hosts** | [**BuiltMap&lt;String, PoolRollingUpdateRecoveryHost&gt;**](PoolRollingUpdateRecoveryHost.md) | Construct a type with a set of properties K of type T | 
 **interruptedAt** | **String** |  | [optional] 
 **lastError** | [**PoolRollingUpdateRecoveryHostLastError**](PoolRollingUpdateRecoveryHostLastError.md) |  | 
 **operatorChanges** | [**BuiltList&lt;PoolRollingUpdateRecoveryOperatorChange&gt;**](PoolRollingUpdateRecoveryOperatorChange.md) | found by the last resume, the run stays `awaiting-acceptance` until they are accepted | 
 **planChange** | [**PoolRollingUpdateRecoveryPlanChange**](PoolRollingUpdateRecoveryPlanChange.md) |  | [optional] 
-**poolId** | [**BrandedPool**](BrandedPool.md) |  | 
+**poolId** | **String** |  | 
 **resumable** | **bool** | whether a resume would be accepted: run failed, interrupted or awaiting the acceptance of operator changes | [optional] 
 **runId** | **String** |  | 
 **startedAt** | **String** |  | 
 **status** | **String** |  | 
-**taskId** | [**BrandedTask**](BrandedTask.md) |  | [optional] 
+**taskId** | **String** |  | [optional] 
 **unrestoredItems** | [**BuiltList&lt;PoolRollingUpdateRecoveryUnrestoredItem&gt;**](PoolRollingUpdateRecoveryUnrestoredItem.md) | empty while the run is live, absent when the current state of the pool could not be read | [optional] 
 **updatedAt** | **String** |  | 
 **variant** | **String** |  | [optional] 

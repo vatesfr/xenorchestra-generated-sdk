@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**dollar_ref** | [**models::BrandedPool**](BrandedPool.md) |  | 
+**dollar_ref** | **String** |  | 
 **allowed_operations** | [**Vec<models::PoolAllowedOperations>**](POOLALLOWEDOPERATIONS.md) |  | 
-**blobs** | [**std::collections::HashMap<String, models::BrandedBlob>**](BrandedBlob.md) | Construct a type with a set of properties K of type T | 
+**blobs** | **std::collections::HashMap<String, String>** | Construct a type with a set of properties K of type T | 
 **client_certificate_auth_enabled** | Option<**bool**> |  | [optional]
 **client_certificate_auth_name** | Option<**String**> |  | [optional]
 **coordinator_bias** | **bool** |  | 
@@ -33,8 +33,8 @@ Name | Type | Description | Notes
 **last_update_sync** | Option<**String**> |  | [optional]
 **live_patching_disabled** | Option<**bool**> |  | [optional]
 **local_auth_max_threads** | Option<**f64**> |  | [optional]
-**master** | [**models::BrandedHost**](BrandedHost.md) |  | 
-**metadata_vdis** | [**Vec<models::BrandedVdi>**](BrandedVDI.md) |  | 
+**master** | **String** |  | 
+**metadata_vdis** | **Vec<String>** |  | 
 **migration_compression** | Option<**bool**> |  | [optional]
 **name_description** | **String** |  | 
 **name_label** | **String** |  | 
@@ -42,7 +42,7 @@ Name | Type | Description | Notes
 **policy_no_vendor_device** | **bool** |  | 
 **redo_log_enabled** | **bool** |  | 
 **redo_log_vdi** | [**models::XenApiPoolRedoLogVdi**](XenApiPoolRedoLogVdi.md) |  | 
-**repositories** | Option<[**Vec<models::BrandedRepository>**](BrandedRepository.md)> |  | [optional]
+**repositories** | Option<**Vec<String>**> |  | [optional]
 **repository_proxy_password** | Option<[**models::XenApiPoolRepositoryProxyPassword**](XenApiPoolRepositoryProxyPassword.md)> |  | [optional]
 **repository_proxy_url** | Option<**String**> |  | [optional]
 **repository_proxy_username** | Option<**String**> |  | [optional]

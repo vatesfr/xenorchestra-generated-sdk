@@ -12,7 +12,7 @@ void main() {
       // TODO
     });
 
-    // BrandedPool poolId
+    // String poolId
     test('to test the property `poolId`', () async {
       // TODO
     });

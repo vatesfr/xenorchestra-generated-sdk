@@ -3,7 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_generated_sdk/src/model/branded_vm.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:xenorchestra_generated_sdk/src/model/invalid_hvm_serial.dart';
 import 'package:built_value/built_value.dart';
@@ -27,7 +26,7 @@ abstract class PoolRollingUpdatePrecheckObjectVariantVM
   InvalidHvmSerial? get hvmSerial;
 
   @BuiltValueField(wireName: r'id')
-  BrandedVM get id;
+  String get id;
 
   @BuiltValueField(wireName: r'reason')
   String? get reason;
@@ -76,7 +75,7 @@ class _$PoolRollingUpdatePrecheckObjectVariantVMSerializer
     yield r'id';
     yield serializers.serialize(
       object.id,
-      specifiedType: const FullType(BrandedVM),
+      specifiedType: const FullType(String),
     );
     if (object.reason != null) {
       yield r'reason';
@@ -127,9 +126,9 @@ class _$PoolRollingUpdatePrecheckObjectVariantVMSerializer
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedVM),
-          ) as BrandedVM;
-          result.id.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.id = valueDes;
           break;
         case r'reason':
           final valueDes = serializers.deserialize(

@@ -19,9 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from xenorchestra_client.models.branded_v2v_cluster import BrandedV2vCluster
-from xenorchestra_client.models.branded_v2v_datacenter import BrandedV2vDatacenter
-from xenorchestra_client.models.branded_v2v_host import BrandedV2vHost
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,9 +27,9 @@ class XoV2vHost(BaseModel):
     """
     XoV2vHost
     """ # noqa: E501
-    cluster_id: Optional[BrandedV2vCluster] = Field(default=None, alias="clusterId")
-    datacenter_id: BrandedV2vDatacenter = Field(alias="datacenterId")
-    id: BrandedV2vHost
+    cluster_id: Optional[StrictStr] = Field(default=None, alias="clusterId")
+    datacenter_id: StrictStr = Field(alias="datacenterId")
+    id: StrictStr
     name: StrictStr
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["clusterId", "datacenterId", "id", "name"]
@@ -78,15 +75,6 @@ class XoV2vHost(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of cluster_id
-        if self.cluster_id:
-            _dict['clusterId'] = self.cluster_id.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of datacenter_id
-        if self.datacenter_id:
-            _dict['datacenterId'] = self.datacenter_id.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of id
-        if self.id:
-            _dict['id'] = self.id.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -104,9 +92,9 @@ class XoV2vHost(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "clusterId": BrandedV2vCluster.from_dict(obj["clusterId"]) if obj.get("clusterId") is not None else None,
-            "datacenterId": BrandedV2vDatacenter.from_dict(obj["datacenterId"]) if obj.get("datacenterId") is not None else None,
-            "id": BrandedV2vHost.from_dict(obj["id"]) if obj.get("id") is not None else None,
+            "clusterId": obj.get("clusterId"),
+            "datacenterId": obj.get("datacenterId"),
+            "id": obj.get("id"),
             "name": obj.get("name")
         })
         # store additional fields in additional_properties

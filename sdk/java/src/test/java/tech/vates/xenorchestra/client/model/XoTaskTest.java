@@ -23,7 +23,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import tech.vates.xenorchestra.client.model.BrandedTask;
 import tech.vates.xenorchestra.client.model.PartialUnbrandXoBackupLogInfosInner;
 import tech.vates.xenorchestra.client.model.XoTaskProperties;
 import org.junit.jupiter.api.Assertions;

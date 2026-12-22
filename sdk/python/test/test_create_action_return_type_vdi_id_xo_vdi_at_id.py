@@ -36,12 +36,12 @@ class TestCreateActionReturnTypeVdiIdXoVdiAtId(unittest.TestCase):
         if include_optional:
             return CreateActionReturnTypeVdiIdXoVdiAtId(
                 task_id = '',
-                vdi_id = None
+                vdi_id = ''
             )
         else:
             return CreateActionReturnTypeVdiIdXoVdiAtId(
                 task_id = '',
-                vdi_id = None,
+                vdi_id = '',
         )
         """
 
