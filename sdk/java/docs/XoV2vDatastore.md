@@ -9,8 +9,8 @@
 |------------ | ------------- | ------------- | -------------|
 |**capacity** | **Double** |  |  |
 |**free** | **Double** |  |  |
-|**hostIds** | [**List&lt;BrandedV2vHost&gt;**](BrandedV2vHost.md) |  |  |
-|**id** | [**BrandedV2vDatastore**](BrandedV2vDatastore.md) |  |  |
+|**hostIds** | **List&lt;String&gt;** |  |  |
+|**id** | **String** |  |  |
 |**name** | **String** |  |  |
 |**type** | **String** |  |  |
 

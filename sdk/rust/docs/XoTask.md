@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **abortion_requested_at** | Option<**f64**> |  | [optional]
 **data** | Option<**serde_json::Value**> | Construct a type with a set of properties K of type T | [optional]
 **end** | Option<**f64**> |  | [optional]
-**id** | [**models::BrandedTask**](BrandedTask.md) |  | 
+**id** | **String** |  | 
 **infos** | Option<[**Vec<models::PartialUnbrandXoBackupLogInfosInner>**](PartialUnbrandXoBackupLogInfosInner.md)> |  | [optional]
 **progress** | Option<**f64**> |  | [optional]
 **properties** | [**models::XoTaskProperties**](XoTaskProperties.md) |  | 

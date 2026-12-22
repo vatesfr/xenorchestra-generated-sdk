@@ -8,12 +8,12 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**currentSnapshotId** | **String** |  |  [optional] |
-|**datastoreIds** | [**List&lt;BrandedV2vDatastore&gt;**](BrandedV2vDatastore.md) |  |  |
+|**datastoreIds** | **List&lt;String&gt;** |  |  |
 |**description** | **String** |  |  |
 |**disks** | [**List&lt;XoV2vDisk&gt;**](XoV2vDisk.md) |  |  |
 |**firmware** | **V2VFIRMWARE** |  |  |
-|**hostId** | [**BrandedV2vHost**](BrandedV2vHost.md) |  |  |
-|**id** | [**BrandedV2vVm**](BrandedV2vVm.md) |  |  |
+|**hostId** | **String** |  |  |
+|**id** | **String** |  |  |
 |**instanceUuid** | **String** |  |  |
 |**memory** | **Double** |  |  |
 |**nCpus** | **Double** |  |  |

@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**key** | [**BrandedV2vNic**](BrandedV2vNic.md) |  | 
+**key** | **str** |  | 
 **label** | **str** |  | 
 **mac_address** | **str** |  | 
-**port_group_id** | [**BrandedV2vPortGroup**](BrandedV2vPortGroup.md) |  | [optional] 
+**port_group_id** | **str** |  | [optional] 
 
 ## Example
 

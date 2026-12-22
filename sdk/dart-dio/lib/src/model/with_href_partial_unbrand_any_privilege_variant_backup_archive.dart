@@ -26,7 +26,7 @@ abstract class WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchive
             WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveBuilder> {
   @BuiltValueField(wireName: r'action')
   WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum? get action;
-  // enum actionEnum {  export,  *,  read,  mount,  };
+  // enum actionEnum {  export,  *,  delete,  read,  mount,  health-check,  };
 
   @BuiltValueField(wireName: r'effect')
   WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveEffectEnum? get effect;
@@ -260,6 +260,10 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
   static const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
       star =
       _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_star;
+  @BuiltValueEnumConst(wireName: r'delete')
+  static const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
+      delete =
+      _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_delete;
   @BuiltValueEnumConst(wireName: r'read')
   static const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
       read =
@@ -268,6 +272,10 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
   static const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
       mount =
       _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_mount;
+  @BuiltValueEnumConst(wireName: r'health-check')
+  static const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
+      healthCheck =
+      _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_healthCheck;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
       unknownDefaultOpenApi =
@@ -299,10 +307,14 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
         return export_;
       case r'*':
         return star;
+      case r'delete':
+        return delete;
       case r'read':
         return read;
       case r'mount':
         return mount;
+      case r'health-check':
+        return healthCheck;
       default:
         return WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
             ._(value);
@@ -312,8 +324,10 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
   String get value {
     if (identical(this, export_)) return r'export';
     if (identical(this, star)) return r'*';
+    if (identical(this, delete)) return r'delete';
     if (identical(this, read)) return r'read';
     if (identical(this, mount)) return r'mount';
+    if (identical(this, healthCheck)) return r'health-check';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

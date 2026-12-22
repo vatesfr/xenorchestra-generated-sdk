@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**BrandedV2vDatacenter**](BrandedV2vDatacenter.md) |  | 
+**id** | **str** |  | 
 **name** | **str** |  | 
 
 ## Example

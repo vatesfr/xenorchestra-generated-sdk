@@ -20,7 +20,9 @@ import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_v
 import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_void.dart';
 import 'package:xenorchestra_generated_sdk/src/model/finalize_rolling_update_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/management_reconfigure_request1.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pick_pool_rolling_update_recovery_unrestored_item_type_or_id.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_dashboard.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_precheck.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery.dart';
 import 'package:xenorchestra_generated_sdk/src/model/record_xo_host_at_id_xapi_host_stats_or_error_record_string_unknown_value.dart';
 import 'package:xenorchestra_generated_sdk/src/model/resume_rolling_update_body.dart';
@@ -1685,6 +1687,98 @@ class PoolsApi {
     );
   }
 
+  /// getRollingUpdatePrecheck
+  /// Returns every check a rolling pool update of the pool would go through, without changing anything: hosts running and enabled, running backup jobs, VMs which cannot migrate, pool partially updated, health and pending packages of XOSTOR, and what the update pauses (HA, load balancer, backup schedules). A check is &#x60;blocking&#x60; when the start would refuse the pool: &#x60;liftedBy&#x60; then names the option of the start which lifts it, if any. &#x60;info&#x60; checks do not block. A check which does not apply to the pool is absent.  Required privilege: - resource: pool, action: rolling-update
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [BuiltList<PoolRollingUpdatePrecheck>] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<BuiltList<PoolRollingUpdatePrecheck>>>
+      getRollingUpdatePrecheck({
+    required String id,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/pools/{id}/rolling_update_precheck'.replaceAll(
+        '{' r'id' '}',
+        encodePathParameter(_serializers, id, const FullType(String)));
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'basic',
+            'name': 'basic',
+          },
+          {
+            'type': 'apiKey',
+            'name': 'token',
+            'keyName': 'authenticationToken',
+            'where': 'cookie',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    BuiltList<PoolRollingUpdatePrecheck>? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(
+                  BuiltList, [FullType(PoolRollingUpdatePrecheck)]),
+            ) as BuiltList<PoolRollingUpdatePrecheck>;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<BuiltList<PoolRollingUpdatePrecheck>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// getRollingUpdateRecovery
   /// Recovery status of an incomplete rolling pool update: run and per-host step statuses, last error, pinned VMs still halted, VMs the update could not migrate back to their original host (&#x60;vmConflicts&#x60;), hosts a resume added to the plan because of patches released since the run started or because they joined the pool since (&#x60;planChange&#x60;), what an operator changed since: settings the update left changed, hosts, VMs or backup schedules of the update removed, which block its resume until accepted (&#x60;operatorChanges&#x60;). 404 when the last rolling pool update completed successfully (no recovery needed), or when the pool&#39;s master does not run XCP-ng or XenServer 8.4+ (no recovery record is kept for those pools).  Required privilege: - resource: pool, action: rolling-update
   ///
@@ -2283,6 +2377,126 @@ class PoolsApi {
     return _response;
   }
 
+  /// restoreRollingUpdateItem
+  /// Restore a single item a rolling pool update left unrestored, one of the &#x60;unrestoredItems&#x60; of its recovery: a host enabled, a pinned VM started, a VM migrated back to its home host, a setting enabled again. The other items are left as they are and the record of the update is kept: finalize the update to close it.  Refused while the update runs, if it did not leave the item unrestored, or if the item cannot be restored now (&#x60;restorable&#x60; is false). The task fails if the item is still unrestored afterwards.  Required privilege: - resource: pool, action: rolling-update
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [body]
+  /// * [sync_]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [CreateActionReturnTypeVoid] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<CreateActionReturnTypeVoid>> restoreRollingUpdateItem({
+    required String id,
+    required PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId body,
+    bool? sync_,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/pools/{id}/actions/restore_rolling_update_item'.replaceAll(
+        '{' r'id' '}',
+        encodePathParameter(_serializers, id, const FullType(String)));
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'basic',
+            'name': 'basic',
+          },
+          {
+            'type': 'apiKey',
+            'name': 'token',
+            'keyName': 'authenticationToken',
+            'where': 'cookie',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (sync_ != null)
+        r'sync':
+            encodeQueryParameter(_serializers, sync_, const FullType(bool)),
+    };
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = body;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    CreateActionReturnTypeVoid? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(CreateActionReturnTypeVoid),
+            ) as CreateActionReturnTypeVoid;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CreateActionReturnTypeVoid>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// resumeRollingUpdate
   /// Resume a failed or interrupted rolling pool update: the same run continues, the hosts with remaining work are evacuated, updated and rebooted, and a host a previous attempt finished is updated and rebooted again if patches were released since. Then the VMs are migrated back to the host they were on before the first attempt. The settings the previous attempts left disabled (HA, auto power on, backup schedules, WLB, load balancer) stay disabled until the end of the run, then are restored.  The backup check is not taken from the previous attempts: set &#x60;bypassBackupCheck&#x60; again if needed.  404 when the pool has no record. Refused with an &#x60;incorrect state&#x60; error when the update is neither failed, interrupted nor awaiting acceptance.  When an operator changed a setting the update left changed (HA, auto power on, WLB or a backup schedule enabled again, a heartbeat SR of HA deleted) or removed a host, a VM or a backup schedule of the update, the update goes to &#x60;awaiting-acceptance&#x60; and the resume is refused with an &#x60;incorrect state&#x60; error on &#x60;operatorChanges&#x60; listing them. Set &#x60;acceptOperatorChanges&#x60; to keep them: the update starts from the current state, as a new one would. A setting enabled again is disabled while the update runs and enabled again at its end, HA whose heartbeat SR was deleted stays disabled, and the removed hosts and VMs are left out.  Required privilege: - resource: pool, action: rolling-update
   ///
@@ -2408,7 +2622,7 @@ class PoolsApi {
   }
 
   /// rollingReboot
-  /// Required privilege: - resource: pool, action: rolling-reboot  Set &#x60;shutdownPinnedVms&#x60; to &#x60;true&#x60; to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an &#x60;incorrect state&#x60; error listing their UUIDs.
+  /// Required privilege: - resource: pool, action: rolling-reboot  Set &#x60;shutdownPinnedVms&#x60; to &#x60;true&#x60; to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an &#x60;incorrect state&#x60; error listing their UUIDs.  A pool with a running HVM VM whose &#x60;hvm_serial&#x60; is refused by an updated host is refused with an &#x60;incorrect state&#x60; error listing these VMs, the refused values and the commands to remove them.
   ///
   /// Parameters:
   /// * [id]
@@ -2531,7 +2745,7 @@ class PoolsApi {
   }
 
   /// rollingUpdate
-  /// Required privilege: - resource: pool, action: rolling-update  Set &#x60;shutdownPinnedVms&#x60; to &#x60;true&#x60; to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an &#x60;incorrect state&#x60; error listing their UUIDs.  A pool whose previous rolling pool update is still running is refused with an &#x60;incorrect state&#x60; error.  On a pool whose master runs XCP-ng or XenServer 8.4+, a master already up to date while another host is not means the pool was left partially updated, for example by an interrupted rolling pool update: set &#x60;acceptCurrentStateAsBaseline&#x60; to &#x60;true&#x60; to start from that state, otherwise the action fails with an &#x60;incorrect state&#x60; error listing the outdated hosts. Such a pool whose previous rolling pool update was left incomplete is refused with an &#x60;incorrect state&#x60; error as well. Older XenServer and Citrix Hypervisor pools are refused in neither case.
+  /// Required privilege: - resource: pool, action: rolling-update  Set &#x60;shutdownPinnedVms&#x60; to &#x60;true&#x60; to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an &#x60;incorrect state&#x60; error listing their UUIDs.  A pool with a running HVM VM whose &#x60;hvm_serial&#x60; is refused by an updated host is refused with an &#x60;incorrect state&#x60; error listing these VMs, the refused values and the commands to remove them.  A pool whose previous rolling pool update is still running is refused with an &#x60;incorrect state&#x60; error.  On a pool whose master runs XCP-ng or XenServer 8.4+, a master already up to date while another host is not means the pool was left partially updated, for example by an interrupted rolling pool update: set &#x60;acceptCurrentStateAsBaseline&#x60; to &#x60;true&#x60; to start from that state, otherwise the action fails with an &#x60;incorrect state&#x60; error listing the outdated hosts. Such a pool whose previous rolling pool update was left incomplete is refused with an &#x60;incorrect state&#x60; error as well. Older XenServer and Citrix Hypervisor pools are refused in neither case.
   ///
   /// Parameters:
   /// * [id]

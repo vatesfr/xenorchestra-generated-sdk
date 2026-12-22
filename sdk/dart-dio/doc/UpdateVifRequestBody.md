@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **allowedIpv4Addresses** | **BuiltList&lt;String&gt;** |  | [optional] 
 **allowedIpv6Addresses** | **BuiltList&lt;String&gt;** |  | [optional] 
+**networkId** | **String** |  | [optional] 
+**trunks** | **BuiltList&lt;int&gt;** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

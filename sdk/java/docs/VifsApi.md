@@ -4,10 +4,14 @@ All URIs are relative to */rest/v0*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**changeVifMac**](VifsApi.md#changeVifMac) | **POST** /vifs/{id}/actions/change_mac |  |
+| [**changeVifMacWithHttpInfo**](VifsApi.md#changeVifMacWithHttpInfo) | **POST** /vifs/{id}/actions/change_mac |  |
 | [**connectVif**](VifsApi.md#connectVif) | **POST** /vifs/{id}/actions/connect |  |
 | [**connectVifWithHttpInfo**](VifsApi.md#connectVifWithHttpInfo) | **POST** /vifs/{id}/actions/connect |  |
 | [**createVif**](VifsApi.md#createVif) | **POST** /vifs |  |
 | [**createVifWithHttpInfo**](VifsApi.md#createVifWithHttpInfo) | **POST** /vifs |  |
+| [**deleteVifTrunk**](VifsApi.md#deleteVifTrunk) | **DELETE** /vifs/{id}/trunks/{vlan} |  |
+| [**deleteVifTrunkWithHttpInfo**](VifsApi.md#deleteVifTrunkWithHttpInfo) | **DELETE** /vifs/{id}/trunks/{vlan} |  |
 | [**destroyVif**](VifsApi.md#destroyVif) | **DELETE** /vifs/{id} |  |
 | [**destroyVifWithHttpInfo**](VifsApi.md#destroyVifWithHttpInfo) | **DELETE** /vifs/{id} |  |
 | [**disconnectVif**](VifsApi.md#disconnectVif) | **POST** /vifs/{id}/actions/disconnect |  |
@@ -22,9 +26,189 @@ All URIs are relative to */rest/v0*
 | [**getVifTasksWithHttpInfo**](VifsApi.md#getVifTasksWithHttpInfo) | **GET** /vifs/{id}/tasks |  |
 | [**getVifs**](VifsApi.md#getVifs) | **GET** /vifs |  |
 | [**getVifsWithHttpInfo**](VifsApi.md#getVifsWithHttpInfo) | **GET** /vifs |  |
+| [**putVifTrunk**](VifsApi.md#putVifTrunk) | **PUT** /vifs/{id}/trunks/{vlan} |  |
+| [**putVifTrunkWithHttpInfo**](VifsApi.md#putVifTrunkWithHttpInfo) | **PUT** /vifs/{id}/trunks/{vlan} |  |
 | [**updateVif**](VifsApi.md#updateVif) | **PATCH** /vifs/{id} |  |
 | [**updateVifWithHttpInfo**](VifsApi.md#updateVifWithHttpInfo) | **PATCH** /vifs/{id} |  |
 
+
+
+## changeVifMac
+
+> void changeVifMac(id, changeVifMacRequest, sync)
+
+
+
+Change the MAC address of a VIF. XAPI cannot modify a MAC address: the VIF is destroyed and recreated with the same settings, which briefly cuts the VM connection on this interface.  Required privileges: - resource: vif, action: change-mac - resource: network, action: allow-vif (on the VIF&#39;s network)
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.VifsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        VifsApi apiInstance = new VifsApi(defaultClient);
+        String id = "f07ab729-c0e8-721c-45ec-f11276377030"; // String | 
+        ChangeVifMacRequest changeVifMacRequest = new ChangeVifMacRequest(); // ChangeVifMacRequest | 
+        Boolean sync = true; // Boolean | 
+        try {
+            apiInstance.changeVifMac(id, changeVifMacRequest, sync);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling VifsApi#changeVifMac");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **changeVifMacRequest** | [**ChangeVifMacRequest**](ChangeVifMacRequest.md)|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Ok |  -  |
+| **202** | Action executed asynchronously |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
+| **500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+## changeVifMacWithHttpInfo
+
+> ApiResponse<Void> changeVifMacWithHttpInfo(id, changeVifMacRequest, sync)
+
+
+
+Change the MAC address of a VIF. XAPI cannot modify a MAC address: the VIF is destroyed and recreated with the same settings, which briefly cuts the VM connection on this interface.  Required privileges: - resource: vif, action: change-mac - resource: network, action: allow-vif (on the VIF&#39;s network)
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.VifsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        VifsApi apiInstance = new VifsApi(defaultClient);
+        String id = "f07ab729-c0e8-721c-45ec-f11276377030"; // String | 
+        ChangeVifMacRequest changeVifMacRequest = new ChangeVifMacRequest(); // ChangeVifMacRequest | 
+        Boolean sync = true; // Boolean | 
+        try {
+            ApiResponse<Void> response = apiInstance.changeVifMacWithHttpInfo(id, changeVifMacRequest, sync);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling VifsApi#changeVifMac");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **changeVifMacRequest** | [**ChangeVifMacRequest**](ChangeVifMacRequest.md)|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Ok |  -  |
+| **202** | Action executed asynchronously |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
+| **500** | Internal server error, XenServer/XCP-ng error |  -  |
 
 
 ## connectVif
@@ -207,7 +391,7 @@ ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
 
 
 
-Required privilege: - resource: vif, action: create
+&#x60;trunks&#x60; restricts the VIF to these 802.1Q VLANs (VLAN filtering, XCP-ng 8.3 with xapi 26.1.16 or later), only on a network without VLAN. Untagged traffic counts as VLAN 0: include 0 to keep it.  Required privilege: - resource: vif, action: create
 
 ### Example
 
@@ -290,7 +474,7 @@ public class Example {
 
 
 
-Required privilege: - resource: vif, action: create
+&#x60;trunks&#x60; restricts the VIF to these 802.1Q VLANs (VLAN filtering, XCP-ng 8.3 with xapi 26.1.16 or later), only on a network without VLAN. Untagged traffic counts as VLAN 0: include 0 to keep it.  Required privilege: - resource: vif, action: create
 
 ### Example
 
@@ -369,6 +553,176 @@ ApiResponse<[**CreateAclV2Privilege201Response**](CreateAclV2Privilege201Respons
 | **404** | Resource not found |  -  |
 | **422** | Invalid parameters |  -  |
 | **500** | Internal server error, XenServer/XCP-ng error |  -  |
+
+
+## deleteVifTrunk
+
+> void deleteVifTrunk(id, vlan)
+
+
+
+Removes an 802.1Q VLAN from the ones this VIF is restricted to. Removing the last one lets every VLAN through again.  Required privilege: - resource: vif, action: update:trunks
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.VifsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        VifsApi apiInstance = new VifsApi(defaultClient);
+        String id = "f028c5d4-578a-332c-394e-087aaca32dd3"; // String | 
+        Integer vlan = 56; // Integer | 
+        try {
+            apiInstance.deleteVifTrunk(id, vlan);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling VifsApi#deleteVifTrunk");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **vlan** | **Integer**|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
+
+## deleteVifTrunkWithHttpInfo
+
+> ApiResponse<Void> deleteVifTrunkWithHttpInfo(id, vlan)
+
+
+
+Removes an 802.1Q VLAN from the ones this VIF is restricted to. Removing the last one lets every VLAN through again.  Required privilege: - resource: vif, action: update:trunks
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.VifsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        VifsApi apiInstance = new VifsApi(defaultClient);
+        String id = "f028c5d4-578a-332c-394e-087aaca32dd3"; // String | 
+        Integer vlan = 56; // Integer | 
+        try {
+            ApiResponse<Void> response = apiInstance.deleteVifTrunkWithHttpInfo(id, vlan);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling VifsApi#deleteVifTrunk");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **vlan** | **Integer**|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
 
 
 ## destroyVif
@@ -1607,13 +1961,183 @@ ApiResponse<[**SendObjectsPartialUnbrandedXoVif**](SendObjectsPartialUnbrandedXo
 | **401** | Authentication required |  -  |
 
 
+## putVifTrunk
+
+> void putVifTrunk(id, vlan)
+
+
+
+Adds an 802.1Q VLAN to the ones this VIF is restricted to (VLAN filtering, XCP-ng 8.3 with xapi 26.1.16 or later). Only a VIF on a network without VLAN can be restricted. Untagged traffic counts as VLAN 0: adding a first VLAN other than 0 cuts it, add 0 to keep it.  Required privilege: - resource: vif, action: update:trunks
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.VifsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        VifsApi apiInstance = new VifsApi(defaultClient);
+        String id = "f028c5d4-578a-332c-394e-087aaca32dd3"; // String | 
+        Integer vlan = 56; // Integer | 
+        try {
+            apiInstance.putVifTrunk(id, vlan);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling VifsApi#putVifTrunk");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **vlan** | **Integer**|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
+
+## putVifTrunkWithHttpInfo
+
+> ApiResponse<Void> putVifTrunkWithHttpInfo(id, vlan)
+
+
+
+Adds an 802.1Q VLAN to the ones this VIF is restricted to (VLAN filtering, XCP-ng 8.3 with xapi 26.1.16 or later). Only a VIF on a network without VLAN can be restricted. Untagged traffic counts as VLAN 0: adding a first VLAN other than 0 cuts it, add 0 to keep it.  Required privilege: - resource: vif, action: update:trunks
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.VifsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        VifsApi apiInstance = new VifsApi(defaultClient);
+        String id = "f028c5d4-578a-332c-394e-087aaca32dd3"; // String | 
+        Integer vlan = 56; // Integer | 
+        try {
+            ApiResponse<Void> response = apiInstance.putVifTrunkWithHttpInfo(id, vlan);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling VifsApi#putVifTrunk");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **vlan** | **Integer**|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
+
+
 ## updateVif
 
 > void updateVif(id, updateVifRequestBody)
 
 
 
-Partial update of a VIF: only the fields present in the body are modified. Setting the allowed IPs to a non-empty list switches the locking mode to &#x60;locked&#x60;. &#x60;rateLimit&#x60; is expressed in kB/s (kilobytes per second).  Required privilege per field provided in the body: - resource: vif, action: update:&amp;lt;field&amp;gt;
+Partial update of a VIF: only the fields present in the body are modified, except when moving it to another network. Setting the allowed IPs to a non-empty list switches the locking mode to &#x60;locked&#x60;. &#x60;rateLimit&#x60; is expressed in kB/s (kilobytes per second). &#x60;trunks&#x60; restricts a VIF on a network without VLAN to these 802.1Q VLANs (VLAN filtering, XCP-ng 8.3 with xapi 26.1.16 or later); &#x60;[]&#x60; lets every VLAN through again. Untagged traffic counts as VLAN 0: a VIF restricted to other VLANs loses it, include 0 to keep it. Changing &#x60;networkId&#x60; moves the VIF to another network of the same pool, without changing its ID. Unless provided in the body, its allowed IPs are then cleared and, without any allowed IP left, its locking mode is reset to &#x60;network_default&#x60;.  Required privilege per field provided in the body: - resource: vif, action: update:&amp;lt;field&amp;gt; - resource: vif, action: update:allowedIpv4Addresses, update:allowedIpv6Addresses and update:lockingMode (if a networkId is specified) - resource: network, action: allow-vif (on the target network, if a networkId is specified)
 
 ### Example
 
@@ -1697,7 +2221,7 @@ null (empty response body)
 
 
 
-Partial update of a VIF: only the fields present in the body are modified. Setting the allowed IPs to a non-empty list switches the locking mode to &#x60;locked&#x60;. &#x60;rateLimit&#x60; is expressed in kB/s (kilobytes per second).  Required privilege per field provided in the body: - resource: vif, action: update:&amp;lt;field&amp;gt;
+Partial update of a VIF: only the fields present in the body are modified, except when moving it to another network. Setting the allowed IPs to a non-empty list switches the locking mode to &#x60;locked&#x60;. &#x60;rateLimit&#x60; is expressed in kB/s (kilobytes per second). &#x60;trunks&#x60; restricts a VIF on a network without VLAN to these 802.1Q VLANs (VLAN filtering, XCP-ng 8.3 with xapi 26.1.16 or later); &#x60;[]&#x60; lets every VLAN through again. Untagged traffic counts as VLAN 0: a VIF restricted to other VLANs loses it, include 0 to keep it. Changing &#x60;networkId&#x60; moves the VIF to another network of the same pool, without changing its ID. Unless provided in the body, its allowed IPs are then cleared and, without any allowed IP left, its locking mode is reset to &#x60;network_default&#x60;.  Required privilege per field provided in the body: - resource: vif, action: update:&amp;lt;field&amp;gt; - resource: vif, action: update:allowedIpv4Addresses, update:allowedIpv6Addresses and update:lockingMode (if a networkId is specified) - resource: network, action: allow-vif (on the target network, if a networkId is specified)
 
 ### Example
 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**action** | Option<**Action**> |  (enum: update, *, create, delete, read, update:other_config, connect, disconnect, update:allowedIpv4Addresses, update:allowedIpv6Addresses, update:lockingMode, update:rateLimit, update:txChecksumming) | [optional]
+**action** | Option<**Action**> |  (enum: update, *, create, delete, read, update:other_config, connect, disconnect, change-mac, update:allowedIpv4Addresses, update:allowedIpv6Addresses, update:lockingMode, update:networkId, update:rateLimit, update:trunks, update:txChecksumming) | [optional]
 **effect** | Option<**Effect**> |  (enum: allow, deny) | [optional]
 **href** | **String** |  | 
 **id** | Option<**String**> |  | [optional]

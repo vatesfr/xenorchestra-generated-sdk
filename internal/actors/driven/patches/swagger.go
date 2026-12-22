@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"strings"
 )
 
 func patchSwaggerGeneratorCompatibility(path string) error {
@@ -43,6 +44,9 @@ func patchSwaggerGeneratorCompatibility(path string) error {
 
 	components, err := objectAt(document, "components", "schemas")
 	if err != nil {
+		return err
+	}
+	if err := rewriteBrandedStrings(components); err != nil {
 		return err
 	}
 	for _, schemaName := range []string{"Partial_Unbrand_XoHost__", "Unbrand_XoHost_"} {
@@ -204,6 +208,40 @@ func replaceSettings(schema map[string]any) bool {
 		},
 	}
 	return true
+}
+
+// rewriteBrandedStrings turns the schemas tsoa emits for TypeScript branded
+// strings (string & { [brand]: 'pool' }, ids mostly) into plain strings. tsoa
+// writes them as an allOf of a string and an object with an "undefined"
+// property, which the generators turn into object models: an id read from the
+// API then fails to deserialize. A Branded_ schema of another shape fails.
+func rewriteBrandedStrings(schemas map[string]any) error {
+	for name, raw := range schemas {
+		schema, _ := raw.(map[string]any)
+		if isBrandedString(schema) {
+			schemas[name] = map[string]any{"type": "string"}
+		} else if strings.HasPrefix(name, "Branded_") {
+			return fmt.Errorf("unexpected branded schema %s: %#v", name, raw)
+		}
+	}
+	return nil
+}
+
+func isBrandedString(schema map[string]any) bool {
+	allOf, ok := schema["allOf"].([]any)
+	if !ok || len(allOf) != 2 || len(schema) != 1 {
+		return false
+	}
+	base, ok := allOf[0].(map[string]any)
+	if !ok || len(base) != 1 || base["type"] != "string" {
+		return false
+	}
+	brand, ok := allOf[1].(map[string]any)
+	if !ok || brand["type"] != "object" {
+		return false
+	}
+	properties, ok := brand["properties"].(map[string]any)
+	return ok && len(properties) == 1 && properties["undefined"] != nil
 }
 
 func objectAt(root map[string]any, path ...string) (map[string]any, error) {

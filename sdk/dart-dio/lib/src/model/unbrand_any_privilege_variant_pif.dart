@@ -25,7 +25,7 @@ abstract class UnbrandAnyPrivilegeVariantPif
             UnbrandAnyPrivilegeVariantPifBuilder> {
   @BuiltValueField(wireName: r'action')
   UnbrandAnyPrivilegeVariantPifActionEnum get action;
-  // enum actionEnum {  update,  *,  read,  update:dns,  update:gateway,  update:ip,  update:management,  update:mode,  update:netmask,  };
+  // enum actionEnum {  forget,  update,  *,  delete,  read,  update:dns,  update:gateway,  update:ip,  update:management,  update:mode,  update:netmask,  };
 
   @BuiltValueField(wireName: r'effect')
   UnbrandAnyPrivilegeVariantPifEffectEnum get effect;
@@ -207,12 +207,18 @@ class _$UnbrandAnyPrivilegeVariantPifSerializer
 }
 
 class UnbrandAnyPrivilegeVariantPifActionEnum extends EnumClass {
+  @BuiltValueEnumConst(wireName: r'forget')
+  static const UnbrandAnyPrivilegeVariantPifActionEnum forget =
+      _$unbrandAnyPrivilegeVariantPifActionEnum_forget;
   @BuiltValueEnumConst(wireName: r'update')
   static const UnbrandAnyPrivilegeVariantPifActionEnum update =
       _$unbrandAnyPrivilegeVariantPifActionEnum_update;
   @BuiltValueEnumConst(wireName: r'*')
   static const UnbrandAnyPrivilegeVariantPifActionEnum star =
       _$unbrandAnyPrivilegeVariantPifActionEnum_star;
+  @BuiltValueEnumConst(wireName: r'delete')
+  static const UnbrandAnyPrivilegeVariantPifActionEnum delete =
+      _$unbrandAnyPrivilegeVariantPifActionEnum_delete;
   @BuiltValueEnumConst(wireName: r'read')
   static const UnbrandAnyPrivilegeVariantPifActionEnum read =
       _$unbrandAnyPrivilegeVariantPifActionEnum_read;
@@ -251,10 +257,14 @@ class UnbrandAnyPrivilegeVariantPifActionEnum extends EnumClass {
 
   static UnbrandAnyPrivilegeVariantPifActionEnum fromValue(String value) {
     switch (value) {
+      case r'forget':
+        return forget;
       case r'update':
         return update;
       case r'*':
         return star;
+      case r'delete':
+        return delete;
       case r'read':
         return read;
       case r'update:dns':
@@ -275,8 +285,10 @@ class UnbrandAnyPrivilegeVariantPifActionEnum extends EnumClass {
   }
 
   String get value {
+    if (identical(this, forget)) return r'forget';
     if (identical(this, update)) return r'update';
     if (identical(this, star)) return r'*';
+    if (identical(this, delete)) return r'delete';
     if (identical(this, read)) return r'read';
     if (identical(this, updateColonDns)) return r'update:dns';
     if (identical(this, updateColonGateway)) return r'update:gateway';

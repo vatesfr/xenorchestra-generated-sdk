@@ -7,17 +7,17 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(XoV2vHost, () {
-    // BrandedV2vCluster clusterId
+    // String clusterId
     test('to test the property `clusterId`', () async {
       // TODO
     });
 
-    // BrandedV2vDatacenter datacenterId
+    // String datacenterId
     test('to test the property `datacenterId`', () async {
       // TODO
     });
 
-    // BrandedV2vHost id
+    // String id
     test('to test the property `id`', () async {
       // TODO
     });

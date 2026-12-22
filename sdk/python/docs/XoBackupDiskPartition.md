@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**BrandedXoBackupDiskPartition**](BrandedXoBackupDiskPartition.md) |  | 
+**id** | **str** |  | 
 **name** | **str** |  | [optional] 
 **size** | **float** |  | 
 **start** | **float** |  | 

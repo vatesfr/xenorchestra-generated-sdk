@@ -12,9 +12,9 @@ class _$XoV2vDatastore extends XoV2vDatastore {
   @override
   final double free;
   @override
-  final BuiltList<BrandedV2vHost> hostIds;
+  final BuiltList<String> hostIds;
   @override
-  final BrandedV2vDatastore id;
+  final String id;
   @override
   final String name;
   @override
@@ -88,16 +88,13 @@ class XoV2vDatastoreBuilder
   double? get free => _$this._free;
   set free(double? free) => _$this._free = free;
 
-  ListBuilder<BrandedV2vHost>? _hostIds;
-  ListBuilder<BrandedV2vHost> get hostIds =>
-      _$this._hostIds ??= ListBuilder<BrandedV2vHost>();
-  set hostIds(ListBuilder<BrandedV2vHost>? hostIds) =>
-      _$this._hostIds = hostIds;
+  ListBuilder<String>? _hostIds;
+  ListBuilder<String> get hostIds => _$this._hostIds ??= ListBuilder<String>();
+  set hostIds(ListBuilder<String>? hostIds) => _$this._hostIds = hostIds;
 
-  BrandedV2vDatastoreBuilder? _id;
-  BrandedV2vDatastoreBuilder get id =>
-      _$this._id ??= BrandedV2vDatastoreBuilder();
-  set id(BrandedV2vDatastoreBuilder? id) => _$this._id = id;
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
 
   String? _name;
   String? get name => _$this._name;
@@ -117,7 +114,7 @@ class XoV2vDatastoreBuilder
       _capacity = $v.capacity;
       _free = $v.free;
       _hostIds = $v.hostIds.toBuilder();
-      _id = $v.id.toBuilder();
+      _id = $v.id;
       _name = $v.name;
       _type = $v.type;
       _$v = null;
@@ -148,7 +145,8 @@ class XoV2vDatastoreBuilder
             free: BuiltValueNullFieldError.checkNotNull(
                 free, r'XoV2vDatastore', 'free'),
             hostIds: hostIds.build(),
-            id: id.build(),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id, r'XoV2vDatastore', 'id'),
             name: BuiltValueNullFieldError.checkNotNull(
                 name, r'XoV2vDatastore', 'name'),
             type: BuiltValueNullFieldError.checkNotNull(
@@ -159,8 +157,6 @@ class XoV2vDatastoreBuilder
       try {
         _$failedField = 'hostIds';
         hostIds.build();
-        _$failedField = 'id';
-        id.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'XoV2vDatastore', _$failedField, e.toString());

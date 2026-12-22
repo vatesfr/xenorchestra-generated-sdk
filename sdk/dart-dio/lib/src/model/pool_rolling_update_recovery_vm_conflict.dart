@@ -12,7 +12,7 @@ part 'pool_rolling_update_recovery_vm_conflict.g.dart';
 /// a VM the last migrate back of the run could not bring to its original host
 ///
 /// Properties:
-/// * [hostId] - UUID of the host the VM was running on before the run
+/// * [hostId]
 /// * [message] - XAPI error of the last migration, `migration-failed` only
 /// * [reason] - `stopped` and `deleted`: left to the operator; `migration-failed`: retried by a resume
 /// * [vmId]
@@ -22,7 +22,6 @@ abstract class PoolRollingUpdateRecoveryVmConflict
     implements
         Built<PoolRollingUpdateRecoveryVmConflict,
             PoolRollingUpdateRecoveryVmConflictBuilder> {
-  /// UUID of the host the VM was running on before the run
   @BuiltValueField(wireName: r'hostId')
   String get hostId;
 

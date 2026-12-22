@@ -12,11 +12,14 @@ import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
 import 'package:xenorchestra_generated_sdk/src/api_util.dart';
 import 'package:xenorchestra_generated_sdk/src/model/backup_archive_disk_mount.dart';
+import 'package:xenorchestra_generated_sdk/src/model/backup_archive_type.dart';
 import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_backup_archive_disk_mount.dart';
 import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_void.dart';
+import 'package:xenorchestra_generated_sdk/src/model/delete_backup_archives_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/get_backup_archive_disk_files200_response_inner.dart';
+import 'package:xenorchestra_generated_sdk/src/model/health_check_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/mount_live_disk_body.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_vm_backup_archive.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_any_xo_backup_archive.dart';
 import 'package:xenorchestra_generated_sdk/src/model/xo_backup_disk_partition.dart';
 
 class BackupArchivesApi {
@@ -25,6 +28,124 @@ class BackupArchivesApi {
   final Serializers _serializers;
 
   const BackupArchivesApi(this._dio, this._serializers);
+
+  /// deleteBackupArchives
+  /// Delete one or more backup archives, of any type.  Other archives of the same chains remain restorable.  For an administrator, an archive that no longer exists counts as deleted, so the same request can be sent again after a failure. Other users get a 404 for it.  Required privilege on each archive: - resource: backup-archive, action: delete
+  ///
+  /// Parameters:
+  /// * [deleteBackupArchivesBody]
+  /// * [sync_]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [CreateActionReturnTypeVoid] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<CreateActionReturnTypeVoid>> deleteBackupArchives({
+    required DeleteBackupArchivesBody deleteBackupArchivesBody,
+    bool? sync_,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/backup-archives/actions/delete';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'basic',
+            'name': 'basic',
+          },
+          {
+            'type': 'apiKey',
+            'name': 'token',
+            'keyName': 'authenticationToken',
+            'where': 'cookie',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (sync_ != null)
+        r'sync':
+            encodeQueryParameter(_serializers, sync_, const FullType(bool)),
+    };
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(DeleteBackupArchivesBody);
+      _bodyData = _serializers.serialize(deleteBackupArchivesBody,
+          specifiedType: _type);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    CreateActionReturnTypeVoid? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(CreateActionReturnTypeVoid),
+            ) as CreateActionReturnTypeVoid;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CreateActionReturnTypeVoid>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
 
   /// downloadBackupArchiveDiskFiles
   /// Downloads the selected files from a bare disk (no partition table) of a backup archive as a tgz or zip archive. Symbolic links are not supported: a path going through one is refused, and the links found while walking a directory are skipped.  Required privileges: - resource: backup-archive, action: mount - resource: backup-archive, action: read - resource: backup-archive, action: export
@@ -259,9 +380,9 @@ class BackupArchivesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [UnbrandXoVmBackupArchive] as data
+  /// Returns a [Future] containing a [Response] with a [UnbrandAnyXoBackupArchive] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<UnbrandXoVmBackupArchive>> getBackupArchive({
+  Future<Response<UnbrandAnyXoBackupArchive>> getBackupArchive({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -304,7 +425,7 @@ class BackupArchivesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    UnbrandXoVmBackupArchive? _responseData;
+    UnbrandAnyXoBackupArchive? _responseData;
 
     try {
       final rawResponse = _response.data;
@@ -312,8 +433,8 @@ class BackupArchivesApi {
           ? null
           : _serializers.deserialize(
               rawResponse,
-              specifiedType: const FullType(UnbrandXoVmBackupArchive),
-            ) as UnbrandXoVmBackupArchive;
+              specifiedType: const FullType(UnbrandAnyXoBackupArchive),
+            ) as UnbrandAnyXoBackupArchive;
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -324,7 +445,7 @@ class BackupArchivesApi {
       );
     }
 
-    return Response<UnbrandXoVmBackupArchive>(
+    return Response<UnbrandAnyXoBackupArchive>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -652,10 +773,11 @@ class BackupArchivesApi {
   }
 
   /// getBackupArchives
-  /// Returns all backup archives that match the following privilege: - resource: backup-archive, action: read  You can use the alias \&quot;*\&quot; in \&quot;backup-repository\&quot; to select all backup repositories.
+  /// Returns all backup archives that match the following privilege: - resource: backup-archive, action: read  You can use the alias \&quot;*\&quot; in \&quot;backup-repository\&quot; to select all backup repositories.  Archives of every type (&#x60;xo-vm-backup&#x60;, &#x60;xo-config-backup&#x60; and &#x60;xo-pool-metadata-backup&#x60;) are returned unless \&quot;type\&quot; restricts them. Only the requested types are read from the backup repositories.  The fields depend on the type, and \&quot;filter\&quot; drops every archive that does not have the field it tests: - all types: &#x60;id&#x60;, &#x60;type&#x60;, &#x60;backupRepository&#x60;, &#x60;jobId&#x60;, &#x60;scheduleId&#x60;, &#x60;timestamp&#x60;   (e.g. &#x60;timestamp:&gt;1735689600000&#x60;, &#x60;jobId:&lt;job id&gt;&#x60;) - &#x60;xo-vm-backup&#x60; only: &#x60;vm&#x60;, &#x60;disks&#x60;, &#x60;mode&#x60;, &#x60;size&#x60;, &#x60;withMemory&#x60;, &#x60;isImmutable&#x60;   (e.g. &#x60;disks:length:&gt;0&#x60; for archives with at least one disk, &#x60;mode:delta&#x60;, &#x60;vm:uuid:&lt;VM uuid&gt;&#x60;) - &#x60;xo-config-backup&#x60; and &#x60;xo-pool-metadata-backup&#x60; only: &#x60;jobName&#x60;, &#x60;scheduleName&#x60; - &#x60;xo-pool-metadata-backup&#x60; only: &#x60;pool&#x60;, &#x60;poolMaster&#x60; (e.g. &#x60;pool:uuid:&lt;pool uuid&gt;&#x60;)
   ///
   /// Parameters:
   /// * [backupRepository]
+  /// * [type]
   /// * [fields]
   /// * [ndjson]
   /// * [markdown]
@@ -672,6 +794,7 @@ class BackupArchivesApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<BuiltList<JsonObject>>> getBackupArchives({
     BuiltList<String>? backupRepository,
+    BuiltList<BackupArchiveType>? type,
     String? fields,
     bool? ndjson,
     bool? markdown,
@@ -715,6 +838,13 @@ class BackupArchivesApi {
           _serializers,
           backupRepository,
           const FullType(BuiltList, [FullType(String)]),
+          format: ListFormat.multi,
+        ),
+      if (type != null)
+        r'type': encodeCollectionQueryParameter<BackupArchiveType>(
+          _serializers,
+          type,
+          const FullType(BuiltList, [FullType(BackupArchiveType)]),
           format: ListFormat.multi,
         ),
       if (fields != null)
@@ -764,6 +894,127 @@ class BackupArchivesApi {
     }
 
     return Response<BuiltList<JsonObject>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// healthCheckBackupArchive
+  /// Required privileges: - resource: backup-archive, action: health-check - resource: backup-archive, action: read - resource: sr, action: import:vm (on &#x60;srId&#x60;)  Runs a health check on this archive: the VM is restored on the given SR, started, and the check waits for it to report its guest tools (and the result of its health check script, if the VM has the &#x60;xo-backup-health-check-xenstore&#x60; tag). The restored VM is destroyed afterwards.
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [healthCheckBody]
+  /// * [sync_]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [CreateActionReturnTypeVoid] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<CreateActionReturnTypeVoid>> healthCheckBackupArchive({
+    required String id,
+    required HealthCheckBody healthCheckBody,
+    bool? sync_,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/backup-archives/{id}/actions/health_check'.replaceAll(
+        '{' r'id' '}',
+        encodePathParameter(_serializers, id, const FullType(String)));
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'basic',
+            'name': 'basic',
+          },
+          {
+            'type': 'apiKey',
+            'name': 'token',
+            'keyName': 'authenticationToken',
+            'where': 'cookie',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (sync_ != null)
+        r'sync':
+            encodeQueryParameter(_serializers, sync_, const FullType(bool)),
+    };
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(HealthCheckBody);
+      _bodyData = _serializers.serialize(healthCheckBody, specifiedType: _type);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    CreateActionReturnTypeVoid? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(CreateActionReturnTypeVoid),
+            ) as CreateActionReturnTypeVoid;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CreateActionReturnTypeVoid>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

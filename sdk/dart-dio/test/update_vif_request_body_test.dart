@@ -17,5 +17,15 @@ void main() {
       // TODO
     });
 
+    // String networkId
+    test('to test the property `networkId`', () async {
+      // TODO
+    });
+
+    // BuiltList<int> trunks
+    test('to test the property `trunks`', () async {
+      // TODO
+    });
+
   });
 }

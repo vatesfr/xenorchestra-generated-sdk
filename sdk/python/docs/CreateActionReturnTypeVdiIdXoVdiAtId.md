@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **task_id** | **str** |  | 
-**vdi_id** | [**BrandedVDI**](BrandedVDI.md) |  | 
+**vdi_id** | **str** |  | 
 
 ## Example
 

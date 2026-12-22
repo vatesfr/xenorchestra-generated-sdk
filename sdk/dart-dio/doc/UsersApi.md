@@ -9,8 +9,12 @@ All URIs are relative to */rest/v0*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**changeUserPassword**](UsersApi.md#changeuserpassword) | **POST** /users/{id}/actions/change_password | 
 [**createUser**](UsersApi.md#createuser) | **POST** /users | 
+[**deleteAuthenticationToken**](UsersApi.md#deleteauthenticationtoken) | **DELETE** /users/{id}/authentication_tokens/{authenticationTokenId} | 
 [**deleteUser**](UsersApi.md#deleteuser) | **DELETE** /users/{id} | 
+[**disableOtp**](UsersApi.md#disableotp) | **POST** /users/{id}/actions/disable_otp | 
+[**enableOtp**](UsersApi.md#enableotp) | **POST** /users/{id}/actions/enable_otp | 
 [**getAclRoleUsers**](UsersApi.md#getaclroleusers) | **GET** /acl-roles/{id}/users | 
 [**getAuthenticationTokens**](UsersApi.md#getauthenticationtokens) | **GET** /users/{id}/authentication_tokens | 
 [**getGroupUsers**](UsersApi.md#getgroupusers) | **GET** /groups/{id}/users | 
@@ -21,8 +25,60 @@ Method | HTTP request | Description
 [**getUsers**](UsersApi.md#getusers) | **GET** /users | 
 [**postAuthenticationTokens**](UsersApi.md#postauthenticationtokens) | **POST** /users/{id}/authentication_tokens | 
 [**postDeprecatedAuthenticationTokens**](UsersApi.md#postdeprecatedauthenticationtokens) | **POST** /users/authentication_tokens | 
+[**updateAuthenticationToken**](UsersApi.md#updateauthenticationtoken) | **PATCH** /users/{id}/authentication_tokens/{authenticationTokenId} | 
 [**updateUser**](UsersApi.md#updateuser) | **PATCH** /users/{id} | 
 
+
+# **changeUserPassword**
+> changeUserPassword(id, changeUserPasswordRequestBody)
+
+
+
+Changing your own password requires no privilege, but `oldPassword` is required.  Changing the password of another user does not require `oldPassword`.  A wrong `oldPassword` counts as a failed sign-in attempt and is throttled like one.  All the authentication tokens of the user are deleted, API tokens included. When changing your own password, the token used by the current request (cookie) is kept; with basic authentication, no token is kept.  Required privilege: - resource: user, action: update:password (if not self)  Not run through `createAction`: the change is immediate and does not need a task. MCP exposure is `deny` so that passwords never go through an MCP client.
+
+### Example
+```dart
+import 'package:xenorchestra_generated_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraGeneratedSdk().getUsersApi();
+final String id = me; // String | 
+final ChangeUserPasswordRequestBody changeUserPasswordRequestBody = {"newPassword":"newP4ssword","oldPassword":"oldP4ssword"}; // ChangeUserPasswordRequestBody | 
+
+try {
+    api.changeUserPassword(id, changeUserPasswordRequestBody);
+} on DioException catch (e) {
+    print('Exception when calling UsersApi->changeUserPassword: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **changeUserPasswordRequestBody** | [**ChangeUserPasswordRequestBody**](ChangeUserPasswordRequestBody.md)|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createUser**
 > CreateAclV2Privilege201Response createUser(createUserRequest)
@@ -74,6 +130,57 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **deleteAuthenticationToken**
+> deleteAuthenticationToken(id, authenticationTokenId)
+
+
+
+You can only delete your own authentication tokens, unless you are an administrator  Deleting the token used by the current request signs it out.
+
+### Example
+```dart
+import 'package:xenorchestra_generated_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraGeneratedSdk().getUsersApi();
+final String id = me; // String | 
+final String authenticationTokenId = N6Wp0SlQ3SI9s3aCXp4RkyN0pmEbFKnTqxFKGzWTY5k; // String | 
+
+try {
+    api.deleteAuthenticationToken(id, authenticationTokenId);
+} on DioException catch (e) {
+    print('Exception when calling UsersApi->deleteAuthenticationToken: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **authenticationTokenId** | **String**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **deleteUser**
 > deleteUser(id)
 
@@ -120,6 +227,114 @@ void (empty response body)
 
  - **Content-Type**: Not defined
  - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **disableOtp**
+> CreateActionReturnTypeVoid disableOtp(id, sync_, disableOtpRequest)
+
+
+
+Only possible if OTP is enabled  `otp` is required to disable your own OTP: it must be a valid TOTP code, to prove you still have access to it. It is ignored when disabling the OTP of another user  Required privilege: - resource: user, action: update:otp (if not self)
+
+### Example
+```dart
+import 'package:xenorchestra_generated_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraGeneratedSdk().getUsersApi();
+final String id = 722d17b9-699b-49d2-8193-be1ac573d3de; // String | 
+final bool sync_ = true; // bool | 
+final DisableOtpRequest disableOtpRequest = {"otp":"123456"}; // DisableOtpRequest | 
+
+try {
+    final response = api.disableOtp(id, sync_, disableOtpRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling UsersApi->disableOtp: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **sync_** | **bool**|  | [optional] 
+ **disableOtpRequest** | [**DisableOtpRequest**](DisableOtpRequest.md)|  | [optional] 
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **enableOtp**
+> CreateActionReturnTypeVoid enableOtp(id, enableOtpRequest, sync_)
+
+
+
+You can only enable OTP for yourself, and only if it is not already enabled (disable it first to change it)  `otp` must be a valid TOTP code generated from `secret`, to make sure it has been saved in an authenticator app. `secret` must be a base32 string and should be at least 128 bits long (RFC 4226)
+
+### Example
+```dart
+import 'package:xenorchestra_generated_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraGeneratedSdk().getUsersApi();
+final String id = me; // String | 
+final EnableOtpRequest enableOtpRequest = {"otp":"123456","secret":"BPHVIHDE6VXIXYTP2JA53RIOC54GS2RE"}; // EnableOtpRequest | 
+final bool sync_ = true; // bool | 
+
+try {
+    final response = api.enableOtp(id, enableOtpRequest, sync_);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling UsersApi->enableOtp: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **enableOtpRequest** | [**EnableOtpRequest**](EnableOtpRequest.md)|  | 
+ **sync_** | **bool**|  | [optional] 
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -683,12 +898,65 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **updateAuthenticationToken**
+> updateAuthenticationToken(id, authenticationTokenId, updateAuthenticationTokenRequest)
+
+
+
+You can only update the description of your own authentication tokens  Pass `null` as description to remove it
+
+### Example
+```dart
+import 'package:xenorchestra_generated_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraGeneratedSdk().getUsersApi();
+final String id = me; // String | 
+final String authenticationTokenId = N6Wp0SlQ3SI9s3aCXp4RkyN0pmEbFKnTqxFKGzWTY5k; // String | 
+final UpdateAuthenticationTokenRequest updateAuthenticationTokenRequest = {"description":"token for CLI usage"}; // UpdateAuthenticationTokenRequest | 
+
+try {
+    api.updateAuthenticationToken(id, authenticationTokenId, updateAuthenticationTokenRequest);
+} on DioException catch (e) {
+    print('Exception when calling UsersApi->updateAuthenticationToken: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **authenticationTokenId** | **String**|  | 
+ **updateAuthenticationTokenRequest** | [**UpdateAuthenticationTokenRequest**](UpdateAuthenticationTokenRequest.md)|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **updateUser**
 > updateUser(id, updateUserRequestBody)
 
 
 
-You cannot change your own `permission` (even with the right privilege)  Required privileges: - resource: user, action: update (grants all fields) - resource: user, action: update:firstname (if firstname is passed) - resource: user, action: update:lastname (if lastname is passed) - resource: user, action: update:name (if name is passed) - resource: user, action: update:password (if password is passed) - resource: user, action: update:permission (if permission is passed) - resource: user, action: update:preferences (if preferences is passed) - resource: user, action: update:username (if username is passed)
+You cannot change your own `permission` (even with the right privilege)  `preferences` replaces all the existing preferences, except OTP, which is kept unchanged and must not be sent. use the `enable_otp` and `disable_otp` actions to manage it. Obfuscated values (e.g. `xsCredentials.apikey`) can be sent back as is to keep them unchanged  Required privileges: - resource: user, action: update (grants all fields) - resource: user, action: update:firstname (if firstname is passed) - resource: user, action: update:lastname (if lastname is passed) - resource: user, action: update:name (if name is passed) - resource: user, action: update:permission (if permission is passed) - resource: user, action: update:preferences (if preferences is passed) - resource: user, action: update:username (if username is passed)  To change a password, use `POST /users/{id}/actions/change_password`
 
 ### Example
 ```dart
@@ -703,7 +971,7 @@ import 'package:xenorchestra_generated_sdk/api.dart';
 
 final api = XenorchestraGeneratedSdk().getUsersApi();
 final String id = 722d17b9-699b-49d2-8193-be1ac573d3de; // String | 
-final UpdateUserRequestBody updateUserRequestBody = {"name":"updated user name","password":"newP4ssword","permission":"admin","preferences":{}}; // UpdateUserRequestBody | 
+final UpdateUserRequestBody updateUserRequestBody = {"name":"updated user name","permission":"admin","preferences":{"sshKeys":[{"key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI...","title":"laptop"}]}}; // UpdateUserRequestBody | 
 
 try {
     api.updateUser(id, updateUserRequestBody);

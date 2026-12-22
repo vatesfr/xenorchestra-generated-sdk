@@ -5,12 +5,9 @@
 // ignore_for_file: unused_element
 import 'package:xenorchestra_generated_sdk/src/model/v2_vvmpowerstate.dart';
 import 'package:xenorchestra_generated_sdk/src/model/xo_v2v_disk.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_host.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:xenorchestra_generated_sdk/src/model/xo_v2v_nic.dart';
 import 'package:xenorchestra_generated_sdk/src/model/v2_vfirmware.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_datastore.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_vm.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -40,7 +37,7 @@ abstract class XoV2vVm implements Built<XoV2vVm, XoV2vVmBuilder> {
   String? get currentSnapshotId;
 
   @BuiltValueField(wireName: r'datastoreIds')
-  BuiltList<BrandedV2vDatastore> get datastoreIds;
+  BuiltList<String> get datastoreIds;
 
   @BuiltValueField(wireName: r'description')
   String get description;
@@ -53,10 +50,10 @@ abstract class XoV2vVm implements Built<XoV2vVm, XoV2vVmBuilder> {
   // enum firmwareEnum {  bios,  uefi,  };
 
   @BuiltValueField(wireName: r'hostId')
-  BrandedV2vHost get hostId;
+  String get hostId;
 
   @BuiltValueField(wireName: r'id')
-  BrandedV2vVm get id;
+  String get id;
 
   @BuiltValueField(wireName: r'instanceUuid')
   String get instanceUuid;
@@ -116,7 +113,7 @@ class _$XoV2vVmSerializer implements PrimitiveSerializer<XoV2vVm> {
     yield r'datastoreIds';
     yield serializers.serialize(
       object.datastoreIds,
-      specifiedType: const FullType(BuiltList, [FullType(BrandedV2vDatastore)]),
+      specifiedType: const FullType(BuiltList, [FullType(String)]),
     );
     yield r'description';
     yield serializers.serialize(
@@ -136,12 +133,12 @@ class _$XoV2vVmSerializer implements PrimitiveSerializer<XoV2vVm> {
     yield r'hostId';
     yield serializers.serialize(
       object.hostId,
-      specifiedType: const FullType(BrandedV2vHost),
+      specifiedType: const FullType(String),
     );
     yield r'id';
     yield serializers.serialize(
       object.id,
-      specifiedType: const FullType(BrandedV2vVm),
+      specifiedType: const FullType(String),
     );
     yield r'instanceUuid';
     yield serializers.serialize(
@@ -219,9 +216,8 @@ class _$XoV2vVmSerializer implements PrimitiveSerializer<XoV2vVm> {
         case r'datastoreIds':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType:
-                const FullType(BuiltList, [FullType(BrandedV2vDatastore)]),
-          ) as BuiltList<BrandedV2vDatastore>;
+            specifiedType: const FullType(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>;
           result.datastoreIds.replace(valueDes);
           break;
         case r'description':
@@ -248,16 +244,16 @@ class _$XoV2vVmSerializer implements PrimitiveSerializer<XoV2vVm> {
         case r'hostId':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedV2vHost),
-          ) as BrandedV2vHost;
-          result.hostId.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.hostId = valueDes;
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedV2vVm),
-          ) as BrandedV2vVm;
-          result.id.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.id = valueDes;
           break;
         case r'instanceUuid':
           final valueDes = serializers.deserialize(

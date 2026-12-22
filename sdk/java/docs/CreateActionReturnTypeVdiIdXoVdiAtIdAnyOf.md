@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**vdiId** | [**BrandedVDI**](BrandedVDI.md) |  |  |
+|**vdiId** | **String** |  |  |
 
 
 

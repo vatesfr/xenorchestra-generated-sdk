@@ -44,7 +44,7 @@ class _$UnbrandXoPif extends UnbrandXoPif {
   @override
   final String? bondMaster;
   @override
-  final BuiltList<BrandedPIF>? bondSlaves;
+  final BuiltList<String>? bondSlaves;
   @override
   final bool carrier;
   @override
@@ -281,10 +281,10 @@ class UnbrandXoPifBuilder
   String? get bondMaster => _$this._bondMaster;
   set bondMaster(String? bondMaster) => _$this._bondMaster = bondMaster;
 
-  ListBuilder<BrandedPIF>? _bondSlaves;
-  ListBuilder<BrandedPIF> get bondSlaves =>
-      _$this._bondSlaves ??= ListBuilder<BrandedPIF>();
-  set bondSlaves(ListBuilder<BrandedPIF>? bondSlaves) =>
+  ListBuilder<String>? _bondSlaves;
+  ListBuilder<String> get bondSlaves =>
+      _$this._bondSlaves ??= ListBuilder<String>();
+  set bondSlaves(ListBuilder<String>? bondSlaves) =>
       _$this._bondSlaves = bondSlaves;
 
   bool? _carrier;

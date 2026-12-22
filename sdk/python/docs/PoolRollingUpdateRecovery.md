@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **attempt** | **float** | 1 for the first attempt, incremented by each resume of the run | [optional] 
 **finished_at** | **str** |  | [optional] 
-**halted_pinned_vms** | **object** | Construct a type with a set of properties K of type T | 
+**halted_pinned_vms** | **Dict[str, str]** | Construct a type with a set of properties K of type T | 
 **host_order** | **List[str]** |  | [optional] 
 **hosts** | [**Dict[str, PoolRollingUpdateRecoveryHost]**](PoolRollingUpdateRecoveryHost.md) | Construct a type with a set of properties K of type T | 
 **interrupted_at** | **str** |  | [optional] 
@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **started_at** | **str** |  | 
 **status** | **str** |  | 
 **task_id** | **str** |  | [optional] 
+**unrestored_items** | [**List[PoolRollingUpdateRecoveryUnrestoredItem]**](PoolRollingUpdateRecoveryUnrestoredItem.md) | empty while the run is live, absent when the current state of the pool could not be read | [optional] 
 **updated_at** | **str** |  | 
 **variant** | **str** |  | [optional] 
 **vm_conflicts** | [**List[PoolRollingUpdateRecoveryVmConflict]**](PoolRollingUpdateRecoveryVmConflict.md) |  | 

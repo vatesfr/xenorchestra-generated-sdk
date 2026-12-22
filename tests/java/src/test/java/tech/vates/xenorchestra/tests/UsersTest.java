@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import tech.vates.xenorchestra.client.ApiException;
 import tech.vates.xenorchestra.client.api.UsersApi;
 import tech.vates.xenorchestra.client.model.CreateUserRequest;
+import tech.vates.xenorchestra.client.model.PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp;
 import tech.vates.xenorchestra.client.model.UpdateUserRequestBody;
 
 class UsersTest {
@@ -23,7 +24,8 @@ class UsersTest {
 
     api.updateUser(id, new UpdateUserRequestBody()
         .name("sdk-updated-user")
-        .preferences(Map.of("theme", "dark")));
+        .preferences(new PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp()
+            .defaultHomeFilters(Map.of("VM", "power_state:running"))));
     api.deleteUser(id);
 
     ApiException error = assertThrows(ApiException.class, () -> api.getUser(id));

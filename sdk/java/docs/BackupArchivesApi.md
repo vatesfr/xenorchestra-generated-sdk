@@ -4,6 +4,8 @@ All URIs are relative to */rest/v0*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**deleteBackupArchives**](BackupArchivesApi.md#deleteBackupArchives) | **POST** /backup-archives/actions/delete |  |
+| [**deleteBackupArchivesWithHttpInfo**](BackupArchivesApi.md#deleteBackupArchivesWithHttpInfo) | **POST** /backup-archives/actions/delete |  |
 | [**downloadBackupArchiveDiskFiles**](BackupArchivesApi.md#downloadBackupArchiveDiskFiles) | **GET** /backup-archives/{id}/disks/{diskId}/files.{format} |  |
 | [**downloadBackupArchiveDiskFilesWithHttpInfo**](BackupArchivesApi.md#downloadBackupArchiveDiskFilesWithHttpInfo) | **GET** /backup-archives/{id}/disks/{diskId}/files.{format} |  |
 | [**downloadBackupArchivePartitionFiles**](BackupArchivesApi.md#downloadBackupArchivePartitionFiles) | **GET** /backup-archives/{id}/disks/{diskId}/partitions/{partitionId}/files.{format} |  |
@@ -18,11 +20,187 @@ All URIs are relative to */rest/v0*
 | [**getBackupArchivePartitionFilesWithHttpInfo**](BackupArchivesApi.md#getBackupArchivePartitionFilesWithHttpInfo) | **GET** /backup-archives/{id}/disks/{diskId}/partitions/{partitionId}/files |  |
 | [**getBackupArchives**](BackupArchivesApi.md#getBackupArchives) | **GET** /backup-archives |  |
 | [**getBackupArchivesWithHttpInfo**](BackupArchivesApi.md#getBackupArchivesWithHttpInfo) | **GET** /backup-archives |  |
+| [**healthCheckBackupArchive**](BackupArchivesApi.md#healthCheckBackupArchive) | **POST** /backup-archives/{id}/actions/health_check |  |
+| [**healthCheckBackupArchiveWithHttpInfo**](BackupArchivesApi.md#healthCheckBackupArchiveWithHttpInfo) | **POST** /backup-archives/{id}/actions/health_check |  |
 | [**mountLiveDisk**](BackupArchivesApi.md#mountLiveDisk) | **POST** /backup-archives/{id}/actions/mount_live_disk |  |
 | [**mountLiveDiskWithHttpInfo**](BackupArchivesApi.md#mountLiveDiskWithHttpInfo) | **POST** /backup-archives/{id}/actions/mount_live_disk |  |
 | [**unmountLiveDisk**](BackupArchivesApi.md#unmountLiveDisk) | **POST** /backup-archives/{id}/live_disks/{liveDiskId}/actions/unmount |  |
 | [**unmountLiveDiskWithHttpInfo**](BackupArchivesApi.md#unmountLiveDiskWithHttpInfo) | **POST** /backup-archives/{id}/live_disks/{liveDiskId}/actions/unmount |  |
 
+
+
+## deleteBackupArchives
+
+> CreateActionReturnTypeVoid deleteBackupArchives(deleteBackupArchivesBody, sync)
+
+
+
+Delete one or more backup archives, of any type.  Other archives of the same chains remain restorable.  For an administrator, an archive that no longer exists counts as deleted, so the same request can be sent again after a failure. Other users get a 404 for it.  Required privilege on each archive: - resource: backup-archive, action: delete
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.BackupArchivesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
+        DeleteBackupArchivesBody deleteBackupArchivesBody = new DeleteBackupArchivesBody(); // DeleteBackupArchivesBody | 
+        Boolean sync = true; // Boolean | 
+        try {
+            CreateActionReturnTypeVoid result = apiInstance.deleteBackupArchives(deleteBackupArchivesBody, sync);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling BackupArchivesApi#deleteBackupArchives");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **deleteBackupArchivesBody** | [**DeleteBackupArchivesBody**](DeleteBackupArchivesBody.md)|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
+
+## deleteBackupArchivesWithHttpInfo
+
+> ApiResponse<CreateActionReturnTypeVoid> deleteBackupArchivesWithHttpInfo(deleteBackupArchivesBody, sync)
+
+
+
+Delete one or more backup archives, of any type.  Other archives of the same chains remain restorable.  For an administrator, an archive that no longer exists counts as deleted, so the same request can be sent again after a failure. Other users get a 404 for it.  Required privilege on each archive: - resource: backup-archive, action: delete
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.BackupArchivesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
+        DeleteBackupArchivesBody deleteBackupArchivesBody = new DeleteBackupArchivesBody(); // DeleteBackupArchivesBody | 
+        Boolean sync = true; // Boolean | 
+        try {
+            ApiResponse<CreateActionReturnTypeVoid> response = apiInstance.deleteBackupArchivesWithHttpInfo(deleteBackupArchivesBody, sync);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling BackupArchivesApi#deleteBackupArchives");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **deleteBackupArchivesBody** | [**DeleteBackupArchivesBody**](DeleteBackupArchivesBody.md)|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
 
 
 ## downloadBackupArchiveDiskFiles
@@ -61,7 +239,7 @@ public class Example {
         //token.setApiKeyPrefix("Token");
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
-        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
         String diskId = "/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/f1f3c902-dcaa-4ec6-943e-6162c9d85fb2/20250801T080832Z.vhd"; // String | 
         String format = "tgz"; // String | 
         List<String> paths = Arrays.asList(); // List<String> | 
@@ -149,7 +327,7 @@ public class Example {
         //token.setApiKeyPrefix("Token");
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
-        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
         String diskId = "/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/f1f3c902-dcaa-4ec6-943e-6162c9d85fb2/20250801T080832Z.vhd"; // String | 
         String format = "tgz"; // String | 
         List<String> paths = Arrays.asList(); // List<String> | 
@@ -239,7 +417,7 @@ public class Example {
         //token.setApiKeyPrefix("Token");
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
-        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
         String diskId = "/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/f1f3c902-dcaa-4ec6-943e-6162c9d85fb2/20250801T080832Z.vhd"; // String | 
         String partitionId = "6c2d1b4a-0f3e-4c8d-9a1b-2e5f7c9d0a3b"; // String | 
         String format = "tgz"; // String | 
@@ -329,7 +507,7 @@ public class Example {
         //token.setApiKeyPrefix("Token");
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
-        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
         String diskId = "/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/f1f3c902-dcaa-4ec6-943e-6162c9d85fb2/20250801T080832Z.vhd"; // String | 
         String partitionId = "6c2d1b4a-0f3e-4c8d-9a1b-2e5f7c9d0a3b"; // String | 
         String format = "tgz"; // String | 
@@ -387,7 +565,7 @@ ApiResponse<**byte[]**>
 
 ## getBackupArchive
 
-> UnbrandXoVmBackupArchive getBackupArchive(id)
+> UnbrandAnyXoBackupArchive getBackupArchive(id)
 
 
 
@@ -421,9 +599,9 @@ public class Example {
         //token.setApiKeyPrefix("Token");
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
-        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
         try {
-            UnbrandXoVmBackupArchive result = apiInstance.getBackupArchive(id);
+            UnbrandAnyXoBackupArchive result = apiInstance.getBackupArchive(id);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling BackupArchivesApi#getBackupArchive");
@@ -445,7 +623,7 @@ public class Example {
 
 ### Return type
 
-[**UnbrandXoVmBackupArchive**](UnbrandXoVmBackupArchive.md)
+[**UnbrandAnyXoBackupArchive**](UnbrandAnyXoBackupArchive.md)
 
 
 ### Authorization
@@ -468,7 +646,7 @@ public class Example {
 
 ## getBackupArchiveWithHttpInfo
 
-> ApiResponse<UnbrandXoVmBackupArchive> getBackupArchiveWithHttpInfo(id)
+> ApiResponse<UnbrandAnyXoBackupArchive> getBackupArchiveWithHttpInfo(id)
 
 
 
@@ -503,9 +681,9 @@ public class Example {
         //token.setApiKeyPrefix("Token");
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
-        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
         try {
-            ApiResponse<UnbrandXoVmBackupArchive> response = apiInstance.getBackupArchiveWithHttpInfo(id);
+            ApiResponse<UnbrandAnyXoBackupArchive> response = apiInstance.getBackupArchiveWithHttpInfo(id);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -529,7 +707,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**UnbrandXoVmBackupArchive**](UnbrandXoVmBackupArchive.md)>
+ApiResponse<[**UnbrandAnyXoBackupArchive**](UnbrandAnyXoBackupArchive.md)>
 
 
 ### Authorization
@@ -587,7 +765,7 @@ public class Example {
         //token.setApiKeyPrefix("Token");
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
-        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
         String diskId = "/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/f1f3c902-dcaa-4ec6-943e-6162c9d85fb2/20250801T080832Z.vhd"; // String | 
         String path = "/etc"; // String | 
         try {
@@ -673,7 +851,7 @@ public class Example {
         //token.setApiKeyPrefix("Token");
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
-        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
         String diskId = "/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/f1f3c902-dcaa-4ec6-943e-6162c9d85fb2/20250801T080832Z.vhd"; // String | 
         String path = "/etc"; // String | 
         try {
@@ -761,7 +939,7 @@ public class Example {
         //token.setApiKeyPrefix("Token");
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
-        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
         String diskId = "/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/f1f3c902-dcaa-4ec6-943e-6162c9d85fb2/20250801T080832Z.vhd"; // String | 
         try {
             List<XoBackupDiskPartition> result = apiInstance.getBackupArchiveDiskPartitions(id, diskId);
@@ -845,7 +1023,7 @@ public class Example {
         //token.setApiKeyPrefix("Token");
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
-        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
         String diskId = "/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/f1f3c902-dcaa-4ec6-943e-6162c9d85fb2/20250801T080832Z.vhd"; // String | 
         try {
             ApiResponse<List<XoBackupDiskPartition>> response = apiInstance.getBackupArchiveDiskPartitionsWithHttpInfo(id, diskId);
@@ -931,7 +1109,7 @@ public class Example {
         //token.setApiKeyPrefix("Token");
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
-        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
         String diskId = "/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/f1f3c902-dcaa-4ec6-943e-6162c9d85fb2/20250801T080832Z.vhd"; // String | 
         String partitionId = "6c2d1b4a-0f3e-4c8d-9a1b-2e5f7c9d0a3b"; // String | 
         String path = "/etc"; // String | 
@@ -1019,7 +1197,7 @@ public class Example {
         //token.setApiKeyPrefix("Token");
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
-        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
         String diskId = "/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/vdis/8b650248-ddd6-4188-ad8b-c0502865ac6c/f1f3c902-dcaa-4ec6-943e-6162c9d85fb2/20250801T080832Z.vhd"; // String | 
         String partitionId = "6c2d1b4a-0f3e-4c8d-9a1b-2e5f7c9d0a3b"; // String | 
         String path = "/etc"; // String | 
@@ -1075,11 +1253,11 @@ ApiResponse<[**List&lt;GetBackupArchiveDiskFiles200ResponseInner&gt;**](GetBacku
 
 ## getBackupArchives
 
-> SendObjectsPartialUnbrandXoVmBackupArchive getBackupArchives(backupRepository, fields, ndjson, markdown, filter, limit)
+> SendObjectsPartialUnbrandAnyXoBackupArchive getBackupArchives(backupRepository, type, fields, ndjson, markdown, filter, limit)
 
 
 
-Returns all backup archives that match the following privilege: - resource: backup-archive, action: read  You can use the alias \&quot;*\&quot; in \&quot;backup-repository\&quot; to select all backup repositories.
+Returns all backup archives that match the following privilege: - resource: backup-archive, action: read  You can use the alias \&quot;*\&quot; in \&quot;backup-repository\&quot; to select all backup repositories.  Archives of every type (&#x60;xo-vm-backup&#x60;, &#x60;xo-config-backup&#x60; and &#x60;xo-pool-metadata-backup&#x60;) are returned unless \&quot;type\&quot; restricts them. Only the requested types are read from the backup repositories.  The fields depend on the type, and \&quot;filter\&quot; drops every archive that does not have the field it tests: - all types: &#x60;id&#x60;, &#x60;type&#x60;, &#x60;backupRepository&#x60;, &#x60;jobId&#x60;, &#x60;scheduleId&#x60;, &#x60;timestamp&#x60;   (e.g. &#x60;timestamp:&gt;1735689600000&#x60;, &#x60;jobId:&lt;job id&gt;&#x60;) - &#x60;xo-vm-backup&#x60; only: &#x60;vm&#x60;, &#x60;disks&#x60;, &#x60;mode&#x60;, &#x60;size&#x60;, &#x60;withMemory&#x60;, &#x60;isImmutable&#x60;   (e.g. &#x60;disks:length:&gt;0&#x60; for archives with at least one disk, &#x60;mode:delta&#x60;, &#x60;vm:uuid:&lt;VM uuid&gt;&#x60;) - &#x60;xo-config-backup&#x60; and &#x60;xo-pool-metadata-backup&#x60; only: &#x60;jobName&#x60;, &#x60;scheduleName&#x60; - &#x60;xo-pool-metadata-backup&#x60; only: &#x60;pool&#x60;, &#x60;poolMaster&#x60; (e.g. &#x60;pool:uuid:&lt;pool uuid&gt;&#x60;)
 
 ### Example
 
@@ -1110,13 +1288,14 @@ public class Example {
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
         List<String> backupRepository = Arrays.asList(); // List<String> | 
-        String fields = "id,backupRepository,disks"; // String | 
+        List<BackupArchiveType> type = Arrays.asList(); // List<BackupArchiveType> | 
+        String fields = "id,type,backupRepository,timestamp"; // String | 
         Boolean ndjson = true; // Boolean | 
         Boolean markdown = true; // Boolean | 
-        String filter = "disks:length:>0"; // String | 
+        String filter = "timestamp:>1735689600000"; // String | 
         Double limit = 42D; // Double | 
         try {
-            SendObjectsPartialUnbrandXoVmBackupArchive result = apiInstance.getBackupArchives(backupRepository, fields, ndjson, markdown, filter, limit);
+            SendObjectsPartialUnbrandAnyXoBackupArchive result = apiInstance.getBackupArchives(backupRepository, type, fields, ndjson, markdown, filter, limit);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling BackupArchivesApi#getBackupArchives");
@@ -1135,6 +1314,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **backupRepository** | [**List&lt;String&gt;**](String.md)|  | [optional] |
+| **type** | [**List&lt;BackupArchiveType&gt;**](BackupArchiveType.md)|  | [optional] |
 | **fields** | **String**|  | [optional] |
 | **ndjson** | **Boolean**|  | [optional] |
 | **markdown** | **Boolean**|  | [optional] |
@@ -1143,7 +1323,7 @@ public class Example {
 
 ### Return type
 
-[**SendObjectsPartialUnbrandXoVmBackupArchive**](SendObjectsPartialUnbrandXoVmBackupArchive.md)
+[**SendObjectsPartialUnbrandAnyXoBackupArchive**](SendObjectsPartialUnbrandAnyXoBackupArchive.md)
 
 
 ### Authorization
@@ -1165,11 +1345,11 @@ public class Example {
 
 ## getBackupArchivesWithHttpInfo
 
-> ApiResponse<SendObjectsPartialUnbrandXoVmBackupArchive> getBackupArchivesWithHttpInfo(backupRepository, fields, ndjson, markdown, filter, limit)
+> ApiResponse<SendObjectsPartialUnbrandAnyXoBackupArchive> getBackupArchivesWithHttpInfo(backupRepository, type, fields, ndjson, markdown, filter, limit)
 
 
 
-Returns all backup archives that match the following privilege: - resource: backup-archive, action: read  You can use the alias \&quot;*\&quot; in \&quot;backup-repository\&quot; to select all backup repositories.
+Returns all backup archives that match the following privilege: - resource: backup-archive, action: read  You can use the alias \&quot;*\&quot; in \&quot;backup-repository\&quot; to select all backup repositories.  Archives of every type (&#x60;xo-vm-backup&#x60;, &#x60;xo-config-backup&#x60; and &#x60;xo-pool-metadata-backup&#x60;) are returned unless \&quot;type\&quot; restricts them. Only the requested types are read from the backup repositories.  The fields depend on the type, and \&quot;filter\&quot; drops every archive that does not have the field it tests: - all types: &#x60;id&#x60;, &#x60;type&#x60;, &#x60;backupRepository&#x60;, &#x60;jobId&#x60;, &#x60;scheduleId&#x60;, &#x60;timestamp&#x60;   (e.g. &#x60;timestamp:&gt;1735689600000&#x60;, &#x60;jobId:&lt;job id&gt;&#x60;) - &#x60;xo-vm-backup&#x60; only: &#x60;vm&#x60;, &#x60;disks&#x60;, &#x60;mode&#x60;, &#x60;size&#x60;, &#x60;withMemory&#x60;, &#x60;isImmutable&#x60;   (e.g. &#x60;disks:length:&gt;0&#x60; for archives with at least one disk, &#x60;mode:delta&#x60;, &#x60;vm:uuid:&lt;VM uuid&gt;&#x60;) - &#x60;xo-config-backup&#x60; and &#x60;xo-pool-metadata-backup&#x60; only: &#x60;jobName&#x60;, &#x60;scheduleName&#x60; - &#x60;xo-pool-metadata-backup&#x60; only: &#x60;pool&#x60;, &#x60;poolMaster&#x60; (e.g. &#x60;pool:uuid:&lt;pool uuid&gt;&#x60;)
 
 ### Example
 
@@ -1201,13 +1381,14 @@ public class Example {
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
         List<String> backupRepository = Arrays.asList(); // List<String> | 
-        String fields = "id,backupRepository,disks"; // String | 
+        List<BackupArchiveType> type = Arrays.asList(); // List<BackupArchiveType> | 
+        String fields = "id,type,backupRepository,timestamp"; // String | 
         Boolean ndjson = true; // Boolean | 
         Boolean markdown = true; // Boolean | 
-        String filter = "disks:length:>0"; // String | 
+        String filter = "timestamp:>1735689600000"; // String | 
         Double limit = 42D; // Double | 
         try {
-            ApiResponse<SendObjectsPartialUnbrandXoVmBackupArchive> response = apiInstance.getBackupArchivesWithHttpInfo(backupRepository, fields, ndjson, markdown, filter, limit);
+            ApiResponse<SendObjectsPartialUnbrandAnyXoBackupArchive> response = apiInstance.getBackupArchivesWithHttpInfo(backupRepository, type, fields, ndjson, markdown, filter, limit);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1228,6 +1409,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **backupRepository** | [**List&lt;String&gt;**](String.md)|  | [optional] |
+| **type** | [**List&lt;BackupArchiveType&gt;**](BackupArchiveType.md)|  | [optional] |
 | **fields** | **String**|  | [optional] |
 | **ndjson** | **Boolean**|  | [optional] |
 | **markdown** | **Boolean**|  | [optional] |
@@ -1236,7 +1418,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**SendObjectsPartialUnbrandXoVmBackupArchive**](SendObjectsPartialUnbrandXoVmBackupArchive.md)>
+ApiResponse<[**SendObjectsPartialUnbrandAnyXoBackupArchive**](SendObjectsPartialUnbrandAnyXoBackupArchive.md)>
 
 
 ### Authorization
@@ -1255,6 +1437,184 @@ ApiResponse<[**SendObjectsPartialUnbrandXoVmBackupArchive**](SendObjectsPartialU
 | **400** | Bad request |  -  |
 | **401** | Authentication required |  -  |
 | **404** | Resource not found |  -  |
+
+
+## healthCheckBackupArchive
+
+> CreateActionReturnTypeVoid healthCheckBackupArchive(id, healthCheckBody, sync)
+
+
+
+Required privileges: - resource: backup-archive, action: health-check - resource: backup-archive, action: read - resource: sr, action: import:vm (on &#x60;srId&#x60;)  Runs a health check on this archive: the VM is restored on the given SR, started, and the check waits for it to report its guest tools (and the result of its health check script, if the VM has the &#x60;xo-backup-health-check-xenstore&#x60; tag). The restored VM is destroyed afterwards.
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.BackupArchivesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        HealthCheckBody healthCheckBody = new HealthCheckBody(); // HealthCheckBody | 
+        Boolean sync = true; // Boolean | 
+        try {
+            CreateActionReturnTypeVoid result = apiInstance.healthCheckBackupArchive(id, healthCheckBody, sync);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling BackupArchivesApi#healthCheckBackupArchive");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **healthCheckBody** | [**HealthCheckBody**](HealthCheckBody.md)|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Feature unauthorized |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
+
+## healthCheckBackupArchiveWithHttpInfo
+
+> ApiResponse<CreateActionReturnTypeVoid> healthCheckBackupArchiveWithHttpInfo(id, healthCheckBody, sync)
+
+
+
+Required privileges: - resource: backup-archive, action: health-check - resource: backup-archive, action: read - resource: sr, action: import:vm (on &#x60;srId&#x60;)  Runs a health check on this archive: the VM is restored on the given SR, started, and the check waits for it to report its guest tools (and the result of its health check script, if the VM has the &#x60;xo-backup-health-check-xenstore&#x60; tag). The restored VM is destroyed afterwards.
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.BackupArchivesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        HealthCheckBody healthCheckBody = new HealthCheckBody(); // HealthCheckBody | 
+        Boolean sync = true; // Boolean | 
+        try {
+            ApiResponse<CreateActionReturnTypeVoid> response = apiInstance.healthCheckBackupArchiveWithHttpInfo(id, healthCheckBody, sync);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling BackupArchivesApi#healthCheckBackupArchive");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **healthCheckBody** | [**HealthCheckBody**](HealthCheckBody.md)|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Feature unauthorized |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
 
 
 ## mountLiveDisk
@@ -1293,7 +1653,7 @@ public class Example {
         //token.setApiKeyPrefix("Token");
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
-        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
         MountLiveDiskBody mountLiveDiskBody = new MountLiveDiskBody(); // MountLiveDiskBody | 
         Boolean sync = true; // Boolean | 
         try {
@@ -1381,7 +1741,7 @@ public class Example {
         //token.setApiKeyPrefix("Token");
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
-        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
         MountLiveDiskBody mountLiveDiskBody = new MountLiveDiskBody(); // MountLiveDiskBody | 
         Boolean sync = true; // Boolean | 
         try {
@@ -1471,7 +1831,7 @@ public class Example {
         //token.setApiKeyPrefix("Token");
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
-        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
         String liveDiskId = "6b1f0e9c2a7d4f83b5c1d9e0a4f76b28"; // String | 
         Boolean sync = true; // Boolean | 
         try {
@@ -1558,7 +1918,7 @@ public class Example {
         //token.setApiKeyPrefix("Token");
 
         BackupArchivesApi apiInstance = new BackupArchivesApi(defaultClient);
-        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc/xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
+        String id = "231264c3-af43-4ec0-a3be-394c5b1fdbfc//xo-vm-backups/6ef7c09e-677b-1e6f-0546-7ab30413c61c/20250801T080832Z.json"; // String | 
         String liveDiskId = "6b1f0e9c2a7d4f83b5c1d9e0a4f76b28"; // String | 
         Boolean sync = true; // Boolean | 
         try {

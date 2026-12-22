@@ -63,6 +63,13 @@ const UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_migrateSend =
     const UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum._('migrateSend');
 const UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_convertToTemplate =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum._(
+        'convertToTemplate');
+const UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_ejectCd =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum._('ejectCd');
+const UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_rebootColonHard =
     const UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum._('rebootColonHard');
 const UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum
@@ -258,6 +265,10 @@ UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum
       return _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_updateColonTags;
     case 'migrateSend':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_migrateSend;
+    case 'convertToTemplate':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_convertToTemplate;
+    case 'ejectCd':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_ejectCd;
     case 'rebootColonHard':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_rebootColonHard;
     case 'revertSnapshot':
@@ -364,6 +375,8 @@ final BuiltSet<UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum>
   _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_shutdownColonClean,
   _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_updateColonTags,
   _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_migrateSend,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_convertToTemplate,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_ejectCd,
   _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_rebootColonHard,
   _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_revertSnapshot,
   _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_shutdownColonHard,

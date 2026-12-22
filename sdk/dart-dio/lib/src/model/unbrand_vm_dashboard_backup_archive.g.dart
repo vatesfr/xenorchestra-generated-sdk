@@ -15,6 +15,8 @@ class _$UnbrandVmDashboardBackupArchive
   @override
   final double size;
   @override
+  final double? sizeOnDisk;
+  @override
   final double timestamp;
 
   factory _$UnbrandVmDashboardBackupArchive(
@@ -25,6 +27,7 @@ class _$UnbrandVmDashboardBackupArchive
       {required this.backupRepository,
       required this.id,
       required this.size,
+      this.sizeOnDisk,
       required this.timestamp})
       : super._();
   @override
@@ -43,6 +46,7 @@ class _$UnbrandVmDashboardBackupArchive
         backupRepository == other.backupRepository &&
         id == other.id &&
         size == other.size &&
+        sizeOnDisk == other.sizeOnDisk &&
         timestamp == other.timestamp;
   }
 
@@ -52,6 +56,7 @@ class _$UnbrandVmDashboardBackupArchive
     _$hash = $jc(_$hash, backupRepository.hashCode);
     _$hash = $jc(_$hash, id.hashCode);
     _$hash = $jc(_$hash, size.hashCode);
+    _$hash = $jc(_$hash, sizeOnDisk.hashCode);
     _$hash = $jc(_$hash, timestamp.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
@@ -63,6 +68,7 @@ class _$UnbrandVmDashboardBackupArchive
           ..add('backupRepository', backupRepository)
           ..add('id', id)
           ..add('size', size)
+          ..add('sizeOnDisk', sizeOnDisk)
           ..add('timestamp', timestamp))
         .toString();
   }
@@ -87,6 +93,10 @@ class UnbrandVmDashboardBackupArchiveBuilder
   double? get size => _$this._size;
   set size(double? size) => _$this._size = size;
 
+  double? _sizeOnDisk;
+  double? get sizeOnDisk => _$this._sizeOnDisk;
+  set sizeOnDisk(double? sizeOnDisk) => _$this._sizeOnDisk = sizeOnDisk;
+
   double? _timestamp;
   double? get timestamp => _$this._timestamp;
   set timestamp(double? timestamp) => _$this._timestamp = timestamp;
@@ -101,6 +111,7 @@ class UnbrandVmDashboardBackupArchiveBuilder
       _backupRepository = $v.backupRepository;
       _id = $v.id;
       _size = $v.size;
+      _sizeOnDisk = $v.sizeOnDisk;
       _timestamp = $v.timestamp;
       _$v = null;
     }
@@ -131,6 +142,7 @@ class UnbrandVmDashboardBackupArchiveBuilder
               id, r'UnbrandVmDashboardBackupArchive', 'id'),
           size: BuiltValueNullFieldError.checkNotNull(
               size, r'UnbrandVmDashboardBackupArchive', 'size'),
+          sizeOnDisk: sizeOnDisk,
           timestamp: BuiltValueNullFieldError.checkNotNull(
               timestamp, r'UnbrandVmDashboardBackupArchive', 'timestamp'),
         );

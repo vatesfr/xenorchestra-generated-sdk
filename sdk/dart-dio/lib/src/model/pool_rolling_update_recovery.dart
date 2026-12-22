@@ -6,10 +6,10 @@
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_plan_change.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_host_last_error.dart';
 import 'package:built_collection/built_collection.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_unrestored_item.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_run.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_operator_change.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_host.dart';
-import 'package:built_value/json_object.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_blocked.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_vm_conflict.dart';
 import 'package:built_value/built_value.dart';
@@ -36,6 +36,7 @@ part 'pool_rolling_update_recovery.g.dart';
 /// * [startedAt]
 /// * [status]
 /// * [taskId]
+/// * [unrestoredItems] - empty while the run is live, absent when the current state of the pool could not be read
 /// * [updatedAt]
 /// * [variant]
 /// * [vmConflicts]

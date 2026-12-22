@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **enable** | [**PoolRollingUpdateRecoveryStep**](PoolRollingUpdateRecoveryStep.md) |  | 
 **evacuate** | [**PoolRollingUpdateRecoveryStep**](PoolRollingUpdateRecoveryStep.md) |  | 
+**linstor** | [**PoolRollingUpdateRecoveryStep**](PoolRollingUpdateRecoveryStep.md) |  | 
+**linstor_health** | [**PoolRollingUpdateRecoveryStep**](PoolRollingUpdateRecoveryStep.md) |  | 
 **reboot** | [**PoolRollingUpdateRecoveryStep**](PoolRollingUpdateRecoveryStep.md) |  | 
 **restore_vms** | [**PoolRollingUpdateRecoveryStep**](PoolRollingUpdateRecoveryStep.md) |  | 
 **update** | [**PoolRollingUpdateRecoveryStep**](PoolRollingUpdateRecoveryStep.md) |  | 

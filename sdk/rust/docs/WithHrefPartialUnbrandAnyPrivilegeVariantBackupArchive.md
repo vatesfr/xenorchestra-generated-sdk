@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**action** | Option<**Action**> |  (enum: export, *, read, mount) | [optional]
+**action** | Option<**Action**> |  (enum: export, *, delete, read, mount, health-check) | [optional]
 **effect** | Option<**Effect**> |  (enum: allow, deny) | [optional]
 **href** | **String** |  | 
 **id** | Option<**String**> |  | [optional]

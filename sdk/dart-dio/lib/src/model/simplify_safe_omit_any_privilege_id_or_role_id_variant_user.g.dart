@@ -37,6 +37,10 @@ const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum._(
         'updateColonLastname');
 const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum
+    _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonOtp =
+    const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum._(
+        'updateColonOtp');
+const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonPassword =
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum._(
         'updateColonPassword');
@@ -77,6 +81,8 @@ SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonFirstname;
     case 'updateColonLastname':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonLastname;
+    case 'updateColonOtp':
+      return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonOtp;
     case 'updateColonPassword':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonPassword;
     case 'updateColonPermission':
@@ -104,6 +110,7 @@ final BuiltSet<SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum>
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonName,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonFirstname,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonLastname,
+  _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonOtp,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonPassword,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonPermission,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantUserActionEnum_updateColonPreferences,

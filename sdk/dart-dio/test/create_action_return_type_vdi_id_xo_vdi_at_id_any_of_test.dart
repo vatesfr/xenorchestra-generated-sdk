@@ -7,7 +7,7 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf, () {
-    // BrandedVDI vdiId
+    // String vdiId
     test('to test the property `vdiId`', () async {
       // TODO
     });

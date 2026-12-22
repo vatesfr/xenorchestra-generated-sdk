@@ -32,6 +32,9 @@ const UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_disconnect =
     const UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum._('disconnect');
 const UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_changeMac =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum._('changeMac');
+const UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonAllowedIpv4Addresses =
     const UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum._(
         'updateColonAllowedIpv4Addresses');
@@ -44,9 +47,17 @@ const UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum
     const UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum._(
         'updateColonLockingMode');
 const UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonNetworkId =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum._(
+        'updateColonNetworkId');
+const UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonRateLimit =
     const UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum._(
         'updateColonRateLimit');
+const UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonTrunks =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum._(
+        'updateColonTrunks');
 const UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonTxChecksumming =
     const UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum._(
@@ -75,14 +86,20 @@ UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum
       return _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_connect;
     case 'disconnect':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_disconnect;
+    case 'changeMac':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_changeMac;
     case 'updateColonAllowedIpv4Addresses':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonAllowedIpv4Addresses;
     case 'updateColonAllowedIpv6Addresses':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonAllowedIpv6Addresses;
     case 'updateColonLockingMode':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonLockingMode;
+    case 'updateColonNetworkId':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonNetworkId;
     case 'updateColonRateLimit':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonRateLimit;
+    case 'updateColonTrunks':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonTrunks;
     case 'updateColonTxChecksumming':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonTxChecksumming;
     case 'unknownDefaultOpenApi':
@@ -103,10 +120,13 @@ final BuiltSet<UnbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum>
   _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonOtherConfig,
   _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_connect,
   _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_disconnect,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_changeMac,
   _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonAllowedIpv4Addresses,
   _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonAllowedIpv6Addresses,
   _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonLockingMode,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonNetworkId,
   _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonRateLimit,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonTrunks,
   _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_updateColonTxChecksumming,
   _$unbrandSafeOmitAnyPrivilegeIdVariantVifActionEnum_unknownDefaultOpenApi,
 ]);

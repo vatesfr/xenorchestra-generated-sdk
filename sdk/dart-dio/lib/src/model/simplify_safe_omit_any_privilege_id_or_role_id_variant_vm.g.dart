@@ -70,6 +70,14 @@ const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum._(
         'migrateSend');
 const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum
+    _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum_convertToTemplate =
+    const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum._(
+        'convertToTemplate');
+const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum
+    _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum_ejectCd =
+    const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum._(
+        'ejectCd');
+const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum_rebootColonHard =
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum._(
         'rebootColonHard');
@@ -270,6 +278,10 @@ SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum_updateColonTags;
     case 'migrateSend':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum_migrateSend;
+    case 'convertToTemplate':
+      return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum_convertToTemplate;
+    case 'ejectCd':
+      return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum_ejectCd;
     case 'rebootColonHard':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum_rebootColonHard;
     case 'revertSnapshot':
@@ -377,6 +389,8 @@ final BuiltSet<SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum>
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum_shutdownColonClean,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum_updateColonTags,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum_migrateSend,
+  _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum_convertToTemplate,
+  _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum_ejectCd,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum_rebootColonHard,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum_revertSnapshot,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantVmActionEnum_shutdownColonHard,

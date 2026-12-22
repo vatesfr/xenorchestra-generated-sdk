@@ -66,6 +66,8 @@ class _$WithHrefPartialUnbrandedXoVif extends WithHrefPartialUnbrandedXoVif {
   @override
   final double? rateLimit;
   @override
+  final BuiltList<double>? trunks;
+  @override
   final bool? txChecksumming;
   @override
   final WithHrefPartialUnbrandedXoVifTypeEnum? type;
@@ -93,6 +95,7 @@ class _$WithHrefPartialUnbrandedXoVif extends WithHrefPartialUnbrandedXoVif {
       this.lockingMode,
       this.otherConfig,
       this.rateLimit,
+      this.trunks,
       this.txChecksumming,
       this.type,
       this.uuid})
@@ -126,6 +129,7 @@ class _$WithHrefPartialUnbrandedXoVif extends WithHrefPartialUnbrandedXoVif {
         lockingMode == other.lockingMode &&
         otherConfig == other.otherConfig &&
         rateLimit == other.rateLimit &&
+        trunks == other.trunks &&
         txChecksumming == other.txChecksumming &&
         type == other.type &&
         uuid == other.uuid;
@@ -150,6 +154,7 @@ class _$WithHrefPartialUnbrandedXoVif extends WithHrefPartialUnbrandedXoVif {
     _$hash = $jc(_$hash, lockingMode.hashCode);
     _$hash = $jc(_$hash, otherConfig.hashCode);
     _$hash = $jc(_$hash, rateLimit.hashCode);
+    _$hash = $jc(_$hash, trunks.hashCode);
     _$hash = $jc(_$hash, txChecksumming.hashCode);
     _$hash = $jc(_$hash, type.hashCode);
     _$hash = $jc(_$hash, uuid.hashCode);
@@ -176,6 +181,7 @@ class _$WithHrefPartialUnbrandedXoVif extends WithHrefPartialUnbrandedXoVif {
           ..add('lockingMode', lockingMode)
           ..add('otherConfig', otherConfig)
           ..add('rateLimit', rateLimit)
+          ..add('trunks', trunks)
           ..add('txChecksumming', txChecksumming)
           ..add('type', type)
           ..add('uuid', uuid))
@@ -259,6 +265,10 @@ class WithHrefPartialUnbrandedXoVifBuilder
   double? get rateLimit => _$this._rateLimit;
   set rateLimit(double? rateLimit) => _$this._rateLimit = rateLimit;
 
+  ListBuilder<double>? _trunks;
+  ListBuilder<double> get trunks => _$this._trunks ??= ListBuilder<double>();
+  set trunks(ListBuilder<double>? trunks) => _$this._trunks = trunks;
+
   bool? _txChecksumming;
   bool? get txChecksumming => _$this._txChecksumming;
   set txChecksumming(bool? txChecksumming) =>
@@ -295,6 +305,7 @@ class WithHrefPartialUnbrandedXoVifBuilder
       _lockingMode = $v.lockingMode;
       _otherConfig = $v.otherConfig;
       _rateLimit = $v.rateLimit;
+      _trunks = $v.trunks?.toBuilder();
       _txChecksumming = $v.txChecksumming;
       _type = $v.type;
       _uuid = $v.uuid;
@@ -338,6 +349,7 @@ class WithHrefPartialUnbrandedXoVifBuilder
             lockingMode: lockingMode,
             otherConfig: otherConfig,
             rateLimit: rateLimit,
+            trunks: _trunks?.build(),
             txChecksumming: txChecksumming,
             type: type,
             uuid: uuid,
@@ -349,6 +361,9 @@ class WithHrefPartialUnbrandedXoVifBuilder
         _allowedIpv4Addresses?.build();
         _$failedField = 'allowedIpv6Addresses';
         _allowedIpv6Addresses?.build();
+
+        _$failedField = 'trunks';
+        _trunks?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'WithHrefPartialUnbrandedXoVif', _$failedField, e.toString());

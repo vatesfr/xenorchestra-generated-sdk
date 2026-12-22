@@ -16,6 +16,7 @@ import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_i
 import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_void.dart';
 import 'package:xenorchestra_generated_sdk/src/model/create_sr_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/import_vdi_from_url_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/supportedvdiformat.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_sr.dart';
 
 class SrsApi {
@@ -1183,6 +1184,7 @@ class SrsApi {
   /// * [nameLabel]
   /// * [nameDescription]
   /// * [raw]
+  /// * [format]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -1197,7 +1199,8 @@ class SrsApi {
     required MultipartFile body,
     String? nameLabel,
     String? nameDescription,
-    bool? raw,
+    @Deprecated('raw is deprecated') bool? raw,
+    SUPPORTEDVDIFORMAT? format,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -1241,6 +1244,9 @@ class SrsApi {
             _serializers, nameDescription, const FullType(String)),
       if (raw != null)
         r'raw': encodeQueryParameter(_serializers, raw, const FullType(bool)),
+      if (format != null)
+        r'format': encodeQueryParameter(
+            _serializers, format, const FullType(SUPPORTEDVDIFORMAT)),
     };
 
     dynamic _bodyData;

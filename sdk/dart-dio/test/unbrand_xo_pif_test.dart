@@ -42,7 +42,7 @@ void main() {
       // TODO
     });
 
-    // BuiltList<BrandedPIF> bondSlaves
+    // BuiltList<String> bondSlaves
     test('to test the property `bondSlaves`', () async {
       // TODO
     });

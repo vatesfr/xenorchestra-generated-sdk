@@ -10,7 +10,7 @@
 |**abortionRequestedAt** | **Double** |  |  [optional] |
 |**data** | **Object** | Construct a type with a set of properties K of type T |  [optional] |
 |**end** | **Double** |  |  [optional] |
-|**id** | [**BrandedTask**](BrandedTask.md) |  |  |
+|**id** | **String** |  |  |
 |**infos** | [**List&lt;PartialUnbrandXoBackupLogInfosInner&gt;**](PartialUnbrandXoBackupLogInfosInner.md) |  |  [optional] |
 |**progress** | **Double** |  |  [optional] |
 |**properties** | **XoTaskProperties** |  |  |

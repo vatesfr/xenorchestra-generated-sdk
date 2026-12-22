@@ -6,9 +6,9 @@
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_plan_change.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_host_last_error.dart';
 import 'package:built_collection/built_collection.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_unrestored_item.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_operator_change.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_host.dart';
-import 'package:built_value/json_object.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_vm_conflict.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -33,6 +33,7 @@ part 'pool_rolling_update_recovery_run.g.dart';
 /// * [startedAt]
 /// * [status] - `awaiting-acceptance`: a resume found operator changes and waits for them to be accepted
 /// * [taskId]
+/// * [unrestoredItems] - empty while the run is live, absent when the current state of the pool could not be read
 /// * [updatedAt]
 /// * [variant]
 /// * [vmConflicts]
@@ -50,7 +51,7 @@ abstract class PoolRollingUpdateRecoveryRun
 
   /// Construct a type with a set of properties K of type T
   @BuiltValueField(wireName: r'haltedPinnedVms')
-  JsonObject get haltedPinnedVms;
+  BuiltMap<String, String> get haltedPinnedVms;
 
   @BuiltValueField(wireName: r'hostOrder')
   BuiltList<String>? get hostOrder;
@@ -92,6 +93,10 @@ abstract class PoolRollingUpdateRecoveryRun
 
   @BuiltValueField(wireName: r'taskId')
   String? get taskId;
+
+  /// empty while the run is live, absent when the current state of the pool could not be read
+  @BuiltValueField(wireName: r'unrestoredItems')
+  BuiltList<PoolRollingUpdateRecoveryUnrestoredItem>? get unrestoredItems;
 
   @BuiltValueField(wireName: r'updatedAt')
   String get updatedAt;
@@ -150,7 +155,8 @@ class _$PoolRollingUpdateRecoveryRunSerializer
     yield r'haltedPinnedVms';
     yield serializers.serialize(
       object.haltedPinnedVms,
-      specifiedType: const FullType(JsonObject),
+      specifiedType:
+          const FullType(BuiltMap, [FullType(String), FullType(String)]),
     );
     if (object.hostOrder != null) {
       yield r'hostOrder';
@@ -224,6 +230,14 @@ class _$PoolRollingUpdateRecoveryRunSerializer
         specifiedType: const FullType(String),
       );
     }
+    if (object.unrestoredItems != null) {
+      yield r'unrestoredItems';
+      yield serializers.serialize(
+        object.unrestoredItems,
+        specifiedType: const FullType(
+            BuiltList, [FullType(PoolRollingUpdateRecoveryUnrestoredItem)]),
+      );
+    }
     yield r'updatedAt';
     yield serializers.serialize(
       object.updatedAt,
@@ -286,9 +300,10 @@ class _$PoolRollingUpdateRecoveryRunSerializer
         case r'haltedPinnedVms':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(JsonObject),
-          ) as JsonObject;
-          result.haltedPinnedVms = valueDes;
+            specifiedType:
+                const FullType(BuiltMap, [FullType(String), FullType(String)]),
+          ) as BuiltMap<String, String>;
+          result.haltedPinnedVms.replace(valueDes);
           break;
         case r'hostOrder':
           final valueDes = serializers.deserialize(
@@ -384,6 +399,15 @@ class _$PoolRollingUpdateRecoveryRunSerializer
           ) as String?;
           if (valueDes == null) continue;
           result.taskId = valueDes;
+          break;
+        case r'unrestoredItems':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(
+                BuiltList, [FullType(PoolRollingUpdateRecoveryUnrestoredItem)]),
+          ) as BuiltList<PoolRollingUpdateRecoveryUnrestoredItem>?;
+          if (valueDes == null) continue;
+          result.unrestoredItems.replace(valueDes);
           break;
         case r'updatedAt':
           final valueDes = serializers.deserialize(

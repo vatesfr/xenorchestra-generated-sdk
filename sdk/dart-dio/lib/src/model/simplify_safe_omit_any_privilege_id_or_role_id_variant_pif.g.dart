@@ -7,12 +7,20 @@ part of 'simplify_safe_omit_any_privilege_id_or_role_id_variant_pif.dart';
 // **************************************************************************
 
 const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum
+    _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum_forget =
+    const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum._(
+        'forget');
+const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum_update =
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum._(
         'update');
 const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum_star =
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum._('star');
+const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum
+    _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum_delete =
+    const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum._(
+        'delete');
 const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum_read =
     const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum._('read');
@@ -49,10 +57,14 @@ SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnumValueOf(
         String name) {
   switch (name) {
+    case 'forget':
+      return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum_forget;
     case 'update':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum_update;
     case 'star':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum_star;
+    case 'delete':
+      return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum_delete;
     case 'read':
       return _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum_read;
     case 'updateColonDns':
@@ -78,8 +90,10 @@ final BuiltSet<SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum>
     _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnumValues =
     BuiltSet<
         SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum>(const <SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum>[
+  _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum_forget,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum_update,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum_star,
+  _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum_delete,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum_read,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum_updateColonDns,
   _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantPifActionEnum_updateColonGateway,

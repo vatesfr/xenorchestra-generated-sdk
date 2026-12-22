@@ -94,6 +94,9 @@ const XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnum_task =
 const XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnum_user =
     const XoTaskPropertiesObjectTypeEnum._('user');
 const XoTaskPropertiesObjectTypeEnum
+    _$xoTaskPropertiesObjectTypeEnum_xoConfigBackupArchive =
+    const XoTaskPropertiesObjectTypeEnum._('xoConfigBackupArchive');
+const XoTaskPropertiesObjectTypeEnum
     _$xoTaskPropertiesObjectTypeEnum_aclPrivilege =
     const XoTaskPropertiesObjectTypeEnum._('aclPrivilege');
 const XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnum_aclRole =
@@ -181,6 +184,8 @@ XoTaskPropertiesObjectTypeEnum _$xoTaskPropertiesObjectTypeEnumValueOf(
       return _$xoTaskPropertiesObjectTypeEnum_task;
     case 'user':
       return _$xoTaskPropertiesObjectTypeEnum_user;
+    case 'xoConfigBackupArchive':
+      return _$xoTaskPropertiesObjectTypeEnum_xoConfigBackupArchive;
     case 'aclPrivilege':
       return _$xoTaskPropertiesObjectTypeEnum_aclPrivilege;
     case 'aclRole':
@@ -233,6 +238,7 @@ final BuiltSet<XoTaskPropertiesObjectTypeEnum>
   _$xoTaskPropertiesObjectTypeEnum_server,
   _$xoTaskPropertiesObjectTypeEnum_task,
   _$xoTaskPropertiesObjectTypeEnum_user,
+  _$xoTaskPropertiesObjectTypeEnum_xoConfigBackupArchive,
   _$xoTaskPropertiesObjectTypeEnum_aclPrivilege,
   _$xoTaskPropertiesObjectTypeEnum_aclRole,
   _$xoTaskPropertiesObjectTypeEnum_unknownDefaultOpenApi,

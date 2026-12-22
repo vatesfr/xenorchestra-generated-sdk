@@ -8,7 +8,7 @@ import 'package:xenorchestra_generated_sdk/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**hostId** | **String** | UUID of the host the VM was running on before the run | 
+**hostId** | **String** |  | 
 **message** | **String** | XAPI error of the last migration, `migration-failed` only | [optional] 
 **reason** | **String** | `stopped` and `deleted`: left to the operator; `migration-failed`: retried by a resume | 
 **vmId** | **String** |  | 

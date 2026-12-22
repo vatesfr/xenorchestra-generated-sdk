@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**models::BrandedV2vPortGroup**](BrandedV2vPortGroup.md) |  | 
+**id** | **String** |  | 
 **name** | **String** |  | 
 **vlan** | Option<**f64**> |  | [optional]
 

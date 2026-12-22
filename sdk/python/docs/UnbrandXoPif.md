@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **xapi_ref** | **str** |  | 
 **attached** | **bool** |  | 
 **bond_master** | **str** |  | [optional] 
-**bond_slaves** | [**List[BrandedPIF]**](BrandedPIF.md) |  | [optional] 
+**bond_slaves** | **List[str]** |  | [optional] 
 **carrier** | **bool** |  | 
 **device** | **str** |  | 
 **device_name** | **str** |  | [optional] 

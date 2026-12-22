@@ -14,6 +14,7 @@ part 'unbrand_vm_dashboard_backup_archive.g.dart';
 /// * [backupRepository]
 /// * [id]
 /// * [size]
+/// * [sizeOnDisk]
 /// * [timestamp]
 @BuiltValue()
 abstract class UnbrandVmDashboardBackupArchive
@@ -28,6 +29,9 @@ abstract class UnbrandVmDashboardBackupArchive
 
   @BuiltValueField(wireName: r'size')
   double get size;
+
+  @BuiltValueField(wireName: r'sizeOnDisk')
+  double? get sizeOnDisk;
 
   @BuiltValueField(wireName: r'timestamp')
   double get timestamp;
@@ -77,6 +81,13 @@ class _$UnbrandVmDashboardBackupArchiveSerializer
       object.size,
       specifiedType: const FullType(double),
     );
+    if (object.sizeOnDisk != null) {
+      yield r'sizeOnDisk';
+      yield serializers.serialize(
+        object.sizeOnDisk,
+        specifiedType: const FullType(double),
+      );
+    }
     yield r'timestamp';
     yield serializers.serialize(
       object.timestamp,
@@ -127,6 +138,14 @@ class _$UnbrandVmDashboardBackupArchiveSerializer
             specifiedType: const FullType(double),
           ) as double;
           result.size = valueDes;
+          break;
+        case r'sizeOnDisk':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
+          if (valueDes == null) continue;
+          result.sizeOnDisk = valueDes;
           break;
         case r'timestamp':
           final valueDes = serializers.deserialize(

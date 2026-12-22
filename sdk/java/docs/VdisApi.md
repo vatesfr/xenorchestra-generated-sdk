@@ -4457,7 +4457,7 @@ ApiResponse<Void>
 
 ## srImportVdi
 
-> CreateAclV2Privilege201Response srImportVdi(id, body, nameLabel, nameDescription, raw)
+> CreateAclV2Privilege201Response srImportVdi(id, body, nameLabel, nameDescription, raw, format)
 
 
 
@@ -4496,8 +4496,9 @@ public class Example {
         String nameLabel = "VDI_foo_import"; // String | 
         String nameDescription = "VDI imported by the REST API"; // String | 
         Boolean raw = true; // Boolean | 
+        SUPPORTEDVDIFORMAT format = SUPPORTEDVDIFORMAT.fromValue("raw"); // SUPPORTEDVDIFORMAT | 
         try {
-            CreateAclV2Privilege201Response result = apiInstance.srImportVdi(id, body, nameLabel, nameDescription, raw);
+            CreateAclV2Privilege201Response result = apiInstance.srImportVdi(id, body, nameLabel, nameDescription, raw, format);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling VdisApi#srImportVdi");
@@ -4520,6 +4521,7 @@ public class Example {
 | **nameLabel** | **String**|  | [optional] |
 | **nameDescription** | **String**|  | [optional] |
 | **raw** | **Boolean**|  | [optional] |
+| **format** | [**SUPPORTEDVDIFORMAT**](.md)|  | [optional] [enum: raw, vhd, qcow2] |
 
 ### Return type
 
@@ -4543,10 +4545,11 @@ public class Example {
 | **401** | Authentication required |  -  |
 | **403** | Forbidden |  -  |
 | **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
 
 ## srImportVdiWithHttpInfo
 
-> ApiResponse<CreateAclV2Privilege201Response> srImportVdiWithHttpInfo(id, body, nameLabel, nameDescription, raw)
+> ApiResponse<CreateAclV2Privilege201Response> srImportVdiWithHttpInfo(id, body, nameLabel, nameDescription, raw, format)
 
 
 
@@ -4586,8 +4589,9 @@ public class Example {
         String nameLabel = "VDI_foo_import"; // String | 
         String nameDescription = "VDI imported by the REST API"; // String | 
         Boolean raw = true; // Boolean | 
+        SUPPORTEDVDIFORMAT format = SUPPORTEDVDIFORMAT.fromValue("raw"); // SUPPORTEDVDIFORMAT | 
         try {
-            ApiResponse<CreateAclV2Privilege201Response> response = apiInstance.srImportVdiWithHttpInfo(id, body, nameLabel, nameDescription, raw);
+            ApiResponse<CreateAclV2Privilege201Response> response = apiInstance.srImportVdiWithHttpInfo(id, body, nameLabel, nameDescription, raw, format);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -4612,6 +4616,7 @@ public class Example {
 | **nameLabel** | **String**|  | [optional] |
 | **nameDescription** | **String**|  | [optional] |
 | **raw** | **Boolean**|  | [optional] |
+| **format** | [**SUPPORTEDVDIFORMAT**](.md)|  | [optional] [enum: raw, vhd, qcow2] |
 
 ### Return type
 
@@ -4635,6 +4640,7 @@ ApiResponse<[**CreateAclV2Privilege201Response**](CreateAclV2Privilege201Respons
 | **401** | Authentication required |  -  |
 | **403** | Forbidden |  -  |
 | **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
 
 
 ## srImportVdiFromUrl

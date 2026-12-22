@@ -7,7 +7,7 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(XoV2vPortGroup, () {
-    // BrandedV2vPortGroup id
+    // String id
     test('to test the property `id`', () async {
       // TODO
     });

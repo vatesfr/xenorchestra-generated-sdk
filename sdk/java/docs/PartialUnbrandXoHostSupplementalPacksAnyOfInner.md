@@ -10,10 +10,10 @@
 |**author** | **String** |  |  |
 |**description** | **String** |  |  |
 |**guidance** | **String** |  |  |
-|**hosts** | [**List&lt;BrandedHost&gt;**](BrandedHost.md) |  |  |
+|**hosts** | **List&lt;String&gt;** |  |  |
 |**name** | **String** |  |  |
 |**size** | **Double** |  |  |
-|**vdi** | [**BrandedVDI**](BrandedVDI.md) |  |  |
+|**vdi** | **String** |  |  |
 |**version** | **String** |  |  |
 
 

@@ -23,6 +23,7 @@ Make all properties in T optional
 |**lockingMode** | **VIFLOCKINGMODE** |  |  [optional] |
 |**otherConfig** | **Object** | Construct a type with a set of properties K of type T |  [optional] |
 |**rateLimit** | **Double** | In kB/s |  [optional] |
+|**trunks** | **List&lt;Double&gt;** | VLANs this VIF is restricted to, every VLAN when empty  Missing when the host has no VLAN filtering (xapi &lt; 26.1.16) |  [optional] |
 |**txChecksumming** | **Boolean** |  |  [optional] |
 |**type** | [**TypeEnum**](#TypeEnum) |  |  [optional] |
 |**uuid** | **String** |  |  [optional] |

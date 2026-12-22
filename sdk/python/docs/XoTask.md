@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **abortion_requested_at** | **float** |  | [optional] 
 **data** | **object** | Construct a type with a set of properties K of type T | [optional] 
 **end** | **float** |  | [optional] 
-**id** | [**BrandedTask**](BrandedTask.md) |  | 
+**id** | **str** |  | 
 **infos** | [**List[PartialUnbrandXoBackupLogInfosInner]**](PartialUnbrandXoBackupLogInfosInner.md) |  | [optional] 
 **progress** | **float** |  | [optional] 
 **properties** | [**XoTaskProperties**](XoTaskProperties.md) |  | 

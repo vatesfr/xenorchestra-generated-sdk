@@ -1134,7 +1134,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **sr_import_vdi**
-> CreateAclV2Privilege201Response sr_import_vdi(id, body, name_label=name_label, name_description=name_description, raw=raw)
+> CreateAclV2Privilege201Response sr_import_vdi(id, body, name_label=name_label, name_description=name_description, raw=raw, format=format)
 
 Import an exported VDI
 
@@ -1149,6 +1149,7 @@ Required privilege:
 ```python
 import xenorchestra_client
 from xenorchestra_client.models.create_acl_v2_privilege201_response import CreateAclV2Privilege201Response
+from xenorchestra_client.models.supportedvdiformat import SUPPORTEDVDIFORMAT
 from xenorchestra_client.rest import ApiException
 from pprint import pprint
 
@@ -1183,10 +1184,11 @@ with xenorchestra_client.ApiClient(configuration) as api_client:
     body = None # bytes | 
     name_label = 'VDI_foo_import' # str |  (optional)
     name_description = 'VDI imported by the REST API' # str |  (optional)
-    raw = true # bool |  (optional)
+    raw = True # bool |  (optional)
+    format = xenorchestra_client.SUPPORTEDVDIFORMAT() # SUPPORTEDVDIFORMAT |  (optional)
 
     try:
-        api_response = api_instance.sr_import_vdi(id, body, name_label=name_label, name_description=name_description, raw=raw)
+        api_response = api_instance.sr_import_vdi(id, body, name_label=name_label, name_description=name_description, raw=raw, format=format)
         print("The response of SrsApi->sr_import_vdi:\n")
         pprint(api_response)
     except Exception as e:
@@ -1205,6 +1207,7 @@ Name | Type | Description  | Notes
  **name_label** | **str**|  | [optional] 
  **name_description** | **str**|  | [optional] 
  **raw** | **bool**|  | [optional] 
+ **format** | [**SUPPORTEDVDIFORMAT**](.md)|  | [optional] 
 
 ### Return type
 
@@ -1228,6 +1231,7 @@ Name | Type | Description  | Notes
 **401** | Authentication required |  -  |
 **403** | Forbidden |  -  |
 **404** | Resource not found |  -  |
+**422** | Invalid parameters |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

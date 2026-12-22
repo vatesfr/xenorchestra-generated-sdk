@@ -33,6 +33,9 @@ const WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum
     const WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum._(
         'disconnect');
 const WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum
+    _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_changeMac =
+    const WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum._('changeMac');
+const WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonAllowedIpv4Addresses =
     const WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum._(
         'updateColonAllowedIpv4Addresses');
@@ -45,9 +48,17 @@ const WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum
     const WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum._(
         'updateColonLockingMode');
 const WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum
+    _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonNetworkId =
+    const WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum._(
+        'updateColonNetworkId');
+const WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonRateLimit =
     const WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum._(
         'updateColonRateLimit');
+const WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum
+    _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonTrunks =
+    const WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum._(
+        'updateColonTrunks');
 const WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonTxChecksumming =
     const WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum._(
@@ -77,14 +88,20 @@ WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum
       return _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_connect;
     case 'disconnect':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_disconnect;
+    case 'changeMac':
+      return _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_changeMac;
     case 'updateColonAllowedIpv4Addresses':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonAllowedIpv4Addresses;
     case 'updateColonAllowedIpv6Addresses':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonAllowedIpv6Addresses;
     case 'updateColonLockingMode':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonLockingMode;
+    case 'updateColonNetworkId':
+      return _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonNetworkId;
     case 'updateColonRateLimit':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonRateLimit;
+    case 'updateColonTrunks':
+      return _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonTrunks;
     case 'updateColonTxChecksumming':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonTxChecksumming;
     case 'unknownDefaultOpenApi':
@@ -105,10 +122,13 @@ final BuiltSet<WithHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum>
   _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonOtherConfig,
   _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_connect,
   _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_disconnect,
+  _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_changeMac,
   _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonAllowedIpv4Addresses,
   _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonAllowedIpv6Addresses,
   _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonLockingMode,
+  _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonNetworkId,
   _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonRateLimit,
+  _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonTrunks,
   _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_updateColonTxChecksumming,
   _$withHrefPartialUnbrandAnyPrivilegeVariantVifActionEnum_unknownDefaultOpenApi,
 ]);

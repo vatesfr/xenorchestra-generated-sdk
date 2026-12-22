@@ -21,8 +21,10 @@
 
 | Name | Value |
 |---- | -----|
+| FORGET | &quot;forget&quot; |
 | UPDATE | &quot;update&quot; |
 | STAR | &quot;*&quot; |
+| DELETE | &quot;delete&quot; |
 | READ | &quot;read&quot; |
 | UPDATE_DNS | &quot;update:dns&quot; |
 | UPDATE_GATEWAY | &quot;update:gateway&quot; |

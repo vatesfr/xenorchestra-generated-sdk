@@ -5,6 +5,9 @@ import xenorchestra_client
 from xenorchestra_client.api.users_api import UsersApi
 from xenorchestra_client.exceptions import ApiException
 from xenorchestra_client.models.create_user_request import CreateUserRequest
+from xenorchestra_client.models.pick_xo_user_at_preferences_exclude_keyof_xo_user_at_preferences_otp import (
+    PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp,
+)
 from xenorchestra_client.models.update_user_request_body import UpdateUserRequestBody
 
 
@@ -33,7 +36,9 @@ class UsersContractTest(unittest.TestCase):
             created.id,
             UpdateUserRequestBody(
                 name="sdk-updated-user",
-                preferences={"theme": "dark"},
+                preferences=PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp(
+                    default_home_filters={"VM": "power_state:running"}
+                ),
             ),
         )
         api.delete_user(created.id)

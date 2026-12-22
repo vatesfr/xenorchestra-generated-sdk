@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **_xapi_ref** | Option<**String**> |  | [optional]
 **attached** | Option<**bool**> |  | [optional]
 **bond_master** | Option<**String**> |  | [optional]
-**bond_slaves** | Option<[**Vec<models::BrandedPif>**](BrandedPIF.md)> |  | [optional]
+**bond_slaves** | Option<**Vec<String>**> |  | [optional]
 **carrier** | Option<**bool**> |  | [optional]
 **device** | Option<**String**> |  | [optional]
 **device_name** | Option<**String**> |  | [optional]

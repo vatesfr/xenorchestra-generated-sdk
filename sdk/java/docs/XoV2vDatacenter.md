@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**id** | [**BrandedV2vDatacenter**](BrandedV2vDatacenter.md) |  |  |
+|**id** | **String** |  |  |
 |**name** | **String** |  |  |
 
 

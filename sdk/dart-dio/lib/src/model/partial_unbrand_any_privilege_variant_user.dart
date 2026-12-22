@@ -25,7 +25,7 @@ abstract class PartialUnbrandAnyPrivilegeVariantUser
             PartialUnbrandAnyPrivilegeVariantUserBuilder> {
   @BuiltValueField(wireName: r'action')
   PartialUnbrandAnyPrivilegeVariantUserActionEnum? get action;
-  // enum actionEnum {  update,  *,  create,  delete,  read,  update:name,  update:firstname,  update:lastname,  update:password,  update:permission,  update:preferences,  update:username,  };
+  // enum actionEnum {  update,  *,  create,  delete,  read,  update:name,  update:firstname,  update:lastname,  update:otp,  update:password,  update:permission,  update:preferences,  update:username,  };
 
   @BuiltValueField(wireName: r'effect')
   PartialUnbrandAnyPrivilegeVariantUserEffectEnum? get effect;
@@ -251,6 +251,9 @@ class PartialUnbrandAnyPrivilegeVariantUserActionEnum extends EnumClass {
   static const PartialUnbrandAnyPrivilegeVariantUserActionEnum
       updateColonLastname =
       _$partialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonLastname;
+  @BuiltValueEnumConst(wireName: r'update:otp')
+  static const PartialUnbrandAnyPrivilegeVariantUserActionEnum updateColonOtp =
+      _$partialUnbrandAnyPrivilegeVariantUserActionEnum_updateColonOtp;
   @BuiltValueEnumConst(wireName: r'update:password')
   static const PartialUnbrandAnyPrivilegeVariantUserActionEnum
       updateColonPassword =
@@ -304,6 +307,8 @@ class PartialUnbrandAnyPrivilegeVariantUserActionEnum extends EnumClass {
         return updateColonFirstname;
       case r'update:lastname':
         return updateColonLastname;
+      case r'update:otp':
+        return updateColonOtp;
       case r'update:password':
         return updateColonPassword;
       case r'update:permission':
@@ -326,6 +331,7 @@ class PartialUnbrandAnyPrivilegeVariantUserActionEnum extends EnumClass {
     if (identical(this, updateColonName)) return r'update:name';
     if (identical(this, updateColonFirstname)) return r'update:firstname';
     if (identical(this, updateColonLastname)) return r'update:lastname';
+    if (identical(this, updateColonOtp)) return r'update:otp';
     if (identical(this, updateColonPassword)) return r'update:password';
     if (identical(this, updateColonPermission)) return r'update:permission';
     if (identical(this, updateColonPreferences)) return r'update:preferences';

@@ -14,9 +14,11 @@ import 'package:xenorchestra_generated_sdk/src/api_util.dart';
 import 'package:xenorchestra_generated_sdk/src/model/clone_vm_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/create_acl_v2_privilege201_response.dart';
 import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_id_unbrand_xo_vm91_id93.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_id_unbrand_xo_vm_template91_id93.dart';
 import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_id_xen_api_vm_at_uuid.dart';
 import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_vdi_id_xo_vdi_at_id.dart';
 import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_void.dart';
+import 'package:xenorchestra_generated_sdk/src/model/eject_cd_vm_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/insert_browser_iso_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/migrate_vm_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/revert_snapshot_vm_request.dart';
@@ -385,6 +387,76 @@ class VmsApi {
     final _response = await _dio.request<Object>(
       _path,
       data: _bodyData,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    return _response;
+  }
+
+  /// convertVmToTemplate
+  /// The VM must be halted. Removable media (e.g. CDs) are ejected before the conversion.  The template keeps the same ID as the VM and is then available under &#x60;/vm-templates/{id}&#x60;.  Required privilege: - resource: vm, action: convert-to-template
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [sync_]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future]
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<void>> convertVmToTemplate({
+    required String id,
+    bool? sync_,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/vms/{id}/actions/convert_to_template'.replaceAll(
+        '{' r'id' '}',
+        encodePathParameter(_serializers, id, const FullType(String)));
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'basic',
+            'name': 'basic',
+          },
+          {
+            'type': 'apiKey',
+            'name': 'token',
+            'keyName': 'authenticationToken',
+            'where': 'cookie',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (sync_ != null)
+        r'sync':
+            encodeQueryParameter(_serializers, sync_, const FullType(bool)),
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
       options: _options,
       queryParameters: _queryParameters,
       cancelToken: cancelToken,
@@ -1022,6 +1094,128 @@ class VmsApi {
     );
 
     return _response;
+  }
+
+  /// ejectCdVm
+  /// Eject CDs from the VM&#39;s CD drives. The VM must be halted or running.  - Without &#x60;vbdIds&#x60;: ejects the CD inserted in the VM. Does nothing if no CD is inserted, and fails listing the VBDs   that can be ejected if several CDs are inserted. - With &#x60;vbdIds&#x60;: ejects these VBDs, which must be CD drives of the VM, whatever the number of inserted CDs. An   already empty drive is ignored.  Required privilege: - resource: vm, action: eject-cd
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [sync_]
+  /// * [ejectCdVmRequest]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [CreateActionReturnTypeVoid] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<CreateActionReturnTypeVoid>> ejectCdVm({
+    required String id,
+    bool? sync_,
+    EjectCdVmRequest? ejectCdVmRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/vms/{id}/actions/eject_cd'.replaceAll('{' r'id' '}',
+        encodePathParameter(_serializers, id, const FullType(String)));
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'basic',
+            'name': 'basic',
+          },
+          {
+            'type': 'apiKey',
+            'name': 'token',
+            'keyName': 'authenticationToken',
+            'where': 'cookie',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (sync_ != null)
+        r'sync':
+            encodeQueryParameter(_serializers, sync_, const FullType(bool)),
+    };
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(EjectCdVmRequest);
+      _bodyData = ejectCdVmRequest == null
+          ? null
+          : _serializers.serialize(ejectCdVmRequest, specifiedType: _type);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    CreateActionReturnTypeVoid? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(CreateActionReturnTypeVoid),
+            ) as CreateActionReturnTypeVoid;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CreateActionReturnTypeVoid>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// exportVm

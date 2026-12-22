@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **lastname** | **String** |  | [optional] 
 **name** | **String** |  | [optional] 
 **permission** | **String** |  | [optional] 
-**preferences** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | [optional] 
+**preferences** | [**PartialUnbrandXoUserPreferences**](PartialUnbrandXoUserPreferences.md) |  | [optional] 
 **pwHash** | **String** |  | [optional] 
 **username** | **String** |  | [optional] 
 

@@ -8,9 +8,8 @@ Name | Type | Description | Notes
 **firstname** | **str** |  | [optional] 
 **lastname** | **str** |  | [optional] 
 **name** | **str** |  | [optional] 
-**password** | **str** |  | [optional] 
 **permission** | **str** |  | [optional] 
-**preferences** | **object** | Construct a type with a set of properties K of type T | [optional] 
+**preferences** | [**PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp**](PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp.md) |  | [optional] 
 **username** | **str** |  | [optional] 
 
 ## Example

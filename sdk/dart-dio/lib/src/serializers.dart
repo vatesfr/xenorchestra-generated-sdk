@@ -15,6 +15,7 @@ import 'package:built_value/iso_8601_date_time_serializer.dart';
 import 'package:xenorchestra_generated_sdk/src/date_serializer.dart';
 import 'package:xenorchestra_generated_sdk/src/model/date.dart';
 
+import 'package:xenorchestra_generated_sdk/src/model/abort_task_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/add_host_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/add_subscription_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/awaited_return_type_xo_app_at_reclaim_space_inner.dart';
@@ -24,20 +25,10 @@ import 'package:xenorchestra_generated_sdk/src/model/awaited_return_type_xo_app_
 import 'package:xenorchestra_generated_sdk/src/model/backuptype.dart';
 import 'package:xenorchestra_generated_sdk/src/model/bondmode.dart';
 import 'package:xenorchestra_generated_sdk/src/model/backup_archive_disk_mount.dart';
+import 'package:xenorchestra_generated_sdk/src/model/backup_archive_type.dart';
 import 'package:xenorchestra_generated_sdk/src/model/base_create_network_body.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_host.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pif.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_task.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_cluster.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_datacenter.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_datastore.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_disk.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_host.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_nic.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_port_group.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_vm.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_vdi.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_xo_backup_disk_partition.dart';
+import 'package:xenorchestra_generated_sdk/src/model/change_user_password_request_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/change_vif_mac_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/clean_reboot_host_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/clean_shutdown_host_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/clone_vm_request.dart';
@@ -52,7 +43,9 @@ import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_b
 import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_id_string.dart';
 import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_id_unbrand_xo_network91_id93.dart';
 import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_id_unbrand_xo_vdi91_id93.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_id_unbrand_xo_vif91_id93.dart';
 import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_id_unbrand_xo_vm91_id93.dart';
+import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_id_unbrand_xo_vm_template91_id93.dart';
 import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_id_xen_api_vm_at_uuid.dart';
 import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_reclaim_space_result.dart';
 import 'package:xenorchestra_generated_sdk/src/model/create_action_return_type_record_string_unknown.dart';
@@ -87,23 +80,33 @@ import 'package:xenorchestra_generated_sdk/src/model/dashboard_backups_info.dart
 import 'package:xenorchestra_generated_sdk/src/model/dashboard_backups_info_issues_inner.dart';
 import 'package:xenorchestra_generated_sdk/src/model/dashboard_backups_info_jobs.dart';
 import 'package:xenorchestra_generated_sdk/src/model/dashboard_backups_info_vms_protection.dart';
+import 'package:xenorchestra_generated_sdk/src/model/delete_backup_archives_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/disable_otp_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/disable_request.dart';
+import 'package:xenorchestra_generated_sdk/src/model/eject_cd_vm_request.dart';
+import 'package:xenorchestra_generated_sdk/src/model/enable_otp_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/exclude_supportedvdiformat_qcow2.dart';
 import 'package:xenorchestra_generated_sdk/src/model/finalize_rolling_update_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/get_backup_archive_disk_files200_response_inner.dart';
 import 'package:xenorchestra_generated_sdk/src/model/get_proxy_health200_response.dart';
 import 'package:xenorchestra_generated_sdk/src/model/gethost_smt200_response.dart';
+import 'package:xenorchestra_generated_sdk/src/model/hostallowedoperations.dart';
+import 'package:xenorchestra_generated_sdk/src/model/hostdisplay.dart';
+import 'package:xenorchestra_generated_sdk/src/model/hostnumaaffinitypolicy.dart';
 import 'package:xenorchestra_generated_sdk/src/model/hostpowerstate.dart';
 import 'package:xenorchestra_generated_sdk/src/model/has_no_authorization.dart';
+import 'package:xenorchestra_generated_sdk/src/model/health_check_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/ipconfigurationmode.dart';
 import 'package:xenorchestra_generated_sdk/src/model/ipv6_configurationmode.dart';
 import 'package:xenorchestra_generated_sdk/src/model/import_vdi_from_url_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/insert_browser_iso_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/insertable_xo_server.dart';
+import 'package:xenorchestra_generated_sdk/src/model/invalid_hvm_serial.dart';
 import 'package:xenorchestra_generated_sdk/src/model/is_empty_data.dart';
 import 'package:xenorchestra_generated_sdk/src/model/is_maybe_expired_dashboard_backup_repositories_size_info.dart';
 import 'package:xenorchestra_generated_sdk/src/model/is_maybe_expired_dashboard_backups_info.dart';
 import 'package:xenorchestra_generated_sdk/src/model/is_maybe_expired_is_empty_data.dart';
+import 'package:xenorchestra_generated_sdk/src/model/latestsyncedupdatesappliedstate.dart';
 import 'package:xenorchestra_generated_sdk/src/model/management_reconfigure_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/management_reconfigure_request1.dart';
 import 'package:xenorchestra_generated_sdk/src/model/mcp_status.dart';
@@ -118,7 +121,9 @@ import 'package:xenorchestra_generated_sdk/src/model/missing_patches_info_n_host
 import 'package:xenorchestra_generated_sdk/src/model/mount_live_disk_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/move_management_ip_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/non_xapi_listener_type.dart';
+import 'package:xenorchestra_generated_sdk/src/model/opaquerefnull.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pgpudom0_access.dart';
+import 'package:xenorchestra_generated_sdk/src/model/poolallowedoperations.dart';
 import 'package:xenorchestra_generated_sdk/src/model/primaryaddresstype.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_omit_unbrand_xo_metadata_backup_job_id_or_type_or_user_id.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_omit_unbrand_xo_mirror_backup_job_id_or_type.dart';
@@ -164,6 +169,12 @@ import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_any_privile
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_any_privilege_variant_vm_snapshot.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_any_privilege_variant_vm_template.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_any_privilege_variant_vtpm.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_any_xo_backup_archive.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_any_xo_backup_archive_variant_xo_config_backup.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_any_xo_backup_archive_variant_xo_pool_metadata_backup.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_any_xo_backup_archive_variant_xo_vm_backup.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_any_xo_backup_archive_variant_xo_vm_backup_disks_inner.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_any_xo_backup_archive_variant_xo_vm_backup_vm.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_any_xo_backup_job.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_any_xo_backup_job_variant_backup.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_any_xo_backup_job_variant_backup_settings.dart';
@@ -189,6 +200,7 @@ import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_browser_
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_browser_media_session_variant_ejecting.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_browser_media_session_variant_inserted.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_browser_media_session_variant_inserting.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_config_backup_archive.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_group.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_host.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_host_certificates_inner.dart';
@@ -242,13 +254,13 @@ import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_sr.dart'
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_task.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_task_properties.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_user.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_user_preferences.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_user_preferences_ssh_keys_inner.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_user_preferences_xs_credentials.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_vbd.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_vdi.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_vdi_snapshot.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_vm.dart';
-import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_vm_backup_archive.dart';
-import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_vm_backup_archive_disks_inner.dart';
-import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_vm_backup_archive_vm.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_vm_backup_job.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_vm_controller.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_vm_controller_cpus.dart';
@@ -268,10 +280,11 @@ import 'package:xenorchestra_generated_sdk/src/model/partial_unbranded_xo_messag
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbranded_xo_pif.dart';
 import 'package:xenorchestra_generated_sdk/src/model/partial_unbranded_xo_vif.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pick_create_vdi_params91093_exclude_keyof_create_vdi_params91093_sror_other_config.dart';
-import 'package:xenorchestra_generated_sdk/src/model/pick_create_vif_params91093_exclude_keyof_create_vif_params91093_network_or_vmor_other_config_or_qos_algorithm_params.dart';
-import 'package:xenorchestra_generated_sdk/src/model/pick_edit_vif_props_exclude_keyof_edit_vif_props_ipv4_allowed_or_ipv6_allowed.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pick_create_vif_params91093_exclude_keyof_create_vif_params91093_network_or_vmor_other_config_or_qos_algorithm_params_or_trunks.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pick_edit_vif_props_exclude_keyof_edit_vif_props_ipv4_allowed_or_ipv6_allowed_or_trunks.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pick_parameters_xapi91_sr_create9391093_exclude_keyof_parameters_xapi91_sr_create9391093_host_or_type_or_physical_size_or_shared.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pick_parameters_xapi91_sr_create9391093_exclude_keyof_parameters_xapi91_sr_create9391093_host_or_type_or_physical_size_or_shared_device_config.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pick_pool_rolling_update_recovery_unrestored_item_type_or_id.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pick_unbrand_parameters_xapi91_vbd_create9391093_exclude_keyof_unbrand_parameters_xapi91_vbd_create9391093_vmor_vdi.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pick_unbrand_vm_dashboard_at_quick_info_exclude_keyof_unbrand_vm_dashboard_at_quick_info_creation.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pick_unbrand_vm_dashboard_at_quick_info_exclude_keyof_unbrand_vm_dashboard_at_quick_info_creation_cpus.dart';
@@ -280,6 +293,7 @@ import 'package:xenorchestra_generated_sdk/src/model/pick_unbrand_vm_dashboard_a
 import 'package:xenorchestra_generated_sdk/src/model/pick_unbrand_xo_metadata_backup_job_exclude_keyof_unbrand_xo_metadata_backup_job_id_or_user_id.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pick_unbrand_xo_mirror_backup_job_exclude_keyof_unbrand_xo_mirror_backup_job_id.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pick_unbrand_xo_vm_backup_job_exclude_keyof_unbrand_xo_vm_backup_job_id.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pick_xo_user_at_preferences_exclude_keyof_xo_user_at_preferences_otp.dart';
 import 'package:xenorchestra_generated_sdk/src/model/ping_response.dart';
 import 'package:xenorchestra_generated_sdk/src/model/plugin_test_request_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/plugins_audit_records_get200_response_inner.dart';
@@ -308,6 +322,13 @@ import 'package:xenorchestra_generated_sdk/src/model/pool_dashboard_vms.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_dashboard_vms_status.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_dashboard_vms_top_five_usage.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_dashboard_vms_top_five_usage_ram_inner.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_precheck.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_precheck_object.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_precheck_object_variant_host.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_precheck_object_variant_job.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_precheck_object_variant_pool.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_precheck_object_variant_schedule.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_precheck_object_variant_vm.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_blocked.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_error.dart';
@@ -317,6 +338,7 @@ import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recover
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_plan_change.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_run.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_step.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_unrestored_item.dart';
 import 'package:xenorchestra_generated_sdk/src/model/pool_rolling_update_recovery_vm_conflict.dart';
 import 'package:xenorchestra_generated_sdk/src/model/post_deprecated_authentication_tokens201_response.dart';
 import 'package:xenorchestra_generated_sdk/src/model/post_deprecated_authentication_tokens_request.dart';
@@ -340,6 +362,7 @@ import 'package:xenorchestra_generated_sdk/src/model/revert_snapshot_vm_request.
 import 'package:xenorchestra_generated_sdk/src/model/rolling_pool_action_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/rolling_pool_update_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/supportedvdiexportformat.dart';
+import 'package:xenorchestra_generated_sdk/src/model/supportedvdiformat.dart';
 import 'package:xenorchestra_generated_sdk/src/model/simplify_safe_omit_any_privilege_id_or_role_id.dart';
 import 'package:xenorchestra_generated_sdk/src/model/simplify_safe_omit_any_privilege_id_or_role_id_variant_acl_privilege.dart';
 import 'package:xenorchestra_generated_sdk/src/model/simplify_safe_omit_any_privilege_id_or_role_id_variant_acl_role.dart';
@@ -384,6 +407,9 @@ import 'package:xenorchestra_generated_sdk/src/model/snapshot_vm_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/sr_size_info.dart';
 import 'package:xenorchestra_generated_sdk/src/model/sr_size_info_size.dart';
 import 'package:xenorchestra_generated_sdk/src/model/start_vm_request.dart';
+import 'package:xenorchestra_generated_sdk/src/model/telemetryfrequency.dart';
+import 'package:xenorchestra_generated_sdk/src/model/updateguidances.dart';
+import 'package:xenorchestra_generated_sdk/src/model/updatesyncfrequency.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_any_privilege.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_any_privilege_variant_acl_privilege.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_any_privilege_variant_acl_role.dart';
@@ -423,6 +449,10 @@ import 'package:xenorchestra_generated_sdk/src/model/unbrand_any_privilege_varia
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_any_privilege_variant_vm_snapshot.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_any_privilege_variant_vm_template.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_any_privilege_variant_vtpm.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_any_xo_backup_archive.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_any_xo_backup_archive_variant_xo_config_backup.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_any_xo_backup_archive_variant_xo_pool_metadata_backup.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_any_xo_backup_archive_variant_xo_vm_backup.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_any_xo_backup_job.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_create_bonded_network_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_create_network_body.dart';
@@ -478,45 +508,45 @@ import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_any_privi
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_any_privilege_id_variant_vm_snapshot.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_any_privilege_id_variant_vm_template.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_any_privilege_id_variant_vtpm.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_acl_privilege.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_acl_role.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_alarm.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_backup_archive.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_backup_job.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_backup_log.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_backup_repository.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_gpu_group.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_group.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_host.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_message.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_network.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_pbd.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_pci.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_pgpu.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_pif.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_plugin.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_pool.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_proxy.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_restore_log.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_schedule.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_server.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_sm.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_sr.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_task.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_user.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_vbd.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_vdi.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_vdi_snapshot.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_vdi_unmanaged.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_vgpu.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_vgpu_type.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_vif.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_vm.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_vm_controller.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_vm_snapshot.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_vm_template.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_variant_vtpm.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_acl_privilege.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_acl_role.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_alarm.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_backup_archive.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_backup_job.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_backup_log.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_backup_repository.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_gpu_group.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_group.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_host.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_message.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_network.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_pbd.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_pci.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_pgpu.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_pif.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_plugin.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_pool.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_proxy.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_restore_log.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_schedule.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_server.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_sm.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_sr.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_task.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_user.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_vbd.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_vdi.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_vdi_snapshot.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_vdi_unmanaged.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_vgpu.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_vgpu_type.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_vif.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_vm.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_vm_controller.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_vm_snapshot.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_vm_template.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_safe_omit_partial_any_privilege_id_or_role_id_or_selector_and_selector63_any_privilege_at_selector_or_null_variant_vtpm.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_unbranded_xo_metadata_backup_job.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_unbranded_xo_mirror_backup_job.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_unbranded_xo_vm_backup_job.dart';
@@ -538,6 +568,7 @@ import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_browser_media_se
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_browser_media_session_variant_ejecting.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_browser_media_session_variant_inserted.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_browser_media_session_variant_inserting.dart';
+import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_config_backup_archive.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_group.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_host.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_message.dart';
@@ -585,7 +616,6 @@ import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_vdi.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_vdi_snapshot.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_vif.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_vm.dart';
-import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_vm_backup_archive.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_vm_controller.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_vm_snapshot.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_vm_template.dart';
@@ -593,9 +623,11 @@ import 'package:xenorchestra_generated_sdk/src/model/unbranded_vm_dashboard.dart
 import 'package:xenorchestra_generated_sdk/src/model/unbranded_vm_dashboard_backups_info.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbranded_vm_dashboard_quick_info.dart';
 import 'package:xenorchestra_generated_sdk/src/model/update_acl_v2_role_request.dart';
+import 'package:xenorchestra_generated_sdk/src/model/update_authentication_token_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/update_backup_job_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/update_group_request_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/update_plugin_request_body.dart';
+import 'package:xenorchestra_generated_sdk/src/model/update_proxy_request_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/update_schedule_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/update_user_request_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/update_vdi_request_body.dart';
@@ -604,6 +636,7 @@ import 'package:xenorchestra_generated_sdk/src/model/update_vm_request_body.dart
 import 'package:xenorchestra_generated_sdk/src/model/update_vm_request_body_cores_per_socket.dart';
 import 'package:xenorchestra_generated_sdk/src/model/update_vm_request_body_cpus_static_max.dart';
 import 'package:xenorchestra_generated_sdk/src/model/update_vm_request_body_creation.dart';
+import 'package:xenorchestra_generated_sdk/src/model/upgrade_proxy_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/v2_vdiskmode.dart';
 import 'package:xenorchestra_generated_sdk/src/model/v2_vfirmware.dart';
 import 'package:xenorchestra_generated_sdk/src/model/v2_vvmpowerstate.dart';
@@ -659,6 +692,10 @@ import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_a
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_any_privilege_variant_vm_snapshot.dart';
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_any_privilege_variant_vm_template.dart';
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_any_privilege_variant_vtpm.dart';
+import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_any_xo_backup_archive.dart';
+import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_any_xo_backup_archive_variant_xo_config_backup.dart';
+import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_any_xo_backup_archive_variant_xo_pool_metadata_backup.dart';
+import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_any_xo_backup_archive_variant_xo_vm_backup.dart';
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_any_xo_backup_job.dart';
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_any_xo_backup_job_variant_backup.dart';
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_any_xo_backup_job_variant_metadata_backup.dart';
@@ -673,6 +710,7 @@ import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_x
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_browser_media_session_variant_ejecting.dart';
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_browser_media_session_variant_inserted.dart';
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_browser_media_session_variant_inserting.dart';
+import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_config_backup_archive.dart';
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_group.dart';
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_host.dart';
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_message.dart';
@@ -717,7 +755,6 @@ import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_x
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_vdi.dart';
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_vdi_snapshot.dart';
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_vm.dart';
-import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_vm_backup_archive.dart';
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_vm_backup_job.dart';
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_vm_controller.dart';
 import 'package:xenorchestra_generated_sdk/src/model/with_href_partial_unbrand_xo_vm_snapshot.dart';
@@ -738,6 +775,12 @@ import 'package:xenorchestra_generated_sdk/src/model/xapi_vm_stats_raw.dart';
 import 'package:xenorchestra_generated_sdk/src/model/xapi_vm_stats_raw_xvds.dart';
 import 'package:xenorchestra_generated_sdk/src/model/xcp_patches.dart';
 import 'package:xenorchestra_generated_sdk/src/model/xcp_patches_changelog.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xen_api_host.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xen_api_host_control_domain.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xen_api_host_crash_dump_sr.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xen_api_pool.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xen_api_pool_redo_log_vdi.dart';
+import 'package:xenorchestra_generated_sdk/src/model/xen_api_pool_repository_proxy_password.dart';
 import 'package:xenorchestra_generated_sdk/src/model/xo_audit_plugin_configuration.dart';
 import 'package:xenorchestra_generated_sdk/src/model/xo_audit_plugin_configuration_schema.dart';
 import 'package:xenorchestra_generated_sdk/src/model/xo_audit_plugin_configuration_schema_properties.dart';
@@ -1001,6 +1044,7 @@ import 'package:xenorchestra_generated_sdk/src/model/xs_patches.dart';
 part 'serializers.g.dart';
 
 @SerializersFor([
+  AbortTaskRequest,
   AddHostRequest,
   AddSubscriptionRequest,
   AwaitedReturnTypeXoAppAtReclaimSpaceInner,
@@ -1010,20 +1054,10 @@ part 'serializers.g.dart';
   BACKUPTYPE,
   BONDMODE,
   BackupArchiveDiskMount,
+  BackupArchiveType,
   BaseCreateNetworkBody,
-  BrandedHost,
-  BrandedPIF,
-  BrandedTask,
-  BrandedV2vCluster,
-  BrandedV2vDatacenter,
-  BrandedV2vDatastore,
-  BrandedV2vDisk,
-  BrandedV2vHost,
-  BrandedV2vNic,
-  BrandedV2vPortGroup,
-  BrandedV2vVm,
-  BrandedVDI,
-  BrandedXoBackupDiskPartition,
+  ChangeUserPasswordRequestBody,
+  ChangeVifMacRequest,
   CleanRebootHostRequest,
   CleanShutdownHostRequest,
   CloneVmRequest,
@@ -1038,7 +1072,9 @@ part 'serializers.g.dart';
   CreateActionReturnTypeIdString,
   CreateActionReturnTypeIdUnbrandXoNetwork91Id93,
   CreateActionReturnTypeIdUnbrandXoVdi91Id93,
+  CreateActionReturnTypeIdUnbrandXoVif91Id93,
   CreateActionReturnTypeIdUnbrandXoVm91Id93,
+  CreateActionReturnTypeIdUnbrandXoVmTemplate91Id93,
   CreateActionReturnTypeIdXenApiVmAtUuid,
   CreateActionReturnTypeReclaimSpaceResult,
   CreateActionReturnTypeRecordStringUnknown,
@@ -1073,23 +1109,33 @@ part 'serializers.g.dart';
   DashboardBackupsInfoIssuesInner,
   DashboardBackupsInfoJobs,
   DashboardBackupsInfoVmsProtection,
+  DeleteBackupArchivesBody,
+  DisableOtpRequest,
   DisableRequest,
+  EjectCdVmRequest,
+  EnableOtpRequest,
   ExcludeSUPPORTEDVDIFORMATQcow2,
   FinalizeRollingUpdateBody,
   GetBackupArchiveDiskFiles200ResponseInner,
   GetProxyHealth200Response,
   GethostSmt200Response,
+  HOSTALLOWEDOPERATIONS,
+  HOSTDISPLAY,
+  HOSTNUMAAFFINITYPOLICY,
   HOSTPOWERSTATE,
   HasNoAuthorization,
+  HealthCheckBody,
   IPCONFIGURATIONMODE,
   IPV6CONFIGURATIONMODE,
   ImportVdiFromUrlBody,
   InsertBrowserIsoRequest,
   InsertableXoServer,
+  InvalidHvmSerial,
   IsEmptyData,
   IsMaybeExpiredDashboardBackupRepositoriesSizeInfo,
   IsMaybeExpiredDashboardBackupsInfo,
   IsMaybeExpiredIsEmptyData,
+  LATESTSYNCEDUPDATESAPPLIEDSTATE,
   ManagementReconfigureRequest,
   ManagementReconfigureRequest1,
   McpStatus,
@@ -1104,7 +1150,9 @@ part 'serializers.g.dart';
   MountLiveDiskBody,
   MoveManagementIpRequest,
   NonXapiListenerType,
+  OPAQUEREFNULL,
   PGPUDOM0ACCESS,
+  POOLALLOWEDOPERATIONS,
   PRIMARYADDRESSTYPE,
   PartialOmitUnbrandXoMetadataBackupJobIdOrTypeOrUserId,
   PartialOmitUnbrandXoMirrorBackupJobIdOrType,
@@ -1150,6 +1198,12 @@ part 'serializers.g.dart';
   PartialUnbrandAnyPrivilegeVariantVmSnapshot,
   PartialUnbrandAnyPrivilegeVariantVmTemplate,
   PartialUnbrandAnyPrivilegeVariantVtpm,
+  PartialUnbrandAnyXoBackupArchive,
+  PartialUnbrandAnyXoBackupArchiveVariantXoConfigBackup,
+  PartialUnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup,
+  PartialUnbrandAnyXoBackupArchiveVariantXoVmBackup,
+  PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupDisksInner,
+  PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupVm,
   PartialUnbrandAnyXoBackupJob,
   PartialUnbrandAnyXoBackupJobVariantBackup,
   PartialUnbrandAnyXoBackupJobVariantBackupSettings,
@@ -1175,6 +1229,7 @@ part 'serializers.g.dart';
   PartialUnbrandXoBrowserMediaSessionVariantEjecting,
   PartialUnbrandXoBrowserMediaSessionVariantInserted,
   PartialUnbrandXoBrowserMediaSessionVariantInserting,
+  PartialUnbrandXoConfigBackupArchive,
   PartialUnbrandXoGroup,
   PartialUnbrandXoHost,
   PartialUnbrandXoHostCertificatesInner,
@@ -1228,13 +1283,13 @@ part 'serializers.g.dart';
   PartialUnbrandXoTask,
   PartialUnbrandXoTaskProperties,
   PartialUnbrandXoUser,
+  PartialUnbrandXoUserPreferences,
+  PartialUnbrandXoUserPreferencesSshKeysInner,
+  PartialUnbrandXoUserPreferencesXsCredentials,
   PartialUnbrandXoVbd,
   PartialUnbrandXoVdi,
   PartialUnbrandXoVdiSnapshot,
   PartialUnbrandXoVm,
-  PartialUnbrandXoVmBackupArchive,
-  PartialUnbrandXoVmBackupArchiveDisksInner,
-  PartialUnbrandXoVmBackupArchiveVm,
   PartialUnbrandXoVmBackupJob,
   PartialUnbrandXoVmController,
   PartialUnbrandXoVmControllerCPUs,
@@ -1254,10 +1309,11 @@ part 'serializers.g.dart';
   PartialUnbrandedXoPif,
   PartialUnbrandedXoVif,
   PickCreateVdiParams91093ExcludeKeyofCreateVdiParams91093SROrOtherConfig,
-  PickCreateVifParams91093ExcludeKeyofCreateVifParams91093NetworkOrVMOrOtherConfigOrQosAlgorithmParams,
-  PickEditVifPropsExcludeKeyofEditVifPropsIpv4AllowedOrIpv6Allowed,
+  PickCreateVifParams91093ExcludeKeyofCreateVifParams91093NetworkOrVMOrOtherConfigOrQosAlgorithmParamsOrTrunks,
+  PickEditVifPropsExcludeKeyofEditVifPropsIpv4AllowedOrIpv6AllowedOrTrunks,
   PickParametersXapi91SRCreate9391093ExcludeKeyofParametersXapi91SRCreate9391093HostOrTypeOrPhysicalSizeOrShared,
   PickParametersXapi91SRCreate9391093ExcludeKeyofParametersXapi91SRCreate9391093HostOrTypeOrPhysicalSizeOrSharedDeviceConfig,
+  PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId,
   PickUnbrandParametersXapi91VBDCreate9391093ExcludeKeyofUnbrandParametersXapi91VBDCreate9391093VMOrVDI,
   PickUnbrandVmDashboardAtQuickInfoExcludeKeyofUnbrandVmDashboardAtQuickInfoCreation,
   PickUnbrandVmDashboardAtQuickInfoExcludeKeyofUnbrandVmDashboardAtQuickInfoCreationCPUs,
@@ -1266,6 +1322,7 @@ part 'serializers.g.dart';
   PickUnbrandXoMetadataBackupJobExcludeKeyofUnbrandXoMetadataBackupJobIdOrUserId,
   PickUnbrandXoMirrorBackupJobExcludeKeyofUnbrandXoMirrorBackupJobId,
   PickUnbrandXoVmBackupJobExcludeKeyofUnbrandXoVmBackupJobId,
+  PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp,
   PingResponse,
   PluginTestRequestBody,
   PluginsAuditRecordsGet200ResponseInner,
@@ -1294,6 +1351,13 @@ part 'serializers.g.dart';
   PoolDashboardVmsStatus,
   PoolDashboardVmsTopFiveUsage,
   PoolDashboardVmsTopFiveUsageRamInner,
+  PoolRollingUpdatePrecheck,
+  PoolRollingUpdatePrecheckObject,
+  PoolRollingUpdatePrecheckObjectVariantHost,
+  PoolRollingUpdatePrecheckObjectVariantJob,
+  PoolRollingUpdatePrecheckObjectVariantPool,
+  PoolRollingUpdatePrecheckObjectVariantSchedule,
+  PoolRollingUpdatePrecheckObjectVariantVM,
   PoolRollingUpdateRecovery,
   PoolRollingUpdateRecoveryBlocked,
   PoolRollingUpdateRecoveryError,
@@ -1303,6 +1367,7 @@ part 'serializers.g.dart';
   PoolRollingUpdateRecoveryPlanChange,
   PoolRollingUpdateRecoveryRun,
   PoolRollingUpdateRecoveryStep,
+  PoolRollingUpdateRecoveryUnrestoredItem,
   PoolRollingUpdateRecoveryVmConflict,
   PostDeprecatedAuthenticationTokens201Response,
   PostDeprecatedAuthenticationTokensRequest,
@@ -1326,6 +1391,7 @@ part 'serializers.g.dart';
   RollingPoolActionBody,
   RollingPoolUpdateBody,
   SUPPORTEDVDIEXPORTFORMAT,
+  SUPPORTEDVDIFORMAT,
   SimplifySafeOmitAnyPrivilegeIdOrRoleId,
   SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAclPrivilege,
   SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantAclRole,
@@ -1370,6 +1436,9 @@ part 'serializers.g.dart';
   SrSizeInfo,
   SrSizeInfoSize,
   StartVmRequest,
+  TELEMETRYFREQUENCY,
+  UPDATEGUIDANCES,
+  UPDATESYNCFREQUENCY,
   UnbrandAnyPrivilege,
   UnbrandAnyPrivilegeVariantAclPrivilege,
   UnbrandAnyPrivilegeVariantAclRole,
@@ -1409,6 +1478,10 @@ part 'serializers.g.dart';
   UnbrandAnyPrivilegeVariantVmSnapshot,
   UnbrandAnyPrivilegeVariantVmTemplate,
   UnbrandAnyPrivilegeVariantVtpm,
+  UnbrandAnyXoBackupArchive,
+  UnbrandAnyXoBackupArchiveVariantXoConfigBackup,
+  UnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup,
+  UnbrandAnyXoBackupArchiveVariantXoVmBackup,
   UnbrandAnyXoBackupJob,
   UnbrandCreateBondedNetworkBody,
   UnbrandCreateNetworkBody,
@@ -1464,45 +1537,45 @@ part 'serializers.g.dart';
   UnbrandSafeOmitAnyPrivilegeIdVariantVmSnapshot,
   UnbrandSafeOmitAnyPrivilegeIdVariantVmTemplate,
   UnbrandSafeOmitAnyPrivilegeIdVariantVtpm,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclPrivilege,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAclRole,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantAlarm,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupArchive,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupJob,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupLog,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantBackupRepository,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGpuGroup,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantGroup,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantHost,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantMessage,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantNetwork,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPbd,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPci,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPgpu,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPif,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPlugin,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantPool,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantProxy,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantRestoreLog,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSchedule,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantServer,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSm,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantSr,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantTask,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantUser,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVbd,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdi,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiSnapshot,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVdiUnmanaged,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpu,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVgpuType,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVif,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVm,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmController,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmSnapshot,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVmTemplate,
-  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdVariantVtpm,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclPrivilege,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAclRole,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantAlarm,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupArchive,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupJob,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupLog,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantBackupRepository,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGpuGroup,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantGroup,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantHost,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantMessage,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantNetwork,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPbd,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPci,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPgpu,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPif,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPlugin,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantPool,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantProxy,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantRestoreLog,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSchedule,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantServer,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSm,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantSr,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantTask,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantUser,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVbd,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdi,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiSnapshot,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVdiUnmanaged,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpu,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVgpuType,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVif,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVm,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmController,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmSnapshot,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVmTemplate,
+  UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNullVariantVtpm,
   UnbrandUnbrandedXoMetadataBackupJob,
   UnbrandUnbrandedXoMirrorBackupJob,
   UnbrandUnbrandedXoVmBackupJob,
@@ -1524,6 +1597,7 @@ part 'serializers.g.dart';
   UnbrandXoBrowserMediaSessionVariantEjecting,
   UnbrandXoBrowserMediaSessionVariantInserted,
   UnbrandXoBrowserMediaSessionVariantInserting,
+  UnbrandXoConfigBackupArchive,
   UnbrandXoGroup,
   UnbrandXoHost,
   UnbrandXoMessage,
@@ -1571,7 +1645,6 @@ part 'serializers.g.dart';
   UnbrandXoVdiSnapshot,
   UnbrandXoVif,
   UnbrandXoVm,
-  UnbrandXoVmBackupArchive,
   UnbrandXoVmController,
   UnbrandXoVmSnapshot,
   UnbrandXoVmTemplate,
@@ -1579,9 +1652,11 @@ part 'serializers.g.dart';
   UnbrandedVmDashboardBackupsInfo,
   UnbrandedVmDashboardQuickInfo,
   UpdateAclV2RoleRequest,
+  UpdateAuthenticationTokenRequest,
   UpdateBackupJobBody,
   UpdateGroupRequestBody,
   UpdatePluginRequestBody,
+  UpdateProxyRequestBody,
   UpdateScheduleBody,
   UpdateUserRequestBody,
   UpdateVdiRequestBody,
@@ -1590,6 +1665,7 @@ part 'serializers.g.dart';
   UpdateVmRequestBodyCoresPerSocket,
   UpdateVmRequestBodyCpusStaticMax,
   UpdateVmRequestBodyCreation,
+  UpgradeProxyRequest,
   V2VDISKMODE,
   V2VFIRMWARE,
   V2VVMPOWERSTATE,
@@ -1645,6 +1721,10 @@ part 'serializers.g.dart';
   WithHrefPartialUnbrandAnyPrivilegeVariantVmSnapshot,
   WithHrefPartialUnbrandAnyPrivilegeVariantVmTemplate,
   WithHrefPartialUnbrandAnyPrivilegeVariantVtpm,
+  WithHrefPartialUnbrandAnyXoBackupArchive,
+  WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoConfigBackup,
+  WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoPoolMetadataBackup,
+  WithHrefPartialUnbrandAnyXoBackupArchiveVariantXoVmBackup,
   WithHrefPartialUnbrandAnyXoBackupJob,
   WithHrefPartialUnbrandAnyXoBackupJobVariantBackup,
   WithHrefPartialUnbrandAnyXoBackupJobVariantMetadataBackup,
@@ -1659,6 +1739,7 @@ part 'serializers.g.dart';
   WithHrefPartialUnbrandXoBrowserMediaSessionVariantEjecting,
   WithHrefPartialUnbrandXoBrowserMediaSessionVariantInserted,
   WithHrefPartialUnbrandXoBrowserMediaSessionVariantInserting,
+  WithHrefPartialUnbrandXoConfigBackupArchive,
   WithHrefPartialUnbrandXoGroup,
   WithHrefPartialUnbrandXoHost,
   WithHrefPartialUnbrandXoMessage,
@@ -1703,7 +1784,6 @@ part 'serializers.g.dart';
   WithHrefPartialUnbrandXoVdi,
   WithHrefPartialUnbrandXoVdiSnapshot,
   WithHrefPartialUnbrandXoVm,
-  WithHrefPartialUnbrandXoVmBackupArchive,
   WithHrefPartialUnbrandXoVmBackupJob,
   WithHrefPartialUnbrandXoVmController,
   WithHrefPartialUnbrandXoVmSnapshot,
@@ -1724,6 +1804,12 @@ part 'serializers.g.dart';
   XapiVmStatsRawXvds,
   XcpPatches,
   XcpPatchesChangelog,
+  XenApiHost,
+  XenApiHostControlDomain,
+  XenApiHostCrashDumpSr,
+  XenApiPool,
+  XenApiPoolRedoLogVdi,
+  XenApiPoolRepositoryProxyPassword,
   XoAuditPluginConfiguration,
   XoAuditPluginConfigurationSchema,
   XoAuditPluginConfigurationSchemaProperties,
@@ -1986,6 +2072,10 @@ part 'serializers.g.dart';
 ])
 Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(HOSTALLOWEDOPERATIONS)]),
+        () => ListBuilder<HOSTALLOWEDOPERATIONS>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(XoBackupDiskPartition)]),
         () => ListBuilder<XoBackupDiskPartition>(),
       )
@@ -1995,8 +2085,12 @@ Serializers serializers = (_$serializers.toBuilder()
         () => MapBuilder<String, PoolRollingUpdateRecoveryStep>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedPIF)]),
-        () => ListBuilder<BrandedPIF>(),
+        const FullType(BuiltList, [FullType(PoolRollingUpdatePrecheck)]),
+        () => ListBuilder<PoolRollingUpdatePrecheck>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(POOLALLOWEDOPERATIONS)]),
+        () => ListBuilder<POOLALLOWEDOPERATIONS>(),
       )
       ..addBuilderFactory(
         const FullType(
@@ -2032,6 +2126,13 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(UnbrandCreateVmBodyVdisInner)]),
         () => ListBuilder<UnbrandCreateVmBodyVdisInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [
+          FullType(PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupDisksInner)
+        ]),
+        () => ListBuilder<
+            PartialUnbrandAnyXoBackupArchiveVariantXoVmBackupDisksInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltMap, [
@@ -2070,6 +2171,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<double>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(BackupArchiveType)]),
+        () => ListBuilder<BackupArchiveType>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(UnbrandXoAuthenticationToken)]),
         () => ListBuilder<UnbrandXoAuthenticationToken>(),
       )
@@ -2082,6 +2187,10 @@ Serializers serializers = (_$serializers.toBuilder()
         const FullType(
             BuiltList, [FullType(PoolRollingUpdateRecoveryVmConflict)]),
         () => ListBuilder<PoolRollingUpdateRecoveryVmConflict>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(PoolRollingUpdatePrecheckObject)]),
+        () => ListBuilder<PoolRollingUpdatePrecheckObject>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType.nullable(JsonObject)]),
@@ -2151,17 +2260,8 @@ Serializers serializers = (_$serializers.toBuilder()
             XoPerfAlertPluginMonitorSelectionSchemaAnyOf1PropertiesUuidsAnyOfInner>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedV2vHost)]),
-        () => ListBuilder<BrandedV2vHost>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(XoTask)]),
         () => ListBuilder<XoTask>(),
-      )
-      ..addBuilderFactory(
-        const FullType(
-            BuiltList, [FullType(PartialUnbrandXoVmBackupArchiveDisksInner)]),
-        () => ListBuilder<PartialUnbrandXoVmBackupArchiveDisksInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(JsonObject)]),
@@ -2219,6 +2319,13 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<PartialUnbrandXoBackupLogInfosInner>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltMap, [
+          FullType(String),
+          FullType(BuiltMap, [FullType(String), FullType(String)])
+        ]),
+        () => MapBuilder<String, BuiltMap<String, String>>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(XoV2vDisk)]),
         () => ListBuilder<XoV2vDisk>(),
       )
@@ -2239,6 +2346,20 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(UnbrandVmDashboardRun)]),
         () => ListBuilder<UnbrandVmDashboardRun>(),
+      )
+      ..addBuilderFactory(
+        const FullType(
+            BuiltList, [FullType(PoolRollingUpdateRecoveryUnrestoredItem)]),
+        () => ListBuilder<PoolRollingUpdateRecoveryUnrestoredItem>(),
+      )
+      ..addBuilderFactory(
+        const FullType(
+            BuiltList, [FullType(PartialUnbrandXoUserPreferencesSshKeysInner)]),
+        () => ListBuilder<PartialUnbrandXoUserPreferencesSshKeysInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(UPDATEGUIDANCES)]),
+        () => ListBuilder<UPDATEGUIDANCES>(),
       )
       ..addBuilderFactory(
         const FullType(
@@ -2273,13 +2394,13 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<XoPerfAlertPluginHostMonitor>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(int)]),
+        () => ListBuilder<int>(),
+      )
+      ..addBuilderFactory(
         const FullType(
             BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
         () => MapBuilder<String, JsonObject?>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BrandedV2vDatastore)]),
-        () => ListBuilder<BrandedV2vDatastore>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [
@@ -2304,18 +2425,22 @@ Serializers standardSerializers = (serializers.toBuilder()
         CreateBackupJobBody,
         PartialUnbrandAnyXoBackupJob,
         PartialUnbrandAnyPrivilege,
+        PartialUnbrandAnyXoBackupArchive,
         PartialUnbrandXoBrowserMediaSession,
         PartialUnbrandXoPlugin,
+        PoolRollingUpdatePrecheckObject,
         SimplifySafeOmitAnyPrivilegeIdOrRoleId,
         UnbrandAnyXoBackupJob,
         UnbrandCreateVmBodyInstall,
         UnbrandAnyPrivilege,
+        UnbrandAnyXoBackupArchive,
         UnbrandSafeOmitAnyPrivilegeId,
-        UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleId,
+        UnbrandSafeOmitPartialAnyPrivilegeIdOrRoleIdOrSelectorAndSelector63AnyPrivilegeAtSelectorOrNull,
         UnbrandXoBrowserMediaSession,
         UnbrandXoPlugin,
         WithHrefPartialUnbrandAnyXoBackupJob,
         WithHrefPartialUnbrandAnyPrivilege,
+        WithHrefPartialUnbrandAnyXoBackupArchive,
         WithHrefPartialUnbrandXoBrowserMediaSession,
         WithHrefPartialUnbrandXoPlugin,
         XoV2vStatusVectura

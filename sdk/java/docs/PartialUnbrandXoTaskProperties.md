@@ -23,6 +23,8 @@
 | Name | Value |
 |---- | -----|
 | BACKUP | &quot;backup&quot; |
+| BACKUP_REPOSITORY | &quot;backup-repository&quot; |
+| SCHEDULE | &quot;schedule&quot; |
 | POOL | &quot;pool&quot; |
 | VBD | &quot;VBD&quot; |
 | HOST | &quot;host&quot; |
@@ -52,14 +54,13 @@
 | BACKUP_ARCHIVE | &quot;backup-archive&quot; |
 | BACKUP_JOB | &quot;backup-job&quot; |
 | BACKUP_LOG | &quot;backup-log&quot; |
-| BACKUP_REPOSITORY | &quot;backup-repository&quot; |
 | BROWSER_MEDIA | &quot;browser-media&quot; |
 | GROUP | &quot;group&quot; |
 | PLUGIN | &quot;plugin&quot; |
 | RESTORE | &quot;restore&quot; |
 | RESTORE_LOG | &quot;restore-log&quot; |
-| SCHEDULE | &quot;schedule&quot; |
 | SERVER | &quot;server&quot; |
+| XO_CONFIG_BACKUP_ARCHIVE | &quot;xo-config-backup-archive&quot; |
 | ACL_PRIVILEGE | &quot;acl-privilege&quot; |
 | ACL_ROLE | &quot;acl-role&quot; |
 | UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |

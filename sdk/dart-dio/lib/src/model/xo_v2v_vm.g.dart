@@ -10,7 +10,7 @@ class _$XoV2vVm extends XoV2vVm {
   @override
   final String? currentSnapshotId;
   @override
-  final BuiltList<BrandedV2vDatastore> datastoreIds;
+  final BuiltList<String> datastoreIds;
   @override
   final String description;
   @override
@@ -18,9 +18,9 @@ class _$XoV2vVm extends XoV2vVm {
   @override
   final V2VFIRMWARE firmware;
   @override
-  final BrandedV2vHost hostId;
+  final String hostId;
   @override
-  final BrandedV2vVm id;
+  final String id;
   @override
   final String instanceUuid;
   @override
@@ -138,10 +138,10 @@ class XoV2vVmBuilder implements Builder<XoV2vVm, XoV2vVmBuilder> {
   set currentSnapshotId(String? currentSnapshotId) =>
       _$this._currentSnapshotId = currentSnapshotId;
 
-  ListBuilder<BrandedV2vDatastore>? _datastoreIds;
-  ListBuilder<BrandedV2vDatastore> get datastoreIds =>
-      _$this._datastoreIds ??= ListBuilder<BrandedV2vDatastore>();
-  set datastoreIds(ListBuilder<BrandedV2vDatastore>? datastoreIds) =>
+  ListBuilder<String>? _datastoreIds;
+  ListBuilder<String> get datastoreIds =>
+      _$this._datastoreIds ??= ListBuilder<String>();
+  set datastoreIds(ListBuilder<String>? datastoreIds) =>
       _$this._datastoreIds = datastoreIds;
 
   String? _description;
@@ -157,14 +157,13 @@ class XoV2vVmBuilder implements Builder<XoV2vVm, XoV2vVmBuilder> {
   V2VFIRMWARE? get firmware => _$this._firmware;
   set firmware(V2VFIRMWARE? firmware) => _$this._firmware = firmware;
 
-  BrandedV2vHostBuilder? _hostId;
-  BrandedV2vHostBuilder get hostId =>
-      _$this._hostId ??= BrandedV2vHostBuilder();
-  set hostId(BrandedV2vHostBuilder? hostId) => _$this._hostId = hostId;
+  String? _hostId;
+  String? get hostId => _$this._hostId;
+  set hostId(String? hostId) => _$this._hostId = hostId;
 
-  BrandedV2vVmBuilder? _id;
-  BrandedV2vVmBuilder get id => _$this._id ??= BrandedV2vVmBuilder();
-  set id(BrandedV2vVmBuilder? id) => _$this._id = id;
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
 
   String? _instanceUuid;
   String? get instanceUuid => _$this._instanceUuid;
@@ -212,8 +211,8 @@ class XoV2vVmBuilder implements Builder<XoV2vVm, XoV2vVmBuilder> {
       _description = $v.description;
       _disks = $v.disks.toBuilder();
       _firmware = $v.firmware;
-      _hostId = $v.hostId.toBuilder();
-      _id = $v.id.toBuilder();
+      _hostId = $v.hostId;
+      _id = $v.id;
       _instanceUuid = $v.instanceUuid;
       _memory = $v.memory;
       _nCpus = $v.nCpus;
@@ -252,8 +251,9 @@ class XoV2vVmBuilder implements Builder<XoV2vVm, XoV2vVmBuilder> {
             disks: disks.build(),
             firmware: BuiltValueNullFieldError.checkNotNull(
                 firmware, r'XoV2vVm', 'firmware'),
-            hostId: hostId.build(),
-            id: id.build(),
+            hostId: BuiltValueNullFieldError.checkNotNull(
+                hostId, r'XoV2vVm', 'hostId'),
+            id: BuiltValueNullFieldError.checkNotNull(id, r'XoV2vVm', 'id'),
             instanceUuid: BuiltValueNullFieldError.checkNotNull(
                 instanceUuid, r'XoV2vVm', 'instanceUuid'),
             memory: BuiltValueNullFieldError.checkNotNull(
@@ -278,11 +278,6 @@ class XoV2vVmBuilder implements Builder<XoV2vVm, XoV2vVmBuilder> {
 
         _$failedField = 'disks';
         disks.build();
-
-        _$failedField = 'hostId';
-        hostId.build();
-        _$failedField = 'id';
-        id.build();
 
         _$failedField = 'nics';
         nics.build();

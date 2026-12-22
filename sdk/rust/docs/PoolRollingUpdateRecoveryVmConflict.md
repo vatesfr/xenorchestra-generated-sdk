@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**host_id** | **String** | UUID of the host the VM was running on before the run | 
+**host_id** | **String** |  | 
 **message** | Option<**String**> | XAPI error of the last migration, `migration-failed` only | [optional]
 **reason** | **Reason** | `stopped` and `deleted`: left to the operator; `migration-failed`: retried by a resume (enum: stopped, deleted, migration-failed) | 
 **vm_id** | **String** |  | 

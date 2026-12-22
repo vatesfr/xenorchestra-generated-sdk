@@ -8,13 +8,13 @@ part of 'xo_v2v_nic.dart';
 
 class _$XoV2vNic extends XoV2vNic {
   @override
-  final BrandedV2vNic key;
+  final String key;
   @override
   final String label;
   @override
   final String macAddress;
   @override
-  final BrandedV2vPortGroup? portGroupId;
+  final String? portGroupId;
 
   factory _$XoV2vNic([void Function(XoV2vNicBuilder)? updates]) =>
       (XoV2vNicBuilder()..update(updates))._build();
@@ -67,9 +67,9 @@ class _$XoV2vNic extends XoV2vNic {
 class XoV2vNicBuilder implements Builder<XoV2vNic, XoV2vNicBuilder> {
   _$XoV2vNic? _$v;
 
-  BrandedV2vNicBuilder? _key;
-  BrandedV2vNicBuilder get key => _$this._key ??= BrandedV2vNicBuilder();
-  set key(BrandedV2vNicBuilder? key) => _$this._key = key;
+  String? _key;
+  String? get key => _$this._key;
+  set key(String? key) => _$this._key = key;
 
   String? _label;
   String? get label => _$this._label;
@@ -79,11 +79,9 @@ class XoV2vNicBuilder implements Builder<XoV2vNic, XoV2vNicBuilder> {
   String? get macAddress => _$this._macAddress;
   set macAddress(String? macAddress) => _$this._macAddress = macAddress;
 
-  BrandedV2vPortGroupBuilder? _portGroupId;
-  BrandedV2vPortGroupBuilder get portGroupId =>
-      _$this._portGroupId ??= BrandedV2vPortGroupBuilder();
-  set portGroupId(BrandedV2vPortGroupBuilder? portGroupId) =>
-      _$this._portGroupId = portGroupId;
+  String? _portGroupId;
+  String? get portGroupId => _$this._portGroupId;
+  set portGroupId(String? portGroupId) => _$this._portGroupId = portGroupId;
 
   XoV2vNicBuilder() {
     XoV2vNic._defaults(this);
@@ -92,10 +90,10 @@ class XoV2vNicBuilder implements Builder<XoV2vNic, XoV2vNicBuilder> {
   XoV2vNicBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _key = $v.key.toBuilder();
+      _key = $v.key;
       _label = $v.label;
       _macAddress = $v.macAddress;
-      _portGroupId = $v.portGroupId?.toBuilder();
+      _portGroupId = $v.portGroupId;
       _$v = null;
     }
     return this;
@@ -115,31 +113,15 @@ class XoV2vNicBuilder implements Builder<XoV2vNic, XoV2vNicBuilder> {
   XoV2vNic build() => _build();
 
   _$XoV2vNic _build() {
-    _$XoV2vNic _$result;
-    try {
-      _$result = _$v ??
-          _$XoV2vNic._(
-            key: key.build(),
-            label: BuiltValueNullFieldError.checkNotNull(
-                label, r'XoV2vNic', 'label'),
-            macAddress: BuiltValueNullFieldError.checkNotNull(
-                macAddress, r'XoV2vNic', 'macAddress'),
-            portGroupId: _portGroupId?.build(),
-          );
-    } catch (_) {
-      late String _$failedField;
-      try {
-        _$failedField = 'key';
-        key.build();
-
-        _$failedField = 'portGroupId';
-        _portGroupId?.build();
-      } catch (e) {
-        throw BuiltValueNestedFieldError(
-            r'XoV2vNic', _$failedField, e.toString());
-      }
-      rethrow;
-    }
+    final _$result = _$v ??
+        _$XoV2vNic._(
+          key: BuiltValueNullFieldError.checkNotNull(key, r'XoV2vNic', 'key'),
+          label: BuiltValueNullFieldError.checkNotNull(
+              label, r'XoV2vNic', 'label'),
+          macAddress: BuiltValueNullFieldError.checkNotNull(
+              macAddress, r'XoV2vNic', 'macAddress'),
+          portGroupId: portGroupId,
+        );
     replace(_$result);
     return _$result;
   }

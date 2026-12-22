@@ -18,6 +18,7 @@ import 'package:xenorchestra_generated_sdk/src/model/exclude_supportedvdiformat_
 import 'package:xenorchestra_generated_sdk/src/model/import_vdi_from_url_body.dart';
 import 'package:xenorchestra_generated_sdk/src/model/migrate_vdi_request.dart';
 import 'package:xenorchestra_generated_sdk/src/model/supportedvdiexportformat.dart';
+import 'package:xenorchestra_generated_sdk/src/model/supportedvdiformat.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_vdi.dart';
 import 'package:xenorchestra_generated_sdk/src/model/unbrand_xo_vdi_snapshot.dart';
 import 'package:xenorchestra_generated_sdk/src/model/update_vdi_request_body.dart';
@@ -2474,6 +2475,7 @@ class VdisApi {
   /// * [nameLabel]
   /// * [nameDescription]
   /// * [raw]
+  /// * [format]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -2488,7 +2490,8 @@ class VdisApi {
     required MultipartFile body,
     String? nameLabel,
     String? nameDescription,
-    bool? raw,
+    @Deprecated('raw is deprecated') bool? raw,
+    SUPPORTEDVDIFORMAT? format,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -2532,6 +2535,9 @@ class VdisApi {
             _serializers, nameDescription, const FullType(String)),
       if (raw != null)
         r'raw': encodeQueryParameter(_serializers, raw, const FullType(bool)),
+      if (format != null)
+        r'format': encodeQueryParameter(
+            _serializers, format, const FullType(SUPPORTEDVDIFORMAT)),
     };
 
     dynamic _bodyData;

@@ -3,7 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:xenorchestra_generated_sdk/src/model/branded_v2v_port_group.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -19,7 +18,7 @@ part 'xo_v2v_port_group.g.dart';
 abstract class XoV2vPortGroup
     implements Built<XoV2vPortGroup, XoV2vPortGroupBuilder> {
   @BuiltValueField(wireName: r'id')
-  BrandedV2vPortGroup get id;
+  String get id;
 
   @BuiltValueField(wireName: r'name')
   String get name;
@@ -56,7 +55,7 @@ class _$XoV2vPortGroupSerializer
     yield r'id';
     yield serializers.serialize(
       object.id,
-      specifiedType: const FullType(BrandedV2vPortGroup),
+      specifiedType: const FullType(String),
     );
     yield r'name';
     yield serializers.serialize(
@@ -98,9 +97,9 @@ class _$XoV2vPortGroupSerializer
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BrandedV2vPortGroup),
-          ) as BrandedV2vPortGroup;
-          result.id.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.id = valueDes;
           break;
         case r'name':
           final valueDes = serializers.deserialize(

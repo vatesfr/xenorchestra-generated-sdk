@@ -22,6 +22,7 @@
 |**lockingMode** | **VIFLOCKINGMODE** |  |  |
 |**otherConfig** | **Object** | Construct a type with a set of properties K of type T |  |
 |**rateLimit** | **Double** | In kB/s |  [optional] |
+|**trunks** | **List&lt;Double&gt;** | VLANs this VIF is restricted to, every VLAN when empty  Missing when the host has no VLAN filtering (xapi &lt; 26.1.16) |  [optional] |
 |**txChecksumming** | **Boolean** |  |  |
 |**type** | [**TypeEnum**](#TypeEnum) |  |  |
 |**uuid** | **String** |  |  |

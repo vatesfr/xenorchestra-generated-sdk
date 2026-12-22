@@ -61,6 +61,12 @@ const UnbrandAnyPrivilegeVariantVmActionEnum
     _$unbrandAnyPrivilegeVariantVmActionEnum_migrateSend =
     const UnbrandAnyPrivilegeVariantVmActionEnum._('migrateSend');
 const UnbrandAnyPrivilegeVariantVmActionEnum
+    _$unbrandAnyPrivilegeVariantVmActionEnum_convertToTemplate =
+    const UnbrandAnyPrivilegeVariantVmActionEnum._('convertToTemplate');
+const UnbrandAnyPrivilegeVariantVmActionEnum
+    _$unbrandAnyPrivilegeVariantVmActionEnum_ejectCd =
+    const UnbrandAnyPrivilegeVariantVmActionEnum._('ejectCd');
+const UnbrandAnyPrivilegeVariantVmActionEnum
     _$unbrandAnyPrivilegeVariantVmActionEnum_rebootColonHard =
     const UnbrandAnyPrivilegeVariantVmActionEnum._('rebootColonHard');
 const UnbrandAnyPrivilegeVariantVmActionEnum
@@ -227,6 +233,10 @@ UnbrandAnyPrivilegeVariantVmActionEnum
       return _$unbrandAnyPrivilegeVariantVmActionEnum_updateColonTags;
     case 'migrateSend':
       return _$unbrandAnyPrivilegeVariantVmActionEnum_migrateSend;
+    case 'convertToTemplate':
+      return _$unbrandAnyPrivilegeVariantVmActionEnum_convertToTemplate;
+    case 'ejectCd':
+      return _$unbrandAnyPrivilegeVariantVmActionEnum_ejectCd;
     case 'rebootColonHard':
       return _$unbrandAnyPrivilegeVariantVmActionEnum_rebootColonHard;
     case 'revertSnapshot':
@@ -333,6 +343,8 @@ final BuiltSet<UnbrandAnyPrivilegeVariantVmActionEnum>
   _$unbrandAnyPrivilegeVariantVmActionEnum_shutdownColonClean,
   _$unbrandAnyPrivilegeVariantVmActionEnum_updateColonTags,
   _$unbrandAnyPrivilegeVariantVmActionEnum_migrateSend,
+  _$unbrandAnyPrivilegeVariantVmActionEnum_convertToTemplate,
+  _$unbrandAnyPrivilegeVariantVmActionEnum_ejectCd,
   _$unbrandAnyPrivilegeVariantVmActionEnum_rebootColonHard,
   _$unbrandAnyPrivilegeVariantVmActionEnum_revertSnapshot,
   _$unbrandAnyPrivilegeVariantVmActionEnum_shutdownColonHard,

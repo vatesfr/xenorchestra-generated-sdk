@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:built_value/json_object.dart';
 import 'package:dio/dio.dart';
 import 'package:test/test.dart';
 import 'package:xenorchestra_generated_sdk/xenorchestra_generated_sdk.dart';
@@ -31,7 +30,7 @@ void main() {
       updateUserRequestBody: UpdateUserRequestBody(
         (builder) => builder
           ..name = 'sdk-updated-user'
-          ..preferences = JsonObject({'theme': 'dark'}),
+          ..preferences.defaultHomeFilters.addAll({'VM': 'power_state:running'}),
       ),
     );
 

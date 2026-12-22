@@ -60,6 +60,7 @@
 | SERVER | &quot;server&quot; |
 | TASK | &quot;task&quot; |
 | USER | &quot;user&quot; |
+| XO_CONFIG_BACKUP_ARCHIVE | &quot;xo-config-backup-archive&quot; |
 | ACL_PRIVILEGE | &quot;acl-privilege&quot; |
 | ACL_ROLE | &quot;acl-role&quot; |
 | UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |

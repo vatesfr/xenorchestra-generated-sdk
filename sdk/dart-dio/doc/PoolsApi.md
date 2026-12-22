@@ -24,12 +24,14 @@ Method | HTTP request | Description
 [**getPoolMissingPatches**](PoolsApi.md#getpoolmissingpatches) | **GET** /pools/{id}/missing_patches | 
 [**getPoolTasks**](PoolsApi.md#getpooltasks) | **GET** /pools/{id}/tasks | 
 [**getPools**](PoolsApi.md#getpools) | **GET** /pools | 
+[**getRollingUpdatePrecheck**](PoolsApi.md#getrollingupdateprecheck) | **GET** /pools/{id}/rolling_update_precheck | 
 [**getRollingUpdateRecovery**](PoolsApi.md#getrollingupdaterecovery) | **GET** /pools/{id}/rolling_update_recovery | 
 [**getStats**](PoolsApi.md#getstats) | **GET** /pools/{id}/stats | 
 [**importVm**](PoolsApi.md#importvm) | **POST** /pools/{id}/vms | 
 [**importVmsFromVmware**](PoolsApi.md#importvmsfromvmware) | **POST** /pools/{id}/actions/import_vms_from_vmware | 
 [**managementReconfigure**](PoolsApi.md#managementreconfigure) | **POST** /pools/{id}/actions/management_reconfigure | 
 [**putPoolTag**](PoolsApi.md#putpooltag) | **PUT** /pools/{id}/tags/{tag} | 
+[**restoreRollingUpdateItem**](PoolsApi.md#restorerollingupdateitem) | **POST** /pools/{id}/actions/restore_rolling_update_item | 
 [**resumeRollingUpdate**](PoolsApi.md#resumerollingupdate) | **POST** /pools/{id}/actions/resume_rolling_update | 
 [**rollingReboot**](PoolsApi.md#rollingreboot) | **POST** /pools/{id}/actions/rolling_reboot | 
 [**rollingUpdate**](PoolsApi.md#rollingupdate) | **POST** /pools/{id}/actions/rolling_update | 
@@ -852,6 +854,56 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getRollingUpdatePrecheck**
+> BuiltList<PoolRollingUpdatePrecheck> getRollingUpdatePrecheck(id)
+
+
+
+Returns every check a rolling pool update of the pool would go through, without changing anything: hosts running and enabled, running backup jobs, VMs which cannot migrate, pool partially updated, health and pending packages of XOSTOR, and what the update pauses (HA, load balancer, backup schedules). A check is `blocking` when the start would refuse the pool: `liftedBy` then names the option of the start which lifts it, if any. `info` checks do not block. A check which does not apply to the pool is absent.  Required privilege: - resource: pool, action: rolling-update
+
+### Example
+```dart
+import 'package:xenorchestra_generated_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraGeneratedSdk().getPoolsApi();
+final String id = 355ee47d-ff4c-4924-3db2-fd86ae629676; // String | 
+
+try {
+    final response = api.getRollingUpdatePrecheck(id);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling PoolsApi->getRollingUpdatePrecheck: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+[**BuiltList&lt;PoolRollingUpdatePrecheck&gt;**](PoolRollingUpdatePrecheck.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getRollingUpdateRecovery**
 > PoolRollingUpdateRecovery getRollingUpdateRecovery(id)
 
@@ -1166,6 +1218,60 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **restoreRollingUpdateItem**
+> CreateActionReturnTypeVoid restoreRollingUpdateItem(id, body, sync_)
+
+
+
+Restore a single item a rolling pool update left unrestored, one of the `unrestoredItems` of its recovery: a host enabled, a pinned VM started, a VM migrated back to its home host, a setting enabled again. The other items are left as they are and the record of the update is kept: finalize the update to close it.  Refused while the update runs, if it did not leave the item unrestored, or if the item cannot be restored now (`restorable` is false). The task fails if the item is still unrestored afterwards.  Required privilege: - resource: pool, action: rolling-update
+
+### Example
+```dart
+import 'package:xenorchestra_generated_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraGeneratedSdk().getPoolsApi();
+final String id = 355ee47d-ff4c-4924-3db2-fd86ae629676; // String | 
+final PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId body = {"id":"b61a5c92-700e-4966-a13b-00633f03eea8","type":"host"}; // PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId | 
+final bool sync_ = true; // bool | 
+
+try {
+    final response = api.restoreRollingUpdateItem(id, body, sync_);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling PoolsApi->restoreRollingUpdateItem: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **body** | **PickPoolRollingUpdateRecoveryUnrestoredItemTypeOrId**|  | 
+ **sync_** | **bool**|  | [optional] 
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **resumeRollingUpdate**
 > CreateActionReturnTypeVoid resumeRollingUpdate(id, sync_, resumeRollingUpdateBody)
 
@@ -1225,7 +1331,7 @@ Name | Type | Description  | Notes
 
 
 
-Required privilege: - resource: pool, action: rolling-reboot  Set `shutdownPinnedVms` to `true` to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an `incorrect state` error listing their UUIDs.
+Required privilege: - resource: pool, action: rolling-reboot  Set `shutdownPinnedVms` to `true` to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an `incorrect state` error listing their UUIDs.  A pool with a running HVM VM whose `hvm_serial` is refused by an updated host is refused with an `incorrect state` error listing these VMs, the refused values and the commands to remove them.
 
 ### Example
 ```dart
@@ -1279,7 +1385,7 @@ Name | Type | Description  | Notes
 
 
 
-Required privilege: - resource: pool, action: rolling-update  Set `shutdownPinnedVms` to `true` to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an `incorrect state` error listing their UUIDs.  A pool whose previous rolling pool update is still running is refused with an `incorrect state` error.  On a pool whose master runs XCP-ng or XenServer 8.4+, a master already up to date while another host is not means the pool was left partially updated, for example by an interrupted rolling pool update: set `acceptCurrentStateAsBaseline` to `true` to start from that state, otherwise the action fails with an `incorrect state` error listing the outdated hosts. Such a pool whose previous rolling pool update was left incomplete is refused with an `incorrect state` error as well. Older XenServer and Citrix Hypervisor pools are refused in neither case.
+Required privilege: - resource: pool, action: rolling-update  Set `shutdownPinnedVms` to `true` to shut down VMs that cannot be migrated (PCI passthrough, vGPU, SR-IOV VIF) before their host reboots and start them again on it afterwards. Without it, such VMs make the action fail with an `incorrect state` error listing their UUIDs.  A pool with a running HVM VM whose `hvm_serial` is refused by an updated host is refused with an `incorrect state` error listing these VMs, the refused values and the commands to remove them.  A pool whose previous rolling pool update is still running is refused with an `incorrect state` error.  On a pool whose master runs XCP-ng or XenServer 8.4+, a master already up to date while another host is not means the pool was left partially updated, for example by an interrupted rolling pool update: set `acceptCurrentStateAsBaseline` to `true` to start from that state, otherwise the action fails with an `incorrect state` error listing the outdated hosts. Such a pool whose previous rolling pool update was left incomplete is refused with an `incorrect state` error as well. Older XenServer and Citrix Hypervisor pools are refused in neither case.
 
 ### Example
 ```dart

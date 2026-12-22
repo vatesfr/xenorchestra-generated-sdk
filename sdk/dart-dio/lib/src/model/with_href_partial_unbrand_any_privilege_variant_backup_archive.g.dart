@@ -15,6 +15,10 @@ const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._(
         'star');
 const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
+    _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_delete =
+    const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._(
+        'delete');
+const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_read =
     const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._(
         'read');
@@ -22,6 +26,10 @@ const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_mount =
     const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._(
         'mount');
+const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
+    _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_healthCheck =
+    const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._(
+        'healthCheck');
 const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
     _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_unknownDefaultOpenApi =
     const WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum._(
@@ -35,10 +43,14 @@ WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum
       return _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_export_;
     case 'star':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_star;
+    case 'delete':
+      return _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_delete;
     case 'read':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_read;
     case 'mount':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_mount;
+    case 'healthCheck':
+      return _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_healthCheck;
     case 'unknownDefaultOpenApi':
       return _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_unknownDefaultOpenApi;
     default:
@@ -52,8 +64,10 @@ final BuiltSet<WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum>
         WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum>(const <WithHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum>[
   _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_export_,
   _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_star,
+  _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_delete,
   _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_read,
   _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_mount,
+  _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_healthCheck,
   _$withHrefPartialUnbrandAnyPrivilegeVariantBackupArchiveActionEnum_unknownDefaultOpenApi,
 ]);
 

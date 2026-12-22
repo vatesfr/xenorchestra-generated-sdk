@@ -4,10 +4,18 @@ All URIs are relative to */rest/v0*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**changeUserPassword**](UsersApi.md#changeUserPassword) | **POST** /users/{id}/actions/change_password |  |
+| [**changeUserPasswordWithHttpInfo**](UsersApi.md#changeUserPasswordWithHttpInfo) | **POST** /users/{id}/actions/change_password |  |
 | [**createUser**](UsersApi.md#createUser) | **POST** /users |  |
 | [**createUserWithHttpInfo**](UsersApi.md#createUserWithHttpInfo) | **POST** /users |  |
+| [**deleteAuthenticationToken**](UsersApi.md#deleteAuthenticationToken) | **DELETE** /users/{id}/authentication_tokens/{authenticationTokenId} |  |
+| [**deleteAuthenticationTokenWithHttpInfo**](UsersApi.md#deleteAuthenticationTokenWithHttpInfo) | **DELETE** /users/{id}/authentication_tokens/{authenticationTokenId} |  |
 | [**deleteUser**](UsersApi.md#deleteUser) | **DELETE** /users/{id} |  |
 | [**deleteUserWithHttpInfo**](UsersApi.md#deleteUserWithHttpInfo) | **DELETE** /users/{id} |  |
+| [**disableOtp**](UsersApi.md#disableOtp) | **POST** /users/{id}/actions/disable_otp |  |
+| [**disableOtpWithHttpInfo**](UsersApi.md#disableOtpWithHttpInfo) | **POST** /users/{id}/actions/disable_otp |  |
+| [**enableOtp**](UsersApi.md#enableOtp) | **POST** /users/{id}/actions/enable_otp |  |
+| [**enableOtpWithHttpInfo**](UsersApi.md#enableOtpWithHttpInfo) | **POST** /users/{id}/actions/enable_otp |  |
 | [**getAclRoleUsers**](UsersApi.md#getAclRoleUsers) | **GET** /acl-roles/{id}/users |  |
 | [**getAclRoleUsersWithHttpInfo**](UsersApi.md#getAclRoleUsersWithHttpInfo) | **GET** /acl-roles/{id}/users |  |
 | [**getAuthenticationTokens**](UsersApi.md#getAuthenticationTokens) | **GET** /users/{id}/authentication_tokens |  |
@@ -28,9 +36,183 @@ All URIs are relative to */rest/v0*
 | [**postAuthenticationTokensWithHttpInfo**](UsersApi.md#postAuthenticationTokensWithHttpInfo) | **POST** /users/{id}/authentication_tokens |  |
 | [**postDeprecatedAuthenticationTokens**](UsersApi.md#postDeprecatedAuthenticationTokens) | **POST** /users/authentication_tokens |  |
 | [**postDeprecatedAuthenticationTokensWithHttpInfo**](UsersApi.md#postDeprecatedAuthenticationTokensWithHttpInfo) | **POST** /users/authentication_tokens |  |
+| [**updateAuthenticationToken**](UsersApi.md#updateAuthenticationToken) | **PATCH** /users/{id}/authentication_tokens/{authenticationTokenId} |  |
+| [**updateAuthenticationTokenWithHttpInfo**](UsersApi.md#updateAuthenticationTokenWithHttpInfo) | **PATCH** /users/{id}/authentication_tokens/{authenticationTokenId} |  |
 | [**updateUser**](UsersApi.md#updateUser) | **PATCH** /users/{id} |  |
 | [**updateUserWithHttpInfo**](UsersApi.md#updateUserWithHttpInfo) | **PATCH** /users/{id} |  |
 
+
+
+## changeUserPassword
+
+> void changeUserPassword(id, changeUserPasswordRequestBody)
+
+
+
+Changing your own password requires no privilege, but &#x60;oldPassword&#x60; is required.  Changing the password of another user does not require &#x60;oldPassword&#x60;.  A wrong &#x60;oldPassword&#x60; counts as a failed sign-in attempt and is throttled like one.  All the authentication tokens of the user are deleted, API tokens included. When changing your own password, the token used by the current request (cookie) is kept; with basic authentication, no token is kept.  Required privilege: - resource: user, action: update:password (if not self)  Not run through &#x60;createAction&#x60;: the change is immediate and does not need a task. MCP exposure is &#x60;deny&#x60; so that passwords never go through an MCP client.
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.UsersApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        UsersApi apiInstance = new UsersApi(defaultClient);
+        String id = "me"; // String | 
+        ChangeUserPasswordRequestBody changeUserPasswordRequestBody = new ChangeUserPasswordRequestBody(); // ChangeUserPasswordRequestBody | 
+        try {
+            apiInstance.changeUserPassword(id, changeUserPasswordRequestBody);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling UsersApi#changeUserPassword");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **changeUserPasswordRequestBody** | [**ChangeUserPasswordRequestBody**](ChangeUserPasswordRequestBody.md)|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
+| **429** | Too many requests |  -  |
+
+## changeUserPasswordWithHttpInfo
+
+> ApiResponse<Void> changeUserPasswordWithHttpInfo(id, changeUserPasswordRequestBody)
+
+
+
+Changing your own password requires no privilege, but &#x60;oldPassword&#x60; is required.  Changing the password of another user does not require &#x60;oldPassword&#x60;.  A wrong &#x60;oldPassword&#x60; counts as a failed sign-in attempt and is throttled like one.  All the authentication tokens of the user are deleted, API tokens included. When changing your own password, the token used by the current request (cookie) is kept; with basic authentication, no token is kept.  Required privilege: - resource: user, action: update:password (if not self)  Not run through &#x60;createAction&#x60;: the change is immediate and does not need a task. MCP exposure is &#x60;deny&#x60; so that passwords never go through an MCP client.
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.UsersApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        UsersApi apiInstance = new UsersApi(defaultClient);
+        String id = "me"; // String | 
+        ChangeUserPasswordRequestBody changeUserPasswordRequestBody = new ChangeUserPasswordRequestBody(); // ChangeUserPasswordRequestBody | 
+        try {
+            ApiResponse<Void> response = apiInstance.changeUserPasswordWithHttpInfo(id, changeUserPasswordRequestBody);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling UsersApi#changeUserPassword");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **changeUserPasswordRequestBody** | [**ChangeUserPasswordRequestBody**](ChangeUserPasswordRequestBody.md)|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
+| **429** | Too many requests |  -  |
 
 
 ## createUser
@@ -199,6 +381,174 @@ ApiResponse<[**CreateAclV2Privilege201Response**](CreateAclV2Privilege201Respons
 | **422** | Invalid parameters |  -  |
 
 
+## deleteAuthenticationToken
+
+> void deleteAuthenticationToken(id, authenticationTokenId)
+
+
+
+You can only delete your own authentication tokens, unless you are an administrator  Deleting the token used by the current request signs it out.
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.UsersApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        UsersApi apiInstance = new UsersApi(defaultClient);
+        String id = "me"; // String | 
+        String authenticationTokenId = "N6Wp0SlQ3SI9s3aCXp4RkyN0pmEbFKnTqxFKGzWTY5k"; // String | 
+        try {
+            apiInstance.deleteAuthenticationToken(id, authenticationTokenId);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling UsersApi#deleteAuthenticationToken");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **authenticationTokenId** | **String**|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+
+## deleteAuthenticationTokenWithHttpInfo
+
+> ApiResponse<Void> deleteAuthenticationTokenWithHttpInfo(id, authenticationTokenId)
+
+
+
+You can only delete your own authentication tokens, unless you are an administrator  Deleting the token used by the current request signs it out.
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.UsersApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        UsersApi apiInstance = new UsersApi(defaultClient);
+        String id = "me"; // String | 
+        String authenticationTokenId = "N6Wp0SlQ3SI9s3aCXp4RkyN0pmEbFKnTqxFKGzWTY5k"; // String | 
+        try {
+            ApiResponse<Void> response = apiInstance.deleteAuthenticationTokenWithHttpInfo(id, authenticationTokenId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling UsersApi#deleteAuthenticationToken");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **authenticationTokenId** | **String**|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+
+
 ## deleteUser
 
 > void deleteUser(id)
@@ -361,6 +711,364 @@ ApiResponse<Void>
 | **401** | Authentication required |  -  |
 | **403** | Forbidden |  -  |
 | **404** | Resource not found |  -  |
+
+
+## disableOtp
+
+> CreateActionReturnTypeVoid disableOtp(id, sync, disableOtpRequest)
+
+
+
+Only possible if OTP is enabled  &#x60;otp&#x60; is required to disable your own OTP: it must be a valid TOTP code, to prove you still have access to it. It is ignored when disabling the OTP of another user  Required privilege: - resource: user, action: update:otp (if not self)
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.UsersApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        UsersApi apiInstance = new UsersApi(defaultClient);
+        String id = "722d17b9-699b-49d2-8193-be1ac573d3de"; // String | 
+        Boolean sync = true; // Boolean | 
+        DisableOtpRequest disableOtpRequest = new DisableOtpRequest(); // DisableOtpRequest | 
+        try {
+            CreateActionReturnTypeVoid result = apiInstance.disableOtp(id, sync, disableOtpRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling UsersApi#disableOtp");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **sync** | **Boolean**|  | [optional] |
+| **disableOtpRequest** | [**DisableOtpRequest**](DisableOtpRequest.md)|  | [optional] |
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Incorrect state |  -  |
+| **422** | Invalid parameters |  -  |
+
+## disableOtpWithHttpInfo
+
+> ApiResponse<CreateActionReturnTypeVoid> disableOtpWithHttpInfo(id, sync, disableOtpRequest)
+
+
+
+Only possible if OTP is enabled  &#x60;otp&#x60; is required to disable your own OTP: it must be a valid TOTP code, to prove you still have access to it. It is ignored when disabling the OTP of another user  Required privilege: - resource: user, action: update:otp (if not self)
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.UsersApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        UsersApi apiInstance = new UsersApi(defaultClient);
+        String id = "722d17b9-699b-49d2-8193-be1ac573d3de"; // String | 
+        Boolean sync = true; // Boolean | 
+        DisableOtpRequest disableOtpRequest = new DisableOtpRequest(); // DisableOtpRequest | 
+        try {
+            ApiResponse<CreateActionReturnTypeVoid> response = apiInstance.disableOtpWithHttpInfo(id, sync, disableOtpRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling UsersApi#disableOtp");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **sync** | **Boolean**|  | [optional] |
+| **disableOtpRequest** | [**DisableOtpRequest**](DisableOtpRequest.md)|  | [optional] |
+
+### Return type
+
+ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Incorrect state |  -  |
+| **422** | Invalid parameters |  -  |
+
+
+## enableOtp
+
+> CreateActionReturnTypeVoid enableOtp(id, enableOtpRequest, sync)
+
+
+
+You can only enable OTP for yourself, and only if it is not already enabled (disable it first to change it)  &#x60;otp&#x60; must be a valid TOTP code generated from &#x60;secret&#x60;, to make sure it has been saved in an authenticator app. &#x60;secret&#x60; must be a base32 string and should be at least 128 bits long (RFC 4226)
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.UsersApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        UsersApi apiInstance = new UsersApi(defaultClient);
+        String id = "me"; // String | 
+        EnableOtpRequest enableOtpRequest = new EnableOtpRequest(); // EnableOtpRequest | 
+        Boolean sync = true; // Boolean | 
+        try {
+            CreateActionReturnTypeVoid result = apiInstance.enableOtp(id, enableOtpRequest, sync);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling UsersApi#enableOtp");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **enableOtpRequest** | [**EnableOtpRequest**](EnableOtpRequest.md)|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **409** | Incorrect state |  -  |
+| **422** | Invalid parameters |  -  |
+
+## enableOtpWithHttpInfo
+
+> ApiResponse<CreateActionReturnTypeVoid> enableOtpWithHttpInfo(id, enableOtpRequest, sync)
+
+
+
+You can only enable OTP for yourself, and only if it is not already enabled (disable it first to change it)  &#x60;otp&#x60; must be a valid TOTP code generated from &#x60;secret&#x60;, to make sure it has been saved in an authenticator app. &#x60;secret&#x60; must be a base32 string and should be at least 128 bits long (RFC 4226)
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.UsersApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        UsersApi apiInstance = new UsersApi(defaultClient);
+        String id = "me"; // String | 
+        EnableOtpRequest enableOtpRequest = new EnableOtpRequest(); // EnableOtpRequest | 
+        Boolean sync = true; // Boolean | 
+        try {
+            ApiResponse<CreateActionReturnTypeVoid> response = apiInstance.enableOtpWithHttpInfo(id, enableOtpRequest, sync);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling UsersApi#enableOtp");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **enableOtpRequest** | [**EnableOtpRequest**](EnableOtpRequest.md)|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **409** | Incorrect state |  -  |
+| **422** | Invalid parameters |  -  |
 
 
 ## getAclRoleUsers
@@ -2127,13 +2835,187 @@ ApiResponse<[**PostDeprecatedAuthenticationTokens201Response**](PostDeprecatedAu
 | **500** | Internal server error, XenServer/XCP-ng error |  -  |
 
 
+## updateAuthenticationToken
+
+> void updateAuthenticationToken(id, authenticationTokenId, updateAuthenticationTokenRequest)
+
+
+
+You can only update the description of your own authentication tokens  Pass &#x60;null&#x60; as description to remove it
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.UsersApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        UsersApi apiInstance = new UsersApi(defaultClient);
+        String id = "me"; // String | 
+        String authenticationTokenId = "N6Wp0SlQ3SI9s3aCXp4RkyN0pmEbFKnTqxFKGzWTY5k"; // String | 
+        UpdateAuthenticationTokenRequest updateAuthenticationTokenRequest = new UpdateAuthenticationTokenRequest(); // UpdateAuthenticationTokenRequest | 
+        try {
+            apiInstance.updateAuthenticationToken(id, authenticationTokenId, updateAuthenticationTokenRequest);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling UsersApi#updateAuthenticationToken");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **authenticationTokenId** | **String**|  | |
+| **updateAuthenticationTokenRequest** | [**UpdateAuthenticationTokenRequest**](UpdateAuthenticationTokenRequest.md)|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
+
+## updateAuthenticationTokenWithHttpInfo
+
+> ApiResponse<Void> updateAuthenticationTokenWithHttpInfo(id, authenticationTokenId, updateAuthenticationTokenRequest)
+
+
+
+You can only update the description of your own authentication tokens  Pass &#x60;null&#x60; as description to remove it
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.UsersApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        UsersApi apiInstance = new UsersApi(defaultClient);
+        String id = "me"; // String | 
+        String authenticationTokenId = "N6Wp0SlQ3SI9s3aCXp4RkyN0pmEbFKnTqxFKGzWTY5k"; // String | 
+        UpdateAuthenticationTokenRequest updateAuthenticationTokenRequest = new UpdateAuthenticationTokenRequest(); // UpdateAuthenticationTokenRequest | 
+        try {
+            ApiResponse<Void> response = apiInstance.updateAuthenticationTokenWithHttpInfo(id, authenticationTokenId, updateAuthenticationTokenRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling UsersApi#updateAuthenticationToken");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **authenticationTokenId** | **String**|  | |
+| **updateAuthenticationTokenRequest** | [**UpdateAuthenticationTokenRequest**](UpdateAuthenticationTokenRequest.md)|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
+
+
 ## updateUser
 
 > void updateUser(id, updateUserRequestBody)
 
 
 
-You cannot change your own &#x60;permission&#x60; (even with the right privilege)  Required privileges: - resource: user, action: update (grants all fields) - resource: user, action: update:firstname (if firstname is passed) - resource: user, action: update:lastname (if lastname is passed) - resource: user, action: update:name (if name is passed) - resource: user, action: update:password (if password is passed) - resource: user, action: update:permission (if permission is passed) - resource: user, action: update:preferences (if preferences is passed) - resource: user, action: update:username (if username is passed)
+You cannot change your own &#x60;permission&#x60; (even with the right privilege)  &#x60;preferences&#x60; replaces all the existing preferences, except OTP, which is kept unchanged and must not be sent. use the &#x60;enable_otp&#x60; and &#x60;disable_otp&#x60; actions to manage it. Obfuscated values (e.g. &#x60;xsCredentials.apikey&#x60;) can be sent back as is to keep them unchanged  Required privileges: - resource: user, action: update (grants all fields) - resource: user, action: update:firstname (if firstname is passed) - resource: user, action: update:lastname (if lastname is passed) - resource: user, action: update:name (if name is passed) - resource: user, action: update:permission (if permission is passed) - resource: user, action: update:preferences (if preferences is passed) - resource: user, action: update:username (if username is passed)  To change a password, use &#x60;POST /users/{id}/actions/change_password&#x60;
 
 ### Example
 
@@ -2216,7 +3098,7 @@ null (empty response body)
 
 
 
-You cannot change your own &#x60;permission&#x60; (even with the right privilege)  Required privileges: - resource: user, action: update (grants all fields) - resource: user, action: update:firstname (if firstname is passed) - resource: user, action: update:lastname (if lastname is passed) - resource: user, action: update:name (if name is passed) - resource: user, action: update:password (if password is passed) - resource: user, action: update:permission (if permission is passed) - resource: user, action: update:preferences (if preferences is passed) - resource: user, action: update:username (if username is passed)
+You cannot change your own &#x60;permission&#x60; (even with the right privilege)  &#x60;preferences&#x60; replaces all the existing preferences, except OTP, which is kept unchanged and must not be sent. use the &#x60;enable_otp&#x60; and &#x60;disable_otp&#x60; actions to manage it. Obfuscated values (e.g. &#x60;xsCredentials.apikey&#x60;) can be sent back as is to keep them unchanged  Required privileges: - resource: user, action: update (grants all fields) - resource: user, action: update:firstname (if firstname is passed) - resource: user, action: update:lastname (if lastname is passed) - resource: user, action: update:name (if name is passed) - resource: user, action: update:permission (if permission is passed) - resource: user, action: update:preferences (if preferences is passed) - resource: user, action: update:username (if username is passed)  To change a password, use &#x60;POST /users/{id}/actions/change_password&#x60;
 
 ### Example
 

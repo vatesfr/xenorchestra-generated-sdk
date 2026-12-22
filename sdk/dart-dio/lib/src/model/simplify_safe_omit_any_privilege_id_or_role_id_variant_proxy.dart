@@ -23,7 +23,7 @@ abstract class SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxy
             SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyBuilder> {
   @BuiltValueField(wireName: r'action')
   SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum get action;
-  // enum actionEnum {  *,  read,  };
+  // enum actionEnum {  update,  *,  delete,  read,  update:name,  upgrade,  };
 
   @BuiltValueField(wireName: r'effect')
   SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyEffectEnum get effect;
@@ -185,14 +185,30 @@ class _$SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxySerializer
 
 class SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
     extends EnumClass {
+  @BuiltValueEnumConst(wireName: r'update')
+  static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
+      update =
+      _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_update;
   @BuiltValueEnumConst(wireName: r'*')
   static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
       star =
       _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_star;
+  @BuiltValueEnumConst(wireName: r'delete')
+  static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
+      delete =
+      _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_delete;
   @BuiltValueEnumConst(wireName: r'read')
   static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
       read =
       _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_read;
+  @BuiltValueEnumConst(wireName: r'update:name')
+  static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
+      updateColonName =
+      _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_updateColonName;
+  @BuiltValueEnumConst(wireName: r'upgrade')
+  static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
+      upgrade =
+      _$simplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum_upgrade;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
       unknownDefaultOpenApi =
@@ -219,10 +235,18 @@ class SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
   static SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum fromValue(
       String value) {
     switch (value) {
+      case r'update':
+        return update;
       case r'*':
         return star;
+      case r'delete':
+        return delete;
       case r'read':
         return read;
+      case r'update:name':
+        return updateColonName;
+      case r'upgrade':
+        return upgrade;
       default:
         return SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum._(
             value);
@@ -230,8 +254,12 @@ class SimplifySafeOmitAnyPrivilegeIdOrRoleIdVariantProxyActionEnum
   }
 
   String get value {
+    if (identical(this, update)) return r'update';
     if (identical(this, star)) return r'*';
+    if (identical(this, delete)) return r'delete';
     if (identical(this, read)) return r'read';
+    if (identical(this, updateColonName)) return r'update:name';
+    if (identical(this, upgrade)) return r'upgrade';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

@@ -15,7 +15,7 @@ Make all properties in T optional
 |**xapiRef** | **String** |  |  [optional] |
 |**attached** | **Boolean** |  |  [optional] |
 |**bondMaster** | **String** |  |  [optional] |
-|**bondSlaves** | [**List&lt;BrandedPIF&gt;**](BrandedPIF.md) |  |  [optional] |
+|**bondSlaves** | **List&lt;String&gt;** |  |  [optional] |
 |**carrier** | **Boolean** |  |  [optional] |
 |**device** | **String** |  |  [optional] |
 |**deviceName** | **String** |  |  [optional] |

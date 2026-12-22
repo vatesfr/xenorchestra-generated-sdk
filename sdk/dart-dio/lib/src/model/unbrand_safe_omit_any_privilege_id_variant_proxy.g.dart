@@ -7,11 +7,24 @@ part of 'unbrand_safe_omit_any_privilege_id_variant_proxy.dart';
 // **************************************************************************
 
 const UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_update =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum._('update');
+const UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_star =
     const UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum._('star');
 const UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_delete =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum._('delete');
+const UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_read =
     const UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum._('read');
+const UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_updateColonName =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum._(
+        'updateColonName');
+const UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum
+    _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_upgrade =
+    const UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum._('upgrade');
 const UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_unknownDefaultOpenApi =
     const UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum._(
@@ -20,10 +33,18 @@ const UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum
 UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum
     _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnumValueOf(String name) {
   switch (name) {
+    case 'update':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_update;
     case 'star':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_star;
+    case 'delete':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_delete;
     case 'read':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_read;
+    case 'updateColonName':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_updateColonName;
+    case 'upgrade':
+      return _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_upgrade;
     case 'unknownDefaultOpenApi':
       return _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_unknownDefaultOpenApi;
     default:
@@ -34,8 +55,12 @@ UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum
 final BuiltSet<UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum>
     _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnumValues = BuiltSet<
         UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum>(const <UnbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum>[
+  _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_update,
   _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_star,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_delete,
   _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_read,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_updateColonName,
+  _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_upgrade,
   _$unbrandSafeOmitAnyPrivilegeIdVariantProxyActionEnum_unknownDefaultOpenApi,
 ]);
 

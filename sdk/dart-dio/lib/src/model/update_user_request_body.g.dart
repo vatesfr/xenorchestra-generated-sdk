@@ -46,11 +46,9 @@ class _$UpdateUserRequestBody extends UpdateUserRequestBody {
   @override
   final String? name;
   @override
-  final String? password;
-  @override
   final UpdateUserRequestBodyPermissionEnum? permission;
   @override
-  final JsonObject? preferences;
+  final PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp? preferences;
   @override
   final String? username;
 
@@ -62,7 +60,6 @@ class _$UpdateUserRequestBody extends UpdateUserRequestBody {
       {this.firstname,
       this.lastname,
       this.name,
-      this.password,
       this.permission,
       this.preferences,
       this.username})
@@ -83,7 +80,6 @@ class _$UpdateUserRequestBody extends UpdateUserRequestBody {
         firstname == other.firstname &&
         lastname == other.lastname &&
         name == other.name &&
-        password == other.password &&
         permission == other.permission &&
         preferences == other.preferences &&
         username == other.username;
@@ -95,7 +91,6 @@ class _$UpdateUserRequestBody extends UpdateUserRequestBody {
     _$hash = $jc(_$hash, firstname.hashCode);
     _$hash = $jc(_$hash, lastname.hashCode);
     _$hash = $jc(_$hash, name.hashCode);
-    _$hash = $jc(_$hash, password.hashCode);
     _$hash = $jc(_$hash, permission.hashCode);
     _$hash = $jc(_$hash, preferences.hashCode);
     _$hash = $jc(_$hash, username.hashCode);
@@ -109,7 +104,6 @@ class _$UpdateUserRequestBody extends UpdateUserRequestBody {
           ..add('firstname', firstname)
           ..add('lastname', lastname)
           ..add('name', name)
-          ..add('password', password)
           ..add('permission', permission)
           ..add('preferences', preferences)
           ..add('username', username))
@@ -133,18 +127,20 @@ class UpdateUserRequestBodyBuilder
   String? get name => _$this._name;
   set name(String? name) => _$this._name = name;
 
-  String? _password;
-  String? get password => _$this._password;
-  set password(String? password) => _$this._password = password;
-
   UpdateUserRequestBodyPermissionEnum? _permission;
   UpdateUserRequestBodyPermissionEnum? get permission => _$this._permission;
   set permission(UpdateUserRequestBodyPermissionEnum? permission) =>
       _$this._permission = permission;
 
-  JsonObject? _preferences;
-  JsonObject? get preferences => _$this._preferences;
-  set preferences(JsonObject? preferences) => _$this._preferences = preferences;
+  PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtpBuilder?
+      _preferences;
+  PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtpBuilder
+      get preferences => _$this._preferences ??=
+          PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtpBuilder();
+  set preferences(
+          PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtpBuilder?
+              preferences) =>
+      _$this._preferences = preferences;
 
   String? _username;
   String? get username => _$this._username;
@@ -160,9 +156,8 @@ class UpdateUserRequestBodyBuilder
       _firstname = $v.firstname;
       _lastname = $v.lastname;
       _name = $v.name;
-      _password = $v.password;
       _permission = $v.permission;
-      _preferences = $v.preferences;
+      _preferences = $v.preferences?.toBuilder();
       _username = $v.username;
       _$v = null;
     }
@@ -183,16 +178,28 @@ class UpdateUserRequestBodyBuilder
   UpdateUserRequestBody build() => _build();
 
   _$UpdateUserRequestBody _build() {
-    final _$result = _$v ??
-        _$UpdateUserRequestBody._(
-          firstname: firstname,
-          lastname: lastname,
-          name: name,
-          password: password,
-          permission: permission,
-          preferences: preferences,
-          username: username,
-        );
+    _$UpdateUserRequestBody _$result;
+    try {
+      _$result = _$v ??
+          _$UpdateUserRequestBody._(
+            firstname: firstname,
+            lastname: lastname,
+            name: name,
+            permission: permission,
+            preferences: _preferences?.build(),
+            username: username,
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'preferences';
+        _preferences?.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'UpdateUserRequestBody', _$failedField, e.toString());
+      }
+      rethrow;
+    }
     replace(_$result);
     return _$result;
   }

@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **networkId** | **String** |  | 
 **otherConfig** | **BuiltMap&lt;String, String&gt;** |  | [optional] 
 **qosAlgorithmParams** | **BuiltMap&lt;String, String&gt;** |  | [optional] 
+**trunks** | **BuiltList&lt;int&gt;** |  | [optional] 
 **vmId** | **String** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

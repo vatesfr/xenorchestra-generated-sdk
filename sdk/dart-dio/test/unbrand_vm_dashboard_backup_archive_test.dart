@@ -22,6 +22,11 @@ void main() {
       // TODO
     });
 
+    // double sizeOnDisk
+    test('to test the property `sizeOnDisk`', () async {
+      // TODO
+    });
+
     // double timestamp
     test('to test the property `timestamp`', () async {
       // TODO

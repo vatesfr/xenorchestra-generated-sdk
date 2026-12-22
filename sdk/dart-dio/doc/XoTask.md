@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **abortionRequestedAt** | **double** |  | [optional] 
 **data** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | [optional] 
 **end** | **double** |  | [optional] 
-**id** | [**BrandedTask**](BrandedTask.md) |  | 
+**id** | **String** |  | 
 **infos** | [**BuiltList&lt;PartialUnbrandXoBackupLogInfosInner&gt;**](PartialUnbrandXoBackupLogInfosInner.md) |  | [optional] 
 **progress** | **double** |  | [optional] 
 **properties** | [**XoTaskProperties**](XoTaskProperties.md) |  | 

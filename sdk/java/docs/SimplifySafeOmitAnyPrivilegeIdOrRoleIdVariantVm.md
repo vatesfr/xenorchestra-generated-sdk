@@ -36,6 +36,8 @@
 | SHUTDOWN_CLEAN | &quot;shutdown:clean&quot; |
 | UPDATE_TAGS | &quot;update:tags&quot; |
 | MIGRATE_SEND | &quot;migrate-send&quot; |
+| CONVERT_TO_TEMPLATE | &quot;convert-to-template&quot; |
+| EJECT_CD | &quot;eject-cd&quot; |
 | REBOOT_HARD | &quot;reboot:hard&quot; |
 | REVERT_SNAPSHOT | &quot;revert-snapshot&quot; |
 | SHUTDOWN_HARD | &quot;shutdown:hard&quot; |

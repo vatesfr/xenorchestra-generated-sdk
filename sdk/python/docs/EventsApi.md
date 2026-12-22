@@ -125,6 +125,9 @@ Events you will receive:
 - **remove**: Triggered when an object has been removed.
   Data: the removed object.
 
+Events are filtered according to the privileges of the user: when what they can see in a subscribed collection
+changes, the connection is closed, and the client must reconnect and fetch the collections again.
+
 ### Example
 
 * Basic Authentication (basic):

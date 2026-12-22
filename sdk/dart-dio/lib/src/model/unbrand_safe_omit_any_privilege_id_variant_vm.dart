@@ -24,7 +24,7 @@ abstract class UnbrandSafeOmitAnyPrivilegeIdVariantVm
             UnbrandSafeOmitAnyPrivilegeIdVariantVmBuilder> {
   @BuiltValueField(wireName: r'action')
   UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum get action;
-  // enum actionEnum {  clone,  export,  pause,  resume,  shutdown,  snapshot,  start,  suspend,  unpause,  update,  *,  delete,  read,  reboot,  reboot:clean,  shutdown:clean,  update:tags,  migrate-send,  reboot:hard,  revert-snapshot,  shutdown:hard,  update:affinityHost,  update:autoPoweron,  update:blockedOperations,  update:coresPerSocket,  update:cpuCap,  update:cpuMask,  update:cpuWeight,  update:cpus,  update:cpusStaticMax,  update:creation,  update:datasources,  update:expNestedHvm,  update:hasVendorDevice,  update:highAvailability,  update:hvmBootFirmware,  update:memory,  update:memoryMax,  update:memoryMin,  update:memoryStaticMax,  update:nameDescription,  update:nameLabel,  update:nestedVirt,  update:nicType,  update:notes,  update:PV_args,  update:resourceSet,  update:secureBoot,  update:share,  update:startDelay,  update:suspendSr,  update:uefiMode,  update:vga,  update:videoram,  update:viridian,  update:virtualizationMode,  update:xenStoreData,  };
+  // enum actionEnum {  clone,  export,  pause,  resume,  shutdown,  snapshot,  start,  suspend,  unpause,  update,  *,  delete,  read,  reboot,  reboot:clean,  shutdown:clean,  update:tags,  migrate-send,  convert-to-template,  eject-cd,  reboot:hard,  revert-snapshot,  shutdown:hard,  update:affinityHost,  update:autoPoweron,  update:blockedOperations,  update:coresPerSocket,  update:cpuCap,  update:cpuMask,  update:cpuWeight,  update:cpus,  update:cpusStaticMax,  update:creation,  update:datasources,  update:expNestedHvm,  update:hasVendorDevice,  update:highAvailability,  update:hvmBootFirmware,  update:memory,  update:memoryMax,  update:memoryMin,  update:memoryStaticMax,  update:nameDescription,  update:nameLabel,  update:nestedVirt,  update:nicType,  update:notes,  update:PV_args,  update:resourceSet,  update:secureBoot,  update:share,  update:startDelay,  update:suspendSr,  update:uefiMode,  update:vga,  update:videoram,  update:viridian,  update:virtualizationMode,  update:xenStoreData,  };
 
   @BuiltValueField(wireName: r'effect')
   UnbrandSafeOmitAnyPrivilegeIdVariantVmEffectEnum get effect;
@@ -251,6 +251,13 @@ class UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'migrate-send')
   static const UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum migrateSend =
       _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_migrateSend;
+  @BuiltValueEnumConst(wireName: r'convert-to-template')
+  static const UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum
+      convertToTemplate =
+      _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_convertToTemplate;
+  @BuiltValueEnumConst(wireName: r'eject-cd')
+  static const UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum ejectCd =
+      _$unbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum_ejectCd;
   @BuiltValueEnumConst(wireName: r'reboot:hard')
   static const UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum
       rebootColonHard =
@@ -463,6 +470,10 @@ class UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum extends EnumClass {
         return updateColonTags;
       case r'migrate-send':
         return migrateSend;
+      case r'convert-to-template':
+        return convertToTemplate;
+      case r'eject-cd':
+        return ejectCd;
       case r'reboot:hard':
         return rebootColonHard;
       case r'revert-snapshot':
@@ -565,6 +576,8 @@ class UnbrandSafeOmitAnyPrivilegeIdVariantVmActionEnum extends EnumClass {
     if (identical(this, shutdownColonClean)) return r'shutdown:clean';
     if (identical(this, updateColonTags)) return r'update:tags';
     if (identical(this, migrateSend)) return r'migrate-send';
+    if (identical(this, convertToTemplate)) return r'convert-to-template';
+    if (identical(this, ejectCd)) return r'eject-cd';
     if (identical(this, rebootColonHard)) return r'reboot:hard';
     if (identical(this, revertSnapshot)) return r'revert-snapshot';
     if (identical(this, shutdownColonHard)) return r'shutdown:hard';

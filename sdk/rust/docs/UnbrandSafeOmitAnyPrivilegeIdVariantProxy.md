@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**action** | **Action** |  (enum: *, read) | 
+**action** | **Action** |  (enum: update, *, delete, read, update:name, upgrade) | 
 **effect** | **Effect** |  (enum: allow, deny) | 
 **resource** | **Resource** |  (enum: proxy) | 
 **role_id** | **String** |  | 

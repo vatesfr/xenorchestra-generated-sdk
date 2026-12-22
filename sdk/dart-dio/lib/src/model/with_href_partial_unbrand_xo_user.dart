@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
+import 'package:xenorchestra_generated_sdk/src/model/partial_unbrand_xo_user_preferences.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -22,7 +23,7 @@ part 'with_href_partial_unbrand_xo_user.g.dart';
 /// * [lastname]
 /// * [name]
 /// * [permission]
-/// * [preferences] - Construct a type with a set of properties K of type T
+/// * [preferences]
 /// * [pwHash]
 /// * [username]
 @BuiltValue()
@@ -60,9 +61,8 @@ abstract class WithHrefPartialUnbrandXoUser
   WithHrefPartialUnbrandXoUserPermissionEnum? get permission;
   // enum permissionEnum {  none,  admin,  };
 
-  /// Construct a type with a set of properties K of type T
   @BuiltValueField(wireName: r'preferences')
-  JsonObject? get preferences;
+  PartialUnbrandXoUserPreferences? get preferences;
 
   @BuiltValueField(wireName: r'pw_hash')
   String? get pwHash;
@@ -166,7 +166,7 @@ class _$WithHrefPartialUnbrandXoUserSerializer
       yield r'preferences';
       yield serializers.serialize(
         object.preferences,
-        specifiedType: const FullType(JsonObject),
+        specifiedType: const FullType(PartialUnbrandXoUserPreferences),
       );
     }
     if (object.pwHash != null) {
@@ -284,10 +284,11 @@ class _$WithHrefPartialUnbrandXoUserSerializer
         case r'preferences':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(JsonObject),
-          ) as JsonObject?;
+            specifiedType:
+                const FullType.nullable(PartialUnbrandXoUserPreferences),
+          ) as PartialUnbrandXoUserPreferences?;
           if (valueDes == null) continue;
-          result.preferences = valueDes;
+          result.preferences.replace(valueDes);
           break;
         case r'pw_hash':
           final valueDes = serializers.deserialize(

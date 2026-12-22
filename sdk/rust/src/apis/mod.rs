@@ -150,6 +150,7 @@ pub mod vbds_api;
 pub mod vdis_api;
 pub mod vifs_api;
 pub mod vms_api;
+pub mod xo_config_backup_archives_api;
 pub mod xoa_api;
 
 pub mod configuration;

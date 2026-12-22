@@ -26,7 +26,7 @@ abstract class WithHrefPartialUnbrandAnyPrivilegeVariantProxy
             WithHrefPartialUnbrandAnyPrivilegeVariantProxyBuilder> {
   @BuiltValueField(wireName: r'action')
   WithHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum? get action;
-  // enum actionEnum {  *,  read,  };
+  // enum actionEnum {  update,  *,  delete,  read,  update:name,  upgrade,  };
 
   @BuiltValueField(wireName: r'effect')
   WithHrefPartialUnbrandAnyPrivilegeVariantProxyEffectEnum? get effect;
@@ -247,12 +247,26 @@ class _$WithHrefPartialUnbrandAnyPrivilegeVariantProxySerializer
 
 class WithHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum
     extends EnumClass {
+  @BuiltValueEnumConst(wireName: r'update')
+  static const WithHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum update =
+      _$withHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum_update;
   @BuiltValueEnumConst(wireName: r'*')
   static const WithHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum star =
       _$withHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum_star;
+  @BuiltValueEnumConst(wireName: r'delete')
+  static const WithHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum delete =
+      _$withHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum_delete;
   @BuiltValueEnumConst(wireName: r'read')
   static const WithHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum read =
       _$withHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum_read;
+  @BuiltValueEnumConst(wireName: r'update:name')
+  static const WithHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum
+      updateColonName =
+      _$withHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum_updateColonName;
+  @BuiltValueEnumConst(wireName: r'upgrade')
+  static const WithHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum
+      upgrade =
+      _$withHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum_upgrade;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api')
   static const WithHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum
       unknownDefaultOpenApi =
@@ -276,10 +290,18 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum
   static WithHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum fromValue(
       String value) {
     switch (value) {
+      case r'update':
+        return update;
       case r'*':
         return star;
+      case r'delete':
+        return delete;
       case r'read':
         return read;
+      case r'update:name':
+        return updateColonName;
+      case r'upgrade':
+        return upgrade;
       default:
         return WithHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum._(
             value);
@@ -287,8 +309,12 @@ class WithHrefPartialUnbrandAnyPrivilegeVariantProxyActionEnum
   }
 
   String get value {
+    if (identical(this, update)) return r'update';
     if (identical(this, star)) return r'*';
+    if (identical(this, delete)) return r'delete';
     if (identical(this, read)) return r'read';
+    if (identical(this, updateColonName)) return r'update:name';
+    if (identical(this, upgrade)) return r'upgrade';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';
     return name;

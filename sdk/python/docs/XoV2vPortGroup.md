@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**BrandedV2vPortGroup**](BrandedV2vPortGroup.md) |  | 
+**id** | **str** |  | 
 **name** | **str** |  | 
 **vlan** | **float** |  | [optional] 
 

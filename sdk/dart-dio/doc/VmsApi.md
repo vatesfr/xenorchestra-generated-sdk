@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**cleanRebootVm**](VmsApi.md#cleanrebootvm) | **POST** /vms/{id}/actions/clean_reboot | 
 [**cleanShutdownVm**](VmsApi.md#cleanshutdownvm) | **POST** /vms/{id}/actions/clean_shutdown | 
 [**cloneVm**](VmsApi.md#clonevm) | **POST** /vms/{id}/actions/clone | 
+[**convertVmToTemplate**](VmsApi.md#convertvmtotemplate) | **POST** /vms/{id}/actions/convert_to_template | 
 [**createVm**](VmsApi.md#createvm) | **POST** /pools/{id}/actions/create_vm | 
 [**deleteDataSource**](VmsApi.md#deletedatasource) | **DELETE** /vms/{id}/stats/data_source/{data_source} | 
 [**deleteVm**](VmsApi.md#deletevm) | **DELETE** /vms/{id} | 
@@ -22,6 +23,7 @@ Method | HTTP request | Description
 [**deleteVmTag**](VmsApi.md#deletevmtag) | **DELETE** /vms/{id}/tags/{tag} | 
 [**deleteVmTemplate**](VmsApi.md#deletevmtemplate) | **DELETE** /vm-templates/{id} | 
 [**deleteVmTemplateTag**](VmsApi.md#deletevmtemplatetag) | **DELETE** /vm-templates/{id}/tags/{tag} | 
+[**ejectCdVm**](VmsApi.md#ejectcdvm) | **POST** /vms/{id}/actions/eject_cd | 
 [**exportVm**](VmsApi.md#exportvm) | **GET** /vms/{id}.{format} | 
 [**exportVmSnapshot**](VmsApi.md#exportvmsnapshot) | **GET** /vm-snapshots/{id}.{format} | 
 [**exportVmTemplate**](VmsApi.md#exportvmtemplate) | **GET** /vm-templates/{id}.{format} | 
@@ -275,6 +277,57 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **convertVmToTemplate**
+> convertVmToTemplate(id, sync_)
+
+
+
+The VM must be halted. Removable media (e.g. CDs) are ejected before the conversion.  The template keeps the same ID as the VM and is then available under `/vm-templates/{id}`.  Required privilege: - resource: vm, action: convert-to-template
+
+### Example
+```dart
+import 'package:xenorchestra_generated_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraGeneratedSdk().getVmsApi();
+final String id = f07ab729-c0e8-721c-45ec-f11276377030; // String | 
+final bool sync_ = true; // bool | 
+
+try {
+    api.convertVmToTemplate(id, sync_);
+} on DioException catch (e) {
+    print('Exception when calling VmsApi->convertVmToTemplate: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **sync_** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -732,6 +785,60 @@ void (empty response body)
 
  - **Content-Type**: Not defined
  - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **ejectCdVm**
+> CreateActionReturnTypeVoid ejectCdVm(id, sync_, ejectCdVmRequest)
+
+
+
+Eject CDs from the VM's CD drives. The VM must be halted or running.  - Without `vbdIds`: ejects the CD inserted in the VM. Does nothing if no CD is inserted, and fails listing the VBDs   that can be ejected if several CDs are inserted. - With `vbdIds`: ejects these VBDs, which must be CD drives of the VM, whatever the number of inserted CDs. An   already empty drive is ignored.  Required privilege: - resource: vm, action: eject-cd
+
+### Example
+```dart
+import 'package:xenorchestra_generated_sdk/api.dart';
+// TODO Configure HTTP basic authorization: basic
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('basic').password = 'YOUR_PASSWORD';
+// TODO Configure API key authorization: token
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('token').apiKeyPrefix = 'Bearer';
+
+final api = XenorchestraGeneratedSdk().getVmsApi();
+final String id = f07ab729-c0e8-721c-45ec-f11276377030; // String | 
+final bool sync_ = true; // bool | 
+final EjectCdVmRequest ejectCdVmRequest = {"vbdIds":["5f9a4c0b-3548-6171-4396-699a0e56cc60"]}; // EjectCdVmRequest | 
+
+try {
+    final response = api.ejectCdVm(id, sync_, ejectCdVmRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling VmsApi->ejectCdVm: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **sync_** | **bool**|  | [optional] 
+ **ejectCdVmRequest** | [**EjectCdVmRequest**](EjectCdVmRequest.md)|  | [optional] 
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

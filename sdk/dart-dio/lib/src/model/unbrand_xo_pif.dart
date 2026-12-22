@@ -7,7 +7,6 @@ import 'package:xenorchestra_generated_sdk/src/model/ipv6_configurationmode.dart
 import 'package:xenorchestra_generated_sdk/src/model/primaryaddresstype.dart';
 import 'package:xenorchestra_generated_sdk/src/model/ipconfigurationmode.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:xenorchestra_generated_sdk/src/model/branded_pif.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -73,7 +72,7 @@ abstract class UnbrandXoPif
   String? get bondMaster;
 
   @BuiltValueField(wireName: r'bondSlaves')
-  BuiltList<BrandedPIF>? get bondSlaves;
+  BuiltList<String>? get bondSlaves;
 
   @BuiltValueField(wireName: r'carrier')
   bool get carrier;
@@ -212,7 +211,7 @@ class _$UnbrandXoPifSerializer implements PrimitiveSerializer<UnbrandXoPif> {
       yield r'bondSlaves';
       yield serializers.serialize(
         object.bondSlaves,
-        specifiedType: const FullType(BuiltList, [FullType(BrandedPIF)]),
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
     yield r'carrier';
@@ -413,8 +412,8 @@ class _$UnbrandXoPifSerializer implements PrimitiveSerializer<UnbrandXoPif> {
           final valueDes = serializers.deserialize(
             value,
             specifiedType:
-                const FullType.nullable(BuiltList, [FullType(BrandedPIF)]),
-          ) as BuiltList<BrandedPIF>?;
+                const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
           if (valueDes == null) continue;
           result.bondSlaves.replace(valueDes);
           break;

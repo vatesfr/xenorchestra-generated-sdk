@@ -25,7 +25,7 @@ abstract class UnbrandAnyPrivilegeVariantNetwork
             UnbrandAnyPrivilegeVariantNetworkBuilder> {
   @BuiltValueField(wireName: r'action')
   UnbrandAnyPrivilegeVariantNetworkActionEnum get action;
-  // enum actionEnum {  update,  *,  create,  delete,  read,  update:tags,  update:other_config,  };
+  // enum actionEnum {  update,  *,  create,  delete,  read,  update:tags,  allow-vif,  update:other_config,  };
 
   @BuiltValueField(wireName: r'effect')
   UnbrandAnyPrivilegeVariantNetworkEffectEnum get effect;
@@ -228,6 +228,9 @@ class UnbrandAnyPrivilegeVariantNetworkActionEnum extends EnumClass {
   @BuiltValueEnumConst(wireName: r'update:tags')
   static const UnbrandAnyPrivilegeVariantNetworkActionEnum updateColonTags =
       _$unbrandAnyPrivilegeVariantNetworkActionEnum_updateColonTags;
+  @BuiltValueEnumConst(wireName: r'allow-vif')
+  static const UnbrandAnyPrivilegeVariantNetworkActionEnum allowVif =
+      _$unbrandAnyPrivilegeVariantNetworkActionEnum_allowVif;
   @BuiltValueEnumConst(wireName: r'update:other_config')
   static const UnbrandAnyPrivilegeVariantNetworkActionEnum
       updateColonOtherConfig =
@@ -264,6 +267,8 @@ class UnbrandAnyPrivilegeVariantNetworkActionEnum extends EnumClass {
         return read;
       case r'update:tags':
         return updateColonTags;
+      case r'allow-vif':
+        return allowVif;
       case r'update:other_config':
         return updateColonOtherConfig;
       default:
@@ -278,6 +283,7 @@ class UnbrandAnyPrivilegeVariantNetworkActionEnum extends EnumClass {
     if (identical(this, delete)) return r'delete';
     if (identical(this, read)) return r'read';
     if (identical(this, updateColonTags)) return r'update:tags';
+    if (identical(this, allowVif)) return r'allow-vif';
     if (identical(this, updateColonOtherConfig)) return r'update:other_config';
     if (identical(this, unknownDefaultOpenApi))
       return r'unknown_default_open_api';

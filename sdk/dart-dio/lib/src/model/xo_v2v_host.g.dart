@@ -8,11 +8,11 @@ part of 'xo_v2v_host.dart';
 
 class _$XoV2vHost extends XoV2vHost {
   @override
-  final BrandedV2vCluster? clusterId;
+  final String? clusterId;
   @override
-  final BrandedV2vDatacenter datacenterId;
+  final String datacenterId;
   @override
-  final BrandedV2vHost id;
+  final String id;
   @override
   final String name;
 
@@ -67,21 +67,17 @@ class _$XoV2vHost extends XoV2vHost {
 class XoV2vHostBuilder implements Builder<XoV2vHost, XoV2vHostBuilder> {
   _$XoV2vHost? _$v;
 
-  BrandedV2vClusterBuilder? _clusterId;
-  BrandedV2vClusterBuilder get clusterId =>
-      _$this._clusterId ??= BrandedV2vClusterBuilder();
-  set clusterId(BrandedV2vClusterBuilder? clusterId) =>
-      _$this._clusterId = clusterId;
+  String? _clusterId;
+  String? get clusterId => _$this._clusterId;
+  set clusterId(String? clusterId) => _$this._clusterId = clusterId;
 
-  BrandedV2vDatacenterBuilder? _datacenterId;
-  BrandedV2vDatacenterBuilder get datacenterId =>
-      _$this._datacenterId ??= BrandedV2vDatacenterBuilder();
-  set datacenterId(BrandedV2vDatacenterBuilder? datacenterId) =>
-      _$this._datacenterId = datacenterId;
+  String? _datacenterId;
+  String? get datacenterId => _$this._datacenterId;
+  set datacenterId(String? datacenterId) => _$this._datacenterId = datacenterId;
 
-  BrandedV2vHostBuilder? _id;
-  BrandedV2vHostBuilder get id => _$this._id ??= BrandedV2vHostBuilder();
-  set id(BrandedV2vHostBuilder? id) => _$this._id = id;
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
 
   String? _name;
   String? get name => _$this._name;
@@ -94,9 +90,9 @@ class XoV2vHostBuilder implements Builder<XoV2vHost, XoV2vHostBuilder> {
   XoV2vHostBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _clusterId = $v.clusterId?.toBuilder();
-      _datacenterId = $v.datacenterId.toBuilder();
-      _id = $v.id.toBuilder();
+      _clusterId = $v.clusterId;
+      _datacenterId = $v.datacenterId;
+      _id = $v.id;
       _name = $v.name;
       _$v = null;
     }
@@ -117,31 +113,15 @@ class XoV2vHostBuilder implements Builder<XoV2vHost, XoV2vHostBuilder> {
   XoV2vHost build() => _build();
 
   _$XoV2vHost _build() {
-    _$XoV2vHost _$result;
-    try {
-      _$result = _$v ??
-          _$XoV2vHost._(
-            clusterId: _clusterId?.build(),
-            datacenterId: datacenterId.build(),
-            id: id.build(),
-            name: BuiltValueNullFieldError.checkNotNull(
-                name, r'XoV2vHost', 'name'),
-          );
-    } catch (_) {
-      late String _$failedField;
-      try {
-        _$failedField = 'clusterId';
-        _clusterId?.build();
-        _$failedField = 'datacenterId';
-        datacenterId.build();
-        _$failedField = 'id';
-        id.build();
-      } catch (e) {
-        throw BuiltValueNestedFieldError(
-            r'XoV2vHost', _$failedField, e.toString());
-      }
-      rethrow;
-    }
+    final _$result = _$v ??
+        _$XoV2vHost._(
+          clusterId: clusterId,
+          datacenterId: BuiltValueNullFieldError.checkNotNull(
+              datacenterId, r'XoV2vHost', 'datacenterId'),
+          id: BuiltValueNullFieldError.checkNotNull(id, r'XoV2vHost', 'id'),
+          name:
+              BuiltValueNullFieldError.checkNotNull(name, r'XoV2vHost', 'name'),
+        );
     replace(_$result);
     return _$result;
   }

@@ -58,7 +58,7 @@ class _$WithHrefPartialUnbrandXoUser extends WithHrefPartialUnbrandXoUser {
   @override
   final WithHrefPartialUnbrandXoUserPermissionEnum? permission;
   @override
-  final JsonObject? preferences;
+  final PartialUnbrandXoUserPreferences? preferences;
   @override
   final String? pwHash;
   @override
@@ -192,9 +192,11 @@ class WithHrefPartialUnbrandXoUserBuilder
   set permission(WithHrefPartialUnbrandXoUserPermissionEnum? permission) =>
       _$this._permission = permission;
 
-  JsonObject? _preferences;
-  JsonObject? get preferences => _$this._preferences;
-  set preferences(JsonObject? preferences) => _$this._preferences = preferences;
+  PartialUnbrandXoUserPreferencesBuilder? _preferences;
+  PartialUnbrandXoUserPreferencesBuilder get preferences =>
+      _$this._preferences ??= PartialUnbrandXoUserPreferencesBuilder();
+  set preferences(PartialUnbrandXoUserPreferencesBuilder? preferences) =>
+      _$this._preferences = preferences;
 
   String? _pwHash;
   String? get pwHash => _$this._pwHash;
@@ -220,7 +222,7 @@ class WithHrefPartialUnbrandXoUserBuilder
       _lastname = $v.lastname;
       _name = $v.name;
       _permission = $v.permission;
-      _preferences = $v.preferences;
+      _preferences = $v.preferences?.toBuilder();
       _pwHash = $v.pwHash;
       _username = $v.username;
       _$v = null;
@@ -256,7 +258,7 @@ class WithHrefPartialUnbrandXoUserBuilder
             lastname: lastname,
             name: name,
             permission: permission,
-            preferences: preferences,
+            preferences: _preferences?.build(),
             pwHash: pwHash,
             username: username,
           );
@@ -265,6 +267,9 @@ class WithHrefPartialUnbrandXoUserBuilder
       try {
         _$failedField = 'groups';
         _groups?.build();
+
+        _$failedField = 'preferences';
+        _preferences?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'WithHrefPartialUnbrandXoUser', _$failedField, e.toString());

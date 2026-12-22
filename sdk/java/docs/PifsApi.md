@@ -4,6 +4,10 @@ All URIs are relative to */rest/v0*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**deletePif**](PifsApi.md#deletePif) | **DELETE** /pifs/{id} |  |
+| [**deletePifWithHttpInfo**](PifsApi.md#deletePifWithHttpInfo) | **DELETE** /pifs/{id} |  |
+| [**forgetPif**](PifsApi.md#forgetPif) | **POST** /pifs/{id}/actions/forget |  |
+| [**forgetPifWithHttpInfo**](PifsApi.md#forgetPifWithHttpInfo) | **POST** /pifs/{id}/actions/forget |  |
 | [**getPif**](PifsApi.md#getPif) | **GET** /pifs/{id} |  |
 | [**getPifWithHttpInfo**](PifsApi.md#getPifWithHttpInfo) | **GET** /pifs/{id} |  |
 | [**getPifAlarms**](PifsApi.md#getPifAlarms) | **GET** /pifs/{id}/alarms |  |
@@ -17,6 +21,346 @@ All URIs are relative to */rest/v0*
 | [**hostScanPifs**](PifsApi.md#hostScanPifs) | **POST** /hosts/{id}/actions/scan_pifs |  |
 | [**hostScanPifsWithHttpInfo**](PifsApi.md#hostScanPifsWithHttpInfo) | **POST** /hosts/{id}/actions/scan_pifs |  |
 
+
+
+## deletePif
+
+> void deletePif(id)
+
+
+
+Delete a virtual PIF and the VLAN, bond or tunnel it belongs to. Physical PIFs and the management interface cannot be deleted.  Required privilege: - resource: pif, action: delete
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.PifsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        PifsApi apiInstance = new PifsApi(defaultClient);
+        String id = "d9e42451-3794-089f-de81-4ee0e6137bee"; // String | 
+        try {
+            apiInstance.deletePif(id);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PifsApi#deletePif");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Incorrect state |  -  |
+
+## deletePifWithHttpInfo
+
+> ApiResponse<Void> deletePifWithHttpInfo(id)
+
+
+
+Delete a virtual PIF and the VLAN, bond or tunnel it belongs to. Physical PIFs and the management interface cannot be deleted.  Required privilege: - resource: pif, action: delete
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.PifsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        PifsApi apiInstance = new PifsApi(defaultClient);
+        String id = "d9e42451-3794-089f-de81-4ee0e6137bee"; // String | 
+        try {
+            ApiResponse<Void> response = apiInstance.deletePifWithHttpInfo(id);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PifsApi#deletePif");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Incorrect state |  -  |
+
+
+## forgetPif
+
+> CreateActionReturnTypeVoid forgetPif(id, sync)
+
+
+
+Forget a physical PIF. It comes back after a PIF scan of its host. Virtual PIFs and the management interface cannot be forgotten.  Required privilege: - resource: pif, action: forget
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.PifsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        PifsApi apiInstance = new PifsApi(defaultClient);
+        String id = "d9e42451-3794-089f-de81-4ee0e6137bee"; // String | 
+        Boolean sync = true; // Boolean | 
+        try {
+            CreateActionReturnTypeVoid result = apiInstance.forgetPif(id, sync);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PifsApi#forgetPif");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Incorrect state |  -  |
+
+## forgetPifWithHttpInfo
+
+> ApiResponse<CreateActionReturnTypeVoid> forgetPifWithHttpInfo(id, sync)
+
+
+
+Forget a physical PIF. It comes back after a PIF scan of its host. Virtual PIFs and the management interface cannot be forgotten.  Required privilege: - resource: pif, action: forget
+
+### Example
+
+```java
+// Import classes:
+import tech.vates.xenorchestra.client.ApiClient;
+import tech.vates.xenorchestra.client.ApiException;
+import tech.vates.xenorchestra.client.ApiResponse;
+import tech.vates.xenorchestra.client.Configuration;
+import tech.vates.xenorchestra.client.auth.*;
+import tech.vates.xenorchestra.client.models.*;
+import tech.vates.xenorchestra.client.api.PifsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("/rest/v0");
+        
+        // Configure HTTP basic authorization: basic
+        HttpBasicAuth basic = (HttpBasicAuth) defaultClient.getAuthentication("basic");
+        basic.setUsername("YOUR USERNAME");
+        basic.setPassword("YOUR PASSWORD");
+
+        // Configure API key authorization: token
+        ApiKeyAuth token = (ApiKeyAuth) defaultClient.getAuthentication("token");
+        token.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //token.setApiKeyPrefix("Token");
+
+        PifsApi apiInstance = new PifsApi(defaultClient);
+        String id = "d9e42451-3794-089f-de81-4ee0e6137bee"; // String | 
+        Boolean sync = true; // Boolean | 
+        try {
+            ApiResponse<CreateActionReturnTypeVoid> response = apiInstance.forgetPifWithHttpInfo(id, sync);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PifsApi#forgetPif");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**|  | |
+| **sync** | **Boolean**|  | [optional] |
+
+### Return type
+
+ApiResponse<[**CreateActionReturnTypeVoid**](CreateActionReturnTypeVoid.md)>
+
+
+### Authorization
+
+[basic](../README.md#basic), [token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Action executed asynchronously |  -  |
+| **204** | No content |  -  |
+| **400** | Bad request |  -  |
+| **401** | Authentication required |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Incorrect state |  -  |
 
 
 ## getPif

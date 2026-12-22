@@ -88,3 +88,37 @@ func TestHasEmptyPropertyName(t *testing.T) {
 		t.Fatal("unexpected empty property name")
 	}
 }
+
+func brandedString(brand string) map[string]any {
+	return map[string]any{"allOf": []any{
+		map[string]any{"type": "string"},
+		map[string]any{
+			"properties": map[string]any{"undefined": map[string]any{"type": "string", "enum": []any{brand}, "nullable": false}},
+			"required":   []any{nil},
+			"type":       "object",
+		},
+	}}
+}
+
+func TestRewriteBrandedStrings(t *testing.T) {
+	t.Parallel()
+	object := map[string]any{"type": "object", "properties": map[string]any{"id": map[string]any{"$ref": "#/components/schemas/Branded_pool_"}}}
+	schemas := map[string]any{"Branded_pool_": brandedString("pool"), "Pool": object}
+	if err := rewriteBrandedStrings(schemas); err != nil {
+		t.Fatal(err)
+	}
+	if pool := schemas["Branded_pool_"].(map[string]any); len(pool) != 1 || pool["type"] != "string" {
+		t.Fatalf("branded pool id must be a plain string: %#v", pool)
+	}
+	if len(schemas["Pool"].(map[string]any)) != 2 {
+		t.Fatalf("unrelated schema must not be modified: %#v", schemas["Pool"])
+	}
+}
+
+func TestRewriteBrandedStringsRejectsUnexpectedShape(t *testing.T) {
+	t.Parallel()
+	schemas := map[string]any{"Branded_pool_": map[string]any{"type": "object"}}
+	if err := rewriteBrandedStrings(schemas); err == nil {
+		t.Fatal("a branded schema of another shape must fail")
+	}
+}

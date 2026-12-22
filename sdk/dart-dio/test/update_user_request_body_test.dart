@@ -22,18 +22,12 @@ void main() {
       // TODO
     });
 
-    // String password
-    test('to test the property `password`', () async {
-      // TODO
-    });
-
     // String permission
     test('to test the property `permission`', () async {
       // TODO
     });
 
-    // Construct a type with a set of properties K of type T
-    // JsonObject preferences
+    // PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp preferences
     test('to test the property `preferences`', () async {
       // TODO
     });

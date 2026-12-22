@@ -4,7 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
-import 'package:built_value/json_object.dart';
+import 'package:xenorchestra_generated_sdk/src/model/pick_xo_user_at_preferences_exclude_keyof_xo_user_at_preferences_otp.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -16,9 +16,8 @@ part 'update_user_request_body.g.dart';
 /// * [firstname]
 /// * [lastname]
 /// * [name]
-/// * [password]
 /// * [permission]
-/// * [preferences] - Construct a type with a set of properties K of type T
+/// * [preferences]
 /// * [username]
 @BuiltValue()
 abstract class UpdateUserRequestBody
@@ -32,16 +31,12 @@ abstract class UpdateUserRequestBody
   @BuiltValueField(wireName: r'name')
   String? get name;
 
-  @BuiltValueField(wireName: r'password')
-  String? get password;
-
   @BuiltValueField(wireName: r'permission')
   UpdateUserRequestBodyPermissionEnum? get permission;
   // enum permissionEnum {  none,  admin,  };
 
-  /// Construct a type with a set of properties K of type T
   @BuiltValueField(wireName: r'preferences')
-  JsonObject? get preferences;
+  PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp? get preferences;
 
   @BuiltValueField(wireName: r'username')
   String? get username;
@@ -96,13 +91,6 @@ class _$UpdateUserRequestBodySerializer
         specifiedType: const FullType(String),
       );
     }
-    if (object.password != null) {
-      yield r'password';
-      yield serializers.serialize(
-        object.password,
-        specifiedType: const FullType(String),
-      );
-    }
     if (object.permission != null) {
       yield r'permission';
       yield serializers.serialize(
@@ -114,7 +102,8 @@ class _$UpdateUserRequestBodySerializer
       yield r'preferences';
       yield serializers.serialize(
         object.preferences,
-        specifiedType: const FullType(JsonObject),
+        specifiedType: const FullType(
+            PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp),
       );
     }
     if (object.username != null) {
@@ -173,14 +162,6 @@ class _$UpdateUserRequestBodySerializer
           if (valueDes == null) continue;
           result.name = valueDes;
           break;
-        case r'password':
-          final valueDes = serializers.deserialize(
-            value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
-          result.password = valueDes;
-          break;
         case r'permission':
           final valueDes = serializers.deserialize(
             value,
@@ -193,10 +174,11 @@ class _$UpdateUserRequestBodySerializer
         case r'preferences':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(JsonObject),
-          ) as JsonObject?;
+            specifiedType: const FullType.nullable(
+                PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp),
+          ) as PickXoUserAtPreferencesExcludeKeyofXoUserAtPreferencesOtp?;
           if (valueDes == null) continue;
-          result.preferences = valueDes;
+          result.preferences.replace(valueDes);
           break;
         case r'username':
           final valueDes = serializers.deserialize(

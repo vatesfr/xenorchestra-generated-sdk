@@ -15,7 +15,7 @@
 |**lastname** | **String** |  |  [optional] |
 |**name** | **String** |  |  [optional] |
 |**permission** | [**PermissionEnum**](#PermissionEnum) |  |  |
-|**preferences** | **Object** | Construct a type with a set of properties K of type T |  |
+|**preferences** | [**PartialUnbrandXoUserPreferences**](PartialUnbrandXoUserPreferences.md) |  |  |
 |**pwHash** | **String** |  |  [optional] |
 |**username** | **String** |  |  [optional] |
 

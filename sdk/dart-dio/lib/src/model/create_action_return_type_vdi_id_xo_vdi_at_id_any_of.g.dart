@@ -9,7 +9,7 @@ part of 'create_action_return_type_vdi_id_xo_vdi_at_id_any_of.dart';
 class _$CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf
     extends CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf {
   @override
-  final BrandedVDI vdiId;
+  final String vdiId;
 
   factory _$CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf(
           [void Function(CreateActionReturnTypeVdiIdXoVdiAtIdAnyOfBuilder)?
@@ -59,9 +59,9 @@ class CreateActionReturnTypeVdiIdXoVdiAtIdAnyOfBuilder
             CreateActionReturnTypeVdiIdXoVdiAtIdAnyOfBuilder> {
   _$CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf? _$v;
 
-  BrandedVDIBuilder? _vdiId;
-  BrandedVDIBuilder get vdiId => _$this._vdiId ??= BrandedVDIBuilder();
-  set vdiId(BrandedVDIBuilder? vdiId) => _$this._vdiId = vdiId;
+  String? _vdiId;
+  String? get vdiId => _$this._vdiId;
+  set vdiId(String? vdiId) => _$this._vdiId = vdiId;
 
   CreateActionReturnTypeVdiIdXoVdiAtIdAnyOfBuilder() {
     CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf._defaults(this);
@@ -70,7 +70,7 @@ class CreateActionReturnTypeVdiIdXoVdiAtIdAnyOfBuilder
   CreateActionReturnTypeVdiIdXoVdiAtIdAnyOfBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _vdiId = $v.vdiId.toBuilder();
+      _vdiId = $v.vdiId;
       _$v = null;
     }
     return this;
@@ -92,25 +92,11 @@ class CreateActionReturnTypeVdiIdXoVdiAtIdAnyOfBuilder
   CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf build() => _build();
 
   _$CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf _build() {
-    _$CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf _$result;
-    try {
-      _$result = _$v ??
-          _$CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf._(
-            vdiId: vdiId.build(),
-          );
-    } catch (_) {
-      late String _$failedField;
-      try {
-        _$failedField = 'vdiId';
-        vdiId.build();
-      } catch (e) {
-        throw BuiltValueNestedFieldError(
-            r'CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf',
-            _$failedField,
-            e.toString());
-      }
-      rethrow;
-    }
+    final _$result = _$v ??
+        _$CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf._(
+          vdiId: BuiltValueNullFieldError.checkNotNull(
+              vdiId, r'CreateActionReturnTypeVdiIdXoVdiAtIdAnyOf', 'vdiId'),
+        );
     replace(_$result);
     return _$result;
   }

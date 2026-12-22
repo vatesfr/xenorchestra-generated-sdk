@@ -5,12 +5,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **current_snapshot_id** | Option<**String**> |  | [optional]
-**datastore_ids** | [**Vec<models::BrandedV2vDatastore>**](BrandedV2vDatastore.md) |  | 
+**datastore_ids** | **Vec<String>** |  | 
 **description** | **String** |  | 
 **disks** | [**Vec<models::XoV2vDisk>**](XoV2vDisk.md) |  | 
 **firmware** | [**models::V2VFirmware**](V2VFIRMWARE.md) |  | 
-**host_id** | [**models::BrandedV2vHost**](BrandedV2vHost.md) |  | 
-**id** | [**models::BrandedV2vVm**](BrandedV2vVm.md) |  | 
+**host_id** | **String** |  | 
+**id** | **String** |  | 
 **instance_uuid** | **String** |  | 
 **memory** | **f64** |  | 
 **n_cpus** | **f64** |  | 

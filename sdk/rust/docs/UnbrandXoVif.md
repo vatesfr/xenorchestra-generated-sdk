@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **locking_mode** | [**models::VifLockingMode**](VIFLOCKINGMODE.md) |  | 
 **other_config** | **serde_json::Value** | Construct a type with a set of properties K of type T | 
 **rate_limit** | Option<**f64**> | In kB/s | [optional]
+**trunks** | Option<**Vec<f64>**> | VLANs this VIF is restricted to, every VLAN when empty  Missing when the host has no VLAN filtering (xapi < 26.1.16) | [optional]
 **tx_checksumming** | **bool** |  | 
 **r#type** | **Type** |  (enum: VIF) | 
 **uuid** | **String** |  | 

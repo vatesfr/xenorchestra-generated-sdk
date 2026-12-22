@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **attempt** | **double** | 1 for the first attempt, incremented by each resume of the run | [optional] 
 **finishedAt** | **String** |  | [optional] 
-**haltedPinnedVms** | [**JsonObject**](.md) | Construct a type with a set of properties K of type T | 
+**haltedPinnedVms** | **BuiltMap&lt;String, String&gt;** | Construct a type with a set of properties K of type T | 
 **hostOrder** | **BuiltList&lt;String&gt;** |  | [optional] 
 **hosts** | [**BuiltMap&lt;String, PoolRollingUpdateRecoveryHost&gt;**](PoolRollingUpdateRecoveryHost.md) | Construct a type with a set of properties K of type T | 
 **interruptedAt** | **String** |  | [optional] 
@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **startedAt** | **String** |  | 
 **status** | **String** |  | 
 **taskId** | **String** |  | [optional] 
+**unrestoredItems** | [**BuiltList&lt;PoolRollingUpdateRecoveryUnrestoredItem&gt;**](PoolRollingUpdateRecoveryUnrestoredItem.md) | empty while the run is live, absent when the current state of the pool could not be read | [optional] 
 **updatedAt** | **String** |  | 
 **variant** | **String** |  | [optional] 
 **vmConflicts** | [**BuiltList&lt;PoolRollingUpdateRecoveryVmConflict&gt;**](PoolRollingUpdateRecoveryVmConflict.md) |  | 
