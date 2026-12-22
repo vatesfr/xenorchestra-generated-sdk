@@ -130,6 +130,11 @@ else:
 
     def __getattr__(name: str) -> object:
         if (module_name := _exports.get(name)) is None:
+            try:
+                return import_module(f"{__name__}.{name}")
+            except ModuleNotFoundError as error:
+                if error.name != f"{__name__}.{name}":
+                    raise
             raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
         value = getattr(import_module(module_name, __name__), name)
         globals()[name] = value
