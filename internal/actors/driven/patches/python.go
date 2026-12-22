@@ -4,7 +4,29 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 )
+
+// With lazyImports, a package __getattr__ only knows the classes it exports:
+// xenorchestra_client.exceptions raises AttributeError after a bare import
+// xenorchestra_client, as xenorchestra_client.api and api.vms_api do, until
+// something else imports the submodule. Importing it on first use binds it to
+// the package, as the eager imports did.
+var pythonLazyExportMiss = regexp.MustCompile(`_exports\.get\(name\)\) is None:\n\s*raise AttributeError`)
+
+func patchPythonLazySubmodules(root string) error {
+	pkg := filepath.Join(root, "xenorchestra_client")
+	const miss = "        if (module_name := _exports.get(name)) is None:\n"
+	if err := replaceExactlyAcrossFiles(pkg, "__init__.py", miss, miss+
+		"            try:\n"+
+		"                return import_module(f\"{__name__}.{name}\")\n"+
+		"            except ModuleNotFoundError as error:\n"+
+		"                if error.name != f\"{__name__}.{name}\":\n"+
+		"                    raise\n", atLeastOneReplacement); err != nil {
+		return fmt.Errorf("patch Python lazy submodules: %w", err)
+	}
+	return requireNoPatternAcrossFiles(pkg, "__init__.py", pythonLazyExportMiss, "lazy __getattr__ without submodules")
+}
 
 func patchGeneratedPython(root string) error {
 	path := filepath.Join(root, "xenorchestra_client", "models", "partial_record_vmoperations_boolean_or_string_or_null.py")
