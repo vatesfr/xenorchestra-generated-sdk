@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
       - name: Read and validate version from tag
         shell: bash
         run: |
@@ -64,7 +64,7 @@ jobs:
         with:
           name: dart-sdk
           path: sdk/dart-dio
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
       - name: Publish to pub.dev
         working-directory: sdk/dart-dio
         run: dart pub publish --force
